@@ -1,0 +1,12 @@
+{
+  "pass": {
+    "baseline": ["python3", "-c", "print(sum(range(1001)))"],
+    "candidate": ["python3", "-c", "print(1000*1001//2)"],
+    "expected": {"exit": 0, "stdout": "500500\n"}
+  },
+  "failure": {
+    "baseline": ["python3", "-c", "print('sum mismatch' if sum(range(1001)) != 42 else 'ok'); exit(1)"],
+    "candidate": ["python3", "-c", "print('sum mismatch' if 1000*1001//2 != 42 else 'ok'); exit(1)"],
+    "expected": {"exit": 1, "stdout": "sum mismatch\n"}
+  }
+}
