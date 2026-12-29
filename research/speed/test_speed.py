@@ -66,3 +66,21 @@ class CommandTest(unittest.TestCase):
             compare({"probe": case}, Path.cwd())
         with self.assertRaises(ValueError):
             compare({}, Path.cwd())
+
+
+class SnapshotTest(unittest.TestCase):
+    def test_drift(self):
+        from .snapshots import Snapshots
+        snapshots = Snapshots()
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "test"
+            p.write_text("one")
+            snapshots(p.parent)
+            snapshots.verify()
+            p.write_text("two")
+            with self.assertRaises(ValueError):
+                snapshots.verify()
+
+    def test_snapshot_records(self):
+        rows = json.loads(DATA.with_name("snapshots.json").read_text())["rows"]
+        self.assertLess(summarize(rows, True)["sequence"]["speed"], 1000)

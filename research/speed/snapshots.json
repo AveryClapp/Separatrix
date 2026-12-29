@@ -1,0 +1,1218 @@
+{
+  "python": "3.12.16",
+  "system": "Darwin",
+  "machine": "arm64",
+  "tools": {
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "node": "v26.13.1"
+  },
+  "rows": [
+    {
+      "block": 0,
+      "step": "cold",
+      "failed": [],
+      "runs": {
+        "full": {
+          "wall": 1110789167,
+          "scan": 167,
+          "executed": {
+            "humanize": 180865417,
+            "click": 187665083,
+            "attrs": 234935583,
+            "packaging": 240810625,
+            "c": 89144916,
+            "rs": 152261625,
+            "js": 25087417
+          }
+        },
+        "parts": {
+          "wall": 1104068125,
+          "scan": 4175583,
+          "executed": {
+            "humanize": 185194167,
+            "click": 187987375,
+            "attrs": 240237250,
+            "packaging": 239938750,
+            "c": 88475167,
+            "rs": 133847459,
+            "js": 24196625
+          }
+        }
+      }
+    },
+    {
+      "block": 0,
+      "step": "repeat",
+      "failed": [],
+      "runs": {
+        "parts": {
+          "wall": 374417,
+          "scan": 371750,
+          "executed": {}
+        },
+        "full": {
+          "wall": 1108187291,
+          "scan": 83,
+          "executed": {
+            "humanize": 132542584,
+            "click": 187257583,
+            "attrs": 242711708,
+            "packaging": 290386000,
+            "c": 91971958,
+            "rs": 138679916,
+            "js": 24623584
+          }
+        }
+      }
+    },
+    {
+      "block": 0,
+      "step": "break_one",
+      "failed": [
+        "click"
+      ],
+      "runs": {
+        "parts": {
+          "wall": 188751625,
+          "scan": 1439709,
+          "executed": {
+            "click": 187306625
+          }
+        },
+        "full": {
+          "wall": 1054059750,
+          "scan": 208,
+          "executed": {
+            "humanize": 132721625,
+            "click": 183757250,
+            "attrs": 242334334,
+            "packaging": 242956208,
+            "c": 93948208,
+            "rs": 134845750,
+            "js": 23485167
+          }
+        }
+      }
+    },
+    {
+      "block": 0,
+      "step": "repeat_failure",
+      "failed": [
+        "click"
+      ],
+      "runs": {
+        "full": {
+          "wall": 1105810625,
+          "scan": 83,
+          "executed": {
+            "humanize": 183496500,
+            "click": 186142750,
+            "attrs": 242891417,
+            "packaging": 243071583,
+            "c": 88398458,
+            "rs": 134780333,
+            "js": 27020833
+          }
+        },
+        "parts": {
+          "wall": 187922042,
+          "scan": 378750,
+          "executed": {
+            "click": 187537791
+          }
+        }
+      }
+    },
+    {
+      "block": 0,
+      "step": "fix_one",
+      "failed": [],
+      "runs": {
+        "full": {
+          "wall": 1049959958,
+          "scan": 125,
+          "executed": {
+            "humanize": 132771083,
+            "click": 187567834,
+            "attrs": 241974625,
+            "packaging": 242874375,
+            "c": 90207042,
+            "rs": 130617792,
+            "js": 23937959
+          }
+        },
+        "parts": {
+          "wall": 188939916,
+          "scan": 1491166,
+          "executed": {
+            "click": 187440250
+          }
+        }
+      }
+    },
+    {
+      "block": 0,
+      "step": "break_all",
+      "failed": [
+        "humanize",
+        "click",
+        "attrs",
+        "packaging",
+        "c",
+        "rs",
+        "js"
+      ],
+      "runs": {
+        "full": {
+          "wall": 1177326167,
+          "scan": 167,
+          "executed": {
+            "humanize": 186443166,
+            "click": 187627417,
+            "attrs": 241736333,
+            "packaging": 297493417,
+            "c": 89590167,
+            "rs": 149455666,
+            "js": 24971250
+          }
+        },
+        "parts": {
+          "wall": 1166710375,
+          "scan": 3043750,
+          "executed": {
+            "humanize": 183510000,
+            "click": 184609292,
+            "attrs": 242820791,
+            "packaging": 297739000,
+            "c": 90468375,
+            "rs": 139206000,
+            "js": 25295791
+          }
+        }
+      }
+    },
+    {
+      "block": 0,
+      "step": "fix_all",
+      "failed": [],
+      "runs": {
+        "parts": {
+          "wall": 943941500,
+          "scan": 3316041,
+          "executed": {
+            "humanize": 182998834,
+            "attrs": 242408292,
+            "packaging": 241993250,
+            "c": 89772459,
+            "rs": 156221667,
+            "js": 27204667
+          }
+        },
+        "full": {
+          "wall": 1163819333,
+          "scan": 125,
+          "executed": {
+            "humanize": 184411083,
+            "click": 184904875,
+            "attrs": 240687875,
+            "packaging": 296865750,
+            "c": 89456708,
+            "rs": 141749875,
+            "js": 25727166
+          }
+        }
+      }
+    },
+    {
+      "block": 0,
+      "step": "repeat_fix",
+      "failed": [],
+      "runs": {
+        "parts": {
+          "wall": 420375,
+          "scan": 417208,
+          "executed": {}
+        },
+        "full": {
+          "wall": 1116239833,
+          "scan": 42,
+          "executed": {
+            "humanize": 131562208,
+            "click": 187481125,
+            "attrs": 242658666,
+            "packaging": 293591750,
+            "c": 96532084,
+            "rs": 138845250,
+            "js": 25560542
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "step": "cold",
+      "failed": [],
+      "runs": {
+        "parts": {
+          "wall": 1159150625,
+          "scan": 3092250,
+          "executed": {
+            "humanize": 187484542,
+            "click": 187889333,
+            "attrs": 242767208,
+            "packaging": 297890625,
+            "c": 88186584,
+            "rs": 126762041,
+            "js": 25062000
+          }
+        },
+        "full": {
+          "wall": 1096026417,
+          "scan": 250,
+          "executed": {
+            "humanize": 131357333,
+            "click": 185770250,
+            "attrs": 239685542,
+            "packaging": 293713541,
+            "c": 84158916,
+            "rs": 136950041,
+            "js": 24376250
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "step": "repeat",
+      "failed": [],
+      "runs": {
+        "full": {
+          "wall": 1053221333,
+          "scan": 42,
+          "executed": {
+            "humanize": 132269083,
+            "click": 186966750,
+            "attrs": 242940667,
+            "packaging": 242931125,
+            "c": 91575792,
+            "rs": 131515375,
+            "js": 25010625
+          }
+        },
+        "parts": {
+          "wall": 365541,
+          "scan": 362083,
+          "executed": {}
+        }
+      }
+    },
+    {
+      "block": 1,
+      "step": "break_one",
+      "failed": [
+        "click"
+      ],
+      "runs": {
+        "full": {
+          "wall": 1105659166,
+          "scan": 83,
+          "executed": {
+            "humanize": 187575458,
+            "click": 187885625,
+            "attrs": 242846250,
+            "packaging": 242429541,
+            "c": 90939208,
+            "rs": 130331875,
+            "js": 23643833
+          }
+        },
+        "parts": {
+          "wall": 188097375,
+          "scan": 1435792,
+          "executed": {
+            "click": 186655541
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "step": "repeat_failure",
+      "failed": [
+        "click"
+      ],
+      "runs": {
+        "parts": {
+          "wall": 188132625,
+          "scan": 367250,
+          "executed": {
+            "click": 187760834
+          }
+        },
+        "full": {
+          "wall": 1149591959,
+          "scan": 167,
+          "executed": {
+            "humanize": 184760667,
+            "click": 185545125,
+            "attrs": 239999959,
+            "packaging": 293509833,
+            "c": 88386333,
+            "rs": 133041458,
+            "js": 24338375
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "step": "fix_one",
+      "failed": [],
+      "runs": {
+        "parts": {
+          "wall": 188959041,
+          "scan": 1472916,
+          "executed": {
+            "click": 187477291
+          }
+        },
+        "full": {
+          "wall": 1091255709,
+          "scan": 292,
+          "executed": {
+            "humanize": 183528333,
+            "click": 186573042,
+            "attrs": 239531000,
+            "packaging": 240124416,
+            "c": 85136375,
+            "rs": 130710000,
+            "js": 25642541
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "step": "break_all",
+      "failed": [
+        "humanize",
+        "click",
+        "attrs",
+        "packaging",
+        "c",
+        "rs",
+        "js"
+      ],
+      "runs": {
+        "parts": {
+          "wall": 1150676041,
+          "scan": 2981166,
+          "executed": {
+            "humanize": 183675500,
+            "click": 183031208,
+            "attrs": 238188458,
+            "packaging": 297404166,
+            "c": 94556167,
+            "rs": 126503208,
+            "js": 24319875
+          }
+        },
+        "full": {
+          "wall": 1150708875,
+          "scan": 209,
+          "executed": {
+            "humanize": 185775791,
+            "click": 179854125,
+            "attrs": 241088542,
+            "packaging": 290808125,
+            "c": 92903417,
+            "rs": 135608875,
+            "js": 24655000
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "step": "fix_all",
+      "failed": [],
+      "runs": {
+        "parts": {
+          "wall": 976744708,
+          "scan": 3229750,
+          "executed": {
+            "humanize": 185898125,
+            "attrs": 237668375,
+            "packaging": 292348667,
+            "c": 93239500,
+            "rs": 138449084,
+            "js": 25881334
+          }
+        },
+        "full": {
+          "wall": 1159059625,
+          "scan": 208,
+          "executed": {
+            "humanize": 183057792,
+            "click": 186725125,
+            "attrs": 238817750,
+            "packaging": 295138583,
+            "c": 94463042,
+            "rs": 137091917,
+            "js": 23754125
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "step": "repeat_fix",
+      "failed": [],
+      "runs": {
+        "parts": {
+          "wall": 421792,
+          "scan": 416708,
+          "executed": {}
+        },
+        "full": {
+          "wall": 1054793125,
+          "scan": 42,
+          "executed": {
+            "humanize": 132535292,
+            "click": 187463583,
+            "attrs": 242536667,
+            "packaging": 242858459,
+            "c": 92824625,
+            "rs": 132165792,
+            "js": 24401042
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "step": "cold",
+      "failed": [],
+      "runs": {
+        "full": {
+          "wall": 1053273083,
+          "scan": 41,
+          "executed": {
+            "humanize": 132377542,
+            "click": 184574834,
+            "attrs": 239995000,
+            "packaging": 240163750,
+            "c": 94893875,
+            "rs": 136757625,
+            "js": 24502166
+          }
+        },
+        "parts": {
+          "wall": 1063664958,
+          "scan": 3975458,
+          "executed": {
+            "humanize": 132491375,
+            "click": 186695958,
+            "attrs": 242872375,
+            "packaging": 242821000,
+            "c": 95781209,
+            "rs": 132966625,
+            "js": 26048416
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "step": "repeat",
+      "failed": [],
+      "runs": {
+        "full": {
+          "wall": 1111209000,
+          "scan": 208,
+          "executed": {
+            "humanize": 182670209,
+            "click": 185876416,
+            "attrs": 242986125,
+            "packaging": 242923666,
+            "c": 97578125,
+            "rs": 134318042,
+            "js": 24845083
+          }
+        },
+        "parts": {
+          "wall": 364125,
+          "scan": 359541,
+          "executed": {}
+        }
+      }
+    },
+    {
+      "block": 2,
+      "step": "break_one",
+      "failed": [
+        "click"
+      ],
+      "runs": {
+        "parts": {
+          "wall": 185286250,
+          "scan": 1360042,
+          "executed": {
+            "click": 183918917
+          }
+        },
+        "full": {
+          "wall": 1101972292,
+          "scan": 375,
+          "executed": {
+            "humanize": 132906250,
+            "click": 184742291,
+            "attrs": 242600875,
+            "packaging": 298037958,
+            "c": 85466417,
+            "rs": 132748750,
+            "js": 25435875
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "step": "repeat_failure",
+      "failed": [
+        "click"
+      ],
+      "runs": {
+        "full": {
+          "wall": 1150179375,
+          "scan": 41,
+          "executed": {
+            "humanize": 187218041,
+            "click": 187471000,
+            "attrs": 237893917,
+            "packaging": 288167583,
+            "c": 88330459,
+            "rs": 134017209,
+            "js": 27068625
+          }
+        },
+        "parts": {
+          "wall": 183648125,
+          "scan": 354333,
+          "executed": {
+            "click": 183287458
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "step": "fix_one",
+      "failed": [],
+      "runs": {
+        "parts": {
+          "wall": 185105083,
+          "scan": 1530000,
+          "executed": {
+            "click": 183567792
+          }
+        },
+        "full": {
+          "wall": 1147541916,
+          "scan": 250,
+          "executed": {
+            "humanize": 184809458,
+            "click": 182362708,
+            "attrs": 240041708,
+            "packaging": 287561083,
+            "c": 94357375,
+            "rs": 132765500,
+            "js": 25635208
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "step": "break_all",
+      "failed": [
+        "humanize",
+        "click",
+        "attrs",
+        "packaging",
+        "c",
+        "rs",
+        "js"
+      ],
+      "runs": {
+        "full": {
+          "wall": 1151257584,
+          "scan": 84,
+          "executed": {
+            "humanize": 183782875,
+            "click": 180141500,
+            "attrs": 238357625,
+            "packaging": 297875000,
+            "c": 94180542,
+            "rs": 130940875,
+            "js": 25970750
+          }
+        },
+        "parts": {
+          "wall": 1137970000,
+          "scan": 3497042,
+          "executed": {
+            "humanize": 179095750,
+            "click": 185712250,
+            "attrs": 239237583,
+            "packaging": 292279958,
+            "c": 80811417,
+            "rs": 133225125,
+            "js": 24087458
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "step": "fix_all",
+      "failed": [],
+      "runs": {
+        "full": {
+          "wall": 1211500416,
+          "scan": 83,
+          "executed": {
+            "humanize": 132406541,
+            "click": 187305334,
+            "attrs": 242926417,
+            "packaging": 292807709,
+            "c": 132442417,
+            "rs": 194043500,
+            "js": 29550750
+          }
+        },
+        "parts": {
+          "wall": 1235371875,
+          "scan": 4940583,
+          "executed": {
+            "humanize": 187958583,
+            "attrs": 347598750,
+            "packaging": 401112500,
+            "c": 131274334,
+            "rs": 135693417,
+            "js": 26754125
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "step": "repeat_fix",
+      "failed": [],
+      "runs": {
+        "parts": {
+          "wall": 369375,
+          "scan": 367333,
+          "executed": {}
+        },
+        "full": {
+          "wall": 1192618875,
+          "scan": 83,
+          "executed": {
+            "humanize": 184790375,
+            "click": 182288708,
+            "attrs": 283389125,
+            "packaging": 297036291,
+            "c": 90492291,
+            "rs": 131171083,
+            "js": 23441292
+          }
+        }
+      }
+    },
+    {
+      "block": 3,
+      "step": "cold",
+      "failed": [],
+      "runs": {
+        "full": {
+          "wall": 1142411125,
+          "scan": 83,
+          "executed": {
+            "humanize": 180948583,
+            "click": 187746958,
+            "attrs": 237509917,
+            "packaging": 290732375,
+            "c": 91968125,
+            "rs": 129425958,
+            "js": 24071333
+          }
+        },
+        "parts": {
+          "wall": 1055751042,
+          "scan": 3933792,
+          "executed": {
+            "humanize": 132314750,
+            "click": 192098667,
+            "attrs": 242798958,
+            "packaging": 242854417,
+            "c": 84650584,
+            "rs": 132702000,
+            "js": 24372708
+          }
+        }
+      }
+    },
+    {
+      "block": 3,
+      "step": "repeat",
+      "failed": [],
+      "runs": {
+        "parts": {
+          "wall": 354125,
+          "scan": 351916,
+          "executed": {}
+        },
+        "full": {
+          "wall": 1165026750,
+          "scan": 84,
+          "executed": {
+            "humanize": 183027542,
+            "click": 185201000,
+            "attrs": 242775667,
+            "packaging": 293583375,
+            "c": 95553208,
+            "rs": 138447875,
+            "js": 26429542
+          }
+        }
+      }
+    },
+    {
+      "block": 3,
+      "step": "break_one",
+      "failed": [
+        "click"
+      ],
+      "runs": {
+        "full": {
+          "wall": 1152751958,
+          "scan": 125,
+          "executed": {
+            "humanize": 187037333,
+            "click": 185420833,
+            "attrs": 242592500,
+            "packaging": 292767208,
+            "c": 91478083,
+            "rs": 129206166,
+            "js": 24238042
+          }
+        },
+        "parts": {
+          "wall": 188847917,
+          "scan": 1440250,
+          "executed": {
+            "click": 187401500
+          }
+        }
+      }
+    },
+    {
+      "block": 3,
+      "step": "repeat_failure",
+      "failed": [
+        "click"
+      ],
+      "runs": {
+        "full": {
+          "wall": 1107687791,
+          "scan": 166,
+          "executed": {
+            "humanize": 132623792,
+            "click": 187598333,
+            "attrs": 242862708,
+            "packaging": 296647375,
+            "c": 88911500,
+            "rs": 133645167,
+            "js": 25387917
+          }
+        },
+        "parts": {
+          "wall": 292922292,
+          "scan": 363333,
+          "executed": {
+            "click": 292550625
+          }
+        }
+      }
+    },
+    {
+      "block": 3,
+      "step": "fix_one",
+      "failed": [],
+      "runs": {
+        "full": {
+          "wall": 1355353625,
+          "scan": 208,
+          "executed": {
+            "humanize": 183202458,
+            "click": 187757458,
+            "attrs": 338137250,
+            "packaging": 403105209,
+            "c": 88919667,
+            "rs": 128047250,
+            "js": 26173208
+          }
+        },
+        "parts": {
+          "wall": 186047042,
+          "scan": 1642667,
+          "executed": {
+            "click": 184393541
+          }
+        }
+      }
+    },
+    {
+      "block": 3,
+      "step": "break_all",
+      "failed": [
+        "humanize",
+        "click",
+        "attrs",
+        "packaging",
+        "c",
+        "rs",
+        "js"
+      ],
+      "runs": {
+        "parts": {
+          "wall": 1146294458,
+          "scan": 2893000,
+          "executed": {
+            "humanize": 182476458,
+            "click": 182755750,
+            "attrs": 240085542,
+            "packaging": 294952916,
+            "c": 87776250,
+            "rs": 133665833,
+            "js": 21667292
+          }
+        },
+        "full": {
+          "wall": 1188246250,
+          "scan": 125,
+          "executed": {
+            "humanize": 182804167,
+            "click": 183855791,
+            "attrs": 286869084,
+            "packaging": 292915958,
+            "c": 95074375,
+            "rs": 122617459,
+            "js": 24094666
+          }
+        }
+      }
+    },
+    {
+      "block": 3,
+      "step": "fix_all",
+      "failed": [],
+      "runs": {
+        "full": {
+          "wall": 1132923958,
+          "scan": 83,
+          "executed": {
+            "humanize": 185218833,
+            "click": 184876333,
+            "attrs": 236671834,
+            "packaging": 291997916,
+            "c": 83607250,
+            "rs": 127466458,
+            "js": 23075875
+          }
+        },
+        "parts": {
+          "wall": 963445292,
+          "scan": 3505709,
+          "executed": {
+            "humanize": 183948166,
+            "attrs": 237616375,
+            "packaging": 293158083,
+            "c": 89935750,
+            "rs": 131779084,
+            "js": 23465375
+          }
+        }
+      }
+    },
+    {
+      "block": 3,
+      "step": "repeat_fix",
+      "failed": [],
+      "runs": {
+        "parts": {
+          "wall": 374000,
+          "scan": 371042,
+          "executed": {}
+        },
+        "full": {
+          "wall": 1139278042,
+          "scan": 84,
+          "executed": {
+            "humanize": 185782792,
+            "click": 183246583,
+            "attrs": 236766125,
+            "packaging": 297642000,
+            "c": 84912083,
+            "rs": 127522042,
+            "js": 23394583
+          }
+        }
+      }
+    },
+    {
+      "block": 4,
+      "step": "cold",
+      "failed": [],
+      "runs": {
+        "parts": {
+          "wall": 1134849125,
+          "scan": 3365000,
+          "executed": {
+            "humanize": 185297709,
+            "click": 183904709,
+            "attrs": 238115084,
+            "packaging": 286219125,
+            "c": 87263375,
+            "rs": 127815125,
+            "js": 22841875
+          }
+        },
+        "full": {
+          "wall": 1143062875,
+          "scan": 208,
+          "executed": {
+            "humanize": 182712250,
+            "click": 183289459,
+            "attrs": 236593208,
+            "packaging": 293616083,
+            "c": 81610833,
+            "rs": 140011125,
+            "js": 25215458
+          }
+        }
+      }
+    },
+    {
+      "block": 4,
+      "step": "repeat",
+      "failed": [],
+      "runs": {
+        "full": {
+          "wall": 1150560333,
+          "scan": 83,
+          "executed": {
+            "humanize": 184409958,
+            "click": 183317458,
+            "attrs": 237903125,
+            "packaging": 293220000,
+            "c": 94220459,
+            "rs": 131461250,
+            "js": 26004958
+          }
+        },
+        "parts": {
+          "wall": 373000,
+          "scan": 369083,
+          "executed": {}
+        }
+      }
+    },
+    {
+      "block": 4,
+      "step": "break_one",
+      "failed": [
+        "click"
+      ],
+      "runs": {
+        "parts": {
+          "wall": 184302667,
+          "scan": 1588042,
+          "executed": {
+            "click": 182708333
+          }
+        },
+        "full": {
+          "wall": 1136853416,
+          "scan": 125,
+          "executed": {
+            "humanize": 183328292,
+            "click": 183297333,
+            "attrs": 241492916,
+            "packaging": 291995042,
+            "c": 85788333,
+            "rs": 127276500,
+            "js": 23655959
+          }
+        }
+      }
+    },
+    {
+      "block": 4,
+      "step": "repeat_failure",
+      "failed": [
+        "click"
+      ],
+      "runs": {
+        "full": {
+          "wall": 1146680083,
+          "scan": 83,
+          "executed": {
+            "humanize": 184741334,
+            "click": 183236791,
+            "attrs": 236677750,
+            "packaging": 291865500,
+            "c": 89772375,
+            "rs": 136515583,
+            "js": 23856667
+          }
+        },
+        "parts": {
+          "wall": 183215917,
+          "scan": 355417,
+          "executed": {
+            "click": 182854875
+          }
+        }
+      }
+    },
+    {
+      "block": 4,
+      "step": "fix_one",
+      "failed": [],
+      "runs": {
+        "parts": {
+          "wall": 187981334,
+          "scan": 1353959,
+          "executed": {
+            "click": 186619208
+          }
+        },
+        "full": {
+          "wall": 1152031166,
+          "scan": 208,
+          "executed": {
+            "humanize": 183341458,
+            "click": 185161000,
+            "attrs": 238341458,
+            "packaging": 295060250,
+            "c": 90965333,
+            "rs": 133299750,
+            "js": 25846417
+          }
+        }
+      }
+    },
+    {
+      "block": 4,
+      "step": "break_all",
+      "failed": [
+        "humanize",
+        "click",
+        "attrs",
+        "packaging",
+        "c",
+        "rs",
+        "js"
+      ],
+      "runs": {
+        "full": {
+          "wall": 1149168958,
+          "scan": 83,
+          "executed": {
+            "humanize": 184607167,
+            "click": 183276917,
+            "attrs": 241630041,
+            "packaging": 290883375,
+            "c": 83896750,
+            "rs": 139461125,
+            "js": 25395792
+          }
+        },
+        "parts": {
+          "wall": 1195546084,
+          "scan": 3219084,
+          "executed": {
+            "humanize": 182229167,
+            "click": 179914208,
+            "attrs": 295625500,
+            "packaging": 291270334,
+            "c": 88775792,
+            "rs": 129593875,
+            "js": 24891500
+          }
+        }
+      }
+    },
+    {
+      "block": 4,
+      "step": "fix_all",
+      "failed": [],
+      "runs": {
+        "full": {
+          "wall": 1153427917,
+          "scan": 83,
+          "executed": {
+            "humanize": 186399500,
+            "click": 186712791,
+            "attrs": 238277458,
+            "packaging": 296774500,
+            "c": 91029750,
+            "rs": 132607791,
+            "js": 21610292
+          }
+        },
+        "parts": {
+          "wall": 969119500,
+          "scan": 3254792,
+          "executed": {
+            "humanize": 183074541,
+            "attrs": 240012916,
+            "packaging": 293534375,
+            "c": 92268125,
+            "rs": 133015291,
+            "js": 23916000
+          }
+        }
+      }
+    },
+    {
+      "block": 4,
+      "step": "repeat_fix",
+      "failed": [],
+      "runs": {
+        "full": {
+          "wall": 1143799625,
+          "scan": 291,
+          "executed": {
+            "humanize": 182711166,
+            "click": 184390042,
+            "attrs": 238168167,
+            "packaging": 291383625,
+            "c": 92141208,
+            "rs": 130659208,
+            "js": 24337458
+          }
+        },
+        "parts": {
+          "wall": 421208,
+          "scan": 417208,
+          "executed": {}
+        }
+      }
+    }
+  ],
+  "contract": "snapshots"
+}

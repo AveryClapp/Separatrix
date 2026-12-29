@@ -62,3 +62,19 @@ content within each declared component. Reuse is local to a resident process
 and a single block. Live services, shared dependencies, hidden inputs, flaky
 tests, filesystem races, changing tools and build artifacts violate this model.
 The cache is a research instrument. No production CI tests are skipped.
+
+## D5 · immutable inputs
+
+[Follow-up design](SNAPSHOTS.md) · [Paired timings](SNAPSHOT_TABLE.md)
+
+In the same prepared environment, run the following commands. Outputs require
+a new file. To audit offline, pass research/speed/snapshots.json to report.
+
+```sh
+"$P" -m research.speed.snapshots build/resident.json
+"$P" -m research.speed.report build/resident.json
+```
+
+The two passing repeats exceeded 1,000× under the resident input contract.
+The complete sequence measured 2.35×, including initial capture. Changing the
+contents behind a live snapshot is outside this experiment's assumptions.
