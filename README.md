@@ -24,6 +24,17 @@ Python regressions, cached sensitivity ordering found failures 10.4% faster
 than collection order but 4.2% slower than shortest-first by geometric mean
 wall time. It remains experimental.
 
+## Experimental CI acceleration
+
+[Read the paper](research/paper/study.pdf) · [Audit the evidence](research/paper/README.md) ·
+[Try the command cache](research/domains/README.md) · [Run the 1,000× challenge](research/speed/README.md)
+
+Reusing verified outputs reached 2.35× over an eight-step mixed job. Twelve
+deterministic commands reached 4.15–7.14× across four projected edit histories.
+Unchanged resident repeats exceeded 1,000×. Learned grouping lost to separate
+command caches on this host. Use the cache only for pure commands with fixed,
+fully specified inputs. Existing CI still runs its checks.
+
 ## The core idea
 
 Coverage frequency tells you what ran. Divergence localization tells you what *bends* under pressure.

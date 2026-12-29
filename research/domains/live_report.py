@@ -12,7 +12,9 @@ def summarize():
     if list(live) != list(d6):
         raise ValueError("Incomplete live panel")
     for name, rows in live.items():
-        for row, original in zip(rows, d6[name], strict=True):
+        if len(rows) != len(d6[name]):
+            raise ValueError("Missing live transition")
+        for row, original in zip(rows, d6[name]):
             methods = list(METHODS)
             rng.shuffle(methods)
             if list(row) != methods:
