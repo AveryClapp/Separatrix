@@ -47,7 +47,8 @@ def fingerprint(root):
 
 class Runner:
     """One cache per method and block. Tasks return (passed, evidence)."""
-    def __init__(self, method):
+    def __init__(self, method, identify=fingerprint):
+        self.identify = identify
         if method not in METHODS:
             raise ValueError(method)
         self.method = method
@@ -57,7 +58,7 @@ class Runner:
         start = clock()
         keys = {}
         if self.method != "full":
-            keys = {n: fingerprint(root) for n, (root, _) in tasks.items()}
+            keys = {n: self.identify(root) for n, (root, _) in tasks.items()}
         scan = clock() - start
         combined = tuple(keys.items())
         if self.method == "whole" and combined in self.cache:
@@ -129,16 +130,18 @@ def workload(folder, step, expected):
     return tasks
 
 
-def measure(folder):
+def measure(folder, snapshots=None):
     expected = json.loads((HERE / "results.json").read_text())["cases"]
     controls(folder)
-    rng = random.Random(2027)
+    methods_used = METHODS if snapshots is None else ("full", "parts")
+    rng = random.Random(2027 if snapshots is None else 2028)
     ids, rows = {}, []
     for block in range(5):
-        runners = {m: Runner(m) for m in METHODS}
+        identify = fingerprint if snapshots is None else snapshots()
+        runners = {m: Runner(m, identify) for m in methods_used}
         for step in STEPS:
             tasks = workload(folder, step, expected)
-            methods = list(METHODS)
+            methods = list(methods_used)
             rng.shuffle(methods)
             runs = {m: runners[m].run(tasks) for m in methods}
             full = runs["full"][0]
@@ -152,16 +155,20 @@ def measure(folder):
             rows.append(dict(block=block, step=step, failed=[n for n in full if not full[n][0]],
                              runs={m: timing for m, (_, timing) in runs.items()}))
             print(block, step, flush=True)
+        if snapshots is not None:
+            identify.verify()
     return rows
 
 
-def main():
+def main(snapshots=None):
     tools = {t: subprocess.check_output([t, "--version"], text=True).splitlines()[0]
              for t in NATIVE.values()}
     with tempfile.TemporaryDirectory(dir=WORK) as tmp:
-        rows = measure(Path(tmp))
+        rows = measure(Path(tmp), snapshots)
     data = dict(python=platform.python_version(), system=platform.system(),
                 machine=platform.machine(), tools=tools, rows=rows)
+    if snapshots is not None:
+        data["contract"] = "snapshots"
     path = Path(sys.argv[1])
     with path.open("x") as out:
         json.dump(data, out, indent=2)
