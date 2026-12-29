@@ -1,0 +1,34 @@
+{
+  "humanize": {
+    "repo": "python-humanize/humanize",
+    "module": "humanize/filesize.py",
+    "test": "tests/test_filesize.py",
+    "good": "fd230cf1c51ae28a2c74ac3c62be2183d26b4c6a",
+    "bad": "fb61d5aae902e4526cd733a90d7a96ecded11b0e",
+    "fixed": "2968d44280a68f775db73ddeb2f2fc6c05edac84"
+  },
+  "click": {
+    "repo": "pallets/click",
+    "module": "click/testing.py",
+    "test": "tests/test_chain.py",
+    "good": "cfa6f4ad3e0078db43f866246b483544afa33ed3",
+    "bad": "262bdf02288daf9a37b9e815b44acafd62b5c6fe",
+    "fixed": "2a0e3ba907927ade6951d5732b775f11b54cb766"
+  },
+  "attrs": {
+    "repo": "python-attrs/attrs",
+    "module": "attr/_funcs.py",
+    "test": "tests/test_funcs.py",
+    "good": "1499c77e79315ef8c5c98c088dc3ef99bdba72b4",
+    "bad": "fe6eb3120013833d1927374eb5e826b72815a775",
+    "fixed": "f10d05086417b2e2c3f88ae61384ca4c282c0acc"
+  },
+  "packaging": {
+    "repo": "pypa/packaging",
+    "module": "packaging/version.py",
+    "test": "tests/test_version.py",
+    "good": "f2bbd4f578644865bc5cb2534768e46563ee7f66",
+    "bad": "1676a10cdad3f6183dc7f738d3a30950c67199a4",
+    "fixed": "a33b2941bf334823ab48b059611158d37da5846e"
+  }
+}
