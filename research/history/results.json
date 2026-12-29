@@ -1,0 +1,2410 @@
+{
+  "platform": "Darwin",
+  "machine": "arm64",
+  "python": "3.12.16",
+  "cases": {
+    "humanize": {
+      "tests": 70,
+      "failures": [
+        "tests/test_filesize.py::test_naturalsize[test_args58-1 Byte]",
+        "tests/test_filesize.py::test_naturalsize[test_args59-1 Byte]",
+        "tests/test_filesize.py::test_naturalsize[test_args64-1 Bytes]",
+        "tests/test_filesize.py::test_naturalsize[test_args67-1B]"
+      ],
+      "profile": {
+        "changed": [
+          "naturalsize"
+        ],
+        "trace_ns": 184954667,
+        "costs_ns": {
+          "original": 0,
+          "random": 0,
+          "shortest": 185317333,
+          "total": 185211000,
+          "additional": 185211000,
+          "changed": 185227625,
+          "sensitivity": 187008583
+        },
+        "trace_events": 3410,
+        "touching": 70
+      },
+      "observations": [
+        {
+          "block": 0,
+          "policy": "random",
+          "seed": 599310825,
+          "first": 59,
+          "rank": 14,
+          "wall_ns": 135846792,
+          "loop_ns": 7821667,
+          "order_ns": 224833
+        },
+        {
+          "block": 0,
+          "policy": "total",
+          "seed": 3163119785,
+          "first": 64,
+          "rank": 63,
+          "wall_ns": 134415375,
+          "loop_ns": 12782625,
+          "order_ns": 161583
+        },
+        {
+          "block": 0,
+          "policy": "additional",
+          "seed": 440213415,
+          "first": 58,
+          "rank": 8,
+          "wall_ns": 124820417,
+          "loop_ns": 5865792,
+          "order_ns": 409541
+        },
+        {
+          "block": 0,
+          "policy": "shortest",
+          "seed": 2906402157,
+          "first": 59,
+          "rank": 2,
+          "wall_ns": 120445167,
+          "loop_ns": 5067667,
+          "order_ns": 139042
+        },
+        {
+          "block": 0,
+          "policy": "sensitivity",
+          "seed": 3181143731,
+          "first": 64,
+          "rank": 2,
+          "wall_ns": 119203625,
+          "loop_ns": 6797791,
+          "order_ns": 758709
+        },
+        {
+          "block": 0,
+          "policy": "original",
+          "seed": 3831882064,
+          "first": 58,
+          "rank": 59,
+          "wall_ns": 125682417,
+          "loop_ns": 12065917,
+          "order_ns": 99250
+        },
+        {
+          "block": 0,
+          "policy": "changed",
+          "seed": 2342331444,
+          "first": 58,
+          "rank": 59,
+          "wall_ns": 128778250,
+          "loop_ns": 12388583,
+          "order_ns": 650625
+        },
+        {
+          "block": 1,
+          "policy": "random",
+          "seed": 939042955,
+          "first": 64,
+          "rank": 32,
+          "wall_ns": 127900709,
+          "loop_ns": 8844542,
+          "order_ns": 110500
+        },
+        {
+          "block": 1,
+          "policy": "shortest",
+          "seed": 999270936,
+          "first": 59,
+          "rank": 2,
+          "wall_ns": 120253000,
+          "loop_ns": 5090000,
+          "order_ns": 138625
+        },
+        {
+          "block": 1,
+          "policy": "changed",
+          "seed": 2170484433,
+          "first": 58,
+          "rank": 59,
+          "wall_ns": 125376208,
+          "loop_ns": 11959416,
+          "order_ns": 630292
+        },
+        {
+          "block": 1,
+          "policy": "sensitivity",
+          "seed": 2585650756,
+          "first": 64,
+          "rank": 2,
+          "wall_ns": 122974167,
+          "loop_ns": 5146334,
+          "order_ns": 684542
+        },
+        {
+          "block": 1,
+          "policy": "total",
+          "seed": 113971123,
+          "first": 64,
+          "rank": 63,
+          "wall_ns": 124553750,
+          "loop_ns": 12330458,
+          "order_ns": 154584
+        },
+        {
+          "block": 1,
+          "policy": "additional",
+          "seed": 2410529190,
+          "first": 58,
+          "rank": 8,
+          "wall_ns": 118782459,
+          "loop_ns": 5867667,
+          "order_ns": 404875
+        },
+        {
+          "block": 1,
+          "policy": "original",
+          "seed": 854001193,
+          "first": 58,
+          "rank": 59,
+          "wall_ns": 124016500,
+          "loop_ns": 11786084,
+          "order_ns": 102291
+        },
+        {
+          "block": 2,
+          "policy": "shortest",
+          "seed": 2530876844,
+          "first": 59,
+          "rank": 2,
+          "wall_ns": 118982334,
+          "loop_ns": 5135084,
+          "order_ns": 137375
+        },
+        {
+          "block": 2,
+          "policy": "random",
+          "seed": 1194819984,
+          "first": 67,
+          "rank": 11,
+          "wall_ns": 116524833,
+          "loop_ns": 6486833,
+          "order_ns": 112000
+        },
+        {
+          "block": 2,
+          "policy": "original",
+          "seed": 3476477323,
+          "first": 58,
+          "rank": 59,
+          "wall_ns": 137133625,
+          "loop_ns": 12036125,
+          "order_ns": 99500
+        },
+        {
+          "block": 2,
+          "policy": "total",
+          "seed": 3733616459,
+          "first": 64,
+          "rank": 63,
+          "wall_ns": 128280458,
+          "loop_ns": 12311958,
+          "order_ns": 160875
+        },
+        {
+          "block": 2,
+          "policy": "additional",
+          "seed": 27911967,
+          "first": 58,
+          "rank": 8,
+          "wall_ns": 126149083,
+          "loop_ns": 5877708,
+          "order_ns": 411958
+        },
+        {
+          "block": 2,
+          "policy": "sensitivity",
+          "seed": 3259052811,
+          "first": 64,
+          "rank": 2,
+          "wall_ns": 120794833,
+          "loop_ns": 5281375,
+          "order_ns": 692667
+        },
+        {
+          "block": 2,
+          "policy": "changed",
+          "seed": 3460967357,
+          "first": 58,
+          "rank": 59,
+          "wall_ns": 125414209,
+          "loop_ns": 11909167,
+          "order_ns": 633916
+        },
+        {
+          "block": 3,
+          "policy": "additional",
+          "seed": 924765563,
+          "first": 58,
+          "rank": 8,
+          "wall_ns": 121809250,
+          "loop_ns": 5889667,
+          "order_ns": 402333
+        },
+        {
+          "block": 3,
+          "policy": "original",
+          "seed": 4111198819,
+          "first": 58,
+          "rank": 59,
+          "wall_ns": 132303959,
+          "loop_ns": 12037667,
+          "order_ns": 105709
+        },
+        {
+          "block": 3,
+          "policy": "sensitivity",
+          "seed": 3279182318,
+          "first": 64,
+          "rank": 2,
+          "wall_ns": 120674791,
+          "loop_ns": 5091791,
+          "order_ns": 700542
+        },
+        {
+          "block": 3,
+          "policy": "shortest",
+          "seed": 1445662585,
+          "first": 59,
+          "rank": 2,
+          "wall_ns": 118170833,
+          "loop_ns": 5128417,
+          "order_ns": 145208
+        },
+        {
+          "block": 3,
+          "policy": "total",
+          "seed": 438989805,
+          "first": 64,
+          "rank": 63,
+          "wall_ns": 125505084,
+          "loop_ns": 12474875,
+          "order_ns": 153500
+        },
+        {
+          "block": 3,
+          "policy": "changed",
+          "seed": 398340369,
+          "first": 58,
+          "rank": 59,
+          "wall_ns": 132552042,
+          "loop_ns": 12132125,
+          "order_ns": 633000
+        },
+        {
+          "block": 3,
+          "policy": "random",
+          "seed": 1631775357,
+          "first": 64,
+          "rank": 24,
+          "wall_ns": 121789375,
+          "loop_ns": 7752375,
+          "order_ns": 111583
+        },
+        {
+          "block": 4,
+          "policy": "total",
+          "seed": 2303082117,
+          "first": 64,
+          "rank": 63,
+          "wall_ns": 123074750,
+          "loop_ns": 12378083,
+          "order_ns": 167167
+        },
+        {
+          "block": 4,
+          "policy": "random",
+          "seed": 536124280,
+          "first": 58,
+          "rank": 2,
+          "wall_ns": 121570333,
+          "loop_ns": 5107583,
+          "order_ns": 114500
+        },
+        {
+          "block": 4,
+          "policy": "sensitivity",
+          "seed": 4179500364,
+          "first": 64,
+          "rank": 2,
+          "wall_ns": 121490917,
+          "loop_ns": 5144208,
+          "order_ns": 690916
+        },
+        {
+          "block": 4,
+          "policy": "additional",
+          "seed": 3961228449,
+          "first": 58,
+          "rank": 8,
+          "wall_ns": 118682959,
+          "loop_ns": 5827625,
+          "order_ns": 400541
+        },
+        {
+          "block": 4,
+          "policy": "changed",
+          "seed": 1625792787,
+          "first": 58,
+          "rank": 59,
+          "wall_ns": 126779792,
+          "loop_ns": 11908209,
+          "order_ns": 638333
+        },
+        {
+          "block": 4,
+          "policy": "shortest",
+          "seed": 338444264,
+          "first": 59,
+          "rank": 2,
+          "wall_ns": 120288125,
+          "loop_ns": 5359958,
+          "order_ns": 142375
+        },
+        {
+          "block": 4,
+          "policy": "original",
+          "seed": 2370996465,
+          "first": 58,
+          "rank": 59,
+          "wall_ns": 123232875,
+          "loop_ns": 11801959,
+          "order_ns": 98000
+        },
+        {
+          "block": 5,
+          "policy": "random",
+          "seed": 3026113008,
+          "first": 64,
+          "rank": 2,
+          "wall_ns": 119499333,
+          "loop_ns": 5124875,
+          "order_ns": 112958
+        },
+        {
+          "block": 5,
+          "policy": "original",
+          "seed": 298737106,
+          "first": 58,
+          "rank": 59,
+          "wall_ns": 127178875,
+          "loop_ns": 11959167,
+          "order_ns": 108500
+        },
+        {
+          "block": 5,
+          "policy": "total",
+          "seed": 196814233,
+          "first": 64,
+          "rank": 63,
+          "wall_ns": 130091292,
+          "loop_ns": 12441375,
+          "order_ns": 153250
+        },
+        {
+          "block": 5,
+          "policy": "sensitivity",
+          "seed": 2840104345,
+          "first": 64,
+          "rank": 2,
+          "wall_ns": 121967792,
+          "loop_ns": 5107875,
+          "order_ns": 687125
+        },
+        {
+          "block": 5,
+          "policy": "additional",
+          "seed": 978815630,
+          "first": 58,
+          "rank": 8,
+          "wall_ns": 116480583,
+          "loop_ns": 5848416,
+          "order_ns": 408958
+        },
+        {
+          "block": 5,
+          "policy": "changed",
+          "seed": 3320303242,
+          "first": 58,
+          "rank": 59,
+          "wall_ns": 125264917,
+          "loop_ns": 12033083,
+          "order_ns": 641875
+        },
+        {
+          "block": 5,
+          "policy": "shortest",
+          "seed": 1242911821,
+          "first": 59,
+          "rank": 2,
+          "wall_ns": 120373041,
+          "loop_ns": 5058666,
+          "order_ns": 144459
+        },
+        {
+          "block": 6,
+          "policy": "additional",
+          "seed": 2730243887,
+          "first": 58,
+          "rank": 8,
+          "wall_ns": 116874667,
+          "loop_ns": 5936292,
+          "order_ns": 402375
+        },
+        {
+          "block": 6,
+          "policy": "shortest",
+          "seed": 3582477022,
+          "first": 59,
+          "rank": 2,
+          "wall_ns": 115226250,
+          "loop_ns": 5098375,
+          "order_ns": 143209
+        },
+        {
+          "block": 6,
+          "policy": "changed",
+          "seed": 1566942273,
+          "first": 58,
+          "rank": 59,
+          "wall_ns": 125819875,
+          "loop_ns": 12271125,
+          "order_ns": 640583
+        },
+        {
+          "block": 6,
+          "policy": "total",
+          "seed": 698594025,
+          "first": 64,
+          "rank": 63,
+          "wall_ns": 129617916,
+          "loop_ns": 12498000,
+          "order_ns": 157875
+        },
+        {
+          "block": 6,
+          "policy": "sensitivity",
+          "seed": 1589915144,
+          "first": 64,
+          "rank": 2,
+          "wall_ns": 122147958,
+          "loop_ns": 5049875,
+          "order_ns": 678125
+        },
+        {
+          "block": 6,
+          "policy": "random",
+          "seed": 1525876051,
+          "first": 67,
+          "rank": 4,
+          "wall_ns": 122355375,
+          "loop_ns": 5945750,
+          "order_ns": 148625
+        },
+        {
+          "block": 6,
+          "policy": "original",
+          "seed": 899825838,
+          "first": 58,
+          "rank": 59,
+          "wall_ns": 125221875,
+          "loop_ns": 11931958,
+          "order_ns": 102333
+        }
+      ]
+    },
+    "click": {
+      "tests": 15,
+      "failures": [
+        "tests/test_chain.py::test_pipeline[args0-foo\\nbar-expect0]",
+        "tests/test_chain.py::test_pipeline[args1-foo \\n bar-expect1]",
+        "tests/test_chain.py::test_pipeline[args2-foo \\n bar-expect2]"
+      ],
+      "profile": {
+        "changed": [
+          "CliRunner.isolation",
+          "CliRunner.isolation.<locals>.hidden_input",
+          "CliRunner.isolation.<locals>.visible_input"
+        ],
+        "trace_ns": 187057625,
+        "costs_ns": {
+          "original": 0,
+          "random": 0,
+          "shortest": 187264875,
+          "total": 187339958,
+          "additional": 187339958,
+          "changed": 187173083,
+          "sensitivity": 188747208
+        },
+        "trace_events": 2364,
+        "touching": 15
+      },
+      "observations": [
+        {
+          "block": 0,
+          "policy": "random",
+          "seed": 599310825,
+          "first": 10,
+          "rank": 3,
+          "wall_ns": 154252000,
+          "loop_ns": 8836291,
+          "order_ns": 216792
+        },
+        {
+          "block": 0,
+          "policy": "total",
+          "seed": 3163119785,
+          "first": 10,
+          "rank": 1,
+          "wall_ns": 150684000,
+          "loop_ns": 6793792,
+          "order_ns": 209750
+        },
+        {
+          "block": 0,
+          "policy": "additional",
+          "seed": 440213415,
+          "first": 10,
+          "rank": 1,
+          "wall_ns": 142504667,
+          "loop_ns": 5674917,
+          "order_ns": 380000
+        },
+        {
+          "block": 0,
+          "policy": "shortest",
+          "seed": 2906402157,
+          "first": 10,
+          "rank": 3,
+          "wall_ns": 148226000,
+          "loop_ns": 7942833,
+          "order_ns": 154583
+        },
+        {
+          "block": 0,
+          "policy": "sensitivity",
+          "seed": 3181143731,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 152021917,
+          "loop_ns": 9258375,
+          "order_ns": 6161500
+        },
+        {
+          "block": 0,
+          "policy": "original",
+          "seed": 3831882064,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 147888250,
+          "loop_ns": 11434958,
+          "order_ns": 110666
+        },
+        {
+          "block": 0,
+          "policy": "changed",
+          "seed": 2342331444,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 152737125,
+          "loop_ns": 8965959,
+          "order_ns": 6290875
+        },
+        {
+          "block": 1,
+          "policy": "random",
+          "seed": 939042955,
+          "first": 12,
+          "rank": 6,
+          "wall_ns": 146888209,
+          "loop_ns": 9061250,
+          "order_ns": 119167
+        },
+        {
+          "block": 1,
+          "policy": "shortest",
+          "seed": 999270936,
+          "first": 10,
+          "rank": 3,
+          "wall_ns": 144095667,
+          "loop_ns": 6077958,
+          "order_ns": 147125
+        },
+        {
+          "block": 1,
+          "policy": "changed",
+          "seed": 2170484433,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 140357458,
+          "loop_ns": 8118500,
+          "order_ns": 4622666
+        },
+        {
+          "block": 1,
+          "policy": "sensitivity",
+          "seed": 2585650756,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 141535291,
+          "loop_ns": 8129125,
+          "order_ns": 4665500
+        },
+        {
+          "block": 1,
+          "policy": "total",
+          "seed": 113971123,
+          "first": 10,
+          "rank": 1,
+          "wall_ns": 133493125,
+          "loop_ns": 5446584,
+          "order_ns": 175625
+        },
+        {
+          "block": 1,
+          "policy": "additional",
+          "seed": 2410529190,
+          "first": 10,
+          "rank": 1,
+          "wall_ns": 134430125,
+          "loop_ns": 5322959,
+          "order_ns": 333125
+        },
+        {
+          "block": 1,
+          "policy": "original",
+          "seed": 854001193,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 136979750,
+          "loop_ns": 9311875,
+          "order_ns": 101458
+        },
+        {
+          "block": 2,
+          "policy": "shortest",
+          "seed": 2530876844,
+          "first": 10,
+          "rank": 3,
+          "wall_ns": 133556708,
+          "loop_ns": 5791583,
+          "order_ns": 135791
+        },
+        {
+          "block": 2,
+          "policy": "random",
+          "seed": 1194819984,
+          "first": 11,
+          "rank": 3,
+          "wall_ns": 133935375,
+          "loop_ns": 6338834,
+          "order_ns": 109542
+        },
+        {
+          "block": 2,
+          "policy": "original",
+          "seed": 3476477323,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 135720875,
+          "loop_ns": 8115584,
+          "order_ns": 104459
+        },
+        {
+          "block": 2,
+          "policy": "total",
+          "seed": 3733616459,
+          "first": 10,
+          "rank": 1,
+          "wall_ns": 134113125,
+          "loop_ns": 5376958,
+          "order_ns": 174208
+        },
+        {
+          "block": 2,
+          "policy": "additional",
+          "seed": 27911967,
+          "first": 10,
+          "rank": 1,
+          "wall_ns": 136121959,
+          "loop_ns": 5283292,
+          "order_ns": 329625
+        },
+        {
+          "block": 2,
+          "policy": "sensitivity",
+          "seed": 3259052811,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 143951125,
+          "loop_ns": 8231541,
+          "order_ns": 4762500
+        },
+        {
+          "block": 2,
+          "policy": "changed",
+          "seed": 3460967357,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 141295292,
+          "loop_ns": 8144625,
+          "order_ns": 4500208
+        },
+        {
+          "block": 3,
+          "policy": "additional",
+          "seed": 924765563,
+          "first": 10,
+          "rank": 1,
+          "wall_ns": 140981709,
+          "loop_ns": 6297875,
+          "order_ns": 492083
+        },
+        {
+          "block": 3,
+          "policy": "original",
+          "seed": 4111198819,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 149887417,
+          "loop_ns": 9289667,
+          "order_ns": 104333
+        },
+        {
+          "block": 3,
+          "policy": "sensitivity",
+          "seed": 3279182318,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 142030959,
+          "loop_ns": 8189000,
+          "order_ns": 4554125
+        },
+        {
+          "block": 3,
+          "policy": "shortest",
+          "seed": 1445662585,
+          "first": 10,
+          "rank": 3,
+          "wall_ns": 132849417,
+          "loop_ns": 5881250,
+          "order_ns": 131000
+        },
+        {
+          "block": 3,
+          "policy": "total",
+          "seed": 438989805,
+          "first": 10,
+          "rank": 1,
+          "wall_ns": 133283500,
+          "loop_ns": 5287041,
+          "order_ns": 174625
+        },
+        {
+          "block": 3,
+          "policy": "changed",
+          "seed": 398340369,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 140494208,
+          "loop_ns": 8251916,
+          "order_ns": 4601083
+        },
+        {
+          "block": 3,
+          "policy": "random",
+          "seed": 1631775357,
+          "first": 11,
+          "rank": 10,
+          "wall_ns": 142175375,
+          "loop_ns": 8051833,
+          "order_ns": 114959
+        },
+        {
+          "block": 4,
+          "policy": "total",
+          "seed": 2303082117,
+          "first": 10,
+          "rank": 1,
+          "wall_ns": 133021334,
+          "loop_ns": 5377459,
+          "order_ns": 175917
+        },
+        {
+          "block": 4,
+          "policy": "random",
+          "seed": 536124280,
+          "first": 12,
+          "rank": 1,
+          "wall_ns": 134201666,
+          "loop_ns": 5411833,
+          "order_ns": 110625
+        },
+        {
+          "block": 4,
+          "policy": "sensitivity",
+          "seed": 4179500364,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 141800125,
+          "loop_ns": 8306875,
+          "order_ns": 4758167
+        },
+        {
+          "block": 4,
+          "policy": "additional",
+          "seed": 3961228449,
+          "first": 10,
+          "rank": 1,
+          "wall_ns": 133104334,
+          "loop_ns": 5495959,
+          "order_ns": 331083
+        },
+        {
+          "block": 4,
+          "policy": "changed",
+          "seed": 1625792787,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 140534708,
+          "loop_ns": 8175041,
+          "order_ns": 4647666
+        },
+        {
+          "block": 4,
+          "policy": "shortest",
+          "seed": 338444264,
+          "first": 10,
+          "rank": 3,
+          "wall_ns": 133429125,
+          "loop_ns": 5919125,
+          "order_ns": 139250
+        },
+        {
+          "block": 4,
+          "policy": "original",
+          "seed": 2370996465,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 145392833,
+          "loop_ns": 9932958,
+          "order_ns": 111042
+        },
+        {
+          "block": 5,
+          "policy": "random",
+          "seed": 3026113008,
+          "first": 12,
+          "rank": 2,
+          "wall_ns": 136397833,
+          "loop_ns": 6138166,
+          "order_ns": 111000
+        },
+        {
+          "block": 5,
+          "policy": "original",
+          "seed": 298737106,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 149131000,
+          "loop_ns": 9255250,
+          "order_ns": 108292
+        },
+        {
+          "block": 5,
+          "policy": "total",
+          "seed": 196814233,
+          "first": 10,
+          "rank": 1,
+          "wall_ns": 139521959,
+          "loop_ns": 5505500,
+          "order_ns": 175834
+        },
+        {
+          "block": 5,
+          "policy": "sensitivity",
+          "seed": 2840104345,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 141838167,
+          "loop_ns": 8214458,
+          "order_ns": 4735416
+        },
+        {
+          "block": 5,
+          "policy": "additional",
+          "seed": 978815630,
+          "first": 10,
+          "rank": 1,
+          "wall_ns": 133973083,
+          "loop_ns": 5337625,
+          "order_ns": 341166
+        },
+        {
+          "block": 5,
+          "policy": "changed",
+          "seed": 3320303242,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 142380417,
+          "loop_ns": 8136875,
+          "order_ns": 4577875
+        },
+        {
+          "block": 5,
+          "policy": "shortest",
+          "seed": 1242911821,
+          "first": 10,
+          "rank": 3,
+          "wall_ns": 132980375,
+          "loop_ns": 5887375,
+          "order_ns": 133125
+        },
+        {
+          "block": 6,
+          "policy": "additional",
+          "seed": 2730243887,
+          "first": 10,
+          "rank": 1,
+          "wall_ns": 141286375,
+          "loop_ns": 5575875,
+          "order_ns": 350000
+        },
+        {
+          "block": 6,
+          "policy": "shortest",
+          "seed": 3582477022,
+          "first": 10,
+          "rank": 3,
+          "wall_ns": 134583125,
+          "loop_ns": 5905000,
+          "order_ns": 132167
+        },
+        {
+          "block": 6,
+          "policy": "changed",
+          "seed": 1566942273,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 151286500,
+          "loop_ns": 10498209,
+          "order_ns": 4800250
+        },
+        {
+          "block": 6,
+          "policy": "total",
+          "seed": 698594025,
+          "first": 10,
+          "rank": 1,
+          "wall_ns": 133558292,
+          "loop_ns": 5401750,
+          "order_ns": 171500
+        },
+        {
+          "block": 6,
+          "policy": "sensitivity",
+          "seed": 1589915144,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 149662250,
+          "loop_ns": 8767917,
+          "order_ns": 4742458
+        },
+        {
+          "block": 6,
+          "policy": "random",
+          "seed": 1525876051,
+          "first": 11,
+          "rank": 5,
+          "wall_ns": 136990333,
+          "loop_ns": 6857458,
+          "order_ns": 114500
+        },
+        {
+          "block": 6,
+          "policy": "original",
+          "seed": 899825838,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 148010333,
+          "loop_ns": 9868917,
+          "order_ns": 125959
+        }
+      ]
+    },
+    "attrs": {
+      "tests": 12,
+      "failures": [
+        "tests/test_funcs.py::TestEvolve::test_regression_attrs_classes",
+        "tests/test_funcs.py::TestEvolve::test_dicts"
+      ],
+      "profile": {
+        "changed": [
+          "evolve"
+        ],
+        "trace_ns": 238557375,
+        "costs_ns": {
+          "original": 0,
+          "random": 0,
+          "shortest": 236382167,
+          "total": 238766000,
+          "additional": 238766000,
+          "changed": 238632625,
+          "sensitivity": 238935500
+        },
+        "trace_events": 296,
+        "touching": 5
+      },
+      "observations": [
+        {
+          "block": 0,
+          "policy": "random",
+          "seed": 599310825,
+          "first": 10,
+          "rank": 2,
+          "wall_ns": 216293042,
+          "loop_ns": 9945417,
+          "order_ns": 99041
+        },
+        {
+          "block": 0,
+          "policy": "total",
+          "seed": 3163119785,
+          "first": 10,
+          "rank": 8,
+          "wall_ns": 202695375,
+          "loop_ns": 11250208,
+          "order_ns": 119959
+        },
+        {
+          "block": 0,
+          "policy": "additional",
+          "seed": 440213415,
+          "first": 10,
+          "rank": 9,
+          "wall_ns": 207641000,
+          "loop_ns": 11258833,
+          "order_ns": 143917
+        },
+        {
+          "block": 0,
+          "policy": "shortest",
+          "seed": 2906402157,
+          "first": 11,
+          "rank": 10,
+          "wall_ns": 210280375,
+          "loop_ns": 12071792,
+          "order_ns": 128500
+        },
+        {
+          "block": 0,
+          "policy": "sensitivity",
+          "seed": 3181143731,
+          "first": 10,
+          "rank": 4,
+          "wall_ns": 210310084,
+          "loop_ns": 11097375,
+          "order_ns": 2750500
+        },
+        {
+          "block": 0,
+          "policy": "original",
+          "seed": 3831882064,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 221834666,
+          "loop_ns": 11860000,
+          "order_ns": 91166
+        },
+        {
+          "block": 0,
+          "policy": "changed",
+          "seed": 2342331444,
+          "first": 10,
+          "rank": 4,
+          "wall_ns": 208167959,
+          "loop_ns": 10858959,
+          "order_ns": 2364292
+        },
+        {
+          "block": 1,
+          "policy": "random",
+          "seed": 939042955,
+          "first": 11,
+          "rank": 6,
+          "wall_ns": 202558958,
+          "loop_ns": 11042208,
+          "order_ns": 95667
+        },
+        {
+          "block": 1,
+          "policy": "shortest",
+          "seed": 999270936,
+          "first": 11,
+          "rank": 10,
+          "wall_ns": 202958417,
+          "loop_ns": 11831208,
+          "order_ns": 112917
+        },
+        {
+          "block": 1,
+          "policy": "changed",
+          "seed": 2170484433,
+          "first": 10,
+          "rank": 4,
+          "wall_ns": 203408458,
+          "loop_ns": 10718625,
+          "order_ns": 2352667
+        },
+        {
+          "block": 1,
+          "policy": "sensitivity",
+          "seed": 2585650756,
+          "first": 10,
+          "rank": 4,
+          "wall_ns": 206145583,
+          "loop_ns": 10843541,
+          "order_ns": 2358875
+        },
+        {
+          "block": 1,
+          "policy": "total",
+          "seed": 113971123,
+          "first": 10,
+          "rank": 8,
+          "wall_ns": 201501375,
+          "loop_ns": 11046708,
+          "order_ns": 125833
+        },
+        {
+          "block": 1,
+          "policy": "additional",
+          "seed": 2410529190,
+          "first": 10,
+          "rank": 9,
+          "wall_ns": 212455500,
+          "loop_ns": 11175125,
+          "order_ns": 137709
+        },
+        {
+          "block": 1,
+          "policy": "original",
+          "seed": 854001193,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 200663958,
+          "loop_ns": 11439458,
+          "order_ns": 80625
+        },
+        {
+          "block": 2,
+          "policy": "shortest",
+          "seed": 2530876844,
+          "first": 11,
+          "rank": 10,
+          "wall_ns": 205651708,
+          "loop_ns": 11742125,
+          "order_ns": 118209
+        },
+        {
+          "block": 2,
+          "policy": "random",
+          "seed": 1194819984,
+          "first": 11,
+          "rank": 2,
+          "wall_ns": 219077416,
+          "loop_ns": 10646583,
+          "order_ns": 101208
+        },
+        {
+          "block": 2,
+          "policy": "original",
+          "seed": 3476477323,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 224861334,
+          "loop_ns": 12600334,
+          "order_ns": 88125
+        },
+        {
+          "block": 2,
+          "policy": "total",
+          "seed": 3733616459,
+          "first": 10,
+          "rank": 8,
+          "wall_ns": 232831125,
+          "loop_ns": 22306709,
+          "order_ns": 133166
+        },
+        {
+          "block": 2,
+          "policy": "additional",
+          "seed": 27911967,
+          "first": 10,
+          "rank": 9,
+          "wall_ns": 222850334,
+          "loop_ns": 13007167,
+          "order_ns": 155042
+        },
+        {
+          "block": 2,
+          "policy": "sensitivity",
+          "seed": 3259052811,
+          "first": 10,
+          "rank": 4,
+          "wall_ns": 230536208,
+          "loop_ns": 12138333,
+          "order_ns": 2582750
+        },
+        {
+          "block": 2,
+          "policy": "changed",
+          "seed": 3460967357,
+          "first": 10,
+          "rank": 4,
+          "wall_ns": 238942917,
+          "loop_ns": 14700042,
+          "order_ns": 2664917
+        },
+        {
+          "block": 3,
+          "policy": "additional",
+          "seed": 924765563,
+          "first": 10,
+          "rank": 9,
+          "wall_ns": 271659791,
+          "loop_ns": 14652541,
+          "order_ns": 240542
+        },
+        {
+          "block": 3,
+          "policy": "original",
+          "seed": 4111198819,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 261839917,
+          "loop_ns": 13401042,
+          "order_ns": 103250
+        },
+        {
+          "block": 3,
+          "policy": "sensitivity",
+          "seed": 3279182318,
+          "first": 10,
+          "rank": 4,
+          "wall_ns": 223105791,
+          "loop_ns": 11343666,
+          "order_ns": 2368917
+        },
+        {
+          "block": 3,
+          "policy": "shortest",
+          "seed": 1445662585,
+          "first": 11,
+          "rank": 10,
+          "wall_ns": 208411125,
+          "loop_ns": 11810750,
+          "order_ns": 127542
+        },
+        {
+          "block": 3,
+          "policy": "total",
+          "seed": 438989805,
+          "first": 10,
+          "rank": 8,
+          "wall_ns": 204537792,
+          "loop_ns": 11364500,
+          "order_ns": 116750
+        },
+        {
+          "block": 3,
+          "policy": "changed",
+          "seed": 398340369,
+          "first": 10,
+          "rank": 4,
+          "wall_ns": 205966250,
+          "loop_ns": 10721833,
+          "order_ns": 2354625
+        },
+        {
+          "block": 3,
+          "policy": "random",
+          "seed": 1631775357,
+          "first": 11,
+          "rank": 2,
+          "wall_ns": 202278792,
+          "loop_ns": 10249792,
+          "order_ns": 95458
+        },
+        {
+          "block": 4,
+          "policy": "total",
+          "seed": 2303082117,
+          "first": 10,
+          "rank": 8,
+          "wall_ns": 202196000,
+          "loop_ns": 11218834,
+          "order_ns": 122125
+        },
+        {
+          "block": 4,
+          "policy": "random",
+          "seed": 536124280,
+          "first": 11,
+          "rank": 1,
+          "wall_ns": 202475667,
+          "loop_ns": 10003375,
+          "order_ns": 104917
+        },
+        {
+          "block": 4,
+          "policy": "sensitivity",
+          "seed": 4179500364,
+          "first": 10,
+          "rank": 4,
+          "wall_ns": 203917875,
+          "loop_ns": 10716000,
+          "order_ns": 2354292
+        },
+        {
+          "block": 4,
+          "policy": "additional",
+          "seed": 3961228449,
+          "first": 10,
+          "rank": 9,
+          "wall_ns": 205008666,
+          "loop_ns": 11721000,
+          "order_ns": 140875
+        },
+        {
+          "block": 4,
+          "policy": "changed",
+          "seed": 1625792787,
+          "first": 10,
+          "rank": 4,
+          "wall_ns": 206858708,
+          "loop_ns": 11003208,
+          "order_ns": 2345083
+        },
+        {
+          "block": 4,
+          "policy": "shortest",
+          "seed": 338444264,
+          "first": 11,
+          "rank": 10,
+          "wall_ns": 203625416,
+          "loop_ns": 11680666,
+          "order_ns": 112583
+        },
+        {
+          "block": 4,
+          "policy": "original",
+          "seed": 2370996465,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 205609666,
+          "loop_ns": 11544166,
+          "order_ns": 85083
+        },
+        {
+          "block": 5,
+          "policy": "random",
+          "seed": 3026113008,
+          "first": 10,
+          "rank": 3,
+          "wall_ns": 203020333,
+          "loop_ns": 10684458,
+          "order_ns": 90167
+        },
+        {
+          "block": 5,
+          "policy": "original",
+          "seed": 298737106,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 205885417,
+          "loop_ns": 11619125,
+          "order_ns": 80500
+        },
+        {
+          "block": 5,
+          "policy": "total",
+          "seed": 196814233,
+          "first": 10,
+          "rank": 8,
+          "wall_ns": 203352584,
+          "loop_ns": 11082959,
+          "order_ns": 118750
+        },
+        {
+          "block": 5,
+          "policy": "sensitivity",
+          "seed": 2840104345,
+          "first": 10,
+          "rank": 4,
+          "wall_ns": 207593334,
+          "loop_ns": 10654625,
+          "order_ns": 2405958
+        },
+        {
+          "block": 5,
+          "policy": "additional",
+          "seed": 978815630,
+          "first": 10,
+          "rank": 9,
+          "wall_ns": 204560375,
+          "loop_ns": 11448333,
+          "order_ns": 146292
+        },
+        {
+          "block": 5,
+          "policy": "changed",
+          "seed": 3320303242,
+          "first": 10,
+          "rank": 4,
+          "wall_ns": 218115417,
+          "loop_ns": 10685917,
+          "order_ns": 2398291
+        },
+        {
+          "block": 5,
+          "policy": "shortest",
+          "seed": 1242911821,
+          "first": 11,
+          "rank": 10,
+          "wall_ns": 205627625,
+          "loop_ns": 11839000,
+          "order_ns": 117625
+        },
+        {
+          "block": 6,
+          "policy": "additional",
+          "seed": 2730243887,
+          "first": 10,
+          "rank": 9,
+          "wall_ns": 204261584,
+          "loop_ns": 11499625,
+          "order_ns": 146125
+        },
+        {
+          "block": 6,
+          "policy": "shortest",
+          "seed": 3582477022,
+          "first": 11,
+          "rank": 10,
+          "wall_ns": 203479583,
+          "loop_ns": 11553083,
+          "order_ns": 114792
+        },
+        {
+          "block": 6,
+          "policy": "changed",
+          "seed": 1566942273,
+          "first": 10,
+          "rank": 4,
+          "wall_ns": 206328709,
+          "loop_ns": 10891250,
+          "order_ns": 2360625
+        },
+        {
+          "block": 6,
+          "policy": "total",
+          "seed": 698594025,
+          "first": 10,
+          "rank": 8,
+          "wall_ns": 213895875,
+          "loop_ns": 11432458,
+          "order_ns": 125667
+        },
+        {
+          "block": 6,
+          "policy": "sensitivity",
+          "seed": 1589915144,
+          "first": 10,
+          "rank": 4,
+          "wall_ns": 214996375,
+          "loop_ns": 11186833,
+          "order_ns": 2421791
+        },
+        {
+          "block": 6,
+          "policy": "random",
+          "seed": 1525876051,
+          "first": 11,
+          "rank": 5,
+          "wall_ns": 211710833,
+          "loop_ns": 11665208,
+          "order_ns": 116709
+        },
+        {
+          "block": 6,
+          "policy": "original",
+          "seed": 899825838,
+          "first": 10,
+          "rank": 11,
+          "wall_ns": 211068958,
+          "loop_ns": 12320625,
+          "order_ns": 85583
+        }
+      ]
+    },
+    "packaging": {
+      "tests": 715,
+      "failures": [
+        "tests/test_version.py::test_trimmed_release_hash_from_unhashed_version",
+        "tests/test_version.py::test_trimmed_release_hash_from_prehashed_version"
+      ],
+      "profile": {
+        "changed": [
+          "Version.__hash__",
+          "Version.__init__",
+          "Version.__replace__",
+          "Version._version",
+          "Version.from_parts"
+        ],
+        "trace_ns": 357990375,
+        "costs_ns": {
+          "original": 0,
+          "random": 0,
+          "shortest": 291301750,
+          "total": 359690166,
+          "additional": 359690166,
+          "changed": 359005083,
+          "sensitivity": 382885083
+        },
+        "trace_events": 34409,
+        "touching": 715
+      },
+      "observations": [
+        {
+          "block": 0,
+          "policy": "random",
+          "seed": 599310825,
+          "first": 713,
+          "rank": 293,
+          "wall_ns": 190396667,
+          "loop_ns": 47572167,
+          "order_ns": 177459
+        },
+        {
+          "block": 0,
+          "policy": "total",
+          "seed": 3163119785,
+          "first": 713,
+          "rank": 183,
+          "wall_ns": 179059583,
+          "loop_ns": 33547542,
+          "order_ns": 779042
+        },
+        {
+          "block": 0,
+          "policy": "additional",
+          "seed": 440213415,
+          "first": 713,
+          "rank": 4,
+          "wall_ns": 216194792,
+          "loop_ns": 11916083,
+          "order_ns": 53931750
+        },
+        {
+          "block": 0,
+          "policy": "shortest",
+          "seed": 2906402157,
+          "first": 714,
+          "rank": 3,
+          "wall_ns": 154317416,
+          "loop_ns": 11624583,
+          "order_ns": 258667
+        },
+        {
+          "block": 0,
+          "policy": "sensitivity",
+          "seed": 3181143731,
+          "first": 713,
+          "rank": 21,
+          "wall_ns": 164648875,
+          "loop_ns": 13598334,
+          "order_ns": 9084834
+        },
+        {
+          "block": 0,
+          "policy": "original",
+          "seed": 3831882064,
+          "first": 713,
+          "rank": 714,
+          "wall_ns": 242954959,
+          "loop_ns": 98328750,
+          "order_ns": 108375
+        },
+        {
+          "block": 0,
+          "policy": "changed",
+          "seed": 2342331444,
+          "first": 713,
+          "rank": 139,
+          "wall_ns": 181875167,
+          "loop_ns": 28026458,
+          "order_ns": 8519083
+        },
+        {
+          "block": 1,
+          "policy": "random",
+          "seed": 939042955,
+          "first": 714,
+          "rank": 200,
+          "wall_ns": 183398125,
+          "loop_ns": 35733958,
+          "order_ns": 179875
+        },
+        {
+          "block": 1,
+          "policy": "shortest",
+          "seed": 999270936,
+          "first": 714,
+          "rank": 3,
+          "wall_ns": 156529583,
+          "loop_ns": 11667083,
+          "order_ns": 266875
+        },
+        {
+          "block": 1,
+          "policy": "changed",
+          "seed": 2170484433,
+          "first": 713,
+          "rank": 139,
+          "wall_ns": 178967417,
+          "loop_ns": 28130334,
+          "order_ns": 8436583
+        },
+        {
+          "block": 1,
+          "policy": "sensitivity",
+          "seed": 2585650756,
+          "first": 713,
+          "rank": 21,
+          "wall_ns": 167526709,
+          "loop_ns": 13806875,
+          "order_ns": 8980042
+        },
+        {
+          "block": 1,
+          "policy": "total",
+          "seed": 113971123,
+          "first": 713,
+          "rank": 183,
+          "wall_ns": 175640125,
+          "loop_ns": 33591958,
+          "order_ns": 776167
+        },
+        {
+          "block": 1,
+          "policy": "additional",
+          "seed": 2410529190,
+          "first": 713,
+          "rank": 4,
+          "wall_ns": 208108875,
+          "loop_ns": 11875583,
+          "order_ns": 54054708
+        },
+        {
+          "block": 1,
+          "policy": "original",
+          "seed": 854001193,
+          "first": 713,
+          "rank": 714,
+          "wall_ns": 241014916,
+          "loop_ns": 97959708,
+          "order_ns": 103000
+        },
+        {
+          "block": 2,
+          "policy": "shortest",
+          "seed": 2530876844,
+          "first": 714,
+          "rank": 3,
+          "wall_ns": 155961750,
+          "loop_ns": 11578000,
+          "order_ns": 255417
+        },
+        {
+          "block": 2,
+          "policy": "random",
+          "seed": 1194819984,
+          "first": 714,
+          "rank": 109,
+          "wall_ns": 167046709,
+          "loop_ns": 24940459,
+          "order_ns": 171583
+        },
+        {
+          "block": 2,
+          "policy": "original",
+          "seed": 3476477323,
+          "first": 713,
+          "rank": 714,
+          "wall_ns": 239925792,
+          "loop_ns": 97925292,
+          "order_ns": 108375
+        },
+        {
+          "block": 2,
+          "policy": "total",
+          "seed": 3733616459,
+          "first": 713,
+          "rank": 183,
+          "wall_ns": 182870167,
+          "loop_ns": 33718792,
+          "order_ns": 757000
+        },
+        {
+          "block": 2,
+          "policy": "additional",
+          "seed": 27911967,
+          "first": 713,
+          "rank": 4,
+          "wall_ns": 210013542,
+          "loop_ns": 11682708,
+          "order_ns": 53656834
+        },
+        {
+          "block": 2,
+          "policy": "sensitivity",
+          "seed": 3259052811,
+          "first": 713,
+          "rank": 21,
+          "wall_ns": 164407333,
+          "loop_ns": 13679333,
+          "order_ns": 9022167
+        },
+        {
+          "block": 2,
+          "policy": "changed",
+          "seed": 3460967357,
+          "first": 713,
+          "rank": 139,
+          "wall_ns": 178137250,
+          "loop_ns": 28167042,
+          "order_ns": 8449791
+        },
+        {
+          "block": 3,
+          "policy": "additional",
+          "seed": 924765563,
+          "first": 713,
+          "rank": 4,
+          "wall_ns": 208547167,
+          "loop_ns": 11776209,
+          "order_ns": 54663750
+        },
+        {
+          "block": 3,
+          "policy": "original",
+          "seed": 4111198819,
+          "first": 713,
+          "rank": 714,
+          "wall_ns": 240848459,
+          "loop_ns": 97720500,
+          "order_ns": 122500
+        },
+        {
+          "block": 3,
+          "policy": "sensitivity",
+          "seed": 3279182318,
+          "first": 713,
+          "rank": 21,
+          "wall_ns": 167978916,
+          "loop_ns": 13748333,
+          "order_ns": 9040792
+        },
+        {
+          "block": 3,
+          "policy": "shortest",
+          "seed": 1445662585,
+          "first": 714,
+          "rank": 3,
+          "wall_ns": 161680166,
+          "loop_ns": 11767708,
+          "order_ns": 279625
+        },
+        {
+          "block": 3,
+          "policy": "total",
+          "seed": 438989805,
+          "first": 713,
+          "rank": 183,
+          "wall_ns": 179602375,
+          "loop_ns": 34088583,
+          "order_ns": 799541
+        },
+        {
+          "block": 3,
+          "policy": "changed",
+          "seed": 398340369,
+          "first": 713,
+          "rank": 139,
+          "wall_ns": 180654875,
+          "loop_ns": 27899833,
+          "order_ns": 8392500
+        },
+        {
+          "block": 3,
+          "policy": "random",
+          "seed": 1631775357,
+          "first": 713,
+          "rank": 309,
+          "wall_ns": 194784708,
+          "loop_ns": 49407458,
+          "order_ns": 195959
+        },
+        {
+          "block": 4,
+          "policy": "total",
+          "seed": 2303082117,
+          "first": 713,
+          "rank": 183,
+          "wall_ns": 178358792,
+          "loop_ns": 33669625,
+          "order_ns": 761875
+        },
+        {
+          "block": 4,
+          "policy": "random",
+          "seed": 536124280,
+          "first": 714,
+          "rank": 522,
+          "wall_ns": 221862125,
+          "loop_ns": 75704500,
+          "order_ns": 177917
+        },
+        {
+          "block": 4,
+          "policy": "sensitivity",
+          "seed": 4179500364,
+          "first": 713,
+          "rank": 21,
+          "wall_ns": 173075167,
+          "loop_ns": 15488542,
+          "order_ns": 9719208
+        },
+        {
+          "block": 4,
+          "policy": "additional",
+          "seed": 3961228449,
+          "first": 713,
+          "rank": 4,
+          "wall_ns": 235546791,
+          "loop_ns": 13133625,
+          "order_ns": 59875792
+        },
+        {
+          "block": 4,
+          "policy": "changed",
+          "seed": 1625792787,
+          "first": 713,
+          "rank": 139,
+          "wall_ns": 206264500,
+          "loop_ns": 33225958,
+          "order_ns": 9222416
+        },
+        {
+          "block": 4,
+          "policy": "shortest",
+          "seed": 338444264,
+          "first": 714,
+          "rank": 3,
+          "wall_ns": 175973333,
+          "loop_ns": 13306500,
+          "order_ns": 315625
+        },
+        {
+          "block": 4,
+          "policy": "original",
+          "seed": 2370996465,
+          "first": 713,
+          "rank": 714,
+          "wall_ns": 272869375,
+          "loop_ns": 110609542,
+          "order_ns": 184208
+        },
+        {
+          "block": 5,
+          "policy": "random",
+          "seed": 3026113008,
+          "first": 713,
+          "rank": 410,
+          "wall_ns": 230469458,
+          "loop_ns": 68058500,
+          "order_ns": 233292
+        },
+        {
+          "block": 5,
+          "policy": "original",
+          "seed": 298737106,
+          "first": 713,
+          "rank": 714,
+          "wall_ns": 266497875,
+          "loop_ns": 108379708,
+          "order_ns": 159625
+        },
+        {
+          "block": 5,
+          "policy": "total",
+          "seed": 196814233,
+          "first": 713,
+          "rank": 183,
+          "wall_ns": 193305583,
+          "loop_ns": 36130166,
+          "order_ns": 787292
+        },
+        {
+          "block": 5,
+          "policy": "sensitivity",
+          "seed": 2840104345,
+          "first": 713,
+          "rank": 21,
+          "wall_ns": 173528834,
+          "loop_ns": 14623500,
+          "order_ns": 9348500
+        },
+        {
+          "block": 5,
+          "policy": "additional",
+          "seed": 978815630,
+          "first": 713,
+          "rank": 4,
+          "wall_ns": 226862500,
+          "loop_ns": 12600208,
+          "order_ns": 55751584
+        },
+        {
+          "block": 5,
+          "policy": "changed",
+          "seed": 3320303242,
+          "first": 713,
+          "rank": 139,
+          "wall_ns": 187789584,
+          "loop_ns": 29354875,
+          "order_ns": 8599833
+        },
+        {
+          "block": 5,
+          "policy": "shortest",
+          "seed": 1242911821,
+          "first": 714,
+          "rank": 3,
+          "wall_ns": 161001375,
+          "loop_ns": 11837500,
+          "order_ns": 278791
+        },
+        {
+          "block": 6,
+          "policy": "additional",
+          "seed": 2730243887,
+          "first": 713,
+          "rank": 4,
+          "wall_ns": 226325958,
+          "loop_ns": 12208166,
+          "order_ns": 55588167
+        },
+        {
+          "block": 6,
+          "policy": "shortest",
+          "seed": 3582477022,
+          "first": 714,
+          "rank": 3,
+          "wall_ns": 154494458,
+          "loop_ns": 11652375,
+          "order_ns": 257917
+        },
+        {
+          "block": 6,
+          "policy": "changed",
+          "seed": 1566942273,
+          "first": 713,
+          "rank": 139,
+          "wall_ns": 184680666,
+          "loop_ns": 31807625,
+          "order_ns": 8473708
+        },
+        {
+          "block": 6,
+          "policy": "total",
+          "seed": 698594025,
+          "first": 713,
+          "rank": 183,
+          "wall_ns": 182685417,
+          "loop_ns": 33865708,
+          "order_ns": 784583
+        },
+        {
+          "block": 6,
+          "policy": "sensitivity",
+          "seed": 1589915144,
+          "first": 713,
+          "rank": 21,
+          "wall_ns": 168595459,
+          "loop_ns": 13731917,
+          "order_ns": 8962459
+        },
+        {
+          "block": 6,
+          "policy": "random",
+          "seed": 1525876051,
+          "first": 713,
+          "rank": 89,
+          "wall_ns": 164046625,
+          "loop_ns": 22377667,
+          "order_ns": 171917
+        },
+        {
+          "block": 6,
+          "policy": "original",
+          "seed": 899825838,
+          "first": 713,
+          "rank": 714,
+          "wall_ns": 240633000,
+          "loop_ns": 98751958,
+          "order_ns": 112459
+        }
+      ]
+    }
+  },
+  "summary": {
+    "medians": {
+      "humanize": {
+        "original": {
+          "wall_ns": 125682417,
+          "order_ns": 102291,
+          "loop_ns": 11959167,
+          "rank": 59,
+          "cold_ns": 125682417
+        },
+        "random": {
+          "wall_ns": 121789375,
+          "order_ns": 112958,
+          "loop_ns": 6486833,
+          "rank": 11,
+          "cold_ns": 121789375
+        },
+        "shortest": {
+          "wall_ns": 120253000,
+          "order_ns": 142375,
+          "loop_ns": 5098375,
+          "rank": 2,
+          "cold_ns": 305570333
+        },
+        "total": {
+          "wall_ns": 128280458,
+          "order_ns": 157875,
+          "loop_ns": 12441375,
+          "rank": 63,
+          "cold_ns": 313491458
+        },
+        "additional": {
+          "wall_ns": 118782459,
+          "order_ns": 404875,
+          "loop_ns": 5867667,
+          "rank": 8,
+          "cold_ns": 303993459
+        },
+        "changed": {
+          "wall_ns": 125819875,
+          "order_ns": 638333,
+          "loop_ns": 12033083,
+          "rank": 59,
+          "cold_ns": 311047500
+        },
+        "sensitivity": {
+          "wall_ns": 121490917,
+          "order_ns": 690916,
+          "loop_ns": 5144208,
+          "rank": 2,
+          "cold_ns": 308499500
+        }
+      },
+      "click": {
+        "original": {
+          "wall_ns": 147888250,
+          "order_ns": 108292,
+          "loop_ns": 9311875,
+          "rank": 11,
+          "cold_ns": 147888250
+        },
+        "random": {
+          "wall_ns": 136990333,
+          "order_ns": 114500,
+          "loop_ns": 6857458,
+          "rank": 3,
+          "cold_ns": 136990333
+        },
+        "shortest": {
+          "wall_ns": 133556708,
+          "order_ns": 135791,
+          "loop_ns": 5905000,
+          "rank": 3,
+          "cold_ns": 320821583
+        },
+        "total": {
+          "wall_ns": 133558292,
+          "order_ns": 175625,
+          "loop_ns": 5401750,
+          "rank": 1,
+          "cold_ns": 320898250
+        },
+        "additional": {
+          "wall_ns": 136121959,
+          "order_ns": 341166,
+          "loop_ns": 5495959,
+          "rank": 1,
+          "cold_ns": 323461917
+        },
+        "changed": {
+          "wall_ns": 141295292,
+          "order_ns": 4622666,
+          "loop_ns": 8175041,
+          "rank": 11,
+          "cold_ns": 328468375
+        },
+        "sensitivity": {
+          "wall_ns": 142030959,
+          "order_ns": 4742458,
+          "loop_ns": 8231541,
+          "rank": 11,
+          "cold_ns": 330778167
+        }
+      },
+      "attrs": {
+        "original": {
+          "wall_ns": 211068958,
+          "order_ns": 85583,
+          "loop_ns": 11860000,
+          "rank": 11,
+          "cold_ns": 211068958
+        },
+        "random": {
+          "wall_ns": 203020333,
+          "order_ns": 99041,
+          "loop_ns": 10646583,
+          "rank": 2,
+          "cold_ns": 203020333
+        },
+        "shortest": {
+          "wall_ns": 205627625,
+          "order_ns": 117625,
+          "loop_ns": 11810750,
+          "rank": 10,
+          "cold_ns": 442009792
+        },
+        "total": {
+          "wall_ns": 203352584,
+          "order_ns": 122125,
+          "loop_ns": 11250208,
+          "rank": 8,
+          "cold_ns": 442118584
+        },
+        "additional": {
+          "wall_ns": 207641000,
+          "order_ns": 146125,
+          "loop_ns": 11499625,
+          "rank": 9,
+          "cold_ns": 446407000
+        },
+        "changed": {
+          "wall_ns": 206858708,
+          "order_ns": 2360625,
+          "loop_ns": 10858959,
+          "rank": 4,
+          "cold_ns": 445491333
+        },
+        "sensitivity": {
+          "wall_ns": 210310084,
+          "order_ns": 2405958,
+          "loop_ns": 11097375,
+          "rank": 4,
+          "cold_ns": 449245584
+        }
+      },
+      "packaging": {
+        "original": {
+          "wall_ns": 241014916,
+          "order_ns": 112459,
+          "loop_ns": 98328750,
+          "rank": 714,
+          "cold_ns": 241014916
+        },
+        "random": {
+          "wall_ns": 190396667,
+          "order_ns": 177917,
+          "loop_ns": 47572167,
+          "rank": 293,
+          "cold_ns": 190396667
+        },
+        "shortest": {
+          "wall_ns": 156529583,
+          "order_ns": 266875,
+          "loop_ns": 11667083,
+          "rank": 3,
+          "cold_ns": 447831333
+        },
+        "total": {
+          "wall_ns": 179602375,
+          "order_ns": 779042,
+          "loop_ns": 33718792,
+          "rank": 183,
+          "cold_ns": 539292541
+        },
+        "additional": {
+          "wall_ns": 216194792,
+          "order_ns": 54663750,
+          "loop_ns": 11916083,
+          "rank": 4,
+          "cold_ns": 575884958
+        },
+        "changed": {
+          "wall_ns": 181875167,
+          "order_ns": 8473708,
+          "loop_ns": 28167042,
+          "rank": 139,
+          "cold_ns": 540880250
+        },
+        "sensitivity": {
+          "wall_ns": 167978916,
+          "order_ns": 9040792,
+          "loop_ns": 13748333,
+          "rank": 21,
+          "cold_ns": 550863999
+        }
+      }
+    },
+    "ratios": {
+      "original": {
+        "wall_ns": {
+          "geomean": 0.8960686945487547,
+          "worst": 0.9964046157843827,
+          "wins": 4
+        },
+        "cold_ns": {
+          "geomean": 2.2733209629988322,
+          "worst": 2.4545955382127955,
+          "wins": 0
+        },
+        "loop_ns": {
+          "geomean": 0.47227143008021055,
+          "worst": 0.9356977234401349,
+          "wins": 4
+        }
+      },
+      "random": {
+        "wall_ns": {
+          "geomean": 0.9860203428109303,
+          "worst": 1.0367954868757052,
+          "wins": 2
+        },
+        "cold_ns": {
+          "geomean": 2.5015277610877646,
+          "worst": 2.893243919023015,
+          "wins": 0
+        },
+        "loop_ns": {
+          "geomean": 0.7317752714731269,
+          "worst": 1.2003778951325694,
+          "wins": 2
+        }
+      },
+      "shortest": {
+        "wall_ns": {
+          "geomean": 1.0420787668240306,
+          "worst": 1.0731448508362793,
+          "wins": 0
+        },
+        "cold_ns": {
+          "geomean": 1.0680696983936264,
+          "worst": 1.2300702483450394,
+          "wins": 0
+        },
+        "loop_ns": {
+          "geomean": 1.1171066371771172,
+          "worst": 1.3939950889077053,
+          "wins": 1
+        }
+      },
+      "total": {
+        "wall_ns": {
+          "geomean": 0.9934868954333449,
+          "worst": 1.0634379705903996,
+          "wins": 2
+        },
+        "cold_ns": {
+          "geomean": 1.0129565474078377,
+          "worst": 1.0307883168574463,
+          "wins": 1
+        },
+        "loop_ns": {
+          "geomean": 0.7095101906236564,
+          "worst": 1.5238655991113992,
+          "wins": 3
+        }
+      },
+      "additional": {
+        "wall_ns": {
+          "geomean": 0.9573058540664088,
+          "worst": 1.0434096015324024,
+          "wins": 1
+        },
+        "cold_ns": {
+          "geomean": 0.999749845002134,
+          "worst": 1.0226185823291216,
+          "wins": 1
+        },
+        "loop_ns": {
+          "geomean": 1.099603104737451,
+          "worst": 1.4977442517311355,
+          "wins": 2
+        }
+      },
+      "changed": {
+        "wall_ns": {
+          "geomean": 0.9770783419871867,
+          "worst": 1.016684702487845,
+          "wins": 2
+        },
+        "cold_ns": {
+          "geomean": 1.0063862906000218,
+          "worst": 1.018458335278465,
+          "wins": 1
+        },
+        "loop_ns": {
+          "geomean": 0.680719859561379,
+          "worst": 1.0219556957531564,
+          "wins": 2
+        }
+      },
+      "sensitivity": {
+        "wall_ns": {
+          "geomean": 1.0,
+          "worst": 1.0,
+          "wins": 0
+        },
+        "cold_ns": {
+          "geomean": 1.0,
+          "worst": 1.0,
+          "wins": 0
+        },
+        "loop_ns": {
+          "geomean": 1.0,
+          "worst": 1.0,
+          "wins": 0
+        }
+      }
+    },
+    "advance": false
+  }
+}
