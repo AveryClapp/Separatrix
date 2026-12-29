@@ -1,0 +1,7387 @@
+{
+  "identity": {
+    "changed": [],
+    "detected": 0,
+    "edit": "identity",
+    "functions": [
+      {
+        "absolute": 0.0,
+        "base": 0.013541666666666667,
+        "coverage_change": 0.0,
+        "function": "adjust0",
+        "head": 0.013541666666666667,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.09375,
+        "coverage_change": 0.0,
+        "function": "adjust1",
+        "head": 0.09375,
+        "interval": [
+          0,
+          0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.010416666666666666,
+        "coverage_change": 0.0,
+        "function": "adjust2",
+        "head": 0.010416666666666666,
+        "interval": [
+          0,
+          0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.021875000000000002,
+        "coverage_change": 0.0,
+        "function": "adjust3",
+        "head": 0.021875000000000002,
+        "interval": [
+          0,
+          0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.1375,
+        "coverage_change": 0.0,
+        "function": "adjust4",
+        "head": 0.1375,
+        "interval": [
+          0,
+          0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.02395833333333333,
+        "coverage_change": 0.0,
+        "function": "adjust5",
+        "head": 0.02395833333333333,
+        "interval": [
+          0,
+          0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.005208333333333333,
+        "coverage_change": 0.0,
+        "function": "decide0",
+        "head": 0.005208333333333333,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.005208333333333333,
+        "coverage_change": 0.0,
+        "function": "decide1",
+        "head": 0.005208333333333333,
+        "interval": [
+          0,
+          0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.005208333333333333,
+        "coverage_change": 0.0,
+        "function": "decide2",
+        "head": 0.005208333333333333,
+        "interval": [
+          0,
+          0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.005208333333333333,
+        "coverage_change": 0.0,
+        "function": "decide3",
+        "head": 0.005208333333333333,
+        "interval": [
+          0,
+          0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.010416666666666666,
+        "coverage_change": 0.0,
+        "function": "decide4",
+        "head": 0.010416666666666666,
+        "interval": [
+          0,
+          0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.010416666666666666,
+        "coverage_change": 0.0,
+        "function": "decide5",
+        "head": 0.010416666666666666,
+        "interval": [
+          0,
+          0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.15833333333333335,
+        "coverage_change": 0.0,
+        "function": "finalize",
+        "head": 0.15833333333333335,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.0,
+        "coverage_change": 0.0,
+        "function": "main",
+        "head": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "signed": 0.0
+      }
+    ],
+    "hits": null,
+    "region": [],
+    "regression": false,
+    "route": -1,
+    "scores": {
+      "absolute": 0.0,
+      "coverage_change": 0.0,
+      "head": 0.15833333333333335
+    }
+  },
+  "records": [
+    {
+      "changed": [
+        "decide0"
+      ],
+      "detected": 2,
+      "edit": "boundary",
+      "functions": [
+        {
+          "absolute": 0.010416666666666666,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            -0.015625,
+            0.015625
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.010416666666666666,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            -0.015625,
+            0.015625
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.125,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.02083333333333337
+        },
+        "4": {
+          "coverage": 0.44999999999999996,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.0820175438596491
+        },
+        "8": {
+          "coverage": 0.7666666666666666,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.16052631578947374
+        }
+      },
+      "region": [
+        "adjust0",
+        "decide0"
+      ],
+      "regression": true,
+      "route": 0,
+      "scores": {
+        "absolute": 0.010416666666666666,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide0"
+      ],
+      "detected": 2,
+      "edit": "rare",
+      "functions": [
+        {
+          "absolute": 0.016666666666666666,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.17500000000000002,
+          "interval": [
+            0.0,
+            0.041666666666666664
+          ],
+          "signed": 0.016666666666666666
+        },
+        {
+          "absolute": 0.015625,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.01875,
+          "interval": [
+            -0.010546874999999992,
+            0.020833333333333332
+          ],
+          "signed": 0.005208333333333333
+        },
+        {
+          "absolute": 0.01423611111111111,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.019444444444444445,
+          "interval": [
+            0.0,
+            0.03298611111111111
+          ],
+          "signed": 0.01423611111111111
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.125,
+          "cut": 0.0,
+          "local": 0.0,
+          "uniform": 0.02083333333333337
+        },
+        "4": {
+          "coverage": 0.44999999999999996,
+          "cut": 0.27472527472527475,
+          "local": 0.37142857142857144,
+          "uniform": 0.0820175438596491
+        },
+        "8": {
+          "coverage": 0.7666666666666666,
+          "cut": 0.6923076923076923,
+          "local": 0.7333333333333334,
+          "uniform": 0.16052631578947374
+        }
+      },
+      "region": [
+        "adjust0",
+        "decide0"
+      ],
+      "regression": true,
+      "route": 0,
+      "scores": {
+        "absolute": 0.016666666666666666,
+        "coverage_change": 0.0,
+        "head": 0.17500000000000002
+      }
+    },
+    {
+      "changed": [
+        "decide0"
+      ],
+      "detected": 5,
+      "edit": "value",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.3125,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.05208333333333337
+        },
+        "4": {
+          "coverage": 0.8186813186813187,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.19545388866813573
+        },
+        "8": {
+          "coverage": 0.9871794871794872,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.359078087477953
+        }
+      },
+      "region": [
+        "adjust0",
+        "decide0"
+      ],
+      "regression": true,
+      "route": 0,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide0"
+      ],
+      "detected": 0,
+      "edit": "predicate",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust0",
+        "decide0"
+      ],
+      "regression": false,
+      "route": 0,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide0"
+      ],
+      "detected": 0,
+      "edit": "redundant",
+      "functions": [
+        {
+          "absolute": 0.015625,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.01875,
+          "interval": [
+            -0.010546874999999992,
+            0.020833333333333332
+          ],
+          "signed": 0.005208333333333333
+        },
+        {
+          "absolute": 0.005902777777777778,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.011111111111111112,
+          "interval": [
+            0.0,
+            0.013550347222222214
+          ],
+          "signed": 0.005902777777777778
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust0",
+        "decide0"
+      ],
+      "regression": false,
+      "route": 0,
+      "scores": {
+        "absolute": 0.015625,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide0"
+      ],
+      "detected": 0,
+      "edit": "arithmetic",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust0",
+        "decide0"
+      ],
+      "regression": false,
+      "route": 0,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide1"
+      ],
+      "detected": 2,
+      "edit": "boundary",
+      "functions": [
+        {
+          "absolute": 0.016666666666666666,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.1416666666666667,
+          "interval": [
+            -0.041666666666666664,
+            0.0
+          ],
+          "signed": -0.016666666666666666
+        },
+        {
+          "absolute": 0.010416666666666666,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            -0.015625,
+            0.015625
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.004166666666666666,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            -0.006249999999999999,
+            0.006249999999999999
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.125,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.02083333333333337
+        },
+        "4": {
+          "coverage": 0.44999999999999996,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.0820175438596491
+        },
+        "8": {
+          "coverage": 0.7666666666666666,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.16052631578947374
+        }
+      },
+      "region": [
+        "adjust1",
+        "decide1"
+      ],
+      "regression": true,
+      "route": 1,
+      "scores": {
+        "absolute": 0.016666666666666666,
+        "coverage_change": 0.0,
+        "head": 0.1416666666666667
+      }
+    },
+    {
+      "changed": [
+        "decide1"
+      ],
+      "detected": 2,
+      "edit": "rare",
+      "functions": [
+        {
+          "absolute": 0.016666666666666666,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.17500000000000002,
+          "interval": [
+            0.0,
+            0.041666666666666664
+          ],
+          "signed": 0.016666666666666666
+        },
+        {
+          "absolute": 0.01423611111111111,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.019444444444444445,
+          "interval": [
+            0.0,
+            0.03472222222222222
+          ],
+          "signed": 0.01423611111111111
+        },
+        {
+          "absolute": 0.009375,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09895833333333333,
+          "interval": [
+            -0.004166666666666666,
+            0.019791666666666666
+          ],
+          "signed": 0.005208333333333333
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.125,
+          "cut": 0.0,
+          "local": 0.0,
+          "uniform": 0.02083333333333337
+        },
+        "4": {
+          "coverage": 0.44999999999999996,
+          "cut": 0.30000000000000004,
+          "local": 0.37142857142857144,
+          "uniform": 0.0820175438596491
+        },
+        "8": {
+          "coverage": 0.7666666666666666,
+          "cut": 0.7,
+          "local": 0.7333333333333334,
+          "uniform": 0.16052631578947374
+        }
+      },
+      "region": [
+        "adjust1",
+        "decide1"
+      ],
+      "regression": true,
+      "route": 1,
+      "scores": {
+        "absolute": 0.016666666666666666,
+        "coverage_change": 0.0,
+        "head": 0.17500000000000002
+      }
+    },
+    {
+      "changed": [
+        "decide1"
+      ],
+      "detected": 8,
+      "edit": "value",
+      "functions": [
+        {
+          "absolute": 0.016666666666666666,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.1416666666666667,
+          "interval": [
+            -0.041666666666666664,
+            0.0
+          ],
+          "signed": -0.016666666666666666
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.5,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.08333333333333337
+        },
+        "4": {
+          "coverage": 0.9615384615384616,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.29803790533299623
+        },
+        "8": {
+          "coverage": 0.9999222999223,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.5152607626913759
+        }
+      },
+      "region": [
+        "adjust1",
+        "decide1"
+      ],
+      "regression": true,
+      "route": 1,
+      "scores": {
+        "absolute": 0.016666666666666666,
+        "coverage_change": 0.0,
+        "head": 0.1416666666666667
+      }
+    },
+    {
+      "changed": [
+        "decide1"
+      ],
+      "detected": 0,
+      "edit": "predicate",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust1",
+        "decide1"
+      ],
+      "regression": false,
+      "route": 1,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide1"
+      ],
+      "detected": 0,
+      "edit": "redundant",
+      "functions": [
+        {
+          "absolute": 0.009375,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09895833333333333,
+          "interval": [
+            -0.004166666666666666,
+            0.019791666666666666
+          ],
+          "signed": 0.005208333333333333
+        },
+        {
+          "absolute": 0.005902777777777778,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.011111111111111112,
+          "interval": [
+            0.0,
+            0.013203124999999993
+          ],
+          "signed": 0.005902777777777778
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust1",
+        "decide1"
+      ],
+      "regression": false,
+      "route": 1,
+      "scores": {
+        "absolute": 0.009375,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide1"
+      ],
+      "detected": 0,
+      "edit": "arithmetic",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust1",
+        "decide1"
+      ],
+      "regression": false,
+      "route": 1,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide2"
+      ],
+      "detected": 2,
+      "edit": "boundary",
+      "functions": [
+        {
+          "absolute": 0.010416666666666666,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            -0.015625,
+            0.015625
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.007291666666666666,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.013541666666666667,
+          "interval": [
+            -0.006249999999999999,
+            0.015625
+          ],
+          "signed": 0.0031250000000000006
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.125,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.02083333333333337
+        },
+        "4": {
+          "coverage": 0.44999999999999996,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.0820175438596491
+        },
+        "8": {
+          "coverage": 0.7666666666666666,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.16052631578947374
+        }
+      },
+      "region": [
+        "adjust2",
+        "decide2"
+      ],
+      "regression": true,
+      "route": 2,
+      "scores": {
+        "absolute": 0.010416666666666666,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide2"
+      ],
+      "detected": 2,
+      "edit": "rare",
+      "functions": [
+        {
+          "absolute": 0.016666666666666666,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.17500000000000002,
+          "interval": [
+            0.0,
+            0.041666666666666664
+          ],
+          "signed": 0.016666666666666666
+        },
+        {
+          "absolute": 0.01423611111111111,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.019444444444444445,
+          "interval": [
+            0.0,
+            0.036458333333333336
+          ],
+          "signed": 0.01423611111111111
+        },
+        {
+          "absolute": 0.012499999999999999,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.01875,
+          "interval": [
+            -0.004166666666666666,
+            0.026041666666666668
+          ],
+          "signed": 0.008333333333333333
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.125,
+          "cut": 0.0,
+          "local": 0.0,
+          "uniform": 0.02083333333333337
+        },
+        "4": {
+          "coverage": 0.44999999999999996,
+          "cut": 0.37142857142857144,
+          "local": 0.37142857142857144,
+          "uniform": 0.0820175438596491
+        },
+        "8": {
+          "coverage": 0.7666666666666666,
+          "cut": 0.7333333333333334,
+          "local": 0.7333333333333334,
+          "uniform": 0.16052631578947374
+        }
+      },
+      "region": [
+        "adjust2",
+        "decide2"
+      ],
+      "regression": true,
+      "route": 2,
+      "scores": {
+        "absolute": 0.016666666666666666,
+        "coverage_change": 0.0,
+        "head": 0.17500000000000002
+      }
+    },
+    {
+      "changed": [
+        "decide2"
+      ],
+      "detected": 12,
+      "edit": "value",
+      "functions": [
+        {
+          "absolute": 0.016666666666666666,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            -0.025000000000000005,
+            0.025000000000000005
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.75,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.125
+        },
+        "4": {
+          "coverage": 0.9994505494505495,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.419167900877795
+        },
+        "8": {
+          "coverage": 1.0,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.6712306828612955
+        }
+      },
+      "region": [
+        "adjust2",
+        "decide2"
+      ],
+      "regression": true,
+      "route": 2,
+      "scores": {
+        "absolute": 0.016666666666666666,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide2"
+      ],
+      "detected": 0,
+      "edit": "predicate",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust2",
+        "decide2"
+      ],
+      "regression": false,
+      "route": 2,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide2"
+      ],
+      "detected": 0,
+      "edit": "redundant",
+      "functions": [
+        {
+          "absolute": 0.012499999999999999,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.01875,
+          "interval": [
+            -0.004166666666666666,
+            0.026041666666666668
+          ],
+          "signed": 0.008333333333333333
+        },
+        {
+          "absolute": 0.005902777777777778,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.011111111111111112,
+          "interval": [
+            0.0,
+            0.01423611111111111
+          ],
+          "signed": 0.005902777777777778
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust2",
+        "decide2"
+      ],
+      "regression": false,
+      "route": 2,
+      "scores": {
+        "absolute": 0.012499999999999999,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide2"
+      ],
+      "detected": 0,
+      "edit": "arithmetic",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust2",
+        "decide2"
+      ],
+      "regression": false,
+      "route": 2,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide3"
+      ],
+      "detected": 2,
+      "edit": "boundary",
+      "functions": [
+        {
+          "absolute": 0.010416666666666666,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            -0.015625,
+            0.015625
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.010416666666666666,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            -0.015625,
+            0.015625
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.125,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.02083333333333337
+        },
+        "4": {
+          "coverage": 0.44999999999999996,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.0820175438596491
+        },
+        "8": {
+          "coverage": 0.7666666666666666,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.16052631578947374
+        }
+      },
+      "region": [
+        "adjust3",
+        "decide3"
+      ],
+      "regression": true,
+      "route": 3,
+      "scores": {
+        "absolute": 0.010416666666666666,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide3"
+      ],
+      "detected": 2,
+      "edit": "rare",
+      "functions": [
+        {
+          "absolute": 0.015625,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.027083333333333334,
+          "interval": [
+            -0.010416666666666666,
+            0.026041666666666668
+          ],
+          "signed": 0.005208333333333333
+        },
+        {
+          "absolute": 0.01423611111111111,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.019444444444444445,
+          "interval": [
+            0.0,
+            0.03302951388888885
+          ],
+          "signed": 0.01423611111111111
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.125,
+          "cut": 0.0,
+          "local": 0.0,
+          "uniform": 0.02083333333333337
+        },
+        "4": {
+          "coverage": 0.44999999999999996,
+          "cut": 0.15384615384615385,
+          "local": 0.37142857142857144,
+          "uniform": 0.0820175438596491
+        },
+        "8": {
+          "coverage": 0.7666666666666666,
+          "cut": 0.641025641025641,
+          "local": 0.7333333333333334,
+          "uniform": 0.16052631578947374
+        }
+      },
+      "region": [
+        "adjust3",
+        "decide3"
+      ],
+      "regression": true,
+      "route": 3,
+      "scores": {
+        "absolute": 0.015625,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide3"
+      ],
+      "detected": 13,
+      "edit": "value",
+      "functions": [
+        {
+          "absolute": 0.016666666666666666,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            -0.025000000000000005,
+            0.025000000000000005
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.8125,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.13541666666666663
+        },
+        "4": {
+          "coverage": 1.0,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.4468265722645667
+        },
+        "8": {
+          "coverage": 1.0,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.702542046398315
+        }
+      },
+      "region": [
+        "adjust3",
+        "decide3"
+      ],
+      "regression": true,
+      "route": 3,
+      "scores": {
+        "absolute": 0.016666666666666666,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide3"
+      ],
+      "detected": 0,
+      "edit": "predicate",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust3",
+        "decide3"
+      ],
+      "regression": false,
+      "route": 3,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide3"
+      ],
+      "detected": 0,
+      "edit": "redundant",
+      "functions": [
+        {
+          "absolute": 0.015625,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.027083333333333334,
+          "interval": [
+            -0.010416666666666666,
+            0.026041666666666668
+          ],
+          "signed": 0.005208333333333333
+        },
+        {
+          "absolute": 0.005902777777777778,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.011111111111111112,
+          "interval": [
+            0.0,
+            0.013194444444444444
+          ],
+          "signed": 0.005902777777777778
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust3",
+        "decide3"
+      ],
+      "regression": false,
+      "route": 3,
+      "scores": {
+        "absolute": 0.015625,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide3"
+      ],
+      "detected": 0,
+      "edit": "arithmetic",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust3",
+        "decide3"
+      ],
+      "regression": false,
+      "route": 3,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide4"
+      ],
+      "detected": 3,
+      "edit": "boundary",
+      "functions": [
+        {
+          "absolute": 0.016666666666666666,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.1416666666666667,
+          "interval": [
+            -0.041666666666666664,
+            0.0
+          ],
+          "signed": -0.016666666666666666
+        },
+        {
+          "absolute": 0.010416666666666666,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            -0.015625,
+            0.015625
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.004166666666666666,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            -0.006249999999999999,
+            0.006249999999999999
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.1875,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.03125
+        },
+        "4": {
+          "coverage": 0.6071428571428572,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.12108062709966405
+        },
+        "8": {
+          "coverage": 0.9,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.2319708846584546
+        }
+      },
+      "region": [
+        "adjust4",
+        "decide4"
+      ],
+      "regression": true,
+      "route": 4,
+      "scores": {
+        "absolute": 0.016666666666666666,
+        "coverage_change": 0.0,
+        "head": 0.1416666666666667
+      }
+    },
+    {
+      "changed": [
+        "decide4"
+      ],
+      "detected": 2,
+      "edit": "rare",
+      "functions": [
+        {
+          "absolute": 0.016666666666666666,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.1416666666666667,
+          "interval": [
+            -0.041666666666666664,
+            0.0
+          ],
+          "signed": -0.016666666666666666
+        },
+        {
+          "absolute": 0.01597222222222222,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.02638888888888889,
+          "interval": [
+            0.0017361111111111108,
+            0.03819444444444444
+          ],
+          "signed": 0.01597222222222222
+        },
+        {
+          "absolute": 0.008333333333333331,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            -0.008333333333333331,
+            0.008333333333333331
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.125,
+          "cut": 0.0,
+          "local": 0.0,
+          "uniform": 0.02083333333333337
+        },
+        "4": {
+          "coverage": 0.44999999999999996,
+          "cut": 0.27472527472527475,
+          "local": 0.27472527472527475,
+          "uniform": 0.0820175438596491
+        },
+        "8": {
+          "coverage": 0.7666666666666666,
+          "cut": 0.6923076923076923,
+          "local": 0.6923076923076923,
+          "uniform": 0.16052631578947374
+        }
+      },
+      "region": [
+        "adjust4",
+        "decide4"
+      ],
+      "regression": true,
+      "route": 4,
+      "scores": {
+        "absolute": 0.016666666666666666,
+        "coverage_change": 0.0,
+        "head": 0.1416666666666667
+      }
+    },
+    {
+      "changed": [
+        "decide4"
+      ],
+      "detected": 2,
+      "edit": "value",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.125,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.02083333333333337
+        },
+        "4": {
+          "coverage": 0.44999999999999996,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.0820175438596491
+        },
+        "8": {
+          "coverage": 0.7666666666666666,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.16052631578947374
+        }
+      },
+      "region": [
+        "adjust4",
+        "decide4"
+      ],
+      "regression": true,
+      "route": 4,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide4"
+      ],
+      "detected": 0,
+      "edit": "predicate",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust4",
+        "decide4"
+      ],
+      "regression": false,
+      "route": 4,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide4"
+      ],
+      "detected": 0,
+      "edit": "redundant",
+      "functions": [
+        {
+          "absolute": 0.008333333333333331,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            -0.008333333333333331,
+            0.008333333333333331
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.007638888888888889,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.018055555555555557,
+          "interval": [
+            0.0017361111111111108,
+            0.01597222222222222
+          ],
+          "signed": 0.007638888888888889
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust4",
+        "decide4"
+      ],
+      "regression": false,
+      "route": 4,
+      "scores": {
+        "absolute": 0.008333333333333331,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide4"
+      ],
+      "detected": 0,
+      "edit": "arithmetic",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust4",
+        "decide4"
+      ],
+      "regression": false,
+      "route": 4,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide5"
+      ],
+      "detected": 3,
+      "edit": "boundary",
+      "functions": [
+        {
+          "absolute": 0.016666666666666666,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            -0.025000000000000005,
+            0.025000000000000005
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.010416666666666666,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            -0.015625,
+            0.015625
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.008333333333333333,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            -0.012500000000000002,
+            0.012500000000000002
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.1875,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.03125
+        },
+        "4": {
+          "coverage": 0.6071428571428572,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.12108062709966405
+        },
+        "8": {
+          "coverage": 0.9,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.2319708846584546
+        }
+      },
+      "region": [
+        "adjust5",
+        "decide5"
+      ],
+      "regression": true,
+      "route": 5,
+      "scores": {
+        "absolute": 0.016666666666666666,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide5"
+      ],
+      "detected": 1,
+      "edit": "rare",
+      "functions": [
+        {
+          "absolute": 0.013541666666666667,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.020833333333333332,
+          "interval": [
+            -0.01979166666666667,
+            0.011458333333333334
+          ],
+          "signed": -0.0031250000000000006
+        },
+        {
+          "absolute": 0.00972222222222222,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.020138888888888887,
+          "interval": [
+            0.0,
+            0.023984374999999974
+          ],
+          "signed": 0.00972222222222222
+        },
+        {
+          "absolute": 0.008333333333333333,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.16666666666666666,
+          "interval": [
+            0.0,
+            0.025000000000000005
+          ],
+          "signed": 0.008333333333333333
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.0625,
+          "cut": 0.0,
+          "local": 0.0,
+          "uniform": 0.01041666666666663
+        },
+        "4": {
+          "coverage": 0.25,
+          "cut": 0.0,
+          "local": 0.1428571428571429,
+          "uniform": 0.04166666666666663
+        },
+        "8": {
+          "coverage": 0.5,
+          "cut": 0.33333333333333337,
+          "local": 0.4285714285714286,
+          "uniform": 0.08333333333333337
+        }
+      },
+      "region": [
+        "adjust5",
+        "decide5"
+      ],
+      "regression": true,
+      "route": 5,
+      "scores": {
+        "absolute": 0.013541666666666667,
+        "coverage_change": 0.0,
+        "head": 0.16666666666666666
+      }
+    },
+    {
+      "changed": [
+        "decide5"
+      ],
+      "detected": 16,
+      "edit": "value",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 1.0,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.16666666666666663
+        },
+        "4": {
+          "coverage": 1.0,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.5239015520957506
+        },
+        "8": {
+          "coverage": 1.0,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.7813927981089259
+        }
+      },
+      "region": [
+        "adjust5",
+        "decide5"
+      ],
+      "regression": true,
+      "route": 5,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide5"
+      ],
+      "detected": 0,
+      "edit": "predicate",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust5",
+        "decide5"
+      ],
+      "regression": false,
+      "route": 5,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide5"
+      ],
+      "detected": 0,
+      "edit": "redundant",
+      "functions": [
+        {
+          "absolute": 0.013541666666666667,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.020833333333333332,
+          "interval": [
+            -0.01979166666666667,
+            0.011458333333333334
+          ],
+          "signed": -0.0031250000000000006
+        },
+        {
+          "absolute": 0.005555555555555554,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.01597222222222222,
+          "interval": [
+            0.0,
+            0.012499999999999997
+          ],
+          "signed": 0.005555555555555554
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust5",
+        "decide5"
+      ],
+      "regression": false,
+      "route": 5,
+      "scores": {
+        "absolute": 0.013541666666666667,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    },
+    {
+      "changed": [
+        "decide5"
+      ],
+      "detected": 0,
+      "edit": "arithmetic",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.013541666666666667,
+          "coverage_change": 0.0,
+          "function": "adjust0",
+          "head": 0.013541666666666667,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.09375,
+          "coverage_change": 0.0,
+          "function": "adjust1",
+          "head": 0.09375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "adjust2",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.021875000000000002,
+          "coverage_change": 0.0,
+          "function": "adjust3",
+          "head": 0.021875000000000002,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "adjust4",
+          "head": 0.1375,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.02395833333333333,
+          "coverage_change": 0.0,
+          "function": "adjust5",
+          "head": 0.02395833333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide0",
+          "head": 0.005208333333333333,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide1",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide2",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.005208333333333333,
+          "coverage_change": 0.0,
+          "function": "decide3",
+          "head": 0.005208333333333333,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide4",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.010416666666666666,
+          "coverage_change": 0.0,
+          "function": "decide5",
+          "head": 0.010416666666666666,
+          "interval": [
+            0,
+            0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.15833333333333335,
+          "coverage_change": 0.0,
+          "function": "finalize",
+          "head": 0.15833333333333335,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "adjust5",
+        "decide5"
+      ],
+      "regression": false,
+      "route": 5,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.15833333333333335
+      }
+    }
+  ],
+  "summary": {
+    "advance_a": true,
+    "advance_b": false,
+    "auc": {
+      "absolute": 0.8410493827160493,
+      "coverage_change": 0.5,
+      "head": 0.5
+    },
+    "detection": {
+      "1": {
+        "coverage": 0.28125,
+        "cut": 0.6666666666666666,
+        "local": 0.6666666666666666,
+        "uniform": 0.04687500000000002
+      },
+      "4": {
+        "coverage": 0.5968864468864469,
+        "cut": 0.7430402930402931,
+        "local": 0.7724053724053724,
+        "uniform": 0.16596617659454055
+      },
+      "8": {
+        "coverage": 0.8307649140982475,
+        "cut": 0.8773504273504273,
+        "local": 0.8919006919006919,
+        "uniform": 0.28789125767126916
+      }
+    },
+    "differences": {
+      "auc_vs_coverage_change": 0.34104938271604934,
+      "auc_vs_head": 0.34104938271604934,
+      "hit_vs_coverage": 0.1461538461538462,
+      "hit_vs_local": -0.029365079365079372
+    },
+    "intervals": {
+      "auc_vs_coverage_change": [
+        0.23919753086419748,
+        0.433641975308642
+      ],
+      "auc_vs_head": [
+        0.12191358024691357,
+        0.5509645061728394
+      ],
+      "hit_vs_coverage": [
+        0.09465811965811965,
+        0.20381562881562887
+      ],
+      "hit_vs_local": [
+        -0.049389499389499436,
+        -0.009340659340659307
+      ]
+    }
+  }
+}
