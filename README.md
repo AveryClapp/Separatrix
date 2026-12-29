@@ -19,6 +19,11 @@ Across two small synthetic studies, paired sensitivity scored 0.841 and
 0.569 AUROC. Graph-cut ordering lost to or tied local sensitivity. Treat
 both as diagnostics. Keep ordinary tests and output assertions.
 
+[Historical test ordering study](research/history/RESULTS.md) · Across four
+Python regressions, cached sensitivity ordering found failures 10.4% faster
+than collection order but 4.2% slower than shortest-first by geometric mean
+wall time. It remains experimental.
+
 ## The core idea
 
 Coverage frequency tells you what ran. Divergence localization tells you what *bends* under pressure.

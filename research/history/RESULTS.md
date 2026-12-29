@@ -71,3 +71,26 @@ adapter covers only the affected module and test-call phase. It does not
 measure native LLVM overhead or whole-repository CI. Timings were collected
 locally on Darwin arm64, CPython 3.12.16. No measured speedup justifies
 skipping tests or changing the shipped CI policy.
+
+## Exploratory checks after scoring
+
+Removing Packaging reduced the warm advantage over collection order from
+10.4% to 2.6% and over changed-function coverage from 2.3% to 0.4%.
+Shortest-first still won on geometric mean time in every three-project subset.
+
+To isolate test placement, we shuffled collection order 200 times per project
+(seed 2027), recomputed neighbors and tie breaks on parent traces, and looked
+up the first known failing item. These are simulated ranks with fixed failure
+identities. We did not rerun or time the shuffled suites.
+
+| Case | Median shuffled rank | Changed functions | Sensitivity | Sensitivity wins / ties / losses vs changed |
+|---|---:|---:|---:|---:|
+| Humanize | 11.5 | 11.5 | 1 | 188 / 12 / 0 |
+| Click | 3 | 3 | 3 | 0 / 200 / 0 |
+| attrs | 4 | 2 | 2 | 45 / 115 / 40 |
+| Packaging | 219 | 43 | 13.5 | 172 / 5 / 23 |
+
+The rank improvements on Humanize and Packaging often survived shuffling.
+Click tied on every shuffle. The evidence for earlier failure positions
+is stronger than the evidence for saving wall time.
+See [calculations](robustness.py) and [per-project results](robustness.json).

@@ -22,6 +22,7 @@ uv pip install --python "$PY" -r research/history/requirements.txt
 "$PY" -m research.history.replay
 "$PY" -m research.history.benchmark
 "$PY" -m research.history.tables > research/history/TABLES.md
+"$PY" -m research.history.robustness
 ```
 
 Preparation uses Git archives of pinned Python module paths and the same
