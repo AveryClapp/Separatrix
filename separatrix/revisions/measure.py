@@ -97,7 +97,7 @@ def cut(vertices, edges, pinned, cost=45):
             residual[v][u] += flow
 
 
-def schedule(pairs, changed):
+def schedule(pairs, changed, *, use_cut=True):
     """Rank input pairs from base observations and changed symbols alone."""
     visits, crosses = defaultdict(set), Counter()
     for i, pair in enumerate(pairs):
@@ -106,7 +106,7 @@ def schedule(pairs, changed):
         crosses.update(pair.crossings)
     edges = {(u, v): round(100 * count / len(visits[u] | visits[v]))
              for (u, v), count in sorted(crosses.items())}
-    region = cut(set(visits) | changed, edges, changed)
+    region = cut(set(visits) | changed, edges, changed) if use_cut else changed
     coverage = [len(p.reached & changed) for p in pairs]
 
     def rank(functions):

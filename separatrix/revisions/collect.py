@@ -31,20 +31,35 @@ def fingerprints(ir):
     return result
 
 
-def collect(source, corpus, analyzer=ROOT / "build/separatrix"):
-    """Compile one module. Cache repeated scalar arguments within this run only."""
+def compile_ir(source, directory):
+    """Compile a single translation unit without linking or executing it."""
     source = Path(source).resolve()
-    if not corpus or any(len(p) != 2 or not all(isinstance(x, str) for x in p) for p in corpus):
-        raise ValueError("Expected a nonempty list of pairs of string arguments")
     compiler = os.getenv("CXX", "clang++") if source.suffix != ".c" else os.getenv("CC", "clang")
+    subprocess.run([compiler, "-O0", "-g0", "-S", "-emit-llvm", source, "-o", "target.ll"],
+                   cwd=directory, check=True, timeout=90)
+    hashes = fingerprints((directory / "target.ll").read_text())
+    if not hashes:
+        raise ValueError("No supported LLVM definitions")
+    return compiler, hashes
+
+
+def collect(source, corpus, analyzer=ROOT / "build/separatrix", *, order=None):
+    """Compile one module. Cache repeated scalar arguments within this run only."""
+    if (not isinstance(corpus, list) or not corpus or
+            any(not isinstance(p, (list, tuple)) or len(p) != 2 or
+                not all(isinstance(x, str) and "\0" not in x for x in p) for p in corpus)):
+        raise ValueError("Expected a nonempty list of pairs of string arguments")
+    if order is None:
+        order = list(range(len(corpus)))
+    if sorted(order) != list(range(len(corpus))):
+        raise ValueError("Order must cover each pair exactly once")
     with tempfile.TemporaryDirectory(prefix="sep-pair-") as directory:
         tmp = Path(directory)
 
         def build(*args):
             subprocess.run(args, cwd=tmp, check=True, timeout=90, stdout=subprocess.DEVNULL)
 
-        build(compiler, "-O0", "-g0", "-S", "-emit-llvm", source, "-o", "target.ll")
-        hashes = fingerprints((tmp / "target.ll").read_text())
+        compiler, hashes = compile_ir(source, tmp)
         build(Path(analyzer).resolve(), "analyze", "target.ll", "-o", "target")
         graph = json.loads((tmp / "target.sepgraph.json").read_text())
         symbols = {n["id"]: n["function"] for n in graph["nodes"]}
@@ -63,7 +78,7 @@ def collect(source, corpus, analyzer=ROOT / "build/separatrix"):
                 raise ValueError(f"Incomplete or invalid trace at argument index {index}")
             return argument, (ids, output)
 
-        arguments = dict.fromkeys(x for pair in corpus for x in pair)
+        arguments = dict.fromkeys(x for i in order for x in corpus[i])
         with ThreadPoolExecutor(max_workers=4) as pool:
             records = dict(pool.map(run, enumerate(arguments)))
         return Campaign(hashes,
