@@ -41,13 +41,13 @@ def variants(route):
         yield name, regression, text[:start] + changed + text[end:]
 
 
-def evaluate(base, head, name, regression, route):
+def evaluate(base, head, name, regression, route, symbol=None):
     """Use observable output only for labels and post-ranking evaluation."""
     shared = base.hashes.keys() & head.hashes.keys()
     changed = {f for f in shared if base.hashes[f] != head.hashes[f]}
     if shared != set(base.hashes) or shared != set(head.hashes):
         raise ValueError("Unexpected function misalignment")
-    if changed - {f"decide{route}"}:
+    if changed - {symbol or f"decide{route}"}:
         raise ValueError(f"Unexpected edit scope: {changed}")
     region, policies = schedule(base.pairs, changed)
     rows = compare(base.pairs, head.pairs, shared)
