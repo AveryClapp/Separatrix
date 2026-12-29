@@ -154,3 +154,29 @@ python3 -m research.native.transfer_report | diff - research/native/MATCHED.md
 
 The release digests are toolchain-specific. Prior snapshots are downloaded
 under build/native. No timing profile permits omission of a compile or test.
+
+## D13 · two new repositories
+
+[Design](HOLDOUT.md) · [Release pins](holdout.json) · [Paired results](UNSEEN.md) · [Raw records](holdout-results.json)
+
+For libyaml and libpng, the prior-release ordering beat Ninja given the same
+log in all seven blocks per project (1.246× and 1.077×). Ordering by current
+source bytes also beat fresh Ninja in all seven blocks each (1.229× and
+1.108×). The two custom orders were within 1% of each other on paired median
+time. Paying for an extra build solely for calibration lost in every block.
+
+Each method compiled and linked from scratch. The libyaml driver had to
+report a successful parse. The libpng driver had to report success and
+write a PNG. Executable, stdout, stderr and any output image matched byte
+for byte across all five methods and all blocks for the target release.
+These are single-machine comparisons against small flat build graphs.
+The custom controller does not maintain a Ninja dependency database.
+
+```sh
+python3 -m research.native.holdout build/native/new-holdout.json
+python3 -m research.native.holdout_report build/native/new-holdout.json
+python3 -m research.native.holdout_report | diff - research/native/UNSEEN.md
+```
+
+Use the D8 host requirements plus the system zlib SDK. No compiler cache
+is used in D13. Run the measurement on a trusted disposable machine.

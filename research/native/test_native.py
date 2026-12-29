@@ -87,3 +87,24 @@ class ArtifactTests(TestCase):
         rows[0]["digests"] = []
         with self.assertRaises(ValueError):
             verify(rows)
+
+    def test_holdout(self):
+        from .holdout_report import audit as verify
+        rows = json.loads((HERE/"holdout-results.json").read_text())
+        verify(rows)
+        rows[0]["runs"]["size"]["actions"].pop("program")
+        with self.assertRaises(ValueError):
+            verify(rows)
+
+    def test_holdout_oracles(self):
+        from types import SimpleNamespace
+        from .holdout import oracle
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            (root/"input.yaml").touch()
+            with self.assertRaises(ValueError):
+                oracle(root, SimpleNamespace(stdout=b"FAILURE (2 events)"))
+            (root/"input.yaml").unlink()
+            (root/"pngout.png").write_bytes(b"not an image")
+            with self.assertRaises(ValueError):
+                oracle(root, SimpleNamespace(stdout=b"libpng passes test", stderr=b""))

@@ -24,13 +24,16 @@ def train(name, rows):
     return {p: median(t[p] for t in samples) for p in samples[0] if p.endswith(".o")}
 
 
-def build(root, name, method, weights):
+def build(root, name, method, weights, *, flags=(), libs=(), args=None, oracle=None):
     def invoke(args):
-        return subprocess.run(args, check=True, capture_output=True, cwd=root, timeout=90)
+        result = subprocess.run(args, capture_output=True, cwd=root, timeout=90)
+        if result.returncode:
+            raise RuntimeError((result.stdout[-1600:], result.stderr[-800:]))
+        return result
 
     def compile_one(obj):
         before = clock()
-        invoke(["clang", "-O2", "-DHAVE_UNISTD_H", "-I.", "-MMD", "-MF", obj+".d",
+        invoke(["clang", "-O2", "-DHAVE_UNISTD_H", "-I.", *flags, "-MMD", "-MF", obj+".d",
                 "-c", obj[:-2]+".c", "-o", obj])
         return obj, [before-start, clock()-before]
 
@@ -42,17 +45,21 @@ def build(root, name, method, weights):
         if method == "longest" and weights is None:
             history = profiles((root/".ninja_log").read_text().splitlines())
             weights = {k:v for k,v in history.items() if k.endswith(".o")}
-        order = longest_first(objects, weights) if method == "longest" else objects
+        if method == "size":
+            weights = {obj: (root/(obj[:-2]+".c")).stat().st_size for obj in objects}
+        order = longest_first(objects, weights) if method in ("longest", "size") else objects
         with ThreadPoolExecutor(max_workers=4) as pool:
             actions = dict(pool.map(compile_one, order))
         link = clock()
-        invoke(["clang", *objects, "-o", "program"])
+        invoke(["clang", *objects, *libs, "-o", "program"])
         actions["program"] = [link-start, clock()-link]
     binary = (root/"program").read_bytes()
     built = clock()
-    result = invoke(["./program"] + (["-e", LUA] if name == "lua" else []))
+    if args is None:
+        args = ["-e", LUA] if name == "lua" else []
+    result = invoke(["./program", *args])
     end = clock()
-    if result.stderr:
+    if oracle is None and result.stderr:
         raise ValueError("Unexpected stderr")
     if method in ("ninja", "informed"):
         actions = {}
@@ -61,6 +68,8 @@ def build(root, name, method, weights):
             a, b, _, target, *_ = line.split("\t")
             actions[target] = [int(a)*10**6, (int(b)-int(a))*10**6]
     timing = dict(wall=end-start, build=built-start, test=end-built, actions=actions)
+    if oracle is not None:
+        return timing, (binary, result.stdout, result.stderr, oracle(root, result))
     return timing, (sha256(binary).hexdigest(), sha256(result.stdout).hexdigest())
 
 
