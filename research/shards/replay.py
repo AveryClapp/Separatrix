@@ -1,0 +1,117 @@
+"""D17. Measure a complete sharded job, retaining every failing call."""
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import platform
+from random import Random
+from statistics import median
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from time import perf_counter_ns as clock
+
+from research.history.prepare import CASES, HERE as HISTORY, ROOT, WORK
+from separatrix.sharding import POLICIES, schedule
+
+
+def launch(directory, name, version, chunks):
+    base = WORK/name/version
+    report = directory/(name+"-"+",".join(map(str,chunks))+".json")
+    report.unlink(missing_ok=True)
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str,[base/"src", ROOT])),
+               PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", PYTHONDONTWRITEBYTECODE="1",
+               PYTEST_ADDOPTS="", PYTHONHASHSEED="0", TZ="UTC", CHUNKS=json.dumps(chunks),
+               EXPECTED_MODULE=str((base/"src"/CASES[name]["module"]).resolve()), REPORT=str(report))
+    cmd = [sys.executable,"-m","pytest","-p","research.shards.plugin","-p","no:cacheprovider",
+           "-q","--tb=short","--disable-warnings",CASES[name]["test"]]
+    start = clock()
+    proc = subprocess.run(cmd, cwd=base, env=env, capture_output=True, timeout=90)
+    elapsed = clock()-start
+    if proc.returncode not in (0,1) or not report.exists():
+        raise RuntimeError((name,proc.stdout[-400:],proc.stderr[-400:]))
+    return name, chunks, elapsed, proc.returncode, report
+
+
+def verify(raw, ids, failures):
+    name, chunks, elapsed, code, path = raw
+    data = json.loads(path.read_text())
+    if data["invalid"] or data["ids"]!=ids or len(ids)!=len(set(ids)):
+        raise ValueError(f"{name} module or test drift")
+    expected, costs = [], [0,0,0]
+    for i,node in enumerate(ids):
+        if 3*i//len(ids) in chunks:
+            expected.extend([[node,phase,"failed" if node in failures and phase=="call" else "passed"]
+                             for phase in ("setup","call","teardown")])
+    if ([r[:3] for r in data["reports"]]!=expected or code!=int(any(r[2]=="failed" for r in expected))):
+        raise ValueError(f"{name} verdict mismatch")
+    index = {node:3*i//len(ids) for i,node in enumerate(ids)}
+    for node,_,_,value in data["reports"]:
+        costs[index[node]] += value
+    return dict(name=name, chunks=chunks, wall_ns=elapsed, costs_us=costs,
+                calls=len(expected)//3, failures=[r[0] for r in expected if r[2]=="failed"])
+
+
+def profile(directory, cases):
+    ids, samples, setup, tasks = {}, {}, {}, []
+    for name in CASES:
+        runs = samples[name] = []
+        for _ in range(3):
+            raw = launch(directory, name, "good", [0,1,2])
+            nodes = ids.setdefault(name, json.loads(raw[-1].read_text())["ids"])
+            if len(nodes)!=cases[name]["tests"] or not set(cases[name]["failures"])<=set(nodes):
+                raise ValueError("D3 suite changed")
+            runs.append(verify(raw,nodes,[]))
+        setup[name] = median(round(r["wall_ns"]/1000)-sum(r["costs_us"]) for r in runs)
+        tasks.extend((name,median(r["costs_us"][i] for r in runs)) for i in range(3))
+    return ids, samples, dict(tasks=tasks,setup=setup,workers=3)
+
+
+def trial(directory, spec, version, policy, ids, cases):
+    def worker(indices):
+        start = clock()
+        results = []
+        for name in CASES:
+            chunks = [i%3 for i in indices if spec["tasks"][i][0]==name]
+            if chunks:
+                results.append(launch(directory, name, version, chunks))
+        return clock()-start, results
+
+    start = clock()
+    plan = schedule(**spec,policy=policy)
+    planned = clock()
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        workers = list(pool.map(worker,plan["shards"]))
+    wall = clock()-start
+    if sorted(i for shard in plan["shards"] for i in shard)!=list(range(len(spec["tasks"]))):
+        raise ValueError("Not a permutation")
+    reports = []
+    for duration, raws in workers:
+        runs = [verify(r,ids[r[0]],cases[r[0]]["failures"] if version=="bad" else []) for r in raws]
+        reports.append(dict(elapsed_ns=duration, runs=runs))
+    return dict(plan=plan,plan_ns=planned-start,wall_ns=wall,workers=reports)
+
+
+def measure():
+    rng = Random(2042)
+    cases = json.loads((HISTORY/"results.json").read_text())["cases"]
+    rows = []
+    with TemporaryDirectory(dir=WORK) as tmp:
+        directory = Path(tmp)
+        ids, samples, spec = profile(directory,cases)
+        for version in ("bad","fixed"):
+            for block in range(7):
+                policies = list(POLICIES)
+                rng.shuffle(policies)
+                runs = {p:trial(directory,spec,version,p,ids,cases) for p in policies}
+                rows.append(dict(version=version,block=block,runs=runs))
+                print(version, block, flush=True)
+    return dict(python=platform.python_version(), system=platform.system(), machine=platform.machine(),
+                samples=samples, spec=spec, rows=rows)
+
+
+if __name__ == "__main__":
+    data = measure()
+    with Path(sys.argv[1]).open("x") as f:
+        json.dump(data,f,indent=2)
+        f.write("\n")
