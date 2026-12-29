@@ -218,3 +218,31 @@ against each comparator. Lua's largest source moved from a median 396 ms
 to 0 ms. Its 1.142× advantage over lexical order narrowed to 1.009× over
 shuffling. Libpng beat both controls in all seven blocks. The comparison
 does not establish a general win against a project's own build system.
+
+## D15 · unmodified upstream baseline
+
+[Protocol](CMAKE.md) · [Paired timings](UPSTREAM.md) · [Records](cmake-results.json)
+
+The pinned json-c CMake project supplied its own graph and five test
+drivers. Reordering independent library declarations by source size
+achieved 1.016× over the stock sequence in six of seven blocks by win
+count. The effect was small and the range included a loss. Serial test
+wall time exceeded build time in each baseline transition. The warm
+rebuild stimuli were timestamp changes, not semantic source edits.
+
+The first inspection of the test wrapper suggested shared scratch files,
+so D15 kept the preregistered serial CTest setting. A closer inspection of
+test-defs.sh showed that it changes to a per-test directory before copying
+fixtures. Parallel CTest is a relevant stronger baseline.
+
+```sh
+python3 -m research.native.cmake_panel build/native/local-cmake.json
+python3 -m research.native.cmake_report build/native/local-cmake.json
+python3 -m research.native.cmake_report | diff - research/native/UPSTREAM.md
+```
+
+Run in an isolated CPython 3.12 environment with CMake, CTest, Ninja and
+Clang. The graph adapter checks a pinned template, not arbitrary projects.
+The first attempt stopped at a CTest summary wording difference after
+five passing tests. The completed replay validates individual passing
+test names and return codes. Configuration is reported separately.

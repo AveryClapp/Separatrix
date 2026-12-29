@@ -134,3 +134,16 @@ class ArtifactTests(TestCase):
         rows[0]["runs"]["size"]["order"].reverse()
         with self.assertRaises(ValueError):
             verify(rows)
+
+    def test_cmake_panel(self):
+        from .cmake_report import audit as verify
+        data = json.loads((HERE/"cmake-results.json").read_text())
+        verify(data)
+        data["rows"][0]["steps"]["repeat"]["actions_ms"]["extra.o"] = [0, 1]
+        with self.assertRaises(ValueError):
+            verify(data)
+
+    def test_cmake_rejects_unknown_template(self):
+        from .cmake_panel import declarations
+        with self.assertRaises(ValueError):
+            declarations("build app: LINK a.o\n")
