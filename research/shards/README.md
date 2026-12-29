@@ -89,3 +89,31 @@ uv pip install --python "$P" -r research/history/requirements.txt
 "$P" -m research.shards.segments_report build/d19-local.json
 "$P" -m research.shards.segments_report build/d20-local.json --control
 ```
+
+## D21 · a historical failure in Tenacity
+
+The [protocol](VARIABILITY.md) and [measurements](TENACITY.md) extend
+individual placement to a previously unused repository. Median uses
+three parent durations per item. New moves previously unseen IDs first
+on their assigned worker. Envelope also replaces the median with the
+maximum observed duration. All three use the same setup-aware hybrid.
+
+The upper envelope failed the 5% threshold on both revisions. Running
+the new test first reduced time to the first failed call in all seven
+pairs. The only added test exercises the known regression, so this is
+a favorable single case for new-first ordering. The timestamp records
+pytest detection inside a worker. The benchmark collects its output
+after the process exits. Every job completed all 142 tests.
+
+The 5.63 s parent calibration dominates a cold run. Collecting the
+target IDs also costs about 0.10 s per job. Costs exclude downloading
+and preparing source trees. No production test order was changed.
+
+Recompute offline with the first command. Run the other two in the same
+isolated Python environment described above to repeat the live experiment.
+
+```sh
+python3 -m research.shards.variability_report | diff - research/shards/TENACITY.md
+"$P" -m research.shards.variability build/d21-local.json
+"$P" -m research.shards.variability_report build/d21-local.json
+```

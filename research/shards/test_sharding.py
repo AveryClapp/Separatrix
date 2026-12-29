@@ -104,3 +104,20 @@ class PlannerTest(TestCase):
             data["rows"][0]["balanced"]["ends"]["more"][0] += 1
             with self.assertRaises(ValueError):
                 render(data, control)
+
+    def test_variability_archive(self):
+        import io
+        import json
+        from contextlib import redirect_stdout
+
+        from .variability_report import HERE, audit, render
+
+        data = json.loads((HERE / "variability.json").read_text())
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "TENACITY.md").read_text())
+        runs = data["rows"][0]["runs"]["new"]["runs"]
+        failing = next(r for r in runs if r["failure_ns"] is not None)
+        failing["failure_ns"] = None
+        with self.assertRaisesRegex(ValueError, "Missing failure"):
+            audit(data)
