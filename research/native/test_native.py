@@ -1,0 +1,50 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+
+from separatrix.artifacts import Artifacts
+from .report import audit
+from .run import HERE
+
+
+class ArtifactTests(TestCase):
+    def test_content_context_and_lru(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            source = root / "main.c"
+            source.write_bytes(b"parent")
+            cache = Artifacts(capacity=2)
+            def lookup(context="clang"):
+                return cache.lookup(context, root, ["main.c"])
+            key, result = lookup()
+            self.assertIsNone(result)
+            cache.admit(key, b"parent executable")
+            source.write_bytes(b"edited")
+            second, result = lookup()
+            self.assertIsNone(result)
+            cache.admit(second, b"edited executable")
+            source.write_bytes(b"parent")
+            self.assertEqual(lookup()[1], b"parent executable")
+            other, result = lookup("other compiler")
+            self.assertIsNone(result)
+            cache.admit(other, b"other")
+            source.write_bytes(b"edited")
+            self.assertIsNone(lookup()[1])
+
+    def test_reject_missing_and_linked_inputs(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            c = Artifacts()
+            (root/"real").write_bytes(b"x")
+            (root/"link").symlink_to("real")
+            for paths in ([], ["link"], [root/"real"], ["../real"], ["missing"]):
+                with self.assertRaises((ValueError, FileNotFoundError)):
+                    c.lookup("fixed", root, paths)
+
+    def test_archived_trials(self):
+        rows = json.loads((HERE/"results.json").read_text())["rows"]
+        audit(rows)
+        rows[0]["runs"]["overlay"]["wall"] += 1
+        with self.assertRaises(ValueError):
+            audit(rows)

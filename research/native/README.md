@@ -1,0 +1,67 @@
+# D8 · native build profiling
+
+[Design](PROTOCOL.md) · [Projects](projects.json) · [Per-stage timings](TABLES.md) · [Raw observations](results.json)
+
+## Replay
+
+From the repository root, run on a disposable local machine with Git, Apple
+Clang 21, Ninja 1.13.2 and ccache 4.14.4 on PATH. The benchmark fetches
+pinned upstream sources, compiles and executes code. Use an environment
+without credentials, custom compiler overrides or ccache configuration.
+The reference ccache came from the [Darwin release](https://github.com/ccache/ccache/releases/tag/v4.14.4).
+Independent cache directories are deleted after each block.
+
+```sh
+python3 -m research.native.run build/native/new.json
+python3 -m research.native.report build/native/new.json
+```
+
+To verify the archived data offline without a compiler or third-party code:
+
+```sh
+python3 -m unittest research.native.test_native
+python3 -m research.native.report | diff - research/native/TABLES.md
+```
+
+The benchmark generates equivalent local Ninja graphs for 16 zlib, 6 LZ4
+and 33 Lua translation units, including each driver. It omits Lua internal
+test support and the amalgamated alternative. No upstream source is vendored.
+Use [Ninja's build log](https://ninja-build.org/manual.html) for per-action
+durations. The ccache and overlay graphs use [ccache](https://ccache.dev/manual/4.14.4.html)
+for every compiler invocation. Each method relinks with Clang as needed.
+
+The four-entry overlay hashes all declared inputs, including the graph, and
+retains successful executable bytes in a resident controller. It leaves the
+underlying Ninja build tree private and unchanged on hits. Every method
+materializes a fresh executable at the same relative path and runs it. Byte
+comparisons and Ninja log parsing happen after the timer. Team-wide caches,
+fresh CI machines, cleaning, checkout time and general artifact directories
+are outside this study. The fixed test examples do not exercise all features.
+
+Only use this prototype with a complete frozen input list, isolated build
+directory and invariant compiler, SDK, environment and paths. Update the
+context on any change outside the input list. There is no automatic discovery
+of hidden dependencies. The overlay bypasses the original build on a hit,
+so it cannot reproduce side effects or additional outputs. It always reruns
+the executable. Real CI checks are unchanged.
+
+## D8 result
+
+The local win criterion failed. Median total ratios over Ninja plus ccache
+were 1.048 for zlib, 1.029 for LZ4 and 0.995 for Lua. Omitting the two
+return steps gave 0.981, 0.992 and 0.942. This omission is an accounting
+check only. It retains the build state caused by the intervening steps.
+
+State matters. On the Lua optimization rollback, restoring the final artifact
+took 57.72 ms end to end versus 134.00 ms with ccache. It left Ninja's private
+objects optimized for size. The subsequent novel edit ran 33 compiler actions
+and a link, compared with one compiler action and a link in the baseline.
+The overlay took 194.69 ms versus 144.66 ms on that edit. A cache can move
+cost into a later build. This observation motivates testing separate build
+directories per configuration.
+
+The initial run passed artifact and output comparisons but lost ten sets of
+Lua action timings after log compaction. The corrected rerun counted process
+progress lines. All 360 rerun observations passed the action audit. Child
+block-I/O counters returned zero on this platform. They do not establish
+zero I/O. Wall times cover complete dispatch in a resident controller.

@@ -44,5 +44,5 @@ jobs:
           CC: clang-21
           CXX: clang++-21
         run: |
-          python3 -m unittest separatrix.test.test_revisions separatrix.test.test_revision_cli research.history.test_order research.speed.test_speed research.domains.test_domains
+          python3 -m unittest separatrix.test.test_revisions separatrix.test.test_revision_cli research.history.test_order research.speed.test_speed research.domains.test_domains research.native.test_native
           python3 -m research.paper.numbers | diff - research/paper/numbers.json
