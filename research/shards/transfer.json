@@ -1,0 +1,5515 @@
+{
+  "python": "3.12.16",
+  "system": "Darwin",
+  "machine": "arm64",
+  "samples": {
+    "humanize": [
+      {
+        "name": "humanize",
+        "chunks": [
+          0,
+          1,
+          2
+        ],
+        "wall_ns": 89988833,
+        "costs_us": [
+          1865,
+          1699,
+          1682
+        ],
+        "calls": 70,
+        "failures": []
+      },
+      {
+        "name": "humanize",
+        "chunks": [
+          0,
+          1,
+          2
+        ],
+        "wall_ns": 67627583,
+        "costs_us": [
+          1855,
+          1651,
+          1638
+        ],
+        "calls": 70,
+        "failures": []
+      },
+      {
+        "name": "humanize",
+        "chunks": [
+          0,
+          1,
+          2
+        ],
+        "wall_ns": 68673459,
+        "costs_us": [
+          1910,
+          1655,
+          1650
+        ],
+        "calls": 70,
+        "failures": []
+      }
+    ],
+    "click": [
+      {
+        "name": "click",
+        "chunks": [
+          0,
+          1,
+          2
+        ],
+        "wall_ns": 80086542,
+        "costs_us": [
+          1591,
+          895,
+          1007
+        ],
+        "calls": 15,
+        "failures": []
+      },
+      {
+        "name": "click",
+        "chunks": [
+          0,
+          1,
+          2
+        ],
+        "wall_ns": 77965208,
+        "costs_us": [
+          1445,
+          924,
+          1021
+        ],
+        "calls": 15,
+        "failures": []
+      },
+      {
+        "name": "click",
+        "chunks": [
+          0,
+          1,
+          2
+        ],
+        "wall_ns": 80659334,
+        "costs_us": [
+          1656,
+          1025,
+          1086
+        ],
+        "calls": 15,
+        "failures": []
+      }
+    ],
+    "attrs": [
+      {
+        "name": "attrs",
+        "chunks": [
+          0,
+          1,
+          2
+        ],
+        "wall_ns": 161990125,
+        "costs_us": [
+          595,
+          616,
+          647
+        ],
+        "calls": 12,
+        "failures": []
+      },
+      {
+        "name": "attrs",
+        "chunks": [
+          0,
+          1,
+          2
+        ],
+        "wall_ns": 143353500,
+        "costs_us": [
+          596,
+          619,
+          657
+        ],
+        "calls": 12,
+        "failures": []
+      },
+      {
+        "name": "attrs",
+        "chunks": [
+          0,
+          1,
+          2
+        ],
+        "wall_ns": 148217250,
+        "costs_us": [
+          612,
+          624,
+          662
+        ],
+        "calls": 12,
+        "failures": []
+      }
+    ],
+    "packaging": [
+      {
+        "name": "packaging",
+        "chunks": [
+          0,
+          1,
+          2
+        ],
+        "wall_ns": 188818500,
+        "costs_us": [
+          17735,
+          18507,
+          20366
+        ],
+        "calls": 715,
+        "failures": []
+      },
+      {
+        "name": "packaging",
+        "chunks": [
+          0,
+          1,
+          2
+        ],
+        "wall_ns": 177398333,
+        "costs_us": [
+          17234,
+          17394,
+          17015
+        ],
+        "calls": 715,
+        "failures": []
+      },
+      {
+        "name": "packaging",
+        "chunks": [
+          0,
+          1,
+          2
+        ],
+        "wall_ns": 183314334,
+        "costs_us": [
+          17764,
+          18577,
+          17596
+        ],
+        "calls": 715,
+        "failures": []
+      }
+    ],
+    "more": [
+      {
+        "name": "more",
+        "chunks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "wall_ns": 2340830458,
+        "costs_us": [
+          75088,
+          8439,
+          4995,
+          8076,
+          20682,
+          514913,
+          18193,
+          9473,
+          1486721
+        ],
+        "calls": 632,
+        "failures": []
+      },
+      {
+        "name": "more",
+        "chunks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "wall_ns": 1980669917,
+        "costs_us": [
+          83825,
+          9592,
+          5618,
+          8737,
+          19199,
+          515250,
+          18344,
+          9360,
+          1099021
+        ],
+        "calls": 632,
+        "failures": []
+      },
+      {
+        "name": "more",
+        "chunks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "wall_ns": 1920189000,
+        "costs_us": [
+          74614,
+          8457,
+          5013,
+          7982,
+          18087,
+          521300,
+          10612,
+          6670,
+          1089293
+        ],
+        "calls": 632,
+        "failures": []
+      }
+    ]
+  },
+  "spec": {
+    "tasks": [
+      [
+        "humanize",
+        1865
+      ],
+      [
+        "humanize",
+        1655
+      ],
+      [
+        "humanize",
+        1650
+      ],
+      [
+        "click",
+        1591
+      ],
+      [
+        "click",
+        924
+      ],
+      [
+        "click",
+        1021
+      ],
+      [
+        "attrs",
+        596
+      ],
+      [
+        "attrs",
+        619
+      ],
+      [
+        "attrs",
+        657
+      ],
+      [
+        "packaging",
+        17735
+      ],
+      [
+        "packaging",
+        18507
+      ],
+      [
+        "packaging",
+        17596
+      ],
+      [
+        "more",
+        75088
+      ],
+      [
+        "more",
+        8457
+      ],
+      [
+        "more",
+        5013
+      ],
+      [
+        "more",
+        8076
+      ],
+      [
+        "more",
+        19199
+      ],
+      [
+        "more",
+        515250
+      ],
+      [
+        "more",
+        18193
+      ],
+      [
+        "more",
+        9360
+      ],
+      [
+        "more",
+        1099021
+      ]
+    ],
+    "setup": {
+      "humanize": 63458,
+      "click": 76594,
+      "attrs": 146319,
+      "packaging": 129377,
+      "more": 194250
+    },
+    "workers": 3
+  },
+  "rows": [
+    {
+      "version": "fixed",
+      "block": 0,
+      "runs": {
+        "lpt": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                17
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              709500,
+              817800
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 37417,
+          "wall_ns": 1301888542,
+          "workers": [
+            {
+              "elapsed_ns": 1301626833,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1301086000,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1142713
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 658160542,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 657640459,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    494449,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 811002250,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 86742834,
+                  "costs_us": [
+                    1910,
+                    1656,
+                    1689
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 89995125,
+                  "costs_us": [
+                    1695,
+                    951,
+                    1037
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 151322792,
+                  "costs_us": [
+                    605,
+                    633,
+                    663
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 183263583,
+                  "costs_us": [
+                    17680,
+                    17962,
+                    17487
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 298250708,
+                  "costs_us": [
+                    75759,
+                    8487,
+                    5912,
+                    8034,
+                    18389,
+                    0,
+                    7945,
+                    5537,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "whole": {
+          "plan": {
+            "shards": [
+              [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                0,
+                1,
+                2,
+                9,
+                10,
+                11
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            ],
+            "loads": [
+              1951907,
+              251843,
+              228321
+            ],
+            "makespan": 1951907,
+            "lower_bound": 1293271,
+            "optimal": false,
+            "nodes": 0
+          },
+          "plan_ns": 30250,
+          "wall_ns": 1978492084,
+          "workers": [
+            {
+              "elapsed_ns": 1978306333,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ],
+                  "wall_ns": 1975862042,
+                  "costs_us": [
+                    81323,
+                    9174,
+                    6730,
+                    8317,
+                    18348,
+                    520984,
+                    17726,
+                    9657,
+                    1101474
+                  ],
+                  "calls": 632,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 281357208,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 80514708,
+                  "costs_us": [
+                    1877,
+                    1651,
+                    2340
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 200172042,
+                  "costs_us": [
+                    20063,
+                    18790,
+                    18893
+                  ],
+                  "calls": 715,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 253081042,
+              "runs": [
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 90420167,
+                  "costs_us": [
+                    1613,
+                    944,
+                    1064
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 162042750,
+                  "costs_us": [
+                    831,
+                    703,
+                    693
+                  ],
+                  "calls": 12,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "exact": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                17
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              709500,
+              817800
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 50042,
+          "wall_ns": 1332773042,
+          "workers": [
+            {
+              "elapsed_ns": 1332572500,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1332057916,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1168473
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 674702667,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 674336917,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    504067,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 807513625,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 82538833,
+                  "costs_us": [
+                    2699,
+                    1887,
+                    2611
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 89405333,
+                  "costs_us": [
+                    1482,
+                    921,
+                    1051
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 146259208,
+                  "costs_us": [
+                    604,
+                    638,
+                    656
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 186479583,
+                  "costs_us": [
+                    18242,
+                    18532,
+                    18184
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 299511792,
+                  "costs_us": [
+                    75934,
+                    8479,
+                    4966,
+                    8034,
+                    18655,
+                    0,
+                    7974,
+                    5555,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "hybrid": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                0,
+                1,
+                2,
+                17
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              778128,
+              749172
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 34375,
+          "wall_ns": 1260594583,
+          "workers": [
+            {
+              "elapsed_ns": 1260393333,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1257843500,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1094612
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 742642500,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 78476583,
+                  "costs_us": [
+                    1884,
+                    1635,
+                    1650
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 663443667,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    501150,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 735080166,
+              "runs": [
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 91431708,
+                  "costs_us": [
+                    1655,
+                    1366,
+                    1428
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 156261875,
+                  "costs_us": [
+                    602,
+                    629,
+                    657
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 185877041,
+                  "costs_us": [
+                    18072,
+                    17953,
+                    18094
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 300250625,
+                  "costs_us": [
+                    76202,
+                    8664,
+                    4989,
+                    8199,
+                    18298,
+                    0,
+                    8095,
+                    5703,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": "fixed",
+      "block": 1,
+      "runs": {
+        "exact": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                17
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              709500,
+              817800
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 50958,
+          "wall_ns": 1241730792,
+          "workers": [
+            {
+              "elapsed_ns": 1241524167,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1241091834,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1078636
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 661580250,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 661133292,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    501882,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 806242541,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 82217125,
+                  "costs_us": [
+                    1909,
+                    1639,
+                    1667
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 89259959,
+                  "costs_us": [
+                    1475,
+                    922,
+                    1026
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 150542375,
+                  "costs_us": [
+                    663,
+                    700,
+                    711
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 184170458,
+                  "costs_us": [
+                    17689,
+                    17889,
+                    17406
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 298133250,
+                  "costs_us": [
+                    75728,
+                    8557,
+                    4999,
+                    8030,
+                    18309,
+                    0,
+                    8198,
+                    5599,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "lpt": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                17
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              709500,
+              817800
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 30042,
+          "wall_ns": 1322208333,
+          "workers": [
+            {
+              "elapsed_ns": 1322011375,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1320077334,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1161839
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 670224875,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 669896708,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    508175,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 801859791,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 81809125,
+                  "costs_us": [
+                    2533,
+                    2437,
+                    2445
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 89453792,
+                  "costs_us": [
+                    1476,
+                    924,
+                    1079
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 148920583,
+                  "costs_us": [
+                    635,
+                    661,
+                    695
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 184808583,
+                  "costs_us": [
+                    17705,
+                    17869,
+                    17504
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 295282292,
+                  "costs_us": [
+                    75538,
+                    8503,
+                    4879,
+                    8039,
+                    18073,
+                    0,
+                    8011,
+                    5731,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "whole": {
+          "plan": {
+            "shards": [
+              [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                0,
+                1,
+                2,
+                9,
+                10,
+                11
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            ],
+            "loads": [
+              1951907,
+              251843,
+              228321
+            ],
+            "makespan": 1951907,
+            "lower_bound": 1293271,
+            "optimal": false,
+            "nodes": 0
+          },
+          "plan_ns": 26209,
+          "wall_ns": 1956787334,
+          "workers": [
+            {
+              "elapsed_ns": 1956589500,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ],
+                  "wall_ns": 1956077875,
+                  "costs_us": [
+                    80990,
+                    8799,
+                    5240,
+                    8225,
+                    18274,
+                    522979,
+                    18392,
+                    9389,
+                    1077502
+                  ],
+                  "calls": 632,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 283054209,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 77214000,
+                  "costs_us": [
+                    1910,
+                    1648,
+                    1666
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 205048167,
+                  "costs_us": [
+                    19644,
+                    21904,
+                    18093
+                  ],
+                  "calls": 715,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 249398416,
+              "runs": [
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 91003709,
+                  "costs_us": [
+                    2187,
+                    943,
+                    1064
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 157745750,
+                  "costs_us": [
+                    635,
+                    648,
+                    687
+                  ],
+                  "calls": 12,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "hybrid": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                0,
+                1,
+                2,
+                17
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              778128,
+              749172
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 32000,
+          "wall_ns": 1586001417,
+          "workers": [
+            {
+              "elapsed_ns": 1585801125,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1585363708,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1422275
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 749720000,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 79915666,
+                  "costs_us": [
+                    1879,
+                    1640,
+                    2016
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 668901334,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    506236,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 737134958,
+              "runs": [
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 91170583,
+                  "costs_us": [
+                    2216,
+                    1079,
+                    1099
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 157396375,
+                  "costs_us": [
+                    630,
+                    643,
+                    662
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 188926292,
+                  "costs_us": [
+                    18591,
+                    18664,
+                    17598
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 298412500,
+                  "costs_us": [
+                    76803,
+                    8690,
+                    5069,
+                    8126,
+                    18115,
+                    0,
+                    7974,
+                    5617,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": "fixed",
+      "block": 2,
+      "runs": {
+        "lpt": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                17
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              709500,
+              817800
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 31084,
+          "wall_ns": 1248974834,
+          "workers": [
+            {
+              "elapsed_ns": 1248766458,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1248360583,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1087375
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 667064916,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 666675292,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    504256,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 832081334,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 77434417,
+                  "costs_us": [
+                    2380,
+                    1644,
+                    1668
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 93452958,
+                  "costs_us": [
+                    1470,
+                    945,
+                    1131
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 157686959,
+                  "costs_us": [
+                    612,
+                    672,
+                    703
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 190067125,
+                  "costs_us": [
+                    17829,
+                    18196,
+                    17661
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 309754792,
+                  "costs_us": [
+                    77972,
+                    9008,
+                    5351,
+                    8182,
+                    18328,
+                    0,
+                    8421,
+                    6564,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "whole": {
+          "plan": {
+            "shards": [
+              [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                0,
+                1,
+                2,
+                9,
+                10,
+                11
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            ],
+            "loads": [
+              1951907,
+              251843,
+              228321
+            ],
+            "makespan": 1951907,
+            "lower_bound": 1293271,
+            "optimal": false,
+            "nodes": 0
+          },
+          "plan_ns": 26125,
+          "wall_ns": 2017860292,
+          "workers": [
+            {
+              "elapsed_ns": 2017645209,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ],
+                  "wall_ns": 2015200166,
+                  "costs_us": [
+                    86232,
+                    9145,
+                    5817,
+                    8814,
+                    19575,
+                    513991,
+                    18327,
+                    9762,
+                    1121510
+                  ],
+                  "calls": 632,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 306775000,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 84213250,
+                  "costs_us": [
+                    2586,
+                    1731,
+                    2267
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 221831458,
+                  "costs_us": [
+                    19088,
+                    22584,
+                    20453
+                  ],
+                  "calls": 715,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 272316084,
+              "runs": [
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 97478417,
+                  "costs_us": [
+                    1881,
+                    957,
+                    1283
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 173980083,
+                  "costs_us": [
+                    624,
+                    651,
+                    873
+                  ],
+                  "calls": 12,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "hybrid": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                0,
+                1,
+                2,
+                17
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              778128,
+              749172
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 34500,
+          "wall_ns": 1275617291,
+          "workers": [
+            {
+              "elapsed_ns": 1275412250,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1272803791,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1110484
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 756689875,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 84922917,
+                  "costs_us": [
+                    2145,
+                    1646,
+                    1644
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 670982666,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    502781,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 774285209,
+              "runs": [
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 105645500,
+                  "costs_us": [
+                    1661,
+                    951,
+                    1070
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 166919333,
+                  "costs_us": [
+                    629,
+                    634,
+                    669
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 186608792,
+                  "costs_us": [
+                    18221,
+                    18183,
+                    17323
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 313758166,
+                  "costs_us": [
+                    76371,
+                    8610,
+                    5139,
+                    8139,
+                    17985,
+                    0,
+                    8206,
+                    5822,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "exact": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                17
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              709500,
+              817800
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 49375,
+          "wall_ns": 1254837750,
+          "workers": [
+            {
+              "elapsed_ns": 1254627292,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1252391750,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1094147
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 667424250,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 666989542,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    507981,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 801066417,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 81650000,
+                  "costs_us": [
+                    2315,
+                    2442,
+                    2457
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 89021500,
+                  "costs_us": [
+                    1468,
+                    977,
+                    1124
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 147917500,
+                  "costs_us": [
+                    607,
+                    637,
+                    666
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 184575209,
+                  "costs_us": [
+                    17904,
+                    17839,
+                    17551
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 296469833,
+                  "costs_us": [
+                    75898,
+                    8495,
+                    4886,
+                    7965,
+                    18083,
+                    0,
+                    8288,
+                    5693,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": "fixed",
+      "block": 3,
+      "runs": {
+        "whole": {
+          "plan": {
+            "shards": [
+              [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                0,
+                1,
+                2,
+                9,
+                10,
+                11
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            ],
+            "loads": [
+              1951907,
+              251843,
+              228321
+            ],
+            "makespan": 1951907,
+            "lower_bound": 1293271,
+            "optimal": false,
+            "nodes": 0
+          },
+          "plan_ns": 25625,
+          "wall_ns": 2066633917,
+          "workers": [
+            {
+              "elapsed_ns": 2066455333,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ],
+                  "wall_ns": 2066005875,
+                  "costs_us": [
+                    79984,
+                    10167,
+                    5074,
+                    8282,
+                    18363,
+                    518077,
+                    18666,
+                    9098,
+                    1193887
+                  ],
+                  "calls": 632,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 288123125,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 78026208,
+                  "costs_us": [
+                    1874,
+                    1637,
+                    1673
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 209249792,
+                  "costs_us": [
+                    22975,
+                    20429,
+                    19382
+                  ],
+                  "calls": 715,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 252801125,
+              "runs": [
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 93317542,
+                  "costs_us": [
+                    1576,
+                    938,
+                    1048
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 158822875,
+                  "costs_us": [
+                    817,
+                    865,
+                    916
+                  ],
+                  "calls": 12,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "exact": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                17
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              709500,
+              817800
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 48500,
+          "wall_ns": 1313581625,
+          "workers": [
+            {
+              "elapsed_ns": 1313365083,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1312871875,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1154517
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 672733958,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 672384042,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    507765,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 806223250,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 76436208,
+                  "costs_us": [
+                    1889,
+                    1625,
+                    1665
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 91905792,
+                  "costs_us": [
+                    1617,
+                    998,
+                    1101
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 150967083,
+                  "costs_us": [
+                    656,
+                    702,
+                    733
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 186103000,
+                  "costs_us": [
+                    17797,
+                    17810,
+                    17513
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 297414417,
+                  "costs_us": [
+                    76261,
+                    8496,
+                    4893,
+                    8184,
+                    18521,
+                    0,
+                    8265,
+                    5730,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "lpt": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                17
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              709500,
+              817800
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 32000,
+          "wall_ns": 1466178834,
+          "workers": [
+            {
+              "elapsed_ns": 1465926375,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1464775500,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1296975
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 717801375,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 715905041,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    509640,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 1022336208,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 81052167,
+                  "costs_us": [
+                    2350,
+                    2443,
+                    2505
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 92781625,
+                  "costs_us": [
+                    1580,
+                    914,
+                    1059
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 151450167,
+                  "costs_us": [
+                    673,
+                    714,
+                    732
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 184569375,
+                  "costs_us": [
+                    17683,
+                    17853,
+                    17358
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 511031000,
+                  "costs_us": [
+                    118099,
+                    12715,
+                    7822,
+                    14188,
+                    25061,
+                    0,
+                    11775,
+                    8784,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "hybrid": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                0,
+                1,
+                2,
+                17
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              778128,
+              749172
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 45208,
+          "wall_ns": 1456557958,
+          "workers": [
+            {
+              "elapsed_ns": 1456298292,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1455681083,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1193848
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 884901166,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 155325709,
+                  "costs_us": [
+                    3837,
+                    3794,
+                    5843
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 725924500,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    497001,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 999932833,
+              "runs": [
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 173229709,
+                  "costs_us": [
+                    2349,
+                    2491,
+                    2551
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 243509083,
+                  "costs_us": [
+                    968,
+                    1202,
+                    1216
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 241965958,
+                  "costs_us": [
+                    24458,
+                    21353,
+                    18895
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 339123792,
+                  "costs_us": [
+                    80613,
+                    8922,
+                    5827,
+                    9515,
+                    19208,
+                    0,
+                    9105,
+                    6091,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": "fixed",
+      "block": 4,
+      "runs": {
+        "lpt": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                17
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              709500,
+              817800
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 30375,
+          "wall_ns": 1382027292,
+          "workers": [
+            {
+              "elapsed_ns": 1381819458,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1381342916,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1212979
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 676463792,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 676067375,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    507036,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 869184542,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 86440833,
+                  "costs_us": [
+                    2727,
+                    2563,
+                    2464
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 98920959,
+                  "costs_us": [
+                    1566,
+                    920,
+                    1033
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 176708041,
+                  "costs_us": [
+                    822,
+                    957,
+                    1158
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 196615250,
+                  "costs_us": [
+                    18683,
+                    18580,
+                    17804
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 308701208,
+                  "costs_us": [
+                    76274,
+                    8840,
+                    5317,
+                    8714,
+                    19090,
+                    0,
+                    8393,
+                    6122,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "whole": {
+          "plan": {
+            "shards": [
+              [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                0,
+                1,
+                2,
+                9,
+                10,
+                11
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            ],
+            "loads": [
+              1951907,
+              251843,
+              228321
+            ],
+            "makespan": 1951907,
+            "lower_bound": 1293271,
+            "optimal": false,
+            "nodes": 0
+          },
+          "plan_ns": 25917,
+          "wall_ns": 2105717125,
+          "workers": [
+            {
+              "elapsed_ns": 2105507583,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ],
+                  "wall_ns": 2105031166,
+                  "costs_us": [
+                    84933,
+                    11063,
+                    5881,
+                    9156,
+                    19542,
+                    525930,
+                    17502,
+                    10179,
+                    1206571
+                  ],
+                  "calls": 632,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 300137584,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 80813042,
+                  "costs_us": [
+                    1905,
+                    1643,
+                    1870
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 218554208,
+                  "costs_us": [
+                    19970,
+                    21691,
+                    21101
+                  ],
+                  "calls": 715,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 272943125,
+              "runs": [
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 97043000,
+                  "costs_us": [
+                    2207,
+                    1280,
+                    1659
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 173311083,
+                  "costs_us": [
+                    629,
+                    692,
+                    956
+                  ],
+                  "calls": 12,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "hybrid": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                0,
+                1,
+                2,
+                17
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              778128,
+              749172
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 33250,
+          "wall_ns": 1367354333,
+          "workers": [
+            {
+              "elapsed_ns": 1367141416,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1366689917,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1195074
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 770492042,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 88560208,
+                  "costs_us": [
+                    2725,
+                    2447,
+                    2505
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 680242917,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    499210,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 803981208,
+              "runs": [
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 98902250,
+                  "costs_us": [
+                    1676,
+                    942,
+                    1705
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 178280375,
+                  "costs_us": [
+                    738,
+                    772,
+                    682
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 204430209,
+                  "costs_us": [
+                    19697,
+                    19136,
+                    19021
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 319954792,
+                  "costs_us": [
+                    77409,
+                    8952,
+                    5257,
+                    8307,
+                    22379,
+                    0,
+                    11264,
+                    5969,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "exact": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                17
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              709500,
+              817800
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 50125,
+          "wall_ns": 1263503667,
+          "workers": [
+            {
+              "elapsed_ns": 1263289667,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1262621500,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1099857
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 662693625,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 662202500,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    496259,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 871536834,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 90747917,
+                  "costs_us": [
+                    2217,
+                    2719,
+                    2425
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 95467542,
+                  "costs_us": [
+                    1649,
+                    1101,
+                    1041
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 158550708,
+                  "costs_us": [
+                    635,
+                    790,
+                    687
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 206500959,
+                  "costs_us": [
+                    21060,
+                    20826,
+                    18322
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 318652084,
+                  "costs_us": [
+                    79449,
+                    9304,
+                    5235,
+                    8905,
+                    23137,
+                    0,
+                    8550,
+                    6071,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": "fixed",
+      "block": 5,
+      "runs": {
+        "whole": {
+          "plan": {
+            "shards": [
+              [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                0,
+                1,
+                2,
+                9,
+                10,
+                11
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            ],
+            "loads": [
+              1951907,
+              251843,
+              228321
+            ],
+            "makespan": 1951907,
+            "lower_bound": 1293271,
+            "optimal": false,
+            "nodes": 0
+          },
+          "plan_ns": 26083,
+          "wall_ns": 2003697291,
+          "workers": [
+            {
+              "elapsed_ns": 2003503666,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ],
+                  "wall_ns": 2002944458,
+                  "costs_us": [
+                    83308,
+                    9560,
+                    5127,
+                    8919,
+                    19662,
+                    521567,
+                    18015,
+                    9568,
+                    1120099
+                  ],
+                  "calls": 632,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 304083208,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 90185959,
+                  "costs_us": [
+                    2757,
+                    2415,
+                    2329
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 212996084,
+                  "costs_us": [
+                    21075,
+                    21798,
+                    20254
+                  ],
+                  "calls": 715,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 270862750,
+              "runs": [
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 93253667,
+                  "costs_us": [
+                    1609,
+                    995,
+                    1088
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 176995292,
+                  "costs_us": [
+                    631,
+                    673,
+                    686
+                  ],
+                  "calls": 12,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "exact": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                17
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              709500,
+              817800
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 49958,
+          "wall_ns": 1342108333,
+          "workers": [
+            {
+              "elapsed_ns": 1341892375,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1341403916,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1171699
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 669855709,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 669277792,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    500181,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 857925667,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 81860250,
+                  "costs_us": [
+                    2226,
+                    1843,
+                    1730
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 97861083,
+                  "costs_us": [
+                    1656,
+                    1012,
+                    1148
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 162074667,
+                  "costs_us": [
+                    618,
+                    723,
+                    759
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 196366250,
+                  "costs_us": [
+                    18152,
+                    18373,
+                    18291
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 317874209,
+                  "costs_us": [
+                    78241,
+                    9311,
+                    5560,
+                    8669,
+                    19425,
+                    0,
+                    8934,
+                    6373,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "lpt": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                17
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              709500,
+              817800
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 32959,
+          "wall_ns": 1318849250,
+          "workers": [
+            {
+              "elapsed_ns": 1318640333,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1318151083,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1153392
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 671427750,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 671039708,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    503986,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 815119791,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 81932292,
+                  "costs_us": [
+                    2130,
+                    1663,
+                    1710
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 88743833,
+                  "costs_us": [
+                    1514,
+                    928,
+                    1040
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 152660125,
+                  "costs_us": [
+                    684,
+                    717,
+                    799
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 187793375,
+                  "costs_us": [
+                    17884,
+                    18049,
+                    17592
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 301402750,
+                  "costs_us": [
+                    75750,
+                    8505,
+                    4956,
+                    8254,
+                    18550,
+                    0,
+                    8716,
+                    6046,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "hybrid": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                0,
+                1,
+                2,
+                17
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              778128,
+              749172
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 33959,
+          "wall_ns": 1274365917,
+          "workers": [
+            {
+              "elapsed_ns": 1274147042,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1273630166,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1104111
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 761521084,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 78472500,
+                  "costs_us": [
+                    2373,
+                    2495,
+                    2266
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 680239125,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    505658,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 761330583,
+              "runs": [
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 97708708,
+                  "costs_us": [
+                    2201,
+                    1343,
+                    1483
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 165474584,
+                  "costs_us": [
+                    611,
+                    684,
+                    737
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 192222584,
+                  "costs_us": [
+                    18819,
+                    18663,
+                    17881
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 304643542,
+                  "costs_us": [
+                    76482,
+                    8692,
+                    5004,
+                    8131,
+                    18296,
+                    0,
+                    7898,
+                    5518,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": "fixed",
+      "block": 6,
+      "runs": {
+        "hybrid": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                0,
+                1,
+                2,
+                17
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              778128,
+              749172
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 34166,
+          "wall_ns": 1263873541,
+          "workers": [
+            {
+              "elapsed_ns": 1263649542,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1261114959,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1105672
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 751148292,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 80225500,
+                  "costs_us": [
+                    2300,
+                    1651,
+                    1652
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 670206458,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    507367,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 761235042,
+              "runs": [
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 95263833,
+                  "costs_us": [
+                    2223,
+                    1347,
+                    1443
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 162586167,
+                  "costs_us": [
+                    631,
+                    691,
+                    732
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 194789834,
+                  "costs_us": [
+                    18441,
+                    22117,
+                    17860
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 307289417,
+                  "costs_us": [
+                    79979,
+                    8991,
+                    5188,
+                    8354,
+                    18194,
+                    0,
+                    8109,
+                    6333,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "whole": {
+          "plan": {
+            "shards": [
+              [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                0,
+                1,
+                2,
+                9,
+                10,
+                11
+              ],
+              [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            ],
+            "loads": [
+              1951907,
+              251843,
+              228321
+            ],
+            "makespan": 1951907,
+            "lower_bound": 1293271,
+            "optimal": false,
+            "nodes": 0
+          },
+          "plan_ns": 28375,
+          "wall_ns": 2030852458,
+          "workers": [
+            {
+              "elapsed_ns": 2030626916,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ],
+                  "wall_ns": 2030057833,
+                  "costs_us": [
+                    90669,
+                    10807,
+                    5766,
+                    9731,
+                    19803,
+                    502272,
+                    11805,
+                    7550,
+                    1151314
+                  ],
+                  "calls": 632,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 321616541,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 92345167,
+                  "costs_us": [
+                    1917,
+                    2336,
+                    2528
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 228537125,
+                  "costs_us": [
+                    21575,
+                    22651,
+                    20751
+                  ],
+                  "calls": 715,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 279788875,
+              "runs": [
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 97852709,
+                  "costs_us": [
+                    2634,
+                    1506,
+                    1530
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 178797750,
+                  "costs_us": [
+                    921,
+                    941,
+                    946
+                  ],
+                  "calls": 12,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "lpt": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                17
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              709500,
+              817800
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 34250,
+          "wall_ns": 1290593708,
+          "workers": [
+            {
+              "elapsed_ns": 1290358834,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1288783791,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1118270
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 663960541,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 661293125,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    497152,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 844098833,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 84173416,
+                  "costs_us": [
+                    2740,
+                    2394,
+                    1920
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 91143709,
+                  "costs_us": [
+                    1565,
+                    948,
+                    1098
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 156611166,
+                  "costs_us": [
+                    694,
+                    732,
+                    758
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 195352458,
+                  "costs_us": [
+                    18334,
+                    18981,
+                    18041
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 315231083,
+                  "costs_us": [
+                    78581,
+                    8578,
+                    5337,
+                    8817,
+                    19732,
+                    0,
+                    8475,
+                    6129,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        },
+        "exact": {
+          "plan": {
+            "shards": [
+              [
+                20
+              ],
+              [
+                17
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                18,
+                19
+              ]
+            ],
+            "loads": [
+              1293271,
+              709500,
+              817800
+            ],
+            "makespan": 1293271,
+            "lower_bound": 1293271,
+            "optimal": true,
+            "nodes": 0
+          },
+          "plan_ns": 47417,
+          "wall_ns": 1283647875,
+          "workers": [
+            {
+              "elapsed_ns": 1283441375,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    8
+                  ],
+                  "wall_ns": 1282880541,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1111249
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 666087166,
+              "runs": [
+                {
+                  "name": "more",
+                  "chunks": [
+                    5
+                  ],
+                  "wall_ns": 665638375,
+                  "costs_us": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    500446,
+                    0,
+                    0,
+                    0
+                  ],
+                  "calls": 70,
+                  "failures": []
+                }
+              ]
+            },
+            {
+              "elapsed_ns": 842269250,
+              "runs": [
+                {
+                  "name": "humanize",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 87764916,
+                  "costs_us": [
+                    2619,
+                    1705,
+                    1689
+                  ],
+                  "calls": 70,
+                  "failures": []
+                },
+                {
+                  "name": "click",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 99201709,
+                  "costs_us": [
+                    1898,
+                    1446,
+                    1200
+                  ],
+                  "calls": 15,
+                  "failures": []
+                },
+                {
+                  "name": "attrs",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 159167875,
+                  "costs_us": [
+                    704,
+                    641,
+                    670
+                  ],
+                  "calls": 12,
+                  "failures": []
+                },
+                {
+                  "name": "packaging",
+                  "chunks": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "wall_ns": 188297167,
+                  "costs_us": [
+                    17842,
+                    17994,
+                    17522
+                  ],
+                  "calls": 715,
+                  "failures": []
+                },
+                {
+                  "name": "more",
+                  "chunks": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    6,
+                    7
+                  ],
+                  "wall_ns": 306128625,
+                  "costs_us": [
+                    76914,
+                    8942,
+                    5476,
+                    8474,
+                    19987,
+                    0,
+                    8631,
+                    5877,
+                    0
+                  ],
+                  "calls": 492,
+                  "failures": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

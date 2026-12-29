@@ -15,16 +15,16 @@ from research.history.prepare import CASES, HERE as HISTORY, ROOT, WORK
 from separatrix.sharding import POLICIES, schedule
 
 
-def launch(directory, name, version, chunks):
+def launch(directory, name, version, chunks, suites=CASES):
     base = WORK/name/version
     report = directory/(name+"-"+",".join(map(str,chunks))+".json")
     report.unlink(missing_ok=True)
-    env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str,[base/"src", ROOT])),
+    env = dict(os.environ, PARTS=str(parts(name)), PYTHONPATH=os.pathsep.join(map(str,[base/"src", ROOT])),
                PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", PYTHONDONTWRITEBYTECODE="1",
                PYTEST_ADDOPTS="", PYTHONHASHSEED="0", TZ="UTC", CHUNKS=json.dumps(chunks),
-               EXPECTED_MODULE=str((base/"src"/CASES[name]["module"]).resolve()), REPORT=str(report))
+               EXPECTED_MODULE=str((base/"src"/suites[name]["module"]).resolve()), REPORT=str(report))
     cmd = [sys.executable,"-m","pytest","-p","research.shards.plugin","-p","no:cacheprovider",
-           "-q","--tb=short","--disable-warnings",CASES[name]["test"]]
+           "-q","--tb=short","--disable-warnings",suites[name]["test"]]
     start = clock()
     proc = subprocess.run(cmd, cwd=base, env=env, capture_output=True, timeout=90)
     elapsed = clock()-start
@@ -33,48 +33,54 @@ def launch(directory, name, version, chunks):
     return name, chunks, elapsed, proc.returncode, report
 
 
+def parts(name):
+    return 9 if name=="more" else 3
+
+
 def verify(raw, ids, failures):
     name, chunks, elapsed, code, path = raw
     data = json.loads(path.read_text())
     if data["invalid"] or data["ids"]!=ids or len(ids)!=len(set(ids)):
         raise ValueError(f"{name} module or test drift")
-    expected, costs = [], [0,0,0]
+    expected, costs = [], [0]*parts(name)
     for i,node in enumerate(ids):
-        if 3*i//len(ids) in chunks:
+        if parts(name)*i//len(ids) in chunks:
             expected.extend([[node,phase,"failed" if node in failures and phase=="call" else "passed"]
                              for phase in ("setup","call","teardown")])
     if ([r[:3] for r in data["reports"]]!=expected or code!=int(any(r[2]=="failed" for r in expected))):
         raise ValueError(f"{name} verdict mismatch")
-    index = {node:3*i//len(ids) for i,node in enumerate(ids)}
+    index = {node:parts(name)*i//len(ids) for i,node in enumerate(ids)}
     for node,_,_,value in data["reports"]:
         costs[index[node]] += value
     return dict(name=name, chunks=chunks, wall_ns=elapsed, costs_us=costs,
                 calls=len(expected)//3, failures=[r[0] for r in expected if r[2]=="failed"])
 
 
-def profile(directory, cases):
+def profile(directory, cases, suites=CASES):
     ids, samples, setup, tasks = {}, {}, {}, []
-    for name in CASES:
+    for name in suites:
         runs = samples[name] = []
         for _ in range(3):
-            raw = launch(directory, name, "good", [0,1,2])
+            raw = launch(directory, name, "good", list(range(parts(name))), suites)
             nodes = ids.setdefault(name, json.loads(raw[-1].read_text())["ids"])
-            if len(nodes)!=cases[name]["tests"] or not set(cases[name]["failures"])<=set(nodes):
+            if name in cases and (len(nodes)!=cases[name]["tests"] or not set(cases[name]["failures"])<=set(nodes)):
                 raise ValueError("D3 suite changed")
             runs.append(verify(raw,nodes,[]))
         setup[name] = median(round(r["wall_ns"]/1000)-sum(r["costs_us"]) for r in runs)
-        tasks.extend((name,median(r["costs_us"][i] for r in runs)) for i in range(3))
+        tasks.extend((name,median(r["costs_us"][i] for r in runs)) for i in range(parts(name)))
     return ids, samples, dict(tasks=tasks,setup=setup,workers=3)
 
 
-def trial(directory, spec, version, policy, ids, cases):
+def trial(directory, spec, version, policy, ids, cases, suites=CASES):
     def worker(indices):
         start = clock()
         results = []
-        for name in CASES:
-            chunks = [i%3 for i in indices if spec["tasks"][i][0]==name]
+        offset = 0
+        for name in suites:
+            chunks = [i-offset for i in indices if spec["tasks"][i][0]==name]
+            offset += parts(name)
             if chunks:
-                results.append(launch(directory, name, version, chunks))
+                results.append(launch(directory, name, version, chunks, suites))
         return clock()-start, results
 
     start = clock()

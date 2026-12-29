@@ -25,7 +25,7 @@ class PlannerTest(TestCase):
             setup = {s:rng.randrange(15) for s in "abc"}
             optimum = min(objective(p,tasks,setup,workers)
                           for p in product(range(workers),repeat=n))
-            for policy in POLICIES:
+            for policy in (*POLICIES, "hybrid"):
                 result = schedule(tasks,setup,workers,policy)
                 placement = [None]*n
                 for w, shard in enumerate(result["shards"]):
@@ -48,3 +48,13 @@ class PlannerTest(TestCase):
         for bad in (-1, 0.5, True):
             with self.assertRaises(ValueError):
                 schedule([("x",bad)],{"x":0},2)
+
+    def test_archive(self):
+        import json
+        from .report import HERE, audit
+        for name, transfer in (("results.json",False),("transfer.json",True)):
+            data = json.loads((HERE/name).read_text())
+            audit(data, transfer)
+            data["rows"][0]["runs"]["exact"]["workers"][0]["runs"][0]["calls"] += 1
+            with self.assertRaises(ValueError):
+                audit(data, transfer)

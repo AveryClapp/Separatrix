@@ -8,7 +8,7 @@ POLICIES = ("lpt", "greedy", "whole", "exact")
 
 def schedule(tasks, setup, workers, policy="exact", limit=100_000):
     """Tasks are (suite, duration) pairs. All times use the same integer unit."""
-    if policy not in POLICIES or type(workers) is not int or workers < 1:
+    if policy not in (*POLICIES, "hybrid") or type(workers) is not int or workers < 1:
         raise ValueError("Unknown policy or invalid worker count")
     if type(limit) is not int or limit < 0 or not tasks:
         raise ValueError("Require tasks and a nonnegative search budget")
@@ -35,7 +35,10 @@ def schedule(tasks, setup, workers, policy="exact", limit=100_000):
                 loads[w] += totals[suite]
         else:
             raw = [0]*workers
+            split = {s for s in groups if totals[s]*workers > sum(totals.values())}
             for i in order:
+                if mode=="hybrid" and tasks[i][0] not in split:
+                    continue
                 suite, cost = tasks[i]
                 def charge(w):
                     return loads[w]+cost+(0 if suite in seen[w] else setup[suite])
@@ -44,6 +47,12 @@ def schedule(tasks, setup, workers, policy="exact", limit=100_000):
                 raw[w] += cost
                 bins[w].append(i)
                 seen[w].add(suite)
+            if mode=="hybrid":
+                for suite in sorted(groups, key=lambda s: -totals[s]):
+                    if suite not in split:
+                        w = min(range(workers), key=loads.__getitem__)
+                        bins[w].extend(groups[suite])
+                        loads[w] += totals[suite]
         return bins, loads
 
     nodes, truncated = 0, False
@@ -107,7 +116,7 @@ def schedule(tasks, setup, workers, policy="exact", limit=100_000):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
-    parser.add_argument("--policy", choices=POLICIES, default="exact")
+    parser.add_argument("--policy", choices=(*POLICIES, "hybrid"), default="exact")
     parser.add_argument("--limit", type=int, default=100_000)
     args = parser.parse_args()
     spec = json.loads(args.manifest.read_text())

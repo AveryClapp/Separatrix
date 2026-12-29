@@ -15,7 +15,7 @@ def pytest_collection_modifyitems(items):
                 and not getattr(t.obj, "is_hypothesis_test", False)]
     data["ids"] = [t.nodeid for t in eligible]
     selected = set(json.loads(os.environ["CHUNKS"]))
-    items[:] = [t for i,t in enumerate(eligible) if 3*i//len(eligible) in selected]
+    items[:] = [t for i,t in enumerate(eligible) if int(os.environ["PARTS"])*i//len(eligible) in selected]
 
 
 def pytest_runtest_logreport(report):
