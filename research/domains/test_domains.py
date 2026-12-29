@@ -45,3 +45,40 @@ class ModelTest(unittest.TestCase):
         work = intervals([1, 2, 4], [7, 4, 2])
         for fee in [0, 1, 100]:
             self.assertAlmostEqual(thermal(work, 3, fee)["minimum"], optimal(work, 3, fee)[0])
+
+
+class PlannerTest(unittest.TestCase):
+    def test_live(self):
+        from .live_report import summarize
+        self.assertEqual(len(list(summarize())), 4)
+
+    def test_gibbs_dp_against_enumeration(self):
+        from separatrix.compartments import plan
+        from random import Random
+        rng = Random(99)
+        for n in (1, 2, 5, 12):
+            masks = [rng.randrange(1 << n) for _ in range(100)]
+            times = [rng.random()*20 for _ in range(n)]
+            for independent in (True, False):
+                work = intervals(masks, times, independent)
+                for fee in (0., 1., 20.):
+                    result = plan(masks, times, fee, independent=independent)
+                    exact = thermal(work, n, fee)
+                    self.assertAlmostEqual(result.cost, exact["minimum"])
+                    self.assertAlmostEqual(result.mean_cost, exact["mean"])
+                    self.assertAlmostEqual(result.layout_bits, exact["bits"])
+
+    def test_batch_rechecks_whole_group_on_change(self):
+        from separatrix.accelerate import Batch
+        def command(x):
+            return Filter((sys.executable, "-c", "print(input())"), x, "v1")
+        b = Batch([2, 3])
+        tasks = [command(b"ok")]*3
+        self.assertEqual(b.run(tasks)[1], [0, 1, 2])
+        self.assertEqual(b.run(tasks)[1], [])
+        tasks[1] = command(b"new")
+        outputs, executed = b.run(tasks)
+        self.assertEqual(outputs[1][1], b"new\n")
+        self.assertEqual(executed, [0, 1])
+        with self.assertRaises(ValueError):
+            b.run(tasks[:2])

@@ -57,3 +57,29 @@ Layout bits measure the entropy of a Boltzmann distribution over all 2,048
 training layouts at a 1 ms temperature. This last diagnostic is exploratory.
 The layout comparison uses all held-out masks including empty ones. It is
 separate from the measured independent-slot accelerator.
+
+## D7 · optional planning
+
+[Live experiment](LIVE.md) · [Paired block totals](LIVE_TABLE.md)
+
+Use per-command reuse by default. Group only when the cache backend really
+charges per group. Estimate the fee separately from unavoidable per-byte work.
+The optional planner uses observed edit masks, task times and fees in the
+same units. Its temperature affects only the layout entropy diagnostic.
+
+```python
+from separatrix.accelerate import Batch, Filter
+from separatrix.compartments import plan
+
+layout = plan([0b011, 0b100, 0b011], costs=[3, 5, 6], fee=1)
+worker = Batch(layout.ends)
+tasks = [Filter(("sort", "-n"), x, "fixed-v1") for x in (b"2\n", b"1\n", b"3\n")]
+verdicts, executed_indices = worker.run(tasks)
+assert worker.run(tasks)[1] == []
+```
+
+Run `python3 -m research.domains.live_report` to audit the archived timings.
+In the original environment, `build/speed-env/bin/python -m research.domains.live build/layouts.json`
+replays them against D6 output digests. A toolchain changing any emitted bytes
+will fail the replay. D7 used the illustrative 1 ms fee only in prediction.
+Both grouped policies lost to individual caching in all four projections.
