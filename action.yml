@@ -1,0 +1,51 @@
+name: Separatrix paired revision report
+description: Compare two standalone C or C++ programs on a shared corpus without gating on sensitivity.
+inputs:
+  base:
+    description: Path to the baseline C or C++ file
+    required: true
+  head:
+    description: Path to the candidate C or C++ file
+    required: true
+  pairs:
+    description: Path to a JSON array of paired string arguments
+    required: true
+  experimental-cut:
+    description: Order by the minimum-cut neighborhood instead of changed functions only
+    default: 'false'
+outputs:
+  report:
+    description: Path to JSON measurements
+    value: ${{ steps.compare.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - name: Build the Separatrix analyzer
+      shell: bash
+      run: |
+        set -euo pipefail
+        cmake -S "$GITHUB_ACTION_PATH" -B "$GITHUB_ACTION_PATH/build" -DLLVM_DIR="$(llvm-config-21 --cmakedir)"
+        cmake --build "$GITHUB_ACTION_PATH/build" --parallel 2
+    - name: Compare all pairs
+      id: compare
+      shell: bash
+      env:
+        SEP_BASE: ${{ inputs.base }}
+        SEP_HEAD: ${{ inputs.head }}
+        SEP_PAIRS: ${{ inputs.pairs }}
+        SEP_CUT: ${{ inputs.experimental-cut }}
+        CC: clang-21
+        CXX: clang++-21
+      run: |
+        set -euo pipefail
+        dir=$(mktemp -d "$RUNNER_TEMP/sep.XXXXXXXX")
+        base=$(realpath -- "$SEP_BASE")
+        head=$(realpath -- "$SEP_HEAD")
+        pairs=$(realpath -- "$SEP_PAIRS")
+        flags=()
+        if [[ "$SEP_CUT" == true ]]; then flags+=(--experimental-cut); fi
+        cd "$GITHUB_ACTION_PATH"
+        python3 -m separatrix.revisions "$base" "$head" --pairs "$pairs" "${flags[@]}" \
+          --json "$dir/report.json" --markdown "$dir/report.md"
+        cat "$dir/report.md" >> "$GITHUB_STEP_SUMMARY"
+        echo "report=$dir/report.json" >> "$GITHUB_OUTPUT"

@@ -1,0 +1,46 @@
+name: Separatrix revision study
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Prepare LLVM and baseline
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD^' }}
+        run: |
+          set -euo pipefail
+          if ! command -v llvm-config-21 || ! command -v clang-21; then
+            sudo apt-get update
+            sudo apt-get install -y llvm-21-dev clang-21
+          fi
+          clang-21 --version
+          git show "$BASE:research/revisions/pipeline.c" > "$RUNNER_TEMP/base.c"
+      - name: Compare the tracked pipeline across revisions
+        uses: ./
+        id: comparison
+        with:
+          base: ${{ runner.temp }}/base.c
+          head: research/revisions/pipeline.c
+          pairs: research/revisions/pairs.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: separatrix-revision
+          path: ${{ steps.comparison.outputs.report }}
+          if-no-files-found: error
+      - name: Verify min-cut solver, output detection and plan isolation
+        env:
+          CC: clang-21
+          CXX: clang++-21
+        run: python3 -m unittest separatrix.test.test_revisions separatrix.test.test_revision_cli
