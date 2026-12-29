@@ -15,3 +15,7 @@ the median calibration duration. Report paired median wall ratios, extrema,
 win counts and the effect of charging one calibration to both informed
 strategies. Check output against archived D8 bytes. Primary comparison
 is informed Ninja / longest-first. Keep all outcomes.
+
+Before timing, zlib 1.3's legacy macOS fdopen fallback conflicted with the
+current SDK. Define fdopen to itself only for the older Darwin calibration
+build to preserve the SDK declaration. Target commands remain unchanged.

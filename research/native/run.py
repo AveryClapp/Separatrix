@@ -22,9 +22,11 @@ STEPS = ("cold", "unchanged", "edit", "revert", "size", "restore", "new", "repea
 LUA = 'local s=0 for i=1,10000 do s=s+i end assert(s==50005000) print(s)'
 
 
-def sources(name):
+def sources(name, prior=None):
     repo, tag, rev, main = PROJECTS[name]
-    path = WORK / name
+    if prior:
+        tag, rev = prior
+    path = WORK / (name+'-prior' if prior else name)
     if not path.exists():
         subprocess.run(["git", "clone", "-q", "--depth=1", "--branch", tag, "--no-checkout",
                         "https://github.com/"+repo+".git", path], check=True)

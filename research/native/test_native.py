@@ -72,3 +72,18 @@ class ArtifactTests(TestCase):
         rows[0]["runs"]["longest"]["actions"].pop("program")
         with self.assertRaises(ValueError):
             verify(rows)
+
+    def test_profile_transfer(self):
+        from .transfer_report import audit as verify
+        from separatrix.scheduling import profiles, longest_first
+        history = profiles(["# ninja log v7", "0\t9\t0\ta.o\tx", "0\t2\t0\tb.o\ty",
+                            "2\t5\t0\ta.o\tz"])
+        self.assertEqual(history, {"a.o":3, "b.o":2})
+        self.assertEqual(longest_first(["b.o","a.o","new"], history), ["a.o","new","b.o"])
+        with self.assertRaises(ValueError):
+            longest_first(["a","a"], history)
+        rows = json.loads((HERE/"transfer.json").read_text())
+        verify(rows)
+        rows[0]["digests"] = []
+        with self.assertRaises(ValueError):
+            verify(rows)

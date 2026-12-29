@@ -35,6 +35,18 @@ Unchanged resident repeats exceeded 1,000×. Learned grouping lost to separate
 command caches on this host. Use the cache only for pure commands with fixed,
 fully specified inputs. Existing CI still runs its checks.
 
+### Native build profiles
+
+[Stage timings](research/native/TABLES.md) · [Forward-only Lua commits](research/native/FORWARD.md) ·
+[Cold schedules](research/native/COLD.md) · [Matched prior-release timing](research/native/MATCHED.md)
+
+Profiling real zlib, LZ4 and Lua builds exposed delayed recompilation after
+restoring executables. Keeping objects per configuration eliminated that
+extra work. With earlier release timings, longest-first compilation beat
+Ninja given the same log on zlib and Lua and was near parity on LZ4.
+See the [experiment conditions](research/native/README.md) before applying
+the results. No default build or test behavior has changed.
+
 ## The core idea
 
 Coverage frequency tells you what ran. Divergence localization tells you what *bends* under pressure.

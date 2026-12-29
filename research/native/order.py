@@ -10,6 +10,7 @@ import sys
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns as clock
 
+from separatrix.scheduling import longest_first, profiles
 from .run import HERE, PROJECTS, WORK, LUA, prepare, sources
 
 METHODS = ("ninja", "lexical", "longest")
@@ -34,11 +35,14 @@ def build(root, name, method, weights):
         return obj, [before-start, clock()-before]
 
     start = clock()
-    if method == "ninja":
+    if method in ("ninja", "informed"):
         invoke(["ninja", "-j4", "program"])
     else:
         objects = sorted(p.stem+".o" for p in root.glob("*.c"))
-        order = sorted(objects, key=lambda p: -weights[p]) if method == "longest" else objects
+        if method == "longest" and weights is None:
+            history = profiles((root/".ninja_log").read_text().splitlines())
+            weights = {k:v for k,v in history.items() if k.endswith(".o")}
+        order = longest_first(objects, weights) if method == "longest" else objects
         with ThreadPoolExecutor(max_workers=4) as pool:
             actions = dict(pool.map(compile_one, order))
         link = clock()
@@ -50,9 +54,10 @@ def build(root, name, method, weights):
     end = clock()
     if result.stderr:
         raise ValueError("Unexpected stderr")
-    if method == "ninja":
+    if method in ("ninja", "informed"):
         actions = {}
-        for line in (root/".ninja_log").read_text().splitlines()[1:]:
+        count = len(list(root.glob("*.c")))+1
+        for line in (root/".ninja_log").read_text().splitlines()[-count:]:
             a, b, _, target, *_ = line.split("\t")
             actions[target] = [int(a)*10**6, (int(b)-int(a))*10**6]
     timing = dict(wall=end-start, build=built-start, test=end-built, actions=actions)

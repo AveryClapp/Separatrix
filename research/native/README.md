@@ -128,3 +128,29 @@ python3 -m research.native.order build/native/ordered.json
 python3 -m research.native.order_report build/native/ordered.json
 python3 -m research.native.order_report | diff - research/native/COLD.md
 ```
+
+## D12 · give both schedulers the same earlier release
+
+[Design](TRANSFER.md) · [Paired comparisons](MATCHED.md) · [Raw records](transfer.json)
+
+Each block built an older release once. A clean Ninja directory received
+its actual log. The custom scheduler read the same log to order cold tasks.
+Ninja controlled how it used that information. The comparison also includes
+process dispatch and dependency handling differences. D11's lexical
+control helps separate scheduling from those implementation differences.
+
+On zlib and Lua, the custom runner finished first against informed Ninja in
+seven of seven blocks each. Paired median ratios were 1.114 and 1.163.
+On LZ4 it won three of seven, with a ratio of 0.999. Charging a calibration
+run to both informed policies reduced the first two ratios to 1.054 and
+1.072. Buying a separate profile solely to accelerate one build lost to
+fresh Ninja on every project. Use existing history where available.
+
+```sh
+python3 -m research.native.transfer build/native/releases.json
+python3 -m research.native.transfer_report build/native/releases.json
+python3 -m research.native.transfer_report | diff - research/native/MATCHED.md
+```
+
+The release digests are toolchain-specific. Prior snapshots are downloaded
+under build/native. No timing profile permits omission of a compile or test.
