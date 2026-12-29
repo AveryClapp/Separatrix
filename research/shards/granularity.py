@@ -1,4 +1,4 @@
-"""D19 paired execution of balanced and equal-count contiguous segments."""
+"""D19 segmentation and D20 placement controls."""
 
 import json
 import sys
@@ -14,13 +14,19 @@ from .replay import HISTORY, WORK, parts, profile, trial
 from .transfer import SUITES, prepare
 
 
+def policies(control):
+    if control:
+        return {"balanced": "exact", "hybrid": "hybrid", "individual": "hybrid"}
+    return {"count": "exact", "balanced": "exact"}
+
+
 def segment(durations, setup, method):
     ends, tasks = {}, []
     for name, costs in durations.items():
-        k = parts(name)
+        k = len(costs) if name == "more" and method == "individual" else parts(name)
         cuts = (
             balanced_ends(costs, k)
-            if method == "balanced" and name == "more"
+            if method in ("balanced", "hybrid") and name == "more"
             else [(i * len(costs) + k - 1) // k for i in range(1, k + 1)]
         )
         ends[name] = cuts
@@ -28,10 +34,10 @@ def segment(durations, setup, method):
     return ends, {"tasks": tasks, "setup": setup, "workers": 3}
 
 
-def measure():
+def measure(control=False):
     prepare()
     cases = json.loads((HISTORY / "results.json").read_text())["cases"]
-    rng = Random(2044)
+    rng = Random(2045 if control else 2044)
     rows = []
     with TemporaryDirectory(dir=WORK) as tmp:
         directory = Path(tmp)
@@ -46,14 +52,23 @@ def measure():
             for i, c in enumerate(times)
         )
         for block in range(7):
-            methods = ["count", "balanced"]
+            methods = list(policies(control))
             rng.shuffle(methods)
             runs = {}
             for m in methods:
                 start = clock()
                 ends, spec = segment(costs, original["setup"], m)
                 planning = clock() - start
-                t = trial(directory, spec, "fixed", "exact", ids, cases, SUITES, ends)
+                t = trial(
+                    directory,
+                    spec,
+                    "fixed",
+                    policies(control)[m],
+                    ids,
+                    cases,
+                    SUITES,
+                    ends,
+                )
                 for worker in t["workers"]:
                     for r in worker["runs"]:
                         times = r.pop("items_us")
@@ -76,7 +91,7 @@ def measure():
 
 
 if __name__ == "__main__":
-    data = measure()
+    data = measure(control="--control" in sys.argv)
     with Path(sys.argv[1]).open("x") as out:
         json.dump(data, out, separators=(",", ":"))
         out.write("\n")

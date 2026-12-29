@@ -1,0 +1,91 @@
+# Setup-aware test sharding
+
+Use the [planner](../../separatrix/sharding.py) to assign all tasks to workers.
+It emits zero-based indices in original order within each worker. Execute one
+process per suite per worker, combining its assigned tasks. Check that tests
+are independent across workers before enabling sharding. The repository CI
+checks archived evidence only.
+
+```sh
+echo '{"workers":2,"setup":{"api":80,"cli":50},"tasks":[["api",8],["cli",7],["api",6],["cli",5],["api",4]]}' > manifest.json
+python3 -m separatrix.sharding manifest.json
+python3 -m separatrix.sharding manifest.json --policy exact --limit 100000
+```
+
+Supply nonnegative integer times in one unit. Each task is a suite name and
+the time for one test or group. Estimate setup from process overhead,
+including collection, once per active suite on each worker. The CLI defaults
+to hybrid. It splits suites exceeding the average load, places their longest
+tasks first accounting for setup, then places remaining suites intact.
+For research reproducibility the Python function `schedule` defaults to
+exact search. Pass `policy="hybrid"` for the CLI behavior.
+
+## Model and limits
+
+The objective is maximum predicted worker load. Lower bounds are the
+average cost counting each setup once, rounded up, and the largest task
+with its setup. Branch and bound adds unavoidable repeated setups as
+assignments become fixed and skips equivalent workers. Above 200 tasks
+it uses heuristic candidates only. Check `optimal` and `lower_bound` after
+any bounded search. Optimality applies to the supplied estimates.
+
+For ordered items, `balanced_ends(costs, k)` returns exclusive ends of k
+nonempty contiguous groups. For any proposed cap, taking the longest
+feasible prefix reaches at least as far as any other first cut. Induction
+gives the fewest groups under the cap. Splitting groups preserves feasibility
+for nonnegative times, so binary search finds the smallest feasible cap.
+This optimizes the largest group before placement.
+
+## Evidence
+
+Three local workers ran component suites from Humanize, Click, attrs and
+Packaging, joined by more-itertools from D18 onward. Each arm ran the same
+eligible tests, excluding xfail and Hypothesis cases. The replay checks
+collection, phase outcomes, module paths and failure identities. Times cover
+planning through process completion. Calibration on parent revisions is
+separate and would need to be reused. No hosted provider was measured.
+
+* [D17](PROTOCOL.md) and [D18](TRANSFER.md) [measurements](TABLES.md)
+  show that avoiding repeated starts helped short suites. Whole-suite
+  placement tied the exact plan in D17. D18's hybrid was competitive.
+* [D19](GRANULARITY.md) [results](SEGMENTS.md) favor duration-balanced
+  cuts over equal counts with the same solver in all seven pairs. Both
+  arms used the same 7.70 seconds of prior profiling.
+* [D20](CONTROL.md) [results](PLACEMENT.md) separate placement from cuts.
+  Balanced denotes exact placement, hybrid uses identical cuts, and
+  individual uses hybrid with one task per more-itertools test. Exact
+  placement lost five pairs against hybrid and six against individual.
+  It failed the predeclared threshold against both. Test time variability
+  and planning cost can overwhelm small modeled improvements.
+
+These repeated jobs share projects. They measure full wall time, with
+historical failures in D17 only. They cannot establish time to first failure,
+cross-project generalization, or a provider ranking.
+
+## Reproduce from the repository root
+
+Offline checks require only Python's standard library.
+
+```sh
+python3 -m unittest research.shards.test_sharding
+python3 -m research.shards.report | diff - research/shards/TABLES.md
+python3 -m research.shards.segments_report | diff - research/shards/SEGMENTS.md
+python3 -m research.shards.segments_report --control | diff - research/shards/PLACEMENT.md
+```
+
+Live replay downloads and executes upstream code. Use an isolated machine
+without credentials, with Git and uv installed. Choose unused output paths.
+
+```sh
+uv venv --python 3.12.16 build/shard-env
+P=build/shard-env/bin/python
+uv pip install --python "$P" -r research/history/requirements.txt
+"$P" -m research.history.prepare
+"$P" -m research.shards.replay build/d17-local.json
+"$P" -m research.shards.transfer build/d18-local.json
+"$P" -m research.shards.granularity build/d19-local.json
+"$P" -m research.shards.granularity build/d20-local.json --control
+"$P" -m research.shards.report build/d17-local.json build/d18-local.json
+"$P" -m research.shards.segments_report build/d19-local.json
+"$P" -m research.shards.segments_report build/d20-local.json --control
+```

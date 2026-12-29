@@ -20,7 +20,7 @@ from separatrix.sharding import POLICIES, schedule
 
 def launch(directory, name, version, chunks, suites=CASES, ends=None):
     base = WORK / name / version
-    report = directory / (name + "-" + ",".join(map(str, chunks)) + ".json")
+    report = directory / (name + "-" + str(chunks[0]) + ".json")
     report.unlink(missing_ok=True)
     env = dict(
         os.environ,
@@ -77,7 +77,7 @@ def verify(raw, ids, failures, ends=None, items=False):
             bisect_right(ends, i) if ends is not None else parts(name) * i // len(ids)
         )
 
-    expected, costs = [], [0] * parts(name)
+    expected, costs = [], [0] * (len(ends) if ends else parts(name))
     for i, node in enumerate(ids):
         if chunk(i) in chunks:
             expected.extend(
@@ -143,7 +143,7 @@ def trial(directory, spec, version, policy, ids, cases, suites=CASES, ends=None)
         offset = 0
         for name in suites:
             chunks = [i - offset for i in indices if spec["tasks"][i][0] == name]
-            offset += parts(name)
+            offset += len(ends[name]) if ends else parts(name)
             if chunks:
                 results.append(
                     launch(

@@ -93,10 +93,14 @@ class PlannerTest(TestCase):
 
         from .segments_report import HERE, render
 
-        data = json.loads((HERE / "segments.json").read_text())
-        with redirect_stdout(io.StringIO()) as report:
-            render(data)
-        self.assertEqual(report.getvalue(), (HERE / "SEGMENTS.md").read_text())
-        data["rows"][0]["balanced"]["ends"]["more"][0] += 1
-        with self.assertRaises(ValueError):
-            render(data)
+        for name, table, control in (
+            ("segments", "SEGMENTS", False),
+            ("control", "PLACEMENT", True),
+        ):
+            data = json.loads((HERE / f"{name}.json").read_text())
+            with redirect_stdout(io.StringIO()) as report:
+                render(data, control)
+            self.assertEqual(report.getvalue(), (HERE / f"{table}.md").read_text())
+            data["rows"][0]["balanced"]["ends"]["more"][0] += 1
+            with self.assertRaises(ValueError):
+                render(data, control)

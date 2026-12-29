@@ -26,6 +26,8 @@ wall time. It remains experimental.
 
 ## Experimental CI acceleration
 
+[Plan test shards and inspect five-project timings](research/shards/README.md)
+
 [Read the paper](research/paper/study.pdf) · [Audit the evidence](research/paper/README.md) ·
 [Try the command cache](research/domains/README.md) · [Run the 1,000× challenge](research/speed/README.md)
 

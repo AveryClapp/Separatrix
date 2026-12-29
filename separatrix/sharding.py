@@ -173,7 +173,7 @@ def balanced_ends(costs, count):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
-    parser.add_argument("--policy", choices=(*POLICIES, "hybrid"), default="exact")
+    parser.add_argument("--policy", choices=(*POLICIES, "hybrid"), default="hybrid")
     parser.add_argument("--limit", type=int, default=100_000)
     args = parser.parse_args()
     spec = json.loads(args.manifest.read_text())

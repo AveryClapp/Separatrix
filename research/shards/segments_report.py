@@ -1,4 +1,4 @@
-"""Recompute D19 segments, critical item and worker assignments from measurements."""
+"""Recompute D19 and D20 segments, critical item and worker assignments from measurements."""
 
 import json
 import sys
@@ -9,11 +9,11 @@ from statistics import median
 
 from separatrix.sharding import schedule
 
-from .granularity import segment
+from .granularity import policies, segment
 from .report import HERE, SUITES
 
 
-def render(data):
+def render(data, control=False):
     samples = data["samples"]
     if list(samples) != list(SUITES) or len(data["rows"]) != 7:
         raise ValueError("Incomplete panel")
@@ -38,8 +38,8 @@ def render(data):
     n, i, test, published = data["critical"]
     if (published, n, i) != (bound, suite, index) or data["setup"] != setup:
         raise ValueError("Critical item mismatch")
-    rng = Random(2044)
-    result = {"count": [], "balanced": []}
+    rng = Random(2045 if control else 2044)
+    result = {m: [] for m in policies(control)}
     for row in data["rows"]:
         order = list(result)
         rng.shuffle(order)
@@ -47,7 +47,9 @@ def render(data):
             raise ValueError("Invalid block")
         for method, t in row.items():
             ends, spec = segment(costs, setup, method)
-            if t["ends"] != ends or t["plan"] != schedule(**spec):
+            if t["ends"] != ends or t["plan"] != schedule(
+                **spec, policy=policies(control)[method]
+            ):
                 raise ValueError("Segmentation or plan drift")
             if (
                 t["total_ns"] != t["wall_ns"] + t["segment_ns"]
@@ -87,9 +89,12 @@ def render(data):
                     t["total_ns"] / 1e6,
                 ]
             )
-    ratios = [a[-1] / b[-1] for a, b in zip(result["count"], result["balanced"])]
     calibration = sum(r["wall_ns"] for runs in samples.values() for r in runs) / 1e6
-    print("# D19 · can the bottleneck be split?")
+    print(
+        "# D20 · does exact placement help?"
+        if control
+        else "# D19 · can the bottleneck be split?"
+    )
     print(
         f"\nSeparate serial calibration cost {calibration:.1f} ms across 15 processes."
     )
@@ -102,12 +107,22 @@ def render(data):
     print("|:--|--:|--:|--:|--:|")
     for m, records in result.items():
         print("|", m, "|", " | ".join(f"{median(x):.3f}" for x in zip(*records)), "|")
-    print(
-        f"\nMedian paired count / balanced {median(ratios):.3f}× "
-        f"[{min(ratios):.3f}, {max(ratios):.3f}]. Balanced won {sum(v > 1 for v in ratios)}/7 blocks."
-    )
+    for m, records in result.items():
+        if m == "balanced":
+            continue
+        ratios = [a[-1] / b[-1] for a, b in zip(records, result["balanced"])]
+        print(
+            f"\nMedian paired {m} / balanced {median(ratios):.3f}× "
+            f"[{min(ratios):.3f}, {max(ratios):.3f}]. Balanced won {sum(v > 1 for v in ratios)}/7 blocks."
+        )
 
 
 if __name__ == "__main__":
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "segments.json"
-    render(json.loads(path.read_text()))
+    control = "--control" in sys.argv
+    args = [v for v in sys.argv[1:] if v != "--control"]
+    path = (
+        Path(args[0])
+        if args
+        else HERE / ("control.json" if control else "segments.json")
+    )
+    render(json.loads(path.read_text()), control)
