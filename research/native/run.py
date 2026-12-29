@@ -104,26 +104,33 @@ def trial(root, name, inputs, cache, env, banner):
                 test=tested-copied, admit=end-tested, hit=hit), (binary, result.stdout)
 
 
-def run():
-    rng = Random(2031)
+def run(isolated=False):
+    rng = Random(2033 if isolated else 2031)
+    roster = (*METHODS, "plain_overlay") if isolated else METHODS
+    reference = {}
+    if isolated:
+        for r in json.loads((HERE/"results.json").read_text())["rows"]:
+            reference[r["project"], r["step"]] = r["binary"], r["stdout"]
     rows = []
     for name, spec in PROJECTS.items():
         inputs = sources(name)
         for block in range(5):
             with TemporaryDirectory(dir=WORK) as tmp:
-                overlay = Artifacts()
+                overlays = {m: Artifacts() for m in roster if m.endswith("overlay")}
                 for step in STEPS:
-                    methods = list(METHODS)
+                    methods = list(roster)
                     rng.shuffle(methods)
                     results, runs = {}, {}
                     for method in methods:
-                        root = Path(tmp)/method
-                        root.mkdir(exist_ok=True)
-                        env = dict(os.environ, NINJA_STATUS="D8ACTION %f/%t ", CCACHE_DIR=str(root/"cache"),
+                        base = Path(tmp)/method
+                        root = base/("size" if step == "size" else "speed") if isolated else base
+                        root.mkdir(parents=True, exist_ok=True)
+                        env = dict(os.environ, NINJA_STATUS="D8ACTION %f/%t ", CCACHE_DIR=str(base/"cache"),
                                    CCACHE_CONFIGPATH=str(root/"empty.conf"))
                         (root/"empty.conf").touch()
-                        banner = prepare(root, inputs, Path(spec[3]).name, step, method)
-                        cache = overlay if method == "overlay" else None
+                        backend = "ninja" if method == "plain_overlay" else method
+                        banner = prepare(root, inputs, Path(spec[3]).name, step, backend)
+                        cache = overlays.get(method)
                         row, output = trial(root, name, inputs, cache, env, banner)
                         log = (root/".ninja_log").read_text().splitlines()[1:]
                         actions = {}
@@ -139,7 +146,14 @@ def run():
                     exe, stdout = results["ninja"]
                     rows.append(dict(project=name, block=block, step=step, runs=runs,
                                      binary=sha256(exe).hexdigest(), stdout=sha256(stdout).hexdigest()))
+                    if isolated and (rows[-1]["binary"], rows[-1]["stdout"]) != reference[name, step]:
+                        raise ValueError("D8 artifact mismatch")
                     print(name, block, step, flush=True)
+                if isolated:
+                    rows[-1]["storage"] = {
+                        m: dict(files=sum(p.stat().st_size for p in (Path(tmp)/m).rglob("*") if p.is_file()),
+                                artifacts=overlays[m].retained_bytes if m in overlays else 0)
+                        for m in roster}
     return rows
 
 
@@ -147,7 +161,7 @@ if __name__ == "__main__":
     WORK.mkdir(parents=True, exist_ok=True)
     versions = {tool: subprocess.check_output([tool, "--version"], text=True).splitlines()[0]
                 for tool in ("clang", "ccache", "ninja")}
-    rows = run()
+    rows = run(isolated=sys.argv[2:] == ["--isolated"])
     with Path(sys.argv[1]).open("x") as out:
         json.dump(dict(machine=platform.machine(), python=platform.python_version(),
                        tools=versions, rows=rows), out, indent=2)

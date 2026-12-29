@@ -12,6 +12,11 @@ class Artifacts:
         self.capacity = capacity
         self._cache = OrderedDict()
 
+    @property
+    def retained_bytes(self):
+        """Logical binary bytes, excluding input keys and Python objects."""
+        return sum(map(len, self._cache.values()))
+
     def lookup(self, context, root, paths):
         if not context or not isinstance(context, str):
             raise ValueError("Specify the full toolchain and runtime context")

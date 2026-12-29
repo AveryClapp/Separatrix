@@ -84,3 +84,26 @@ python3 -m research.native.history build/native/forward.json
 python3 -m research.native.forward_report build/native/forward.json
 python3 -m research.native.forward_report | diff - research/native/FORWARD.md
 ```
+
+## D10 · configuration isolation
+
+[Plan](CONFIGS.md) · [Matched comparisons](ISOLATION.md) · [Raw results](configs.json)
+
+Keeping one object tree per optimization level eliminated the delayed bulk
+recompile. Every second-banner edit required one compile and one link.
+Ninja without ccache was the fastest baseline by median sequence time
+for each project. Adding the final artifact cache to plain Ninja yielded
+1.039× (zlib), 1.040× (LZ4) and 1.017× (Lua) paired median ratios. The LZ4
+range crossed 1. The results depend on returning to identical inputs.
+The overlay with ccache still lost to plain Ninja on all three medians.
+
+```sh
+python3 -m research.native.run build/native/configuration.json --isolated
+python3 -m research.native.config_report build/native/configuration.json
+python3 -m research.native.config_report | diff - research/native/ISOLATION.md
+```
+
+The replay requires a matching compiler and SDK because it checks the
+archived D8 artifact digests. The storage columns include each method's
+private trees and ccache files where relevant. Artifact bytes exclude the
+controller's interpreter, keys and other overhead.

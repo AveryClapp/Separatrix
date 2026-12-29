@@ -56,3 +56,11 @@ class ArtifactTests(TestCase):
         rows[1]["runs"]["overlay"]["hit"] = False
         with self.assertRaises(ValueError):
             verify(rows)
+
+    def test_configuration_isolation(self):
+        from .config_report import audit as verify
+        rows = json.loads((HERE/"configs.json").read_text())["rows"]
+        verify(rows)
+        rows[6]["runs"]["overlay"]["count"] = 17
+        with self.assertRaises(ValueError):
+            verify(rows)
