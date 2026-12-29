@@ -1,0 +1,12 @@
+{
+  "yaml": {
+    "repo": "yaml/libyaml",
+    "prior": ["0.2.4", "72e2f75277ff88ad1fb8a81cf422df06bf371578"],
+    "target": ["0.2.5", "2c891fc7a770e8ba2fec34fc6b545c672beb37e6"]
+  },
+  "png": {
+    "repo": "pnggroup/libpng",
+    "prior": ["v1.6.46", "0024abd279d3a06435c0309a3f4172eed7c7a19a"],
+    "target": ["v1.6.47", "872555f4ba910252783af1507f9e7fe1653be252"]
+  }
+}
