@@ -6,10 +6,11 @@ from pathlib import Path
 import platform
 from random import Random
 import re
+import resource
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from time import perf_counter_ns as clock
+from time import perf_counter_ns as clock, process_time_ns
 
 from separatrix.artifacts import Artifacts
 
@@ -64,6 +65,8 @@ def prepare(root, inputs, main, step, method):
 
 
 def trial(root, name, inputs, cache, env, banner):
+    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    cpu = process_time_ns()
     start = clock()
     binary = None
     if cache is not None:
@@ -92,7 +95,12 @@ def trial(root, name, inputs, cache, env, banner):
     if cache is not None and not hit:
         cache.admit(key, binary)
     end = clock()
-    return dict(wall=end-start, scan=scanned-start, build=built-scanned, copy=copied-built,
+    parent_cpu = process_time_ns() - cpu
+    after = resource.getrusage(resource.RUSAGE_CHILDREN)
+    counters = {key: getattr(after, key)-getattr(usage, key) for key in
+                ("ru_utime", "ru_stime", "ru_inblock", "ru_oublock", "ru_minflt", "ru_majflt")}
+    count = 0 if hit else len(re.findall(rb"(?m)^D8ACTION ", proc.stdout))
+    return dict(wall=end-start, parent_cpu_ns=parent_cpu, children=counters, count=count, scan=scanned-start, build=built-scanned, copy=copied-built,
                 test=tested-copied, admit=end-tested, hit=hit), (binary, result.stdout)
 
 
@@ -104,7 +112,6 @@ def run():
         for block in range(5):
             with TemporaryDirectory(dir=WORK) as tmp:
                 overlay = Artifacts()
-                offsets = dict.fromkeys(METHODS, 0)
                 for step in STEPS:
                     methods = list(METHODS)
                     rng.shuffle(methods)
@@ -112,7 +119,7 @@ def run():
                     for method in methods:
                         root = Path(tmp)/method
                         root.mkdir(exist_ok=True)
-                        env = dict(os.environ, CCACHE_DIR=str(root/"cache"),
+                        env = dict(os.environ, NINJA_STATUS="D8ACTION %f/%t ", CCACHE_DIR=str(root/"cache"),
                                    CCACHE_CONFIGPATH=str(root/"empty.conf"))
                         (root/"empty.conf").touch()
                         banner = prepare(root, inputs, Path(spec[3]).name, step, method)
@@ -120,10 +127,11 @@ def run():
                         row, output = trial(root, name, inputs, cache, env, banner)
                         log = (root/".ninja_log").read_text().splitlines()[1:]
                         actions = {}
-                        for line in log[offsets[method]:]:
+                        for line in log[len(log)-row["count"]:]:
                             a, b, _, path, *_ = line.split("\t")
                             actions[path] = int(b)-int(a)
-                        offsets[method] = len(log)
+                        if len(actions) != row["count"]:
+                            raise ValueError("Ninja action count mismatch")
                         runs[method] = dict(row, actions_ms=actions)
                         results[method] = output
                     if len(set(results.values())) != 1:

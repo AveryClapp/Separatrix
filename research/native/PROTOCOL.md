@@ -36,3 +36,14 @@ block versus Ninja with ccache. Also report all blocks, times per stage, and
 remove the two reversions as a sensitivity check. Require wins over both
 baselines in every project with no verdict mismatch for a local win. No
 general superiority claim from this panel. Preserve slower results.
+
+## Instrumentation amendment after first measurement
+
+The initial run retained all 360 wall timings and passed byte comparison,
+but indexing .ninja_log by historical length lost the Lua second-banner
+compile and link in all ten baseline observations after log compaction.
+Preserve initial.json as a timing replication with those action fields
+unavailable. Repeat the entire original schedule for the primary profile
+using a counted Ninja progress prefix and the final N log entries.
+Record process CPU time and child resource counters outside the wall clock.
+Keep original criteria and report both sequence estimates.
