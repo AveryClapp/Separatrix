@@ -1,0 +1,15 @@
+3.54.0 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl (64-bit)
+jq-1.7.1-apple
+xmllint: using libxml version 20913
+Apple gzip 487.40.2
+2.3-Apple (201)
+awk version 20200816
+v26.13.1
+ruby 2.6.10p210 (2022-04-12 revision 67958) [universal.arm64e-darwin26]
+Python 3.12.16
+ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers
+perl v5.34.1
+bc 7.0.3
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B7131
