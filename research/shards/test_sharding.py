@@ -6,13 +6,13 @@ from separatrix.sharding import POLICIES, schedule
 
 
 def objective(placement, tasks, setup, workers):
-    loads = [0]*workers
+    loads = [0] * workers
     seen = set()
-    for w, (suite,cost) in zip(placement,tasks):
+    for w, (suite, cost) in zip(placement, tasks):
         loads[w] += cost
-        if (suite,w) not in seen:
+        if (suite, w) not in seen:
             loads[w] += setup[suite]
-            seen.add((suite,w))
+            seen.add((suite, w))
     return max(loads)
 
 
@@ -20,41 +20,83 @@ class PlannerTest(TestCase):
     def test_exhaustive(self):
         rng = Random(224)
         for _ in range(100):
-            n, workers = rng.randint(1,7), rng.randint(1,3)
-            tasks = [(rng.choice("abc"),rng.randrange(10)) for _ in range(n)]
-            setup = {s:rng.randrange(15) for s in "abc"}
-            optimum = min(objective(p,tasks,setup,workers)
-                          for p in product(range(workers),repeat=n))
+            n, workers = rng.randint(1, 7), rng.randint(1, 3)
+            tasks = [(rng.choice("abc"), rng.randrange(10)) for _ in range(n)]
+            setup = {s: rng.randrange(15) for s in "abc"}
+            optimum = min(
+                objective(p, tasks, setup, workers)
+                for p in product(range(workers), repeat=n)
+            )
             for policy in (*POLICIES, "hybrid"):
-                result = schedule(tasks,setup,workers,policy)
-                placement = [None]*n
+                result = schedule(tasks, setup, workers, policy)
+                placement = [None] * n
                 for w, shard in enumerate(result["shards"]):
                     for i in shard:
                         self.assertIsNone(placement[i])
                         placement[i] = w
-                self.assertNotIn(None,placement)
-                self.assertEqual(result["makespan"],objective(placement,tasks,setup,workers))
-                self.assertLessEqual(result["lower_bound"],optimum)
-                if policy=="exact":
+                self.assertNotIn(None, placement)
+                self.assertEqual(
+                    result["makespan"], objective(placement, tasks, setup, workers)
+                )
+                self.assertLessEqual(result["lower_bound"], optimum)
+                if policy == "exact":
                     self.assertTrue(result["optimal"])
-                    self.assertEqual(result["makespan"],optimum)
+                    self.assertEqual(result["makespan"], optimum)
 
     def test_budget(self):
-        tasks = [("x",k) for k in (8,7,6,5,4)]
-        truncated = schedule(tasks,{"x":10},2,limit=0)
+        tasks = [("x", k) for k in (8, 7, 6, 5, 4)]
+        truncated = schedule(tasks, {"x": 10}, 2, limit=0)
         self.assertFalse(truncated["optimal"])
-        self.assertEqual(schedule(tasks,{"x":10},2)["makespan"],25)
-        self.assertGreaterEqual(truncated["makespan"],25)
+        self.assertEqual(schedule(tasks, {"x": 10}, 2)["makespan"], 25)
+        self.assertGreaterEqual(truncated["makespan"], 25)
         for bad in (-1, 0.5, True):
             with self.assertRaises(ValueError):
-                schedule([("x",bad)],{"x":0},2)
+                schedule([("x", bad)], {"x": 0}, 2)
 
     def test_archive(self):
         import json
+
         from .report import HERE, audit
-        for name, transfer in (("results.json",False),("transfer.json",True)):
-            data = json.loads((HERE/name).read_text())
+
+        for name, transfer in (("results.json", False), ("transfer.json", True)):
+            data = json.loads((HERE / name).read_text())
             audit(data, transfer)
             data["rows"][0]["runs"]["exact"]["workers"][0]["runs"][0]["calls"] += 1
             with self.assertRaises(ValueError):
                 audit(data, transfer)
+
+    def test_balanced_segments(self):
+        from itertools import combinations
+
+        from separatrix.sharding import balanced_ends
+
+        rng = Random(712)
+        for n in range(1, 10):
+            for k in range(1, n + 1):
+                for costs in ([0] * n, [rng.randrange(10) for _ in range(n)]):
+
+                    def peak(ends, costs=costs):
+                        return max(sum(costs[i:j]) for i, j in zip([0] + ends, ends))
+
+                    expected = min(
+                        peak([*cuts, n]) for cuts in combinations(range(1, n), k - 1)
+                    )
+                    cuts = balanced_ends(costs, k)
+                    self.assertEqual(len(set(cuts)), k)
+                    self.assertEqual(cuts[-1], n)
+                    self.assertEqual(peak(cuts), expected)
+
+    def test_segments_archive(self):
+        import io
+        import json
+        from contextlib import redirect_stdout
+
+        from .segments_report import HERE, render
+
+        data = json.loads((HERE / "segments.json").read_text())
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "SEGMENTS.md").read_text())
+        data["rows"][0]["balanced"]["ends"]["more"][0] += 1
+        with self.assertRaises(ValueError):
+            render(data)
