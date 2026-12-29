@@ -2,6 +2,7 @@
 from hashlib import sha256
 import io
 import json
+import os
 from pathlib import Path
 import platform
 from random import Random
@@ -23,8 +24,8 @@ STEPS = ("cold", "repeat", "source", "header")
 PREFIX = "build CMakeFiles/json-c.dir/"
 
 
-def command(root, *args):
-    proc = subprocess.run(args, cwd=root, capture_output=True, timeout=180)
+def command(root, *args, env=None):
+    proc = subprocess.run(args, cwd=root, capture_output=True, timeout=180, env=env)
     if proc.returncode:
         raise RuntimeError((proc.stdout[-1400:], proc.stderr[-700:]))
     return proc.stdout
@@ -80,11 +81,12 @@ def rewrite(src, path, method, rng):
     return order
 
 
-def dispatch(out, step):
+def dispatch(out, step, workers=1):
+    env = dict(os.environ, NINJA_STATUS="D15ACTION %f/%t ")
     start = clock()
-    log = command(out, "ninja", "-j4", *TESTS)
+    log = command(out, "ninja", "-j4", *TESTS, env=env)
     built = clock()
-    report = command(out, "ctest", "-j1", "-R", "^("+"|".join(TESTS)+")$", "--output-on-failure")
+    report = command(out, "ctest", f"-j{workers}", "-R", "^("+"|".join(TESTS)+")$", "--output-on-failure")
     end = clock()
     if sorted(re.findall(r"Test\s+#\d+: (\w+) .*?Passed\s", report.decode())) != sorted(TESTS):
         raise ValueError(report[-700:])
@@ -101,9 +103,12 @@ def dispatch(out, step):
     return dict(build=built-start, tests=end-built, total=end-start, actions_ms=actions), outputs
 
 
-def run():
+ARMS = ("original-1", "size-1", "original-4", "size-4")
+
+
+def run(parallel=False):
     WORK.mkdir(parents=True, exist_ok=True)
-    rng, shuffle = Random(2039), Random(2040)
+    rng, shuffle = Random(2041 if parallel else 2039), Random(2040)
     with TemporaryDirectory(dir=WORK) as tmp:
         root = Path(tmp)
         config = configure(root)
@@ -113,9 +118,10 @@ def run():
         sizes = {name:(src/name).stat().st_size for name in commands}
         rows, expected, actions = [], None, {}
         for block in range(7):
-            methods = list(METHODS)
+            methods = list(ARMS if parallel else METHODS)
             rng.shuffle(methods)
-            for method in methods:
+            for arm in methods:
+                method, workers = arm.split("-") if parallel else (arm, 1)
                 shutil.copytree(root/"template", out)
                 cost, order = 0, list(commands)
                 if method != "original":
@@ -131,15 +137,21 @@ def run():
                         (src/"json_object.c").touch()
                     elif step == "header":
                         (src/"json_object.h").touch()
-                    record, output = dispatch(out, step)
+                    files = [out/"tests"/"testSubDir"/(n+".test")/(n+".out") for n in TESTS]
+                    if parallel:
+                        for file in files:
+                            file.unlink(missing_ok=True)
+                    record, output = dispatch(out, step, int(workers))
+                    if parallel:
+                        output += tuple(file.read_bytes() for file in files)
                     if expected is None:
                         expected = output
                     if (expected != output or (out/"build.ninja").read_text() != actual or
                             actions.setdefault(step,set(record["actions_ms"])) != set(record["actions_ms"])):
                         raise ValueError("Evidence, graph or action drift")
                     steps[step] = record
-                rows.append(dict(block=block, method=method, order=order, plan=cost, steps=steps))
-                print(block, method, flush=True)
+                rows.append(dict(block=block, method=arm, order=order, plan=cost, steps=steps))
+                print(block, arm, flush=True)
                 shutil.rmtree(out)
         return dict(configuration=config, sizes=sizes, rows=rows,
                     digests=[sha256(data).hexdigest() for data in expected],
@@ -148,9 +160,9 @@ def run():
 
 
 if __name__ == "__main__":
-    import os
-    os.environ["NINJA_STATUS"] = "D15ACTION %f/%t "
-    data = run()
+    if sys.argv[2:] not in ([], ["--parallel"]):
+        raise SystemExit("Usage: cmake_panel OUTPUT [--parallel]")
+    data = run(parallel=bool(sys.argv[2:]))
     with Path(sys.argv[1]).open("x") as out:
         json.dump(data, out, indent=2)
         out.write("\n")

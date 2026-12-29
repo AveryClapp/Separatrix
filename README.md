@@ -47,6 +47,9 @@ Ninja given the same log on zlib and Lua and was near parity on LZ4.
 On libyaml and libpng, [source size matched prior timing within 1%](research/native/UNSEEN.md)
 on median paired wall time. [Changing only Ninja declaration order](research/native/DECLARATIONS.md)
 beat both controls on four of five projects. LZ4 missed the criterion.
+On [json-c’s own CMake graph](research/native/WORKERS.md), using four CTest
+workers gave a 1.661× median speedup for the selected test sequence.
+Size ordering gave a further 1.034× against that parallel baseline.
 See the [experiment conditions](research/native/README.md) before applying
 the results. No default build or test behavior has changed.
 

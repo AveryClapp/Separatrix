@@ -246,3 +246,27 @@ Clang. The graph adapter checks a pinned template, not arbitrary projects.
 The first attempt stopped at a CTest summary wording difference after
 five passing tests. The completed replay validates individual passing
 test names and return codes. Configuration is reported separately.
+
+## D16 · stronger CTest baseline
+
+[Design](PARALLEL.md) · [Results](WORKERS.md) · [Records](parallel.json)
+
+On the same five json-c tests, using four CTest workers with the original
+build graph yielded 1.661× relative to serial CTest across the full sequence.
+All seven blocks favored parallel testing. This gain belongs to CTest.
+Size ordering on top of four workers yielded a further 1.034× paired
+median relative to the original parallel graph and won six of seven blocks.
+The range includes a slowdown. The sequence excludes one-time configuration.
+
+All 560 individual test executions passed. The runner removed stale output
+files before each dispatch and compared the five new output files and five
+executable byte streams across all arms. The first five digests are the
+executables, the next five are fixture outputs, both in TESTS order. Only
+the selected upstream scripts were exercised. Do not extrapolate this
+concurrency setting to tests with shared mutable state.
+
+```sh
+python3 -m research.native.cmake_panel build/native/local-workers.json --parallel
+python3 -m research.native.parallel_report build/native/local-workers.json
+python3 -m research.native.parallel_report | diff - research/native/WORKERS.md
+```

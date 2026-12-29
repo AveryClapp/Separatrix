@@ -147,3 +147,11 @@ class ArtifactTests(TestCase):
         from .cmake_panel import declarations
         with self.assertRaises(ValueError):
             declarations("build app: LINK a.o\n")
+
+    def test_parallel_ctest(self):
+        from .cmake_report import audit as verify
+        data = json.loads((HERE/"parallel.json").read_text())
+        verify(data, parallel=True)
+        data["digests"].pop()
+        with self.assertRaises(ValueError):
+            verify(data, parallel=True)

@@ -1,0 +1,7375 @@
+{
+  "configuration": 4255201792,
+  "sizes": {
+    "arraylist.c": 5548,
+    "debug.c": 1442,
+    "json_c_version.c": 363,
+    "json_object.c": 49803,
+    "json_object_iterator.c": 4578,
+    "json_tokener.c": 37759,
+    "json_util.c": 6904,
+    "json_visit.c": 3981,
+    "linkhash.c": 21291,
+    "printbuf.c": 4174,
+    "random_seed.c": 6844,
+    "strerror_override.c": 2307,
+    "json_pointer.c": 8882,
+    "json_patch.c": 9382
+  },
+  "rows": [
+    {
+      "block": 0,
+      "method": "size-4",
+      "order": [
+        "json_object.c",
+        "json_tokener.c",
+        "linkhash.c",
+        "json_patch.c",
+        "json_pointer.c",
+        "json_util.c",
+        "random_seed.c",
+        "arraylist.c",
+        "json_object_iterator.c",
+        "printbuf.c",
+        "json_visit.c",
+        "strerror_override.c",
+        "debug.c",
+        "json_c_version.c"
+      ],
+      "plan": 425750,
+      "steps": {
+        "cold": {
+          "build": 227071375,
+          "tests": 198522083,
+          "total": 425593458,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              1,
+              34
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              1,
+              45
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              36,
+              36
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              46,
+              31
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              78
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              1,
+              83
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              72,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              79,
+              24
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              78,
+              30
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              84,
+              29
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              96,
+              29
+            ],
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              113,
+              19
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              103,
+              30
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              108,
+              29
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              125,
+              28
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              133,
+              26
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              132,
+              32
+            ],
+            "libjson-c.a": [
+              137,
+              31
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              153,
+              30
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              159,
+              24
+            ],
+            "tests/test_deep_copy": [
+              168,
+              29
+            ],
+            "tests/test_compare": [
+              168,
+              30
+            ],
+            "tests/test_int_add": [
+              183,
+              28
+            ],
+            "tests/test_visit": [
+              183,
+              28
+            ],
+            "tests/test_object_iterator": [
+              197,
+              28
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4830917,
+          "tests": 50401875,
+          "total": 55232792,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 150014791,
+          "tests": 139331125,
+          "total": 289345916,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              66
+            ],
+            "libjson-c.a": [
+              67,
+              25
+            ],
+            "tests/test_compare": [
+              92,
+              32
+            ],
+            "tests/test_visit": [
+              92,
+              32
+            ],
+            "tests/test_deep_copy": [
+              92,
+              32
+            ],
+            "tests/test_int_add": [
+              92,
+              32
+            ],
+            "tests/test_object_iterator": [
+              124,
+              23
+            ]
+          }
+        },
+        "header": {
+          "build": 197098250,
+          "tests": 142448667,
+          "total": 339546917,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              35
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              2,
+              48
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              37,
+              37
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              79
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              50,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              83
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              74,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              81,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              83,
+              25
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              85,
+              25
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              98,
+              27
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              108,
+              26
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              106,
+              32
+            ],
+            "libjson-c.a": [
+              110,
+              31
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              125,
+              29
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              134,
+              25
+            ],
+            "tests/test_compare": [
+              141,
+              27
+            ],
+            "tests/test_deep_copy": [
+              141,
+              29
+            ],
+            "tests/test_int_add": [
+              154,
+              31
+            ],
+            "tests/test_visit": [
+              159,
+              30
+            ],
+            "tests/test_object_iterator": [
+              168,
+              26
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 0,
+      "method": "original-4",
+      "order": [
+        "arraylist.c",
+        "debug.c",
+        "json_c_version.c",
+        "json_object.c",
+        "json_object_iterator.c",
+        "json_tokener.c",
+        "json_util.c",
+        "json_visit.c",
+        "linkhash.c",
+        "printbuf.c",
+        "random_seed.c",
+        "strerror_override.c",
+        "json_pointer.c",
+        "json_patch.c"
+      ],
+      "plan": 0,
+      "steps": {
+        "cold": {
+          "build": 232357250,
+          "tests": 145546750,
+          "total": 377904000,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              1,
+              18
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              1,
+              27
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              1,
+              29
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              19,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              30,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              46,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              86
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              73,
+              27
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              87,
+              25
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              65,
+              50
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              29,
+              87
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              100,
+              30
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              116,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              112,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              115,
+              32
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              130,
+              34
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              145,
+              25
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              142,
+              29
+            ],
+            "libjson-c.a": [
+              147,
+              29
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              164,
+              22
+            ],
+            "tests/test_deep_copy": [
+              176,
+              29
+            ],
+            "tests/test_compare": [
+              176,
+              29
+            ],
+            "tests/test_int_add": [
+              176,
+              30
+            ],
+            "tests/test_visit": [
+              186,
+              30
+            ],
+            "tests/test_object_iterator": [
+              205,
+              25
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4429125,
+          "tests": 50174209,
+          "total": 54603334,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 151582667,
+          "tests": 147990333,
+          "total": 299573000,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              66
+            ],
+            "libjson-c.a": [
+              67,
+              25
+            ],
+            "tests/test_int_add": [
+              93,
+              31
+            ],
+            "tests/test_compare": [
+              92,
+              32
+            ],
+            "tests/test_deep_copy": [
+              92,
+              32
+            ],
+            "tests/test_visit": [
+              93,
+              31
+            ],
+            "tests/test_object_iterator": [
+              124,
+              25
+            ]
+          }
+        },
+        "header": {
+          "build": 202764291,
+          "tests": 142882375,
+          "total": 345646666,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              2,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              2,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              30,
+              26
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              37,
+              44
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              80
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              56,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              88
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              81,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              82,
+              32
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              82,
+              33
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              90,
+              28
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              114,
+              29
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              109,
+              34
+            ],
+            "libjson-c.a": [
+              115,
+              31
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              118,
+              28
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              143,
+              28
+            ],
+            "tests/test_compare": [
+              146,
+              29
+            ],
+            "tests/test_deep_copy": [
+              146,
+              29
+            ],
+            "tests/test_int_add": [
+              146,
+              29
+            ],
+            "tests/test_visit": [
+              171,
+              26
+            ],
+            "tests/test_object_iterator": [
+              175,
+              25
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 0,
+      "method": "size-1",
+      "order": [
+        "json_object.c",
+        "json_tokener.c",
+        "linkhash.c",
+        "json_patch.c",
+        "json_pointer.c",
+        "json_util.c",
+        "random_seed.c",
+        "arraylist.c",
+        "json_object_iterator.c",
+        "printbuf.c",
+        "json_visit.c",
+        "strerror_override.c",
+        "debug.c",
+        "json_c_version.c"
+      ],
+      "plan": 459792,
+      "steps": {
+        "cold": {
+          "build": 222005000,
+          "tests": 335994709,
+          "total": 557999709,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              1,
+              33
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              1,
+              47
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              35,
+              36
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              79
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              48,
+              34
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              1,
+              81
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              71,
+              24
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              82,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              82,
+              26
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              80,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              95,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              108,
+              16
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              107,
+              27
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              108,
+              26
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              120,
+              27
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              124,
+              32
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              134,
+              29
+            ],
+            "libjson-c.a": [
+              135,
+              29
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              147,
+              28
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              156,
+              26
+            ],
+            "tests/test_deep_copy": [
+              164,
+              29
+            ],
+            "tests/test_compare": [
+              164,
+              29
+            ],
+            "tests/test_int_add": [
+              175,
+              29
+            ],
+            "tests/test_visit": [
+              182,
+              29
+            ],
+            "tests/test_object_iterator": [
+              193,
+              26
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4989500,
+          "tests": 102531917,
+          "total": 107521417,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 149997584,
+          "tests": 377243500,
+          "total": 527241084,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              66
+            ],
+            "libjson-c.a": [
+              68,
+              26
+            ],
+            "tests/test_compare": [
+              94,
+              30
+            ],
+            "tests/test_visit": [
+              94,
+              30
+            ],
+            "tests/test_deep_copy": [
+              94,
+              32
+            ],
+            "tests/test_int_add": [
+              94,
+              32
+            ],
+            "tests/test_object_iterator": [
+              124,
+              24
+            ]
+          }
+        },
+        "header": {
+          "build": 210378125,
+          "tests": 358012292,
+          "total": 568390417,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              40
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              2,
+              52
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              42,
+              39
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              80
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              54,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              88
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              81,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              82,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              89,
+              24
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              90,
+              27
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              105,
+              27
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              113,
+              27
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              106,
+              35
+            ],
+            "libjson-c.a": [
+              117,
+              33
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              132,
+              29
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              140,
+              22
+            ],
+            "tests/test_deep_copy": [
+              150,
+              29
+            ],
+            "tests/test_compare": [
+              150,
+              30
+            ],
+            "tests/test_visit": [
+              162,
+              30
+            ],
+            "tests/test_int_add": [
+              161,
+              31
+            ],
+            "tests/test_object_iterator": [
+              179,
+              27
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 0,
+      "method": "original-1",
+      "order": [
+        "arraylist.c",
+        "debug.c",
+        "json_c_version.c",
+        "json_object.c",
+        "json_object_iterator.c",
+        "json_tokener.c",
+        "json_util.c",
+        "json_visit.c",
+        "linkhash.c",
+        "printbuf.c",
+        "random_seed.c",
+        "strerror_override.c",
+        "json_pointer.c",
+        "json_patch.c"
+      ],
+      "plan": 0,
+      "steps": {
+        "cold": {
+          "build": 246590750,
+          "tests": 352717042,
+          "total": 599307792,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              2,
+              20
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              1,
+              30
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              1,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              22,
+              29
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              36,
+              34
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              51,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              88
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              76,
+              30
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              90,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              31,
+              90
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              70,
+              51
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              106,
+              27
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              121,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              115,
+              37
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              121,
+              33
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              133,
+              35
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              148,
+              28
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              152,
+              30
+            ],
+            "libjson-c.a": [
+              154,
+              32
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              168,
+              24
+            ],
+            "tests/test_compare": [
+              186,
+              32
+            ],
+            "tests/test_deep_copy": [
+              187,
+              31
+            ],
+            "tests/test_int_add": [
+              187,
+              31
+            ],
+            "tests/test_visit": [
+              192,
+              33
+            ],
+            "tests/test_object_iterator": [
+              218,
+              25
+            ]
+          }
+        },
+        "repeat": {
+          "build": 5047542,
+          "tests": 113057958,
+          "total": 118105500,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 153809291,
+          "tests": 378765084,
+          "total": 532574375,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              67
+            ],
+            "libjson-c.a": [
+              68,
+              26
+            ],
+            "tests/test_visit": [
+              95,
+              31
+            ],
+            "tests/test_compare": [
+              94,
+              32
+            ],
+            "tests/test_deep_copy": [
+              95,
+              31
+            ],
+            "tests/test_int_add": [
+              95,
+              31
+            ],
+            "tests/test_object_iterator": [
+              126,
+              25
+            ]
+          }
+        },
+        "header": {
+          "build": 218785500,
+          "tests": 372715625,
+          "total": 591501125,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              1,
+              31
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              2,
+              38
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              32,
+              28
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              60,
+              23
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              83
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              40,
+              49
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              91
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              83,
+              30
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              93,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              84,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              89,
+              36
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              118,
+              28
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              119,
+              28
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              113,
+              34
+            ],
+            "libjson-c.a": [
+              125,
+              31
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              146,
+              25
+            ],
+            "tests/test_deep_copy": [
+              156,
+              32
+            ],
+            "tests/test_int_add": [
+              157,
+              31
+            ],
+            "tests/test_compare": [
+              156,
+              32
+            ],
+            "tests/test_visit": [
+              171,
+              32
+            ],
+            "tests/test_object_iterator": [
+              188,
+              27
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "method": "original-4",
+      "order": [
+        "arraylist.c",
+        "debug.c",
+        "json_c_version.c",
+        "json_object.c",
+        "json_object_iterator.c",
+        "json_tokener.c",
+        "json_util.c",
+        "json_visit.c",
+        "linkhash.c",
+        "printbuf.c",
+        "random_seed.c",
+        "strerror_override.c",
+        "json_pointer.c",
+        "json_patch.c"
+      ],
+      "plan": 0,
+      "steps": {
+        "cold": {
+          "build": 246415167,
+          "tests": 145776125,
+          "total": 392191292,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              1,
+              19
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              1,
+              29
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              1,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              21,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              36,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              48,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              83
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              75,
+              29
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              84,
+              25
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              69,
+              46
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              30,
+              90
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              104,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              109,
+              35
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              120,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              115,
+              40
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              131,
+              33
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              144,
+              30
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              148,
+              29
+            ],
+            "libjson-c.a": [
+              155,
+              31
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              164,
+              24
+            ],
+            "tests/test_int_add": [
+              187,
+              31
+            ],
+            "tests/test_compare": [
+              186,
+              32
+            ],
+            "tests/test_visit": [
+              188,
+              30
+            ],
+            "tests/test_deep_copy": [
+              187,
+              31
+            ],
+            "tests/test_object_iterator": [
+              218,
+              24
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4249416,
+          "tests": 47827417,
+          "total": 52076833,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 150046083,
+          "tests": 163210584,
+          "total": 313256667,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              69
+            ],
+            "libjson-c.a": [
+              70,
+              24
+            ],
+            "tests/test_compare": [
+              94,
+              30
+            ],
+            "tests/test_visit": [
+              95,
+              29
+            ],
+            "tests/test_deep_copy": [
+              95,
+              29
+            ],
+            "tests/test_int_add": [
+              95,
+              30
+            ],
+            "tests/test_object_iterator": [
+              124,
+              24
+            ]
+          }
+        },
+        "header": {
+          "build": 215916708,
+          "tests": 151109833,
+          "total": 367026541,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              2,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              2,
+              38
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              30,
+              25
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              55,
+              23
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              87
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              87
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              40,
+              50
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              78,
+              32
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              90,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              89,
+              34
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              88,
+              38
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              116,
+              27
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              110,
+              36
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              123,
+              28
+            ],
+            "libjson-c.a": [
+              126,
+              30
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              143,
+              24
+            ],
+            "tests/test_compare": [
+              156,
+              30
+            ],
+            "tests/test_int_add": [
+              156,
+              30
+            ],
+            "tests/test_deep_copy": [
+              156,
+              31
+            ],
+            "tests/test_visit": [
+              167,
+              30
+            ],
+            "tests/test_object_iterator": [
+              186,
+              27
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "method": "original-1",
+      "order": [
+        "arraylist.c",
+        "debug.c",
+        "json_c_version.c",
+        "json_object.c",
+        "json_object_iterator.c",
+        "json_tokener.c",
+        "json_util.c",
+        "json_visit.c",
+        "linkhash.c",
+        "printbuf.c",
+        "random_seed.c",
+        "strerror_override.c",
+        "json_pointer.c",
+        "json_patch.c"
+      ],
+      "plan": 0,
+      "steps": {
+        "cold": {
+          "build": 242012708,
+          "tests": 365065834,
+          "total": 607078542,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              1,
+              18
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              1,
+              28
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              1,
+              31
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              19,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              32,
+              30
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              47,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              79
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              74,
+              27
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              80,
+              24
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              62,
+              51
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              29,
+              89
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              101,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              104,
+              36
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              118,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              113,
+              37
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              128,
+              35
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              140,
+              29
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              144,
+              28
+            ],
+            "libjson-c.a": [
+              150,
+              32
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              163,
+              25
+            ],
+            "tests/test_int_add": [
+              182,
+              31
+            ],
+            "tests/test_compare": [
+              182,
+              31
+            ],
+            "tests/test_deep_copy": [
+              182,
+              33
+            ],
+            "tests/test_visit": [
+              188,
+              31
+            ],
+            "tests/test_object_iterator": [
+              213,
+              25
+            ]
+          }
+        },
+        "repeat": {
+          "build": 5145000,
+          "tests": 100589208,
+          "total": 105734208,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 152052084,
+          "tests": 376450166,
+          "total": 528502250,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              67
+            ],
+            "libjson-c.a": [
+              69,
+              24
+            ],
+            "tests/test_compare": [
+              93,
+              31
+            ],
+            "tests/test_deep_copy": [
+              93,
+              32
+            ],
+            "tests/test_int_add": [
+              93,
+              32
+            ],
+            "tests/test_visit": [
+              93,
+              32
+            ],
+            "tests/test_object_iterator": [
+              124,
+              25
+            ]
+          }
+        },
+        "header": {
+          "build": 211421958,
+          "tests": 374138625,
+          "total": 585560583,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              2,
+              31
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              2,
+              38
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              33,
+              28
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              40,
+              45
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              61,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              87
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              95
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              85,
+              29
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              86,
+              35
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              97,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              88,
+              35
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              114,
+              33
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              121,
+              28
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              123,
+              28
+            ],
+            "libjson-c.a": [
+              123,
+              30
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              147,
+              25
+            ],
+            "tests/test_deep_copy": [
+              153,
+              30
+            ],
+            "tests/test_int_add": [
+              153,
+              31
+            ],
+            "tests/test_compare": [
+              153,
+              31
+            ],
+            "tests/test_visit": [
+              172,
+              28
+            ],
+            "tests/test_object_iterator": [
+              183,
+              25
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "method": "size-4",
+      "order": [
+        "json_object.c",
+        "json_tokener.c",
+        "linkhash.c",
+        "json_patch.c",
+        "json_pointer.c",
+        "json_util.c",
+        "random_seed.c",
+        "arraylist.c",
+        "json_object_iterator.c",
+        "printbuf.c",
+        "json_visit.c",
+        "strerror_override.c",
+        "debug.c",
+        "json_c_version.c"
+      ],
+      "plan": 493375,
+      "steps": {
+        "cold": {
+          "build": 225919875,
+          "tests": 148295667,
+          "total": 374215542,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              36
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              1,
+              50
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              39,
+              37
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              81
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              51,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              1,
+              87
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              76,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              84,
+              25
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              82,
+              31
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              88,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              100,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              115,
+              15
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              109,
+              29
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              114,
+              25
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              124,
+              28
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              130,
+              34
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              138,
+              29
+            ],
+            "libjson-c.a": [
+              139,
+              29
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              152,
+              29
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              164,
+              26
+            ],
+            "tests/test_compare": [
+              168,
+              29
+            ],
+            "tests/test_deep_copy": [
+              168,
+              29
+            ],
+            "tests/test_int_add": [
+              181,
+              30
+            ],
+            "tests/test_visit": [
+              190,
+              30
+            ],
+            "tests/test_object_iterator": [
+              197,
+              26
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4800333,
+          "tests": 52360083,
+          "total": 57160416,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 152637042,
+          "tests": 148905416,
+          "total": 301542458,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              69
+            ],
+            "libjson-c.a": [
+              70,
+              27
+            ],
+            "tests/test_int_add": [
+              97,
+              29
+            ],
+            "tests/test_visit": [
+              97,
+              30
+            ],
+            "tests/test_compare": [
+              97,
+              31
+            ],
+            "tests/test_deep_copy": [
+              97,
+              31
+            ],
+            "tests/test_object_iterator": [
+              126,
+              24
+            ]
+          }
+        },
+        "header": {
+          "build": 217912375,
+          "tests": 136684666,
+          "total": 354597041,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              36
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              2,
+              50
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              38,
+              47
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              53,
+              43
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              95
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              100
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              85,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              96,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              97,
+              25
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              102,
+              28
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              109,
+              26
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              122,
+              27
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              121,
+              35
+            ],
+            "libjson-c.a": [
+              130,
+              30
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              135,
+              28
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              149,
+              24
+            ],
+            "tests/test_compare": [
+              160,
+              30
+            ],
+            "tests/test_deep_copy": [
+              160,
+              30
+            ],
+            "tests/test_int_add": [
+              163,
+              29
+            ],
+            "tests/test_visit": [
+              173,
+              28
+            ],
+            "tests/test_object_iterator": [
+              190,
+              25
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 1,
+      "method": "size-1",
+      "order": [
+        "json_object.c",
+        "json_tokener.c",
+        "linkhash.c",
+        "json_patch.c",
+        "json_pointer.c",
+        "json_util.c",
+        "random_seed.c",
+        "arraylist.c",
+        "json_object_iterator.c",
+        "printbuf.c",
+        "json_visit.c",
+        "strerror_override.c",
+        "debug.c",
+        "json_c_version.c"
+      ],
+      "plan": 495750,
+      "steps": {
+        "cold": {
+          "build": 221502708,
+          "tests": 357777167,
+          "total": 579279875,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              32
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              2,
+              49
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              35,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              75
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              51,
+              34
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              1,
+              84
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              70,
+              23
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              76,
+              29
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              85,
+              22
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              85,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              93,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              111,
+              15
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              105,
+              27
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              107,
+              28
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              119,
+              25
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              126,
+              35
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              132,
+              31
+            ],
+            "libjson-c.a": [
+              135,
+              30
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              144,
+              31
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              161,
+              27
+            ],
+            "tests/test_compare": [
+              165,
+              28
+            ],
+            "tests/test_deep_copy": [
+              165,
+              28
+            ],
+            "tests/test_int_add": [
+              175,
+              27
+            ],
+            "tests/test_visit": [
+              189,
+              27
+            ],
+            "tests/test_object_iterator": [
+              193,
+              26
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4963166,
+          "tests": 96834792,
+          "total": 101797958,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 149711500,
+          "tests": 348807666,
+          "total": 498519166,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              66
+            ],
+            "libjson-c.a": [
+              67,
+              25
+            ],
+            "tests/test_visit": [
+              93,
+              31
+            ],
+            "tests/test_deep_copy": [
+              93,
+              31
+            ],
+            "tests/test_int_add": [
+              93,
+              31
+            ],
+            "tests/test_compare": [
+              92,
+              32
+            ],
+            "tests/test_object_iterator": [
+              124,
+              23
+            ]
+          }
+        },
+        "header": {
+          "build": 211814375,
+          "tests": 352890125,
+          "total": 564704500,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              39
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              2,
+              54
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              41,
+              39
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              87
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              56,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              93
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              80,
+              23
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              89,
+              23
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              89,
+              24
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              95,
+              26
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              103,
+              28
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              113,
+              25
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              112,
+              30
+            ],
+            "libjson-c.a": [
+              121,
+              34
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              138,
+              21
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              131,
+              28
+            ],
+            "tests/test_compare": [
+              155,
+              30
+            ],
+            "tests/test_deep_copy": [
+              155,
+              31
+            ],
+            "tests/test_int_add": [
+              159,
+              28
+            ],
+            "tests/test_visit": [
+              159,
+              28
+            ],
+            "tests/test_object_iterator": [
+              185,
+              24
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "method": "size-1",
+      "order": [
+        "json_object.c",
+        "json_tokener.c",
+        "linkhash.c",
+        "json_patch.c",
+        "json_pointer.c",
+        "json_util.c",
+        "random_seed.c",
+        "arraylist.c",
+        "json_object_iterator.c",
+        "printbuf.c",
+        "json_visit.c",
+        "strerror_override.c",
+        "debug.c",
+        "json_c_version.c"
+      ],
+      "plan": 471334,
+      "steps": {
+        "cold": {
+          "build": 219136167,
+          "tests": 353559333,
+          "total": 572695500,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              1,
+              36
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              1,
+              46
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              37,
+              39
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              78
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              47,
+              32
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              1,
+              82
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              76,
+              21
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              79,
+              24
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              79,
+              29
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              83,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              97,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              110,
+              14
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              103,
+              27
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              108,
+              25
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              123,
+              27
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              124,
+              31
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              130,
+              26
+            ],
+            "libjson-c.a": [
+              133,
+              29
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              150,
+              27
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              155,
+              23
+            ],
+            "tests/test_compare": [
+              162,
+              28
+            ],
+            "tests/test_deep_copy": [
+              162,
+              28
+            ],
+            "tests/test_int_add": [
+              177,
+              31
+            ],
+            "tests/test_visit": [
+              178,
+              30
+            ],
+            "tests/test_object_iterator": [
+              190,
+              26
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4883792,
+          "tests": 97511875,
+          "total": 102395667,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 148046375,
+          "tests": 362283166,
+          "total": 510329541,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              66
+            ],
+            "libjson-c.a": [
+              67,
+              26
+            ],
+            "tests/test_int_add": [
+              93,
+              29
+            ],
+            "tests/test_visit": [
+              93,
+              30
+            ],
+            "tests/test_deep_copy": [
+              93,
+              30
+            ],
+            "tests/test_compare": [
+              93,
+              30
+            ],
+            "tests/test_object_iterator": [
+              122,
+              24
+            ]
+          }
+        },
+        "header": {
+          "build": 201467500,
+          "tests": 379627875,
+          "total": 581095375,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              39
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              2,
+              53
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              41,
+              37
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              81
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              86
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              55,
+              33
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              78,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              83,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              88,
+              22
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              88,
+              26
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              102,
+              25
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              110,
+              27
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              109,
+              33
+            ],
+            "libjson-c.a": [
+              114,
+              30
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              127,
+              26
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              137,
+              26
+            ],
+            "tests/test_deep_copy": [
+              144,
+              28
+            ],
+            "tests/test_compare": [
+              144,
+              29
+            ],
+            "tests/test_int_add": [
+              153,
+              30
+            ],
+            "tests/test_visit": [
+              163,
+              28
+            ],
+            "tests/test_object_iterator": [
+              172,
+              26
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "method": "size-4",
+      "order": [
+        "json_object.c",
+        "json_tokener.c",
+        "linkhash.c",
+        "json_patch.c",
+        "json_pointer.c",
+        "json_util.c",
+        "random_seed.c",
+        "arraylist.c",
+        "json_object_iterator.c",
+        "printbuf.c",
+        "json_visit.c",
+        "strerror_override.c",
+        "debug.c",
+        "json_c_version.c"
+      ],
+      "plan": 505000,
+      "steps": {
+        "cold": {
+          "build": 215350042,
+          "tests": 139308208,
+          "total": 354658250,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              35
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              1,
+              48
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              37,
+              36
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              78
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              1,
+              82
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              50,
+              33
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              73,
+              23
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              83,
+              23
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              80,
+              27
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              83,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              96,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              111,
+              15
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              107,
+              24
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              106,
+              26
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              122,
+              26
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              131,
+              28
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              126,
+              33
+            ],
+            "libjson-c.a": [
+              132,
+              29
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              148,
+              28
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              159,
+              24
+            ],
+            "tests/test_compare": [
+              161,
+              27
+            ],
+            "tests/test_deep_copy": [
+              161,
+              28
+            ],
+            "tests/test_int_add": [
+              177,
+              29
+            ],
+            "tests/test_visit": [
+              183,
+              28
+            ],
+            "tests/test_object_iterator": [
+              188,
+              25
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4192000,
+          "tests": 45726166,
+          "total": 49918166,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 146889125,
+          "tests": 141801959,
+          "total": 288691084,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              66
+            ],
+            "libjson-c.a": [
+              67,
+              25
+            ],
+            "tests/test_deep_copy": [
+              92,
+              29
+            ],
+            "tests/test_visit": [
+              92,
+              29
+            ],
+            "tests/test_int_add": [
+              92,
+              30
+            ],
+            "tests/test_compare": [
+              92,
+              30
+            ],
+            "tests/test_object_iterator": [
+              121,
+              23
+            ]
+          }
+        },
+        "header": {
+          "build": 197666500,
+          "tests": 133014125,
+          "total": 330680625,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              36
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              2,
+              50
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              38,
+              34
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              82
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              1,
+              82
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              52,
+              34
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              72,
+              23
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              83,
+              23
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              83,
+              24
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              86,
+              26
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              95,
+              28
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              107,
+              28
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              106,
+              31
+            ],
+            "libjson-c.a": [
+              112,
+              29
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              123,
+              26
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              135,
+              24
+            ],
+            "tests/test_deep_copy": [
+              141,
+              29
+            ],
+            "tests/test_compare": [
+              141,
+              29
+            ],
+            "tests/test_int_add": [
+              149,
+              29
+            ],
+            "tests/test_visit": [
+              159,
+              27
+            ],
+            "tests/test_object_iterator": [
+              170,
+              24
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "method": "original-4",
+      "order": [
+        "arraylist.c",
+        "debug.c",
+        "json_c_version.c",
+        "json_object.c",
+        "json_object_iterator.c",
+        "json_tokener.c",
+        "json_util.c",
+        "json_visit.c",
+        "linkhash.c",
+        "printbuf.c",
+        "random_seed.c",
+        "strerror_override.c",
+        "json_pointer.c",
+        "json_patch.c"
+      ],
+      "plan": 0,
+      "steps": {
+        "cold": {
+          "build": 228422833,
+          "tests": 140372083,
+          "total": 368794916,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              1,
+              17
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              1,
+              27
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              1,
+              29
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              18,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              30,
+              31
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              45,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              75
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              76,
+              21
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              72,
+              27
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              61,
+              48
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              28,
+              82
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              97,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              99,
+              34
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              110,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              109,
+              35
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              125,
+              30
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              133,
+              27
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              136,
+              26
+            ],
+            "libjson-c.a": [
+              144,
+              28
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              155,
+              22
+            ],
+            "tests/test_int_add": [
+              172,
+              30
+            ],
+            "tests/test_compare": [
+              172,
+              31
+            ],
+            "tests/test_deep_copy": [
+              172,
+              31
+            ],
+            "tests/test_visit": [
+              177,
+              27
+            ],
+            "tests/test_object_iterator": [
+              202,
+              24
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4325709,
+          "tests": 47579583,
+          "total": 51905292,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 151479834,
+          "tests": 137463333,
+          "total": 288943167,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              66
+            ],
+            "libjson-c.a": [
+              67,
+              25
+            ],
+            "tests/test_compare": [
+              92,
+              31
+            ],
+            "tests/test_deep_copy": [
+              92,
+              31
+            ],
+            "tests/test_visit": [
+              93,
+              30
+            ],
+            "tests/test_int_add": [
+              93,
+              31
+            ],
+            "tests/test_object_iterator": [
+              123,
+              26
+            ]
+          }
+        },
+        "header": {
+          "build": 207941375,
+          "tests": 156571875,
+          "total": 364513250,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              2,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              2,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              28,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              76
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              57,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              82
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              37,
+              48
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              77,
+              27
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              85,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              84,
+              32
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              81,
+              35
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              104,
+              33
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              111,
+              27
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              116,
+              27
+            ],
+            "libjson-c.a": [
+              116,
+              34
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              137,
+              23
+            ],
+            "tests/test_int_add": [
+              150,
+              30
+            ],
+            "tests/test_compare": [
+              150,
+              30
+            ],
+            "tests/test_deep_copy": [
+              150,
+              30
+            ],
+            "tests/test_visit": [
+              160,
+              30
+            ],
+            "tests/test_object_iterator": [
+              180,
+              25
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "method": "original-1",
+      "order": [
+        "arraylist.c",
+        "debug.c",
+        "json_c_version.c",
+        "json_object.c",
+        "json_object_iterator.c",
+        "json_tokener.c",
+        "json_util.c",
+        "json_visit.c",
+        "linkhash.c",
+        "printbuf.c",
+        "random_seed.c",
+        "strerror_override.c",
+        "json_pointer.c",
+        "json_patch.c"
+      ],
+      "plan": 0,
+      "steps": {
+        "cold": {
+          "build": 251813250,
+          "tests": 363835000,
+          "total": 615648250,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              1,
+              17
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              1,
+              28
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              1,
+              31
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              18,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              32,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              46,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              78
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              71,
+              28
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              79,
+              22
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              30,
+              84
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              65,
+              51
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              99,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              101,
+              32
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              116,
+              32
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              114,
+              43
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              133,
+              35
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              127,
+              43
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              148,
+              33
+            ],
+            "libjson-c.a": [
+              157,
+              35
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              168,
+              27
+            ],
+            "tests/test_deep_copy": [
+              192,
+              32
+            ],
+            "tests/test_compare": [
+              192,
+              32
+            ],
+            "tests/test_visit": [
+              195,
+              30
+            ],
+            "tests/test_int_add": [
+              192,
+              33
+            ],
+            "tests/test_object_iterator": [
+              224,
+              24
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4765417,
+          "tests": 94308958,
+          "total": 99074375,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 148018167,
+          "tests": 345182458,
+          "total": 493200625,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              66
+            ],
+            "libjson-c.a": [
+              67,
+              25
+            ],
+            "tests/test_visit": [
+              93,
+              29
+            ],
+            "tests/test_int_add": [
+              92,
+              30
+            ],
+            "tests/test_compare": [
+              92,
+              31
+            ],
+            "tests/test_deep_copy": [
+              92,
+              32
+            ],
+            "tests/test_object_iterator": [
+              122,
+              24
+            ]
+          }
+        },
+        "header": {
+          "build": 212424708,
+          "tests": 363374125,
+          "total": 575798833,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              2,
+              31
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              2,
+              38
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              33,
+              28
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              61,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              85
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              40,
+              48
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              87
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              89,
+              23
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              86,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              86,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              88,
+              34
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              113,
+              28
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              113,
+              32
+            ],
+            "libjson-c.a": [
+              122,
+              29
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              121,
+              31
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              141,
+              24
+            ],
+            "tests/test_compare": [
+              152,
+              31
+            ],
+            "tests/test_deep_copy": [
+              152,
+              31
+            ],
+            "tests/test_int_add": [
+              152,
+              31
+            ],
+            "tests/test_visit": [
+              165,
+              31
+            ],
+            "tests/test_object_iterator": [
+              183,
+              26
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 3,
+      "method": "original-1",
+      "order": [
+        "arraylist.c",
+        "debug.c",
+        "json_c_version.c",
+        "json_object.c",
+        "json_object_iterator.c",
+        "json_tokener.c",
+        "json_util.c",
+        "json_visit.c",
+        "linkhash.c",
+        "printbuf.c",
+        "random_seed.c",
+        "strerror_override.c",
+        "json_pointer.c",
+        "json_patch.c"
+      ],
+      "plan": 0,
+      "steps": {
+        "cold": {
+          "build": 247852667,
+          "tests": 384235125,
+          "total": 632087792,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              1,
+              18
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              1,
+              27
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              1,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              19,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              34,
+              34
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              47,
+              23
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              82
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              70,
+              27
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              83,
+              22
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              28,
+              87
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              68,
+              50
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              97,
+              29
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              105,
+              35
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              118,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              115,
+              36
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              126,
+              34
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              144,
+              31
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              140,
+              35
+            ],
+            "libjson-c.a": [
+              151,
+              35
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              160,
+              28
+            ],
+            "tests/test_deep_copy": [
+              187,
+              31
+            ],
+            "tests/test_compare": [
+              186,
+              33
+            ],
+            "tests/test_int_add": [
+              187,
+              32
+            ],
+            "tests/test_visit": [
+              188,
+              31
+            ],
+            "tests/test_object_iterator": [
+              218,
+              27
+            ]
+          }
+        },
+        "repeat": {
+          "build": 5115250,
+          "tests": 106171417,
+          "total": 111286667,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 150414250,
+          "tests": 365731791,
+          "total": 516146041,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              67
+            ],
+            "libjson-c.a": [
+              70,
+              24
+            ],
+            "tests/test_visit": [
+              95,
+              29
+            ],
+            "tests/test_deep_copy": [
+              94,
+              30
+            ],
+            "tests/test_int_add": [
+              95,
+              29
+            ],
+            "tests/test_compare": [
+              94,
+              30
+            ],
+            "tests/test_object_iterator": [
+              124,
+              24
+            ]
+          }
+        },
+        "header": {
+          "build": 218722292,
+          "tests": 370957208,
+          "total": 589679500,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              2,
+              29
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              2,
+              38
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              31,
+              27
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              58,
+              24
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              40,
+              49
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              87
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              93
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              82,
+              28
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              95,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              89,
+              36
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              89,
+              37
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              110,
+              35
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              121,
+              31
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              125,
+              30
+            ],
+            "libjson-c.a": [
+              126,
+              33
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              145,
+              25
+            ],
+            "tests/test_deep_copy": [
+              159,
+              30
+            ],
+            "tests/test_compare": [
+              159,
+              31
+            ],
+            "tests/test_int_add": [
+              159,
+              31
+            ],
+            "tests/test_visit": [
+              170,
+              31
+            ],
+            "tests/test_object_iterator": [
+              190,
+              25
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 3,
+      "method": "size-4",
+      "order": [
+        "json_object.c",
+        "json_tokener.c",
+        "linkhash.c",
+        "json_patch.c",
+        "json_pointer.c",
+        "json_util.c",
+        "random_seed.c",
+        "arraylist.c",
+        "json_object_iterator.c",
+        "printbuf.c",
+        "json_visit.c",
+        "strerror_override.c",
+        "debug.c",
+        "json_c_version.c"
+      ],
+      "plan": 504917,
+      "steps": {
+        "cold": {
+          "build": 230127625,
+          "tests": 145273875,
+          "total": 375401500,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              39
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              2,
+              50
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              41,
+              39
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              85
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              52,
+              36
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              87
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              80,
+              23
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              88,
+              24
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              89,
+              26
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              86,
+              30
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              103,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              116,
+              17
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              112,
+              28
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              115,
+              25
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              129,
+              28
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              133,
+              34
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              140,
+              28
+            ],
+            "libjson-c.a": [
+              140,
+              32
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              157,
+              28
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              167,
+              27
+            ],
+            "tests/test_compare": [
+              172,
+              28
+            ],
+            "tests/test_deep_copy": [
+              172,
+              28
+            ],
+            "tests/test_int_add": [
+              185,
+              31
+            ],
+            "tests/test_visit": [
+              194,
+              29
+            ],
+            "tests/test_object_iterator": [
+              200,
+              27
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4555500,
+          "tests": 48753708,
+          "total": 53309208,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 149752458,
+          "tests": 149612375,
+          "total": 299364833,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              67
+            ],
+            "libjson-c.a": [
+              68,
+              26
+            ],
+            "tests/test_deep_copy": [
+              94,
+              30
+            ],
+            "tests/test_visit": [
+              94,
+              30
+            ],
+            "tests/test_compare": [
+              94,
+              30
+            ],
+            "tests/test_int_add": [
+              94,
+              31
+            ],
+            "tests/test_object_iterator": [
+              124,
+              23
+            ]
+          }
+        },
+        "header": {
+          "build": 200136708,
+          "tests": 146888417,
+          "total": 347025125,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              36
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              2,
+              49
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              38,
+              38
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              51,
+              36
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              86
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              87
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              76,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              88,
+              23
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              87,
+              25
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              89,
+              25
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              101,
+              26
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              112,
+              27
+            ],
+            "libjson-c.a": [
+              114,
+              30
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              111,
+              33
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              127,
+              28
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              140,
+              27
+            ],
+            "tests/test_compare": [
+              144,
+              27
+            ],
+            "tests/test_deep_copy": [
+              144,
+              27
+            ],
+            "tests/test_int_add": [
+              155,
+              29
+            ],
+            "tests/test_visit": [
+              167,
+              27
+            ],
+            "tests/test_object_iterator": [
+              171,
+              26
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 3,
+      "method": "size-1",
+      "order": [
+        "json_object.c",
+        "json_tokener.c",
+        "linkhash.c",
+        "json_patch.c",
+        "json_pointer.c",
+        "json_util.c",
+        "random_seed.c",
+        "arraylist.c",
+        "json_object_iterator.c",
+        "printbuf.c",
+        "json_visit.c",
+        "strerror_override.c",
+        "debug.c",
+        "json_c_version.c"
+      ],
+      "plan": 533292,
+      "steps": {
+        "cold": {
+          "build": 218756667,
+          "tests": 357791000,
+          "total": 576547667,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              1,
+              34
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              1,
+              47
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              36,
+              36
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              77
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              1,
+              79
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              49,
+              33
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              72,
+              23
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              80,
+              23
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              82,
+              25
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              78,
+              31
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              95,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              109,
+              16
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              103,
+              25
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              107,
+              26
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              120,
+              26
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              128,
+              27
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              125,
+              31
+            ],
+            "libjson-c.a": [
+              133,
+              29
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              147,
+              26
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              155,
+              24
+            ],
+            "tests/test_deep_copy": [
+              162,
+              29
+            ],
+            "tests/test_compare": [
+              162,
+              29
+            ],
+            "tests/test_int_add": [
+              173,
+              27
+            ],
+            "tests/test_visit": [
+              179,
+              28
+            ],
+            "tests/test_object_iterator": [
+              191,
+              25
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4940292,
+          "tests": 95769291,
+          "total": 100709583,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 150886334,
+          "tests": 346397958,
+          "total": 497284292,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              66
+            ],
+            "libjson-c.a": [
+              67,
+              28
+            ],
+            "tests/test_visit": [
+              95,
+              30
+            ],
+            "tests/test_compare": [
+              95,
+              31
+            ],
+            "tests/test_int_add": [
+              95,
+              31
+            ],
+            "tests/test_deep_copy": [
+              95,
+              31
+            ],
+            "tests/test_object_iterator": [
+              125,
+              23
+            ]
+          }
+        },
+        "header": {
+          "build": 218823750,
+          "tests": 364954791,
+          "total": 583778541,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              39
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              2,
+              50
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              41,
+              39
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              83
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              52,
+              34
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              95
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              80,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              84,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              86,
+              25
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              97,
+              31
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              106,
+              29
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              111,
+              29
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              110,
+              35
+            ],
+            "libjson-c.a": [
+              128,
+              31
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              135,
+              28
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              140,
+              23
+            ],
+            "tests/test_compare": [
+              159,
+              33
+            ],
+            "tests/test_deep_copy": [
+              159,
+              33
+            ],
+            "tests/test_visit": [
+              163,
+              30
+            ],
+            "tests/test_int_add": [
+              163,
+              30
+            ],
+            "tests/test_object_iterator": [
+              192,
+              23
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 3,
+      "method": "original-4",
+      "order": [
+        "arraylist.c",
+        "debug.c",
+        "json_c_version.c",
+        "json_object.c",
+        "json_object_iterator.c",
+        "json_tokener.c",
+        "json_util.c",
+        "json_visit.c",
+        "linkhash.c",
+        "printbuf.c",
+        "random_seed.c",
+        "strerror_override.c",
+        "json_pointer.c",
+        "json_patch.c"
+      ],
+      "plan": 0,
+      "steps": {
+        "cold": {
+          "build": 249044708,
+          "tests": 148049750,
+          "total": 397094458,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              1,
+              18
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              1,
+              28
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              1,
+              30
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              20,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              31,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              45,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              78
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              79,
+              20
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              70,
+              30
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              30,
+              81
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              64,
+              50
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              99,
+              30
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              100,
+              42
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              114,
+              30
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              111,
+              43
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              129,
+              43
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              142,
+              30
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              144,
+              32
+            ],
+            "libjson-c.a": [
+              154,
+              30
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              172,
+              27
+            ],
+            "tests/test_int_add": [
+              185,
+              35
+            ],
+            "tests/test_deep_copy": [
+              185,
+              35
+            ],
+            "tests/test_compare": [
+              185,
+              35
+            ],
+            "tests/test_visit": [
+              199,
+              32
+            ],
+            "tests/test_object_iterator": [
+              220,
+              26
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4371583,
+          "tests": 46428458,
+          "total": 50800041,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 148355042,
+          "tests": 136131458,
+          "total": 284486500,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              66
+            ],
+            "libjson-c.a": [
+              68,
+              26
+            ],
+            "tests/test_int_add": [
+              94,
+              29
+            ],
+            "tests/test_compare": [
+              94,
+              29
+            ],
+            "tests/test_visit": [
+              94,
+              30
+            ],
+            "tests/test_deep_copy": [
+              94,
+              31
+            ],
+            "tests/test_object_iterator": [
+              123,
+              24
+            ]
+          }
+        },
+        "header": {
+          "build": 196990250,
+          "tests": 167533334,
+          "total": 364523584,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              2,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              2,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              30,
+              25
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              35,
+              43
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              77
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              55,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              85
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              78,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              79,
+              32
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              80,
+              32
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              87,
+              26
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              105,
+              31
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              113,
+              27
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              111,
+              31
+            ],
+            "libjson-c.a": [
+              112,
+              30
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              136,
+              28
+            ],
+            "tests/test_compare": [
+              142,
+              28
+            ],
+            "tests/test_deep_copy": [
+              142,
+              28
+            ],
+            "tests/test_int_add": [
+              142,
+              28
+            ],
+            "tests/test_visit": [
+              164,
+              27
+            ],
+            "tests/test_object_iterator": [
+              170,
+              24
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 4,
+      "method": "size-4",
+      "order": [
+        "json_object.c",
+        "json_tokener.c",
+        "linkhash.c",
+        "json_patch.c",
+        "json_pointer.c",
+        "json_util.c",
+        "random_seed.c",
+        "arraylist.c",
+        "json_object_iterator.c",
+        "printbuf.c",
+        "json_visit.c",
+        "strerror_override.c",
+        "debug.c",
+        "json_c_version.c"
+      ],
+      "plan": 521208,
+      "steps": {
+        "cold": {
+          "build": 219971750,
+          "tests": 142210500,
+          "total": 362182250,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              35
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              2,
+              48
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              38,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              77
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              83
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              50,
+              35
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              71,
+              21
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              78,
+              29
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              85,
+              25
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              85,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              92,
+              23
+            ],
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              112,
+              15
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              110,
+              24
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              107,
+              28
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              115,
+              26
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              127,
+              33
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              134,
+              28
+            ],
+            "libjson-c.a": [
+              135,
+              29
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              141,
+              27
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              160,
+              24
+            ],
+            "tests/test_compare": [
+              164,
+              30
+            ],
+            "tests/test_deep_copy": [
+              165,
+              30
+            ],
+            "tests/test_int_add": [
+              168,
+              28
+            ],
+            "tests/test_visit": [
+              184,
+              28
+            ],
+            "tests/test_object_iterator": [
+              194,
+              24
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4271708,
+          "tests": 46197459,
+          "total": 50469167,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 150194792,
+          "tests": 145878166,
+          "total": 296072958,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              67
+            ],
+            "libjson-c.a": [
+              68,
+              25
+            ],
+            "tests/test_visit": [
+              94,
+              30
+            ],
+            "tests/test_compare": [
+              93,
+              32
+            ],
+            "tests/test_deep_copy": [
+              94,
+              31
+            ],
+            "tests/test_int_add": [
+              94,
+              32
+            ],
+            "tests/test_object_iterator": [
+              124,
+              24
+            ]
+          }
+        },
+        "header": {
+          "build": 199552125,
+          "tests": 146236875,
+          "total": 345789000,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              3,
+              38
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              2,
+              48
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              41,
+              36
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              76
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              50,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              86
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              77,
+              21
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              78,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              85,
+              25
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              88,
+              26
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              98,
+              24
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              102,
+              34
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              110,
+              28
+            ],
+            "libjson-c.a": [
+              114,
+              30
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              122,
+              26
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              136,
+              24
+            ],
+            "tests/test_deep_copy": [
+              144,
+              29
+            ],
+            "tests/test_compare": [
+              144,
+              29
+            ],
+            "tests/test_int_add": [
+              148,
+              26
+            ],
+            "tests/test_visit": [
+              160,
+              28
+            ],
+            "tests/test_object_iterator": [
+              173,
+              24
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 4,
+      "method": "size-1",
+      "order": [
+        "json_object.c",
+        "json_tokener.c",
+        "linkhash.c",
+        "json_patch.c",
+        "json_pointer.c",
+        "json_util.c",
+        "random_seed.c",
+        "arraylist.c",
+        "json_object_iterator.c",
+        "printbuf.c",
+        "json_visit.c",
+        "strerror_override.c",
+        "debug.c",
+        "json_c_version.c"
+      ],
+      "plan": 472709,
+      "steps": {
+        "cold": {
+          "build": 224252583,
+          "tests": 347598500,
+          "total": 571851083,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              1,
+              35
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              1,
+              48
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              37,
+              38
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              74
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              49,
+              30
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              1,
+              82
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              75,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              80,
+              22
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              75,
+              32
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              83,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              99,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              110,
+              15
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              102,
+              25
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              107,
+              28
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              123,
+              25
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              125,
+              29
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              127,
+              27
+            ],
+            "libjson-c.a": [
+              135,
+              32
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              148,
+              26
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              154,
+              21
+            ],
+            "tests/test_deep_copy": [
+              167,
+              28
+            ],
+            "tests/test_compare": [
+              167,
+              29
+            ],
+            "tests/test_int_add": [
+              174,
+              30
+            ],
+            "tests/test_visit": [
+              175,
+              29
+            ],
+            "tests/test_object_iterator": [
+              195,
+              27
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4964750,
+          "tests": 96409583,
+          "total": 101374333,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 153072958,
+          "tests": 341166250,
+          "total": 494239208,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              70
+            ],
+            "libjson-c.a": [
+              71,
+              25
+            ],
+            "tests/test_visit": [
+              96,
+              30
+            ],
+            "tests/test_compare": [
+              96,
+              31
+            ],
+            "tests/test_int_add": [
+              96,
+              31
+            ],
+            "tests/test_deep_copy": [
+              96,
+              31
+            ],
+            "tests/test_object_iterator": [
+              127,
+              23
+            ]
+          }
+        },
+        "header": {
+          "build": 203003750,
+          "tests": 369311708,
+          "total": 572315458,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              3,
+              37
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              3,
+              49
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              40,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              83
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              52,
+              36
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              86
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              73,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              85,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              88,
+              22
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              88,
+              25
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              97,
+              27
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              110,
+              29
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              110,
+              33
+            ],
+            "libjson-c.a": [
+              113,
+              32
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              124,
+              28
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              139,
+              26
+            ],
+            "tests/test_compare": [
+              145,
+              29
+            ],
+            "tests/test_deep_copy": [
+              145,
+              29
+            ],
+            "tests/test_int_add": [
+              152,
+              30
+            ],
+            "tests/test_visit": [
+              165,
+              28
+            ],
+            "tests/test_object_iterator": [
+              174,
+              26
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 4,
+      "method": "original-1",
+      "order": [
+        "arraylist.c",
+        "debug.c",
+        "json_c_version.c",
+        "json_object.c",
+        "json_object_iterator.c",
+        "json_tokener.c",
+        "json_util.c",
+        "json_visit.c",
+        "linkhash.c",
+        "printbuf.c",
+        "random_seed.c",
+        "strerror_override.c",
+        "json_pointer.c",
+        "json_patch.c"
+      ],
+      "plan": 0,
+      "steps": {
+        "cold": {
+          "build": 239549166,
+          "tests": 366125542,
+          "total": 605674708,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              1,
+              19
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              1,
+              31
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              1,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              21,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              36,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              48,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              87
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              74,
+              27
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              89,
+              24
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              69,
+              49
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              32,
+              86
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              102,
+              28
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              118,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              113,
+              38
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              118,
+              33
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              130,
+              36
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              143,
+              30
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              151,
+              28
+            ],
+            "libjson-c.a": [
+              151,
+              30
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              166,
+              23
+            ],
+            "tests/test_compare": [
+              181,
+              30
+            ],
+            "tests/test_int_add": [
+              181,
+              31
+            ],
+            "tests/test_deep_copy": [
+              181,
+              31
+            ],
+            "tests/test_visit": [
+              189,
+              29
+            ],
+            "tests/test_object_iterator": [
+              211,
+              26
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4966250,
+          "tests": 95611292,
+          "total": 100577542,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 151185583,
+          "tests": 361955334,
+          "total": 513140917,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              67
+            ],
+            "libjson-c.a": [
+              68,
+              25
+            ],
+            "tests/test_int_add": [
+              93,
+              31
+            ],
+            "tests/test_compare": [
+              93,
+              31
+            ],
+            "tests/test_visit": [
+              93,
+              31
+            ],
+            "tests/test_deep_copy": [
+              93,
+              32
+            ],
+            "tests/test_object_iterator": [
+              124,
+              24
+            ]
+          }
+        },
+        "header": {
+          "build": 213742250,
+          "tests": 366646333,
+          "total": 580388583,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              2,
+              30
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              2,
+              40
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              33,
+              26
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              59,
+              22
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              85
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              42,
+              47
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              92
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              81,
+              30
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              94,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              87,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              89,
+              36
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              111,
+              34
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              119,
+              29
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              122,
+              29
+            ],
+            "libjson-c.a": [
+              125,
+              31
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              145,
+              25
+            ],
+            "tests/test_int_add": [
+              156,
+              30
+            ],
+            "tests/test_deep_copy": [
+              156,
+              30
+            ],
+            "tests/test_compare": [
+              156,
+              30
+            ],
+            "tests/test_visit": [
+              170,
+              31
+            ],
+            "tests/test_object_iterator": [
+              186,
+              24
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 4,
+      "method": "original-4",
+      "order": [
+        "arraylist.c",
+        "debug.c",
+        "json_c_version.c",
+        "json_object.c",
+        "json_object_iterator.c",
+        "json_tokener.c",
+        "json_util.c",
+        "json_visit.c",
+        "linkhash.c",
+        "printbuf.c",
+        "random_seed.c",
+        "strerror_override.c",
+        "json_pointer.c",
+        "json_patch.c"
+      ],
+      "plan": 0,
+      "steps": {
+        "cold": {
+          "build": 244801542,
+          "tests": 147835042,
+          "total": 392636584,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              1,
+              18
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              1,
+              30
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              1,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              20,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              34,
+              34
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              48,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              85
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              73,
+              25
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              86,
+              26
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              68,
+              51
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              32,
+              88
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              99,
+              28
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              120,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              112,
+              36
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              119,
+              37
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              127,
+              32
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              145,
+              30
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              148,
+              28
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              159,
+              24
+            ],
+            "libjson-c.a": [
+              156,
+              30
+            ],
+            "tests/test_deep_copy": [
+              186,
+              32
+            ],
+            "tests/test_int_add": [
+              186,
+              32
+            ],
+            "tests/test_compare": [
+              186,
+              32
+            ],
+            "tests/test_visit": [
+              187,
+              31
+            ],
+            "tests/test_object_iterator": [
+              218,
+              24
+            ]
+          }
+        },
+        "repeat": {
+          "build": 5105125,
+          "tests": 49141208,
+          "total": 54246333,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 154875583,
+          "tests": 149822500,
+          "total": 304698083,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              70
+            ],
+            "libjson-c.a": [
+              71,
+              27
+            ],
+            "tests/test_visit": [
+              98,
+              30
+            ],
+            "tests/test_int_add": [
+              98,
+              30
+            ],
+            "tests/test_deep_copy": [
+              98,
+              31
+            ],
+            "tests/test_compare": [
+              98,
+              31
+            ],
+            "tests/test_object_iterator": [
+              128,
+              24
+            ]
+          }
+        },
+        "header": {
+          "build": 209964875,
+          "tests": 145873042,
+          "total": 355837917,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              1,
+              31
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              2,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              32,
+              26
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              58,
+              25
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              37,
+              48
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              84
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              89
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              83,
+              30
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              91,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              85,
+              34
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              85,
+              34
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              117,
+              29
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              119,
+              27
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              113,
+              33
+            ],
+            "libjson-c.a": [
+              119,
+              32
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              146,
+              25
+            ],
+            "tests/test_deep_copy": [
+              152,
+              29
+            ],
+            "tests/test_compare": [
+              151,
+              31
+            ],
+            "tests/test_int_add": [
+              152,
+              30
+            ],
+            "tests/test_visit": [
+              171,
+              30
+            ],
+            "tests/test_object_iterator": [
+              181,
+              25
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 5,
+      "method": "original-1",
+      "order": [
+        "arraylist.c",
+        "debug.c",
+        "json_c_version.c",
+        "json_object.c",
+        "json_object_iterator.c",
+        "json_tokener.c",
+        "json_util.c",
+        "json_visit.c",
+        "linkhash.c",
+        "printbuf.c",
+        "random_seed.c",
+        "strerror_override.c",
+        "json_pointer.c",
+        "json_patch.c"
+      ],
+      "plan": 0,
+      "steps": {
+        "cold": {
+          "build": 236874125,
+          "tests": 346870458,
+          "total": 583744583,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              1,
+              17
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              1,
+              29
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              0,
+              32
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              18,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              32,
+              32
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              42,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              83
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              69,
+              31
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              84,
+              24
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              64,
+              49
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              30,
+              90
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              100,
+              27
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              120,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              108,
+              37
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              113,
+              35
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              127,
+              33
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              145,
+              30
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              145,
+              31
+            ],
+            "libjson-c.a": [
+              148,
+              30
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              160,
+              25
+            ],
+            "tests/test_compare": [
+              178,
+              30
+            ],
+            "tests/test_int_add": [
+              178,
+              30
+            ],
+            "tests/test_deep_copy": [
+              178,
+              30
+            ],
+            "tests/test_visit": [
+              185,
+              31
+            ],
+            "tests/test_object_iterator": [
+              208,
+              25
+            ]
+          }
+        },
+        "repeat": {
+          "build": 5005166,
+          "tests": 103838250,
+          "total": 108843416,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 156789833,
+          "tests": 375936292,
+          "total": 532726125,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              70
+            ],
+            "libjson-c.a": [
+              71,
+              25
+            ],
+            "tests/test_deep_copy": [
+              96,
+              33
+            ],
+            "tests/test_int_add": [
+              97,
+              33
+            ],
+            "tests/test_visit": [
+              97,
+              33
+            ],
+            "tests/test_compare": [
+              96,
+              34
+            ],
+            "tests/test_object_iterator": [
+              129,
+              25
+            ]
+          }
+        },
+        "header": {
+          "build": 205962417,
+          "tests": 343506875,
+          "total": 549469292,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              2,
+              29
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              2,
+              37
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              31,
+              24
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              55,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              82
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              39,
+              46
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              88
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              80,
+              28
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              90,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              85,
+              31
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              84,
+              35
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              114,
+              26
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              108,
+              33
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              116,
+              29
+            ],
+            "libjson-c.a": [
+              119,
+              31
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              141,
+              22
+            ],
+            "tests/test_compare": [
+              150,
+              29
+            ],
+            "tests/test_deep_copy": [
+              150,
+              29
+            ],
+            "tests/test_int_add": [
+              150,
+              29
+            ],
+            "tests/test_visit": [
+              163,
+              32
+            ],
+            "tests/test_object_iterator": [
+              179,
+              23
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 5,
+      "method": "size-1",
+      "order": [
+        "json_object.c",
+        "json_tokener.c",
+        "linkhash.c",
+        "json_patch.c",
+        "json_pointer.c",
+        "json_util.c",
+        "random_seed.c",
+        "arraylist.c",
+        "json_object_iterator.c",
+        "printbuf.c",
+        "json_visit.c",
+        "strerror_override.c",
+        "debug.c",
+        "json_c_version.c"
+      ],
+      "plan": 468333,
+      "steps": {
+        "cold": {
+          "build": 218704584,
+          "tests": 365612166,
+          "total": 584316750,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              1,
+              35
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              1,
+              48
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              37,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              49,
+              32
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              81
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              1,
+              84
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              72,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              82,
+              25
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              82,
+              28
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              85,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              96,
+              30
+            ],
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              111,
+              16
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              107,
+              26
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              110,
+              24
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              126,
+              26
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              127,
+              33
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              133,
+              28
+            ],
+            "libjson-c.a": [
+              134,
+              30
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              152,
+              27
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              160,
+              25
+            ],
+            "tests/test_deep_copy": [
+              164,
+              27
+            ],
+            "tests/test_compare": [
+              164,
+              28
+            ],
+            "tests/test_int_add": [
+              179,
+              29
+            ],
+            "tests/test_visit": [
+              185,
+              30
+            ],
+            "tests/test_object_iterator": [
+              191,
+              25
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4860875,
+          "tests": 96031958,
+          "total": 100892833,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 148991125,
+          "tests": 359601792,
+          "total": 508592917,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              67
+            ],
+            "libjson-c.a": [
+              68,
+              25
+            ],
+            "tests/test_compare": [
+              93,
+              30
+            ],
+            "tests/test_visit": [
+              94,
+              30
+            ],
+            "tests/test_deep_copy": [
+              93,
+              31
+            ],
+            "tests/test_int_add": [
+              94,
+              30
+            ],
+            "tests/test_object_iterator": [
+              123,
+              24
+            ]
+          }
+        },
+        "header": {
+          "build": 202826041,
+          "tests": 364857084,
+          "total": 567683125,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              39
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              2,
+              49
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              41,
+              34
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              83
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              51,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              87
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              75,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              84,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              84,
+              24
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              89,
+              26
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              99,
+              26
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              108,
+              26
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              108,
+              31
+            ],
+            "libjson-c.a": [
+              115,
+              30
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              125,
+              27
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              134,
+              23
+            ],
+            "tests/test_compare": [
+              145,
+              29
+            ],
+            "tests/test_deep_copy": [
+              146,
+              28
+            ],
+            "tests/test_int_add": [
+              152,
+              31
+            ],
+            "tests/test_visit": [
+              157,
+              27
+            ],
+            "tests/test_object_iterator": [
+              174,
+              25
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 5,
+      "method": "original-4",
+      "order": [
+        "arraylist.c",
+        "debug.c",
+        "json_c_version.c",
+        "json_object.c",
+        "json_object_iterator.c",
+        "json_tokener.c",
+        "json_util.c",
+        "json_visit.c",
+        "linkhash.c",
+        "printbuf.c",
+        "random_seed.c",
+        "strerror_override.c",
+        "json_pointer.c",
+        "json_patch.c"
+      ],
+      "plan": 0,
+      "steps": {
+        "cold": {
+          "build": 227884834,
+          "tests": 139388083,
+          "total": 367272917,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              1,
+              18
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              1,
+              27
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              0,
+              34
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              19,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              34,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              45,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              74
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              71,
+              25
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              75,
+              23
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              29,
+              81
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              67,
+              48
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              96,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              98,
+              33
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              115,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              110,
+              33
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              123,
+              35
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              131,
+              27
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              140,
+              26
+            ],
+            "libjson-c.a": [
+              143,
+              29
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              158,
+              23
+            ],
+            "tests/test_compare": [
+              172,
+              29
+            ],
+            "tests/test_deep_copy": [
+              173,
+              28
+            ],
+            "tests/test_int_add": [
+              173,
+              28
+            ],
+            "tests/test_visit": [
+              181,
+              28
+            ],
+            "tests/test_object_iterator": [
+              201,
+              24
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4209542,
+          "tests": 47060375,
+          "total": 51269917,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 149147958,
+          "tests": 144489750,
+          "total": 293637708,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              67
+            ],
+            "libjson-c.a": [
+              68,
+              26
+            ],
+            "tests/test_compare": [
+              94,
+              29
+            ],
+            "tests/test_visit": [
+              94,
+              29
+            ],
+            "tests/test_int_add": [
+              94,
+              29
+            ],
+            "tests/test_deep_copy": [
+              94,
+              31
+            ],
+            "tests/test_object_iterator": [
+              123,
+              24
+            ]
+          }
+        },
+        "header": {
+          "build": 197429958,
+          "tests": 144466917,
+          "total": 341896875,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              1,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              2,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              27,
+              26
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              53,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              77
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              78
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              37,
+              47
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              77,
+              26
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              85,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              78,
+              32
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              80,
+              32
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              110,
+              27
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              103,
+              35
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              110,
+              28
+            ],
+            "libjson-c.a": [
+              112,
+              29
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              138,
+              27
+            ],
+            "tests/test_compare": [
+              141,
+              29
+            ],
+            "tests/test_deep_copy": [
+              141,
+              30
+            ],
+            "tests/test_int_add": [
+              142,
+              29
+            ],
+            "tests/test_visit": [
+              165,
+              26
+            ],
+            "tests/test_object_iterator": [
+              170,
+              24
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 5,
+      "method": "size-4",
+      "order": [
+        "json_object.c",
+        "json_tokener.c",
+        "linkhash.c",
+        "json_patch.c",
+        "json_pointer.c",
+        "json_util.c",
+        "random_seed.c",
+        "arraylist.c",
+        "json_object_iterator.c",
+        "printbuf.c",
+        "json_visit.c",
+        "strerror_override.c",
+        "debug.c",
+        "json_c_version.c"
+      ],
+      "plan": 432583,
+      "steps": {
+        "cold": {
+          "build": 217219500,
+          "tests": 147611041,
+          "total": 364830541,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              1,
+              35
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              1,
+              45
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              36,
+              37
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              77
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              46,
+              32
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              1,
+              83
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              73,
+              22
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              78,
+              25
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              78,
+              30
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              84,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              95,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              112,
+              15
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              103,
+              27
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              108,
+              24
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              119,
+              26
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              130,
+              27
+            ],
+            "libjson-c.a": [
+              132,
+              27
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              127,
+              33
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              145,
+              28
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              157,
+              27
+            ],
+            "tests/test_compare": [
+              160,
+              27
+            ],
+            "tests/test_deep_copy": [
+              160,
+              27
+            ],
+            "tests/test_int_add": [
+              173,
+              27
+            ],
+            "tests/test_visit": [
+              184,
+              26
+            ],
+            "tests/test_object_iterator": [
+              187,
+              27
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4236916,
+          "tests": 46267125,
+          "total": 50504041,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 150245792,
+          "tests": 145035083,
+          "total": 295280875,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              66
+            ],
+            "libjson-c.a": [
+              68,
+              26
+            ],
+            "tests/test_int_add": [
+              94,
+              30
+            ],
+            "tests/test_visit": [
+              94,
+              31
+            ],
+            "tests/test_deep_copy": [
+              94,
+              31
+            ],
+            "tests/test_compare": [
+              94,
+              31
+            ],
+            "tests/test_object_iterator": [
+              124,
+              24
+            ]
+          }
+        },
+        "header": {
+          "build": 195554917,
+          "tests": 138261000,
+          "total": 333815917,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              36
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              1,
+              47
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              38,
+              36
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              79
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              49,
+              32
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              1,
+              83
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              74,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              80,
+              23
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              81,
+              23
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              84,
+              26
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              98,
+              29
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              104,
+              27
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              103,
+              29
+            ],
+            "libjson-c.a": [
+              110,
+              30
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              127,
+              28
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              131,
+              24
+            ],
+            "tests/test_compare": [
+              140,
+              26
+            ],
+            "tests/test_deep_copy": [
+              140,
+              27
+            ],
+            "tests/test_visit": [
+              155,
+              30
+            ],
+            "tests/test_int_add": [
+              155,
+              30
+            ],
+            "tests/test_object_iterator": [
+              166,
+              26
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 6,
+      "method": "original-1",
+      "order": [
+        "arraylist.c",
+        "debug.c",
+        "json_c_version.c",
+        "json_object.c",
+        "json_object_iterator.c",
+        "json_tokener.c",
+        "json_util.c",
+        "json_visit.c",
+        "linkhash.c",
+        "printbuf.c",
+        "random_seed.c",
+        "strerror_override.c",
+        "json_pointer.c",
+        "json_patch.c"
+      ],
+      "plan": 0,
+      "steps": {
+        "cold": {
+          "build": 225940667,
+          "tests": 340259958,
+          "total": 566200625,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              1,
+              17
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              1,
+              28
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              1,
+              29
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              18,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              30,
+              30
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              45,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              72
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              73,
+              22
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              70,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              29,
+              79
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              60,
+              49
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              95,
+              34
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              109,
+              22
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              96,
+              39
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              108,
+              32
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              131,
+              27
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              135,
+              24
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              129,
+              35
+            ],
+            "libjson-c.a": [
+              140,
+              29
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              158,
+              22
+            ],
+            "tests/test_deep_copy": [
+              169,
+              30
+            ],
+            "tests/test_compare": [
+              169,
+              30
+            ],
+            "tests/test_int_add": [
+              170,
+              29
+            ],
+            "tests/test_visit": [
+              180,
+              28
+            ],
+            "tests/test_object_iterator": [
+              199,
+              24
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4404500,
+          "tests": 95902542,
+          "total": 100307042,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 150315792,
+          "tests": 347482458,
+          "total": 497798250,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              67
+            ],
+            "libjson-c.a": [
+              69,
+              25
+            ],
+            "tests/test_visit": [
+              95,
+              29
+            ],
+            "tests/test_deep_copy": [
+              95,
+              30
+            ],
+            "tests/test_compare": [
+              94,
+              31
+            ],
+            "tests/test_int_add": [
+              95,
+              30
+            ],
+            "tests/test_object_iterator": [
+              124,
+              24
+            ]
+          }
+        },
+        "header": {
+          "build": 216107083,
+          "tests": 344385792,
+          "total": 560492875,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              2,
+              30
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              2,
+              38
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              32,
+              25
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              57,
+              25
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              40,
+              46
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              87
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              91
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              82,
+              28
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              86,
+              32
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              93,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              88,
+              34
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              110,
+              34
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              118,
+              30
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              118,
+              30
+            ],
+            "libjson-c.a": [
+              122,
+              31
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              144,
+              26
+            ],
+            "tests/test_int_add": [
+              154,
+              30
+            ],
+            "tests/test_compare": [
+              153,
+              31
+            ],
+            "tests/test_deep_copy": [
+              153,
+              32
+            ],
+            "tests/test_visit": [
+              170,
+              33
+            ],
+            "tests/test_object_iterator": [
+              184,
+              29
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 6,
+      "method": "size-1",
+      "order": [
+        "json_object.c",
+        "json_tokener.c",
+        "linkhash.c",
+        "json_patch.c",
+        "json_pointer.c",
+        "json_util.c",
+        "random_seed.c",
+        "arraylist.c",
+        "json_object_iterator.c",
+        "printbuf.c",
+        "json_visit.c",
+        "strerror_override.c",
+        "debug.c",
+        "json_c_version.c"
+      ],
+      "plan": 592208,
+      "steps": {
+        "cold": {
+          "build": 229438875,
+          "tests": 367849833,
+          "total": 597288708,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              1,
+              38
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              1,
+              50
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              39,
+              37
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              79
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              51,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              1,
+              88
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              76,
+              25
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              80,
+              30
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              86,
+              25
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              89,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              102,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              115,
+              16
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              110,
+              26
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              111,
+              28
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              126,
+              27
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              136,
+              27
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              131,
+              32
+            ],
+            "libjson-c.a": [
+              139,
+              31
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              153,
+              28
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              163,
+              24
+            ],
+            "tests/test_compare": [
+              170,
+              30
+            ],
+            "tests/test_deep_copy": [
+              170,
+              31
+            ],
+            "tests/test_int_add": [
+              181,
+              29
+            ],
+            "tests/test_visit": [
+              187,
+              31
+            ],
+            "tests/test_object_iterator": [
+              200,
+              27
+            ]
+          }
+        },
+        "repeat": {
+          "build": 5086959,
+          "tests": 94481750,
+          "total": 99568709,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 149628750,
+          "tests": 347127500,
+          "total": 496756250,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              67
+            ],
+            "libjson-c.a": [
+              68,
+              26
+            ],
+            "tests/test_compare": [
+              94,
+              30
+            ],
+            "tests/test_int_add": [
+              94,
+              30
+            ],
+            "tests/test_deep_copy": [
+              94,
+              30
+            ],
+            "tests/test_visit": [
+              94,
+              31
+            ],
+            "tests/test_object_iterator": [
+              124,
+              23
+            ]
+          }
+        },
+        "header": {
+          "build": 210874458,
+          "tests": 382010417,
+          "total": 592884875,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              39
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              2,
+              50
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              42,
+              38
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              83
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              52,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              89
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              80,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              85,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              84,
+              26
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              91,
+              28
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              104,
+              27
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              110,
+              28
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              109,
+              35
+            ],
+            "libjson-c.a": [
+              119,
+              32
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              131,
+              30
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              138,
+              26
+            ],
+            "tests/test_compare": [
+              151,
+              30
+            ],
+            "tests/test_deep_copy": [
+              151,
+              30
+            ],
+            "tests/test_int_add": [
+              161,
+              29
+            ],
+            "tests/test_visit": [
+              164,
+              28
+            ],
+            "tests/test_object_iterator": [
+              181,
+              26
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 6,
+      "method": "size-4",
+      "order": [
+        "json_object.c",
+        "json_tokener.c",
+        "linkhash.c",
+        "json_patch.c",
+        "json_pointer.c",
+        "json_util.c",
+        "random_seed.c",
+        "arraylist.c",
+        "json_object_iterator.c",
+        "printbuf.c",
+        "json_visit.c",
+        "strerror_override.c",
+        "debug.c",
+        "json_c_version.c"
+      ],
+      "plan": 615333,
+      "steps": {
+        "cold": {
+          "build": 231582833,
+          "tests": 151919167,
+          "total": 383502000,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              39
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              1,
+              51
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              41,
+              39
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              80
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              52,
+              34
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              1,
+              88
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              80,
+              24
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              81,
+              31
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              87,
+              26
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              89,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              104,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              116,
+              17
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              113,
+              25
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              112,
+              27
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              131,
+              28
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              133,
+              33
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              138,
+              29
+            ],
+            "libjson-c.a": [
+              139,
+              30
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              159,
+              30
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              166,
+              23
+            ],
+            "tests/test_deep_copy": [
+              169,
+              31
+            ],
+            "tests/test_compare": [
+              169,
+              32
+            ],
+            "tests/test_int_add": [
+              189,
+              31
+            ],
+            "tests/test_visit": [
+              189,
+              31
+            ],
+            "tests/test_object_iterator": [
+              200,
+              28
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4683250,
+          "tests": 49677459,
+          "total": 54360709,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 151131958,
+          "tests": 144898709,
+          "total": 296030667,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              67
+            ],
+            "libjson-c.a": [
+              69,
+              26
+            ],
+            "tests/test_visit": [
+              95,
+              30
+            ],
+            "tests/test_compare": [
+              95,
+              30
+            ],
+            "tests/test_deep_copy": [
+              95,
+              31
+            ],
+            "tests/test_int_add": [
+              95,
+              31
+            ],
+            "tests/test_object_iterator": [
+              125,
+              24
+            ]
+          }
+        },
+        "header": {
+          "build": 208571375,
+          "tests": 154397875,
+          "total": 362969250,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              2,
+              38
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              2,
+              51
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              41,
+              36
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              53,
+              31
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              83
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              89
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              77,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              85,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              84,
+              27
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              91,
+              27
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              103,
+              29
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              111,
+              30
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              111,
+              33
+            ],
+            "libjson-c.a": [
+              118,
+              33
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              132,
+              28
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              141,
+              25
+            ],
+            "tests/test_compare": [
+              151,
+              28
+            ],
+            "tests/test_deep_copy": [
+              151,
+              29
+            ],
+            "tests/test_int_add": [
+              160,
+              30
+            ],
+            "tests/test_visit": [
+              166,
+              32
+            ],
+            "tests/test_object_iterator": [
+              179,
+              27
+            ]
+          }
+        }
+      }
+    },
+    {
+      "block": 6,
+      "method": "original-4",
+      "order": [
+        "arraylist.c",
+        "debug.c",
+        "json_c_version.c",
+        "json_object.c",
+        "json_object_iterator.c",
+        "json_tokener.c",
+        "json_util.c",
+        "json_visit.c",
+        "linkhash.c",
+        "printbuf.c",
+        "random_seed.c",
+        "strerror_override.c",
+        "json_pointer.c",
+        "json_patch.c"
+      ],
+      "plan": 0,
+      "steps": {
+        "cold": {
+          "build": 239858750,
+          "tests": 155371417,
+          "total": 395230167,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_c_version.c.o": [
+              1,
+              19
+            ],
+            "CMakeFiles/json-c.dir/debug.c.o": [
+              1,
+              28
+            ],
+            "CMakeFiles/json-c.dir/arraylist.c.o": [
+              1,
+              34
+            ],
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              20,
+              27
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              35,
+              33
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              48,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              80
+            ],
+            "CMakeFiles/json-c.dir/printbuf.c.o": [
+              72,
+              29
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              82,
+              24
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              30,
+              86
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              68,
+              50
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              101,
+              29
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              106,
+              37
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              118,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              116,
+              36
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              130,
+              35
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              143,
+              27
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              143,
+              28
+            ],
+            "libjson-c.a": [
+              152,
+              30
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              165,
+              26
+            ],
+            "tests/test_compare": [
+              182,
+              30
+            ],
+            "tests/test_deep_copy": [
+              182,
+              31
+            ],
+            "tests/test_int_add": [
+              182,
+              31
+            ],
+            "tests/test_visit": [
+              191,
+              30
+            ],
+            "tests/test_object_iterator": [
+              212,
+              25
+            ]
+          }
+        },
+        "repeat": {
+          "build": 4916625,
+          "tests": 51344583,
+          "total": 56261208,
+          "actions_ms": {}
+        },
+        "source": {
+          "build": 160820292,
+          "tests": 150397375,
+          "total": 311217667,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              2,
+              71
+            ],
+            "libjson-c.a": [
+              74,
+              27
+            ],
+            "tests/test_deep_copy": [
+              101,
+              32
+            ],
+            "tests/test_compare": [
+              101,
+              32
+            ],
+            "tests/test_int_add": [
+              101,
+              32
+            ],
+            "tests/test_visit": [
+              101,
+              32
+            ],
+            "tests/test_object_iterator": [
+              133,
+              25
+            ]
+          }
+        },
+        "header": {
+          "build": 217124167,
+          "tests": 158940583,
+          "total": 376064750,
+          "actions_ms": {
+            "CMakeFiles/json-c.dir/json_object_iterator.c.o": [
+              2,
+              31
+            ],
+            "CMakeFiles/json-c.dir/json_util.c.o": [
+              2,
+              36
+            ],
+            "CMakeFiles/json-c.dir/json_visit.c.o": [
+              33,
+              26
+            ],
+            "CMakeFiles/json-c.dir/random_seed.c.o": [
+              59,
+              25
+            ],
+            "CMakeFiles/json-c.dir/json_object.c.o": [
+              1,
+              87
+            ],
+            "CMakeFiles/json-c.dir/json_tokener.c.o": [
+              2,
+              89
+            ],
+            "CMakeFiles/json-c.dir/linkhash.c.o": [
+              38,
+              55
+            ],
+            "CMakeFiles/json-c.dir/strerror_override.c.o": [
+              84,
+              29
+            ],
+            "tests/CMakeFiles/test_compare.dir/test_compare.c.o": [
+              93,
+              26
+            ],
+            "CMakeFiles/json-c.dir/json_pointer.c.o": [
+              88,
+              35
+            ],
+            "CMakeFiles/json-c.dir/json_patch.c.o": [
+              91,
+              35
+            ],
+            "tests/CMakeFiles/test_deep_copy.dir/test_deep_copy.c.o": [
+              113,
+              34
+            ],
+            "tests/CMakeFiles/test_int_add.dir/test_int_add.c.o": [
+              119,
+              29
+            ],
+            "tests/CMakeFiles/test_visit.dir/test_visit.c.o": [
+              123,
+              28
+            ],
+            "libjson-c.a": [
+              126,
+              32
+            ],
+            "tests/CMakeFiles/test_object_iterator.dir/test_object_iterator.c.o": [
+              147,
+              25
+            ],
+            "tests/test_compare": [
+              158,
+              30
+            ],
+            "tests/test_int_add": [
+              158,
+              31
+            ],
+            "tests/test_deep_copy": [
+              158,
+              31
+            ],
+            "tests/test_visit": [
+              172,
+              30
+            ],
+            "tests/test_object_iterator": [
+              188,
+              26
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "digests": [
+    "7b4a0bbcbc929f43f2e90ca4a1c5dfd83eecbc584a526048f063ae1b0ae682eb",
+    "0d38f7daffa3115515781ec9b3b6e0c04f64b1b05f0ee8e73310d85e6d979bfb",
+    "e9bae2a141e2df7efa7de821bc10bcba4c1b1294ef27fda7a6532923ca0039f5",
+    "f4feaa65d23730038e5e91d3a599b982fe48a8ae5ddbb3ec73fa04e12557f034",
+    "773a884cfec5f3c19152643b26bc96c2a74d590bd60883a2f573e0e6d757e276",
+    "55686067237a36f09191d1745ae42ff09f50897efe757783105dc216d082aae5",
+    "5a4f7fb0a3325f7f39764a17a8d710d712d884ceec5a63877b09f6ac6fed30fe",
+    "d5f54325fec680648495042f07e979765f8bfbd4d0682ab5117bf4fc48e7b0a3",
+    "bed864c40b917aef1272878e1ca5b94f47caa48d9585ec4d36c36232e09d3628",
+    "4f6595d79c3c98a2446a452de652c6389ef4744d858dea5cbbb07a8fe15beabd"
+  ],
+  "machine": "arm64",
+  "tools": {
+    "cmake": "cmake version 4.5.1",
+    "ninja": "1.13.2",
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+  }
+}

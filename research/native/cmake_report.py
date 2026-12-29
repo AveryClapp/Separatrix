@@ -5,28 +5,30 @@ from random import Random
 from statistics import median
 import sys
 
-from .cmake_panel import METHODS, STEPS, TESTS
+from .cmake_panel import ARMS, METHODS, STEPS, TESTS
 from .run import HERE
 
 
-def audit(data):
+def audit(data, parallel=False):
+    arms = ARMS if parallel else METHODS
     rows, sizes = data["rows"], data["sizes"]
-    if len(rows)!=21 or len(sizes)!=14 or min(sizes.values())<=0 or data["configuration"]<=0:
+    if len(rows)!=7*len(arms) or len(sizes)!=14 or min(sizes.values())<=0 or data["configuration"]<=0:
         raise ValueError("Incomplete experiment")
-    if len(set(data["digests"]))!=len(TESTS) or not all(len(bytes.fromhex(h))==32 for h in data["digests"]):
+    if len(data["digests"])!=len(TESTS)*(2 if parallel else 1) or len(set(data["digests"][:5]))!=5 or not all(len(bytes.fromhex(h))==32 for h in data["digests"]):
         raise ValueError("Invalid digest inventory")
-    rng, shuffle, inventory = Random(2039), Random(2040), {}
+    rng, shuffle, inventory = Random(2041 if parallel else 2039), Random(2040), {}
     for block in range(7):
-        methods = list(METHODS)
+        methods = list(arms)
         rng.shuffle(methods)
-        for i, method in enumerate(methods):
-            r = rows[3*block+i]
+        for i, arm in enumerate(methods):
+            method = arm.split("-")[0]
+            r = rows[len(arms)*block+i]
             order = list(sizes)
             if method == "shuffle":
                 shuffle.shuffle(order)
             elif method == "size":
                 order.sort(key=lambda p:(-sizes[p],p))
-            if (r["method"],r["block"],r["order"]) != (method,block,order):
+            if (r["method"],r["block"],r["order"]) != (arm,block,order):
                 raise ValueError("Declaration or block mismatch")
             if list(r["steps"])!=list(STEPS) or (r["plan"]>0) != (method!="original"):
                 raise ValueError("Incomplete timings")
