@@ -1,0 +1,159 @@
+"""D22 paired execution on unmodified upstream wheel tests."""
+
+import json
+import os
+import platform
+import subprocess
+import sys
+import sysconfig
+from concurrent.futures import ThreadPoolExecutor
+from importlib.metadata import version
+from pathlib import Path
+from random import Random
+from statistics import median
+from tempfile import TemporaryDirectory
+from time import perf_counter_ns as clock
+
+from separatrix.sharding import schedule
+
+FILES = {
+    "numpy": ["_core/tests/test_multiarray.py", "_core/tests/test_numeric.py"],
+    "scipy": ["signal/tests/test_filter_design.py", "signal/tests/test_signaltools.py"],
+}
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def scenario(profiles, workers):
+    if not profiles or len({len(p) for p in profiles}) != 1 or workers < 1:
+        raise ValueError("Expected aligned observations and positive worker count")
+    vectors = list(zip(*profiles))
+    loads = [[0] * len(profiles) for _ in range(workers)]
+    shards = [[] for _ in loads]
+    for i in sorted(range(len(vectors)), key=lambda j: -max(vectors[j])):
+        x = vectors[i]
+        w = min(
+            range(workers), key=lambda j, x=x: sum(a * b for a, b in zip(loads[j], x))
+        )
+        shards[w].append(i)
+        loads[w] = [a + b for a, b in zip(loads[w], x)]
+    return [sorted(s) for s in shards]
+
+
+def plan(samples, method):
+    profiles = [s["us"] for s in samples]
+    if method == "scenario":
+        return scenario(profiles, 3)
+    setup = median(round(s["process_ns"] / 1000) - sum(s["us"]) for s in samples)
+    tasks = [("suite", median(v)) for v in zip(*profiles)]
+    return schedule(tasks, {"suite": setup}, 3, "hybrid")["shards"]
+
+
+def execute(base, project, order=None, reference=None):
+    report = base / f"report-{order[0] if order else 'all'}.json"
+    report.write_text(json.dumps(order))
+    env = dict(
+        os.environ,
+        PYTHONPATH=str(ROOT),
+        PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
+        PYTHONDONTWRITEBYTECODE="1",
+        PYTHONHASHSEED="0",
+        PYTEST_ADDOPTS="",
+        D22_REPORT=str(report),
+        OPENBLAS_NUM_THREADS="1",
+        OMP_NUM_THREADS="1",
+        VECLIB_MAXIMUM_THREADS="1",
+    )
+    pkg = Path(sysconfig.get_path("platlib")) / project
+    cmd = [
+        sys.executable,
+        "-m",
+        "pytest",
+        "-q",
+        "--tb=short",
+        "--disable-warnings",
+        "-p",
+        "no:cacheprovider",
+        "-p",
+        "research.shards.large.plugin",
+        "--rootdir",
+        pkg,
+        *[pkg / f for f in FILES[project]],
+    ]
+    start = clock()
+    proc = subprocess.run(
+        cmd, cwd=base, env=env, capture_output=True, timeout=180, check=False
+    )
+    elapsed = clock() - start
+    if proc.returncode:
+        raise RuntimeError(proc.stdout[-1400:], proc.stderr[-500:])
+    raw = json.loads(report.read_text())
+    ids = raw["ids"]
+    if not ids or len(set(ids)) != len(ids) or (reference and ids != reference["ids"]):
+        raise ValueError("Collection drift")
+    selected = list(range(len(ids))) if order is None else order
+    phases = {}
+    times = {}
+    for n, p, outcome, xfail, us in raw["reports"]:
+        phases.setdefault(n, []).append([p, outcome, xfail])
+        times[n] = times.get(n, 0) + us
+    if list(phases) != [ids[i] for i in selected]:
+        raise ValueError("Order drift")
+    outcomes = list(phases.values())
+    if reference and outcomes != [reference["outcomes"][i] for i in selected]:
+        raise ValueError("Verdict drift")
+    result = {"process_ns": elapsed, "us": list(times.values())}
+    if reference is None:
+        result.update(ids=ids, outcomes=outcomes)
+    return result
+
+
+def measure(base, project, rng):
+    start = clock()
+    first = execute(base, project)
+    ref = {"ids": first.pop("ids"), "outcomes": first.pop("outcomes")}
+    samples = [
+        first,
+        execute(base, project, reference=ref),
+        execute(base, project, reference=ref),
+    ]
+    calibration = clock() - start
+    print(project, len(ref["ids"]), calibration / 1e9, flush=True)
+    rows = []
+    for block in range(7):
+        methods = ["hybrid", "scenario"]
+        rng.shuffle(methods)
+        row = {}
+        for m in methods:
+            start = clock()
+            shards = plan(samples, m)
+            planned = clock()
+            if sorted(i for s in shards for i in s) != list(range(len(ref["ids"]))):
+                raise ValueError("Missing items")
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                runs = list(pool.map(lambda s: execute(base, project, s, ref), shards))
+            row[m] = {
+                "shards": shards,
+                "plan_ns": planned - start,
+                "wall_ns": clock() - start,
+                "runs": runs,
+            }
+        rows.append(row)
+        print(project, block, flush=True)
+    return {**ref, "samples": samples, "calibration_ns": calibration, "rows": rows}
+
+
+if __name__ == "__main__":
+    rng = Random(2047)
+    data = {
+        "python": platform.python_version(),
+        "machine": platform.machine(),
+        "system": platform.system(),
+        "packages": {p: version(p) for p in FILES},
+        "projects": {},
+    }
+    with TemporaryDirectory(dir=ROOT / "build") as tmp:
+        for project in FILES:
+            data["projects"][project] = measure(Path(tmp), project, rng)
+    with Path(sys.argv[1]).open("x") as out:
+        json.dump(data, out, separators=(",", ":"))
+        out.write("\n")

@@ -28,3 +28,21 @@ is 2 L·x + x·x. The second term is worker-independent. This greedy
 criterion penalizes coincident slowdowns without claiming optimality for
 wall time. Each worker opens the same one suite, so identical setup terms
 cancel from the choice. Keep planning cost in the comparison.
+
+## Reproduction
+
+Run from the repository root in a disposable environment with no credentials.
+The live benchmark runs third-party tests and requires compatible wheels.
+Use a fresh output path. It limits BLAS and OpenMP threading to one where
+supported. Workers load the complete collection and run the indices from
+the plan. The harness validates each phase against the first serial run
+before accepting the timing. The archive retains one reference outcome
+per item and timing vectors in worker order.
+
+```sh
+uv venv --python 3.12.16 build/large-env
+P=build/large-env/bin/python
+uv pip install --python "$P" -r research/shards/large/requirements.txt
+"$P" -m research.shards.large.run build/d22-local.json
+"$P" -m research.shards.large.report build/d22-local.json
+```

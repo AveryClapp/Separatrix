@@ -121,3 +121,24 @@ class PlannerTest(TestCase):
         failing["failure_ns"] = None
         with self.assertRaisesRegex(ValueError, "Missing failure"):
             audit(data)
+
+    def test_scenario_energy(self):
+        from .large.run import scenario
+
+        # The two largest tasks peak in disjoint profiles. The third
+        # overlaps the first and should share a worker with the second.
+        self.assertEqual(scenario([[10, 1, 8], [0, 9, 0]], 2), [[0], [1, 2]])
+        rng = Random(2047)
+        for _ in range(20):
+            samples = [[rng.randrange(20) for _ in range(15)] for _ in range(3)]
+            vectors = list(zip(*samples))
+            expected = [[], [], []]
+            for i in sorted(range(len(vectors)), key=lambda j, v=vectors: -max(v[j])):
+                energies = []
+                for shard in expected:
+                    before = [sum(s[j] for j in shard) for s in samples]
+                    energies.append(
+                        sum((a + b) ** 2 - a**2 for a, b in zip(before, vectors[i]))
+                    )
+                expected[energies.index(min(energies))].append(i)
+            self.assertEqual(scenario(samples, 3), [sorted(s) for s in expected])
