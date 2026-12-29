@@ -57,3 +57,36 @@ CC=clang CXX=clang++ python3 -m research.revisions.experiment
 
 The experiment regenerates results.json. A different compiler or platform
 may produce different control flow. Compare like toolchains within a run.
+
+## D2 replication · neither criterion passed
+
+[Design](REPLICATION.md) fixed at e855ece, [harness](replication.py) at
+735da96. Same toolchain. Run `CC=clang CXX=clang++ python3 -m research.revisions.replication`.
+[Full D2 measurements](replication.json) include all 24 edits and the zero
+rebuild. All twelve regressions changed output and all twelve controls
+preserved it over all 65 arguments.
+
+Paired AUROC dropped to **0.569**. Head-only AUROC was 0.542 and coverage
+change was 0.500. The respective improvement intervals were
+[−0.063, 0.125] and [0.063, 0.125]. All six arithmetic changes scored
+exactly zero despite changing results on 9 to 40 pairs. Every redundant
+branch scored above zero. This is a concrete observational limit. A trace
+cannot tell two executions apart if only the computed value differs.
+
+| Pairs | Uniform | Changed coverage | Changed sensitivity | Cut sensitivity |
+|---:|---:|---:|---:|---:|
+| 1 | 26.17% | 26.17% | 92.05% | 92.05% |
+| 4 | 56.90% | 56.90% | 99.55% | 99.55% |
+| 8 | 69.80% | 69.80% | 99.9994% | 99.9994% |
+
+All 24 cuts selected only the edited function. Thus their estimated marginal
+benefit over local prioritization is exactly zero here. At four pairs the
+gain over coverage was 42.66 points [27.88, 56.85]. These constructed
+boundary and one-arm value edits favor sampling existing branch transitions.
+D1's rare-change result shows why untested inputs cannot be declared safe.
+
+**CI decision.** Display observed sensitivity changes and stdout disagreements
+separately. Do not turn scores into a probability of failure. Expose the cut
+only as an optional experiment. The promising follow-up is testing local
+sensitivity as an ordering heuristic on independently authored changes with
+a real cost model. Neither study measures elapsed-time savings.

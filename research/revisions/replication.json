@@ -1,0 +1,2881 @@
+{
+  "identity": {
+    "changed": [],
+    "detected": 0,
+    "edit": "identity",
+    "functions": [
+      {
+        "absolute": 0.0,
+        "base": 0.0125,
+        "coverage_change": 0.0,
+        "function": "clamp",
+        "head": 0.0125,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.1375,
+        "coverage_change": 0.0,
+        "function": "cycle",
+        "head": 0.1375,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.0,
+        "coverage_change": 0.0,
+        "function": "main",
+        "head": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.0234375,
+        "coverage_change": 0.0,
+        "function": "pulse",
+        "head": 0.0234375,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.2,
+        "coverage_change": 0.0,
+        "function": "quantize",
+        "head": 0.2,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.0125,
+        "coverage_change": 0.0,
+        "function": "ramp",
+        "head": 0.0125,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "signed": 0.0
+      },
+      {
+        "absolute": 0.0,
+        "base": 0.0125,
+        "coverage_change": 0.0,
+        "function": "tariff",
+        "head": 0.0125,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "signed": 0.0
+      }
+    ],
+    "hits": null,
+    "region": [],
+    "regression": false,
+    "route": -1,
+    "scores": {
+      "absolute": 0.0,
+      "coverage_change": 0.0,
+      "head": 0.2
+    }
+  },
+  "records": [
+    {
+      "changed": [
+        "clamp"
+      ],
+      "detected": 2,
+      "edit": "boundary",
+      "functions": [
+        {
+          "absolute": 0.025,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            -0.037500000000000006,
+            0.037500000000000006
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.03125,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.03125
+        },
+        "4": {
+          "coverage": 0.12202380952380953,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.12202380952380953
+        },
+        "8": {
+          "coverage": 0.23611111111111116,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.23611111111111116
+        }
+      },
+      "region": [
+        "clamp"
+      ],
+      "regression": true,
+      "route": 0,
+      "scores": {
+        "absolute": 0.025,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "clamp"
+      ],
+      "detected": 24,
+      "edit": "value",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.375,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.375
+        },
+        "4": {
+          "coverage": 0.85616390924429,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.85616390924429
+        },
+        "8": {
+          "coverage": 0.9826249860531646,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.9826249860531646
+        }
+      },
+      "region": [
+        "clamp"
+      ],
+      "regression": true,
+      "route": 0,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "clamp"
+      ],
+      "detected": 0,
+      "edit": "predicate",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "clamp"
+      ],
+      "regression": false,
+      "route": 0,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "clamp"
+      ],
+      "detected": 0,
+      "edit": "redundant",
+      "functions": [
+        {
+          "absolute": 0.017708333333333333,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.026041666666666664,
+          "interval": [
+            -0.004166666666666669,
+            0.03697916666666667
+          ],
+          "signed": 0.013541666666666665
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "clamp"
+      ],
+      "regression": false,
+      "route": 0,
+      "scores": {
+        "absolute": 0.017708333333333333,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "tariff"
+      ],
+      "detected": 2,
+      "edit": "boundary",
+      "functions": [
+        {
+          "absolute": 0.025,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            -0.037500000000000006,
+            0.037500000000000006
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.03125,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.03125
+        },
+        "4": {
+          "coverage": 0.12202380952380953,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.12202380952380953
+        },
+        "8": {
+          "coverage": 0.23611111111111116,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.23611111111111116
+        }
+      },
+      "region": [
+        "tariff"
+      ],
+      "regression": true,
+      "route": 1,
+      "scores": {
+        "absolute": 0.025,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "tariff"
+      ],
+      "detected": 24,
+      "edit": "value",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.375,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.375
+        },
+        "4": {
+          "coverage": 0.85616390924429,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.85616390924429
+        },
+        "8": {
+          "coverage": 0.9826249860531646,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.9826249860531646
+        }
+      },
+      "region": [
+        "tariff"
+      ],
+      "regression": true,
+      "route": 1,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "tariff"
+      ],
+      "detected": 0,
+      "edit": "predicate",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "tariff"
+      ],
+      "regression": false,
+      "route": 1,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "tariff"
+      ],
+      "detected": 0,
+      "edit": "redundant",
+      "functions": [
+        {
+          "absolute": 0.017708333333333333,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.026041666666666664,
+          "interval": [
+            -0.004166666666666669,
+            0.0390625
+          ],
+          "signed": 0.013541666666666665
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "tariff"
+      ],
+      "regression": false,
+      "route": 1,
+      "scores": {
+        "absolute": 0.017708333333333333,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "pulse"
+      ],
+      "detected": 2,
+      "edit": "boundary",
+      "functions": [
+        {
+          "absolute": 0.026041666666666668,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            -0.0390625,
+            0.0390625
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.03125,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.03125
+        },
+        "4": {
+          "coverage": 0.12202380952380953,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.12202380952380953
+        },
+        "8": {
+          "coverage": 0.23611111111111116,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.23611111111111116
+        }
+      },
+      "region": [
+        "pulse"
+      ],
+      "regression": true,
+      "route": 2,
+      "scores": {
+        "absolute": 0.026041666666666668,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "pulse"
+      ],
+      "detected": 9,
+      "edit": "value",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.140625,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.140625
+        },
+        "4": {
+          "coverage": 0.46322335121251035,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.46322335121251035
+        },
+        "8": {
+          "coverage": 0.7249162087791203,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.7249162087791203
+        }
+      },
+      "region": [
+        "pulse"
+      ],
+      "regression": true,
+      "route": 2,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "pulse"
+      ],
+      "detected": 0,
+      "edit": "predicate",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "pulse"
+      ],
+      "regression": false,
+      "route": 2,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "pulse"
+      ],
+      "detected": 0,
+      "edit": "redundant",
+      "functions": [
+        {
+          "absolute": 0.010292658730158732,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.030009920634920636,
+          "interval": [
+            -0.003720238095238096,
+            0.021825396825396824
+          ],
+          "signed": 0.006572420634920635
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "pulse"
+      ],
+      "regression": false,
+      "route": 2,
+      "scores": {
+        "absolute": 0.010292658730158732,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "quantize"
+      ],
+      "detected": 16,
+      "edit": "boundary",
+      "functions": [
+        {
+          "absolute": 0.2,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            -0.1,
+            0.1
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.25,
+          "cut": 0.5,
+          "local": 0.5,
+          "uniform": 0.25
+        },
+        "4": {
+          "coverage": 0.6937561380977563,
+          "cut": 0.9615384615384616,
+          "local": 0.9615384615384616,
+          "uniform": 0.6937561380977563
+        },
+        "8": {
+          "coverage": 0.9147458437210383,
+          "cut": 0.9999222999223,
+          "local": 0.9999222999223,
+          "uniform": 0.9147458437210383
+        }
+      },
+      "region": [
+        "quantize"
+      ],
+      "regression": true,
+      "route": 3,
+      "scores": {
+        "absolute": 0.2,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "quantize"
+      ],
+      "detected": 40,
+      "edit": "value",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.625,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.625
+        },
+        "4": {
+          "coverage": 0.9832760444209413,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.9832760444209413
+        },
+        "8": {
+          "coverage": 0.9998338356254565,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.9998338356254565
+        }
+      },
+      "region": [
+        "quantize"
+      ],
+      "regression": true,
+      "route": 3,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "quantize"
+      ],
+      "detected": 0,
+      "edit": "predicate",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "quantize"
+      ],
+      "regression": false,
+      "route": 3,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "quantize"
+      ],
+      "detected": 0,
+      "edit": "redundant",
+      "functions": [
+        {
+          "absolute": 0.048958333333333354,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.18229166666666666,
+          "interval": [
+            -0.04167968750000003,
+            0.01197916666666665
+          ],
+          "signed": -0.017708333333333354
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "quantize"
+      ],
+      "regression": false,
+      "route": 3,
+      "scores": {
+        "absolute": 0.048958333333333354,
+        "coverage_change": 0.0,
+        "head": 0.18229166666666666
+      }
+    },
+    {
+      "changed": [
+        "cycle"
+      ],
+      "detected": 12,
+      "edit": "boundary",
+      "functions": [
+        {
+          "absolute": 0.15000000000000002,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            -0.07500000000000001,
+            0.08750000000000001
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.1875,
+          "cut": 0.5454545454545454,
+          "local": 0.5454545454545454,
+          "uniform": 0.1875
+        },
+        "4": {
+          "coverage": 0.5739137140842587,
+          "cut": 0.9848484848484849,
+          "local": 0.9848484848484849,
+          "uniform": 0.5739137140842587
+        },
+        "8": {
+          "coverage": 0.8299796579132241,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.8299796579132241
+        }
+      },
+      "region": [
+        "cycle"
+      ],
+      "regression": true,
+      "route": 4,
+      "scores": {
+        "absolute": 0.15000000000000002,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "cycle"
+      ],
+      "detected": 35,
+      "edit": "value",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.546875,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.546875
+        },
+        "4": {
+          "coverage": 0.9626189846641988,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.9626189846641988
+        },
+        "8": {
+          "coverage": 0.9990302791145059,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.9990302791145059
+        }
+      },
+      "region": [
+        "cycle"
+      ],
+      "regression": true,
+      "route": 4,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "cycle"
+      ],
+      "detected": 0,
+      "edit": "predicate",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "cycle"
+      ],
+      "regression": false,
+      "route": 4,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "cycle"
+      ],
+      "detected": 0,
+      "edit": "redundant",
+      "functions": [
+        {
+          "absolute": 0.03854166666666668,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.13020833333333331,
+          "interval": [
+            -0.029179687500000016,
+            0.02031249999999999
+          ],
+          "signed": -0.007291666666666681
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "cycle"
+      ],
+      "regression": false,
+      "route": 4,
+      "scores": {
+        "absolute": 0.03854166666666668,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "ramp"
+      ],
+      "detected": 2,
+      "edit": "boundary",
+      "functions": [
+        {
+          "absolute": 0.025,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            -0.037500000000000006,
+            0.037500000000000006
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.03125,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.03125
+        },
+        "4": {
+          "coverage": 0.12202380952380953,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.12202380952380953
+        },
+        "8": {
+          "coverage": 0.23611111111111116,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.23611111111111116
+        }
+      },
+      "region": [
+        "ramp"
+      ],
+      "regression": true,
+      "route": 5,
+      "scores": {
+        "absolute": 0.025,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "ramp"
+      ],
+      "detected": 33,
+      "edit": "value",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": {
+        "1": {
+          "coverage": 0.515625,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.515625
+        },
+        "4": {
+          "coverage": 0.9504781420765027,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.9504781420765027
+        },
+        "8": {
+          "coverage": 0.9982177066729062,
+          "cut": 1.0,
+          "local": 1.0,
+          "uniform": 0.9982177066729062
+        }
+      },
+      "region": [
+        "ramp"
+      ],
+      "regression": true,
+      "route": 5,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "ramp"
+      ],
+      "detected": 0,
+      "edit": "predicate",
+      "functions": [
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "ramp"
+      ],
+      "regression": false,
+      "route": 5,
+      "scores": {
+        "absolute": 0.0,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    },
+    {
+      "changed": [
+        "ramp"
+      ],
+      "detected": 0,
+      "edit": "redundant",
+      "functions": [
+        {
+          "absolute": 0.017708333333333333,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "ramp",
+          "head": 0.026041666666666664,
+          "interval": [
+            -0.004166666666666669,
+            0.03697916666666667
+          ],
+          "signed": 0.013541666666666665
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "clamp",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.1375,
+          "coverage_change": 0.0,
+          "function": "cycle",
+          "head": 0.1375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0,
+          "coverage_change": 0.0,
+          "function": "main",
+          "head": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0234375,
+          "coverage_change": 0.0,
+          "function": "pulse",
+          "head": 0.0234375,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.2,
+          "coverage_change": 0.0,
+          "function": "quantize",
+          "head": 0.2,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        },
+        {
+          "absolute": 0.0,
+          "base": 0.0125,
+          "coverage_change": 0.0,
+          "function": "tariff",
+          "head": 0.0125,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "signed": 0.0
+        }
+      ],
+      "hits": null,
+      "region": [
+        "ramp"
+      ],
+      "regression": false,
+      "route": 5,
+      "scores": {
+        "absolute": 0.017708333333333333,
+        "coverage_change": 0.0,
+        "head": 0.2
+      }
+    }
+  ],
+  "summary": {
+    "advance_a": false,
+    "advance_b": false,
+    "auc": {
+      "absolute": 0.5694444444444444,
+      "coverage_change": 0.5,
+      "head": 0.5416666666666666
+    },
+    "detection": {
+      "1": {
+        "coverage": 0.26171875,
+        "cut": 0.9204545454545454,
+        "local": 0.9204545454545454,
+        "uniform": 0.26171875
+      },
+      "4": {
+        "coverage": 0.5689741192616655,
+        "cut": 0.9955322455322455,
+        "local": 0.9955322455322455,
+        "uniform": 0.5689741192616655
+      },
+      "8": {
+        "coverage": 0.6980348290314188,
+        "cut": 0.999993524993525,
+        "local": 0.999993524993525,
+        "uniform": 0.6980348290314188
+      }
+    },
+    "differences": {
+      "auc_vs_coverage_change": 0.06944444444444442,
+      "auc_vs_head": 0.02777777777777779,
+      "hit_vs_coverage": 0.42655812627058,
+      "hit_vs_local": 0.0
+    },
+    "intervals": {
+      "auc_vs_coverage_change": [
+        0.0625,
+        0.125
+      ],
+      "auc_vs_head": [
+        -0.0625,
+        0.125
+      ],
+      "hit_vs_coverage": [
+        0.27878826546859337,
+        0.5685367142185624
+      ],
+      "hit_vs_local": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}
