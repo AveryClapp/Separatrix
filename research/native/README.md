@@ -180,3 +180,41 @@ python3 -m research.native.holdout_report | diff - research/native/UNSEEN.md
 
 Use the D8 host requirements plus the system zlib SDK. No compiler cache
 is used in D13. Run the measurement on a trusted disposable machine.
+
+## D14 · native Ninja declaration order
+
+[Design](NINJA.md) · [Paired results](DECLARATIONS.md) · [Raw action clocks](declarations.json)
+
+The same Ninja binary executes each build. For these flat generated graphs,
+only the order of compile declarations varies. Link order, flags, inputs
+and dependency handling stay fixed. All three arms pay to read and rewrite
+the template graph. The second invocation must leave the action log and
+executable unchanged. Its time is separate from the cold-build endpoint.
+
+```sh
+python3 -m research.native.ninja_order build/native/declaration-run.json
+python3 -m research.native.ninja_report build/native/declaration-run.json
+python3 -m research.native.ninja_report | diff - research/native/DECLARATIONS.md
+```
+
+For a generator that already emits independent object rules, the reusable
+helper takes relative source paths and a source directory. Apply it only to
+the order of declarations. Keep link inputs in the original order.
+
+```python
+from pathlib import Path
+from separatrix.scheduling import largest_sources_first
+
+ordered = largest_sources_first(["foo.c", "bar.c"], Path("src"))
+```
+
+The benchmark rewriter is specific to its own template. Do not use it to
+parse arbitrary build files. A different Ninja version, dynamic dependencies,
+warm history, generated sources or nested targets can change execution order.
+
+The all-project criterion failed. LZ4's largest file was already starting
+at time zero in the lexical graph and size ordering won only two blocks
+against each comparator. Lua's largest source moved from a median 396 ms
+to 0 ms. Its 1.142× advantage over lexical order narrowed to 1.009× over
+shuffling. Libpng beat both controls in all seven blocks. The comparison
+does not establish a general win against a project's own build system.

@@ -55,15 +55,20 @@ def oracle(root, result):
     return output
 
 
-def trial(root, name, spec, method, log=None):
+def configure(root, spec):
     inputs, flags, libs, args = spec
     prepare(root, inputs, "", "cold", "ninja")
     graph = root/"build.ninja"
     graph.write_text(graph.read_text().replace("-I. ", "-I. "+shlex.join(flags)+" ")
                      .replace("clang $in -o", "clang $in "+shlex.join(libs)+" -o"))
+    return dict(flags=flags, libs=libs, args=args, oracle=oracle)
+
+
+def trial(root, name, spec, method, log=None):
+    options = configure(root, spec)
     if log is not None:
         (root/".ninja_log").write_bytes(log)
-    return build(root, name, method, None, flags=flags, libs=libs, args=args, oracle=oracle)
+    return build(root, name, method, None, **options)
 
 
 def measure():

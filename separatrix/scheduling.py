@@ -23,3 +23,9 @@ def longest_first(targets, history):
         raise ValueError("Duplicate target")
     fallback = median(history.values()) if history else 0
     return sorted(targets, key=lambda name: -history.get(name, fallback))
+
+
+def largest_sources_first(sources, root):
+    """Order independent compile declarations. Keep link inputs in original order."""
+    paths = list(sources)
+    return longest_first(paths, {p: (root/p).stat().st_size for p in paths})

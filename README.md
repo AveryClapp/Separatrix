@@ -44,6 +44,9 @@ Profiling real zlib, LZ4 and Lua builds exposed delayed recompilation after
 restoring executables. Keeping objects per configuration eliminated that
 extra work. With earlier release timings, longest-first compilation beat
 Ninja given the same log on zlib and Lua and was near parity on LZ4.
+On libyaml and libpng, [source size matched prior timing within 1%](research/native/UNSEEN.md)
+on median paired wall time. [Changing only Ninja declaration order](research/native/DECLARATIONS.md)
+beat both controls on four of five projects. LZ4 missed the criterion.
 See the [experiment conditions](research/native/README.md) before applying
 the results. No default build or test behavior has changed.
 

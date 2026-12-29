@@ -108,3 +108,29 @@ class ArtifactTests(TestCase):
             (root/"pngout.png").write_bytes(b"not an image")
             with self.assertRaises(ValueError):
                 oracle(root, SimpleNamespace(stdout=b"libpng passes test", stderr=b""))
+
+    def test_ninja_declarations(self):
+        from .ninja_order import reorder
+        from random import Random
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            for f, n in [("a",1), ("b",4), ("c",4)]:
+                (root/(f+".c")).write_bytes(b"x"*n)
+            graph = root/"build.ninja"
+            original = ["rule cc", "  command = clang -c $in -o $out",
+                        "build a.o: cc a.c", "build b.o: cc b.c", "build c.o: cc c.c",
+                        "build program: link a.o b.o c.o"]
+            graph.write_text("\n".join(original)+"\n")
+            self.assertEqual(reorder(root,"size",Random(1)), ["b.c","c.c","a.c"])
+            after = graph.read_text().splitlines()
+            self.assertEqual(after[:2], original[:2])
+            self.assertEqual(after[-1], original[-1])
+            self.assertCountEqual(after, original)
+
+    def test_ninja_profiles(self):
+        from .ninja_report import audit as verify
+        rows = json.loads((HERE/"declarations.json").read_text())
+        verify(rows)
+        rows[0]["runs"]["size"]["order"].reverse()
+        with self.assertRaises(ValueError):
+            verify(rows)
