@@ -4,6 +4,21 @@ A structural testing framework that scores where code is fragile by measuring ho
 
 Most testing tools ask "did we execute this code?" Separatrix asks "where does this system amplify small changes into large failures?" It instruments your codebase, generates perturbations, and ranks every function and basic block by how often those perturbations push execution down a different path than baseline.
 
+## Revision CI
+
+Compare a baseline and a candidate on the same nearby inputs. The report
+separates changes in control-flow sensitivity from changes in stdout. It
+runs all pairs and never fails a build on a score. The optional minimum cut
+uses function fingerprints and baseline traces to order the inputs.
+
+[Run the CLI or GitHub Action](research/revisions/CI.md) ·
+[Protocol](research/revisions/PROTOCOL.md) ·
+[Results and failed replication](research/revisions/RESULTS.md)
+
+Across two small synthetic studies, paired sensitivity scored 0.841 and
+0.569 AUROC. Graph-cut ordering lost to or tied local sensitivity. Treat
+both as diagnostics. Keep ordinary tests and output assertions.
+
 ## The core idea
 
 Coverage frequency tells you what ran. Divergence localization tells you what *bends* under pressure.
@@ -35,7 +50,7 @@ separatrix/
 
 ## Building
 
-Requires LLVM 17+ and CMake.
+The revision studies use LLVM 21, matching Clang, Python 3.9+ and CMake 3.20+.
 
 ```bash
 git clone https://github.com/AveryClapp/Separatrix
