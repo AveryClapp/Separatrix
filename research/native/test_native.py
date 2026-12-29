@@ -48,3 +48,11 @@ class ArtifactTests(TestCase):
         rows[0]["runs"]["overlay"]["wall"] += 1
         with self.assertRaises(ValueError):
             audit(rows)
+
+    def test_forward_only_history(self):
+        from .forward_report import audit as verify
+        rows = json.loads((HERE/"history.json").read_text())
+        verify(rows)
+        rows[1]["runs"]["overlay"]["hit"] = False
+        with self.assertRaises(ValueError):
+            verify(rows)

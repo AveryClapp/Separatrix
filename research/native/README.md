@@ -65,3 +65,22 @@ Lua action timings after log compaction. The corrected rerun counted process
 progress lines. All 360 rerun observations passed the action audit. Child
 block-I/O counters returned zero on this platform. They do not establish
 zero I/O. Wall times cover complete dispatch in a resident controller.
+
+## D9 · forward-only interpreter history
+
+[Plan](HISTORY.md) · [Measured stages](FORWARD.md) · [Records](history.json)
+
+Build six consecutive Lua revisions in order. Every method executed three
+concurrent upstream scripts per revision, yielding 270 successful script
+executions. All 90 builds agreed on delivered bytes and script output at
+each respective commit. Only the manual-only edit reused the final artifact.
+With code changes alone the median paired Ninja / overlay ratio was 0.875.
+The ratio against Ninja with ccache was 0.989. This refutes a blanket speed
+advantage here. D9 uses in-place execution, which removes delivery copying
+but changes the timing contract from D8.
+
+```sh
+python3 -m research.native.history build/native/forward.json
+python3 -m research.native.forward_report build/native/forward.json
+python3 -m research.native.forward_report | diff - research/native/FORWARD.md
+```
