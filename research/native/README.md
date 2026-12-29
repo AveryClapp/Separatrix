@@ -107,3 +107,24 @@ The replay requires a matching compiler and SDK because it checks the
 archived D8 artifact digests. The storage columns include each method's
 private trees and ccache files where relevant. Artifact bytes exclude the
 controller's interpreter, keys and other overhead.
+
+## D11 · scheduling cold builds
+
+[Plan](ORDER.md) · [Stage profiles](COLD.md) · [Action records](order.json)
+
+Using calibrated compile durations from D8, longest-first beat a lexical
+submission order in six of seven blocks for zlib and Lua. Its median paired
+speedups against fresh Ninja were 1.109× and 1.184× respectively. LZ4 was
+near parity at 1.004×. Its longest task occupied nearly the whole compile
+span, leaving little opportunity to improve the schedule with four workers.
+
+The custom runner builds every object and uses a resident thread pool per
+build. It does not provide Ninja's incremental dependency database. The
+comparison to lexical order isolates dispatch order more closely. Fresh
+Ninja did not have access to the prior timing records used by the scheduler.
+
+```sh
+python3 -m research.native.order build/native/ordered.json
+python3 -m research.native.order_report build/native/ordered.json
+python3 -m research.native.order_report | diff - research/native/COLD.md
+```

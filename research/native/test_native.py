@@ -64,3 +64,11 @@ class ArtifactTests(TestCase):
         rows[6]["runs"]["overlay"]["count"] = 17
         with self.assertRaises(ValueError):
             verify(rows)
+
+    def test_scheduling(self):
+        from .order_report import audit as verify
+        rows = json.loads((HERE/"order.json").read_text())
+        verify(rows)
+        rows[0]["runs"]["longest"]["actions"].pop("program")
+        with self.assertRaises(ValueError):
+            verify(rows)
