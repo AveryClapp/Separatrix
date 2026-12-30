@@ -104,3 +104,21 @@ done
 python3 -m research.shards.large.reserve_report numpy build/reserve-np
 python3 -m research.shards.large.reserve_report numpy | diff - research/shards/large/RESERVE_NUMPY.md
 ```
+
+## D54 feedback protocol
+
+Freeze before replaying D33's three known failures with partial
+collection. Use D42's eight controls and timing rules, followed by
+reserve and reserve_first. Use the same archived three serial source
+profiles as D42. Shuffle seven blocks with seed 2079. Keep the three
+required failures and verify every phase, worker claim and test order.
+Time the first failed call report from job start and run to completion.
+The shared file chosen from history is test_convert_dtypes.py. All
+dateutil IDs occur in private files. Apply D42's dependency-first
+stable partition to those private files in reserve_first, leaving the
+shared queue unchanged. No failing outcome enters planning.
+
+Compare reserve_first against every control by paired detection time,
+requiring at least four wins and 5% lower paired median detection for
+adoption. Report complete wall and scratch times. This known failure
+replay cannot assess blind prediction.
