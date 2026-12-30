@@ -1,0 +1,47 @@
+# D162–165 · pay for only the stripes needed
+
+D158 lost all four changed placements to a simple intact queue.
+D140 found a split penalty in SciPy. Yet on the D138 source
+scouts the pooled leader represented about 53% of protocol time.
+Try two workers on the leader and release each to the queue as
+soon as it finishes. A mandatory private file after a stripe
+can strand work. A third copy can impose avoidable collection.
+
+## Model fixed before fresh runs
+
+Keep single's queue order. Model each file by its scout protocol
+plus setup, under three scenarios shared across files. Setup in
+microseconds is 50 times case count, observed collection capped
+at 500 times count, or uncapped observed collection. For width
+k from one to three, use the measured cyclic residue sums and
+charge every replica full setup. Reject widths above case count.
+
+For each scenario take the maximum of the largest unsplit file,
+the heaviest stripe with setup, and one third of total work
+including k − 1 extra collections. Divide by the original work
+in that scenario. Choose the width minimizing the worst such
+fraction, breaking ties toward fewer copies. Each component is
+a ratio of affine functions with positive denominator, bounded
+by its largest vertex value over the scenario hull. This solves
+the minimax problem for this lower bound only. It ignores process
+skew, fixture reuse across tests, protocol changes and queue tails.
+
+Width one uses normal whole-file dispatch. At width two the
+third worker takes file two. At width three all start on the
+leader. After the first file all claim in descending queue order.
+Compare individual hybrid, single, release (single's unchanged
+split decision with immediate claims) and elastic (new width).
+Keep three workers and identical directory cutoff for all arms.
+
+## Evaluation
+
+Use fresh D147-style blocks on pooled pandas, mixed pandas,
+NetworkX and SciPy in order. Seeds 10162–10165. These panels
+are known and the pandas panels overlap. Only source data informs
+placement on the newer release. Retain seven shuffled blocks,
+serial validation, property checks, exact verdict and coverage
+checks, failure context and all cost boundaries. Stop a panel
+on disagreement. No designated failures here. Require four wins
+and 5% paired median target savings against hybrid, four wins
+and 2% against both live controls per panel. Show decisions and
+keep misses even on identical plans.
