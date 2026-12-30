@@ -938,3 +938,41 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["fifo"]["runs"][0]["dispatch_ns"] = 0
         with self.assertRaisesRegex(ValueError, "Claim drift"):
             render(data)
+
+    def test_parameter_queue_preserves_novelty_order(self):
+        from .large.dispatch import batches
+
+        source = {"ids": ["known", "other"], "samples": [{"us": [10, 30000]}]}
+        ids = [
+            "known",
+            *(f"a.py::C::test_x[{i}]" for i in range(10)),
+            "b.py::C::test_x[0]",
+            "other",
+            "a.py::C::test_x[10]",
+        ]
+        novelty = batches(source, ids, "novelty")
+        family = batches(source, ids, "family")
+        self.assertEqual(family, [list(range(1, 9)), [9, 10], [11], [13], [12], [0]])
+        self.assertEqual(
+            [i for batch in novelty for i in batch],
+            [i for batch in family for i in batch],
+        )
+        self.assertEqual(family[-2:], novelty[-2:])
+        self.assertEqual(
+            batches(source, source["ids"], "family"),
+            batches(source, source["ids"], "novelty"),
+        )
+
+    def test_family_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.family_report import HERE, archive, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "FAMILY_RESULTS.md").read_text())
+        data["target"]["rows"][0]["family"]["trace"].pop()
+        with self.assertRaisesRegex(ValueError, "Invalid ownership log"):
+            render(data)

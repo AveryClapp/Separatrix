@@ -310,3 +310,10 @@ On a [new scikit-learn release](large/QUEUE_SKLEARN.md), novelty
 worker duration spread. Three parameterizations each took over a
 second under novelty. Keeping them together left only one slow case.
 D40 grouped placement was fastest warm and file size won from scratch.
+
+## D50 · parameter families
+
+[Batching new parameterizations](large/FAMILY.md) saved a paired
+median 2.48 s on three scoring cases. Matched tests cost 2.23 s
+more in summed phase time. Family [lost 7/7 to hybrid](large/FAMILY_RESULTS.md)
+on the scikit-learn replay.

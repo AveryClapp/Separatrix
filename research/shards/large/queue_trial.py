@@ -17,7 +17,7 @@ METHODS = [*CONTROLS, "joint_one", *QUEUES]
 
 
 def job(base, source, ref, method, panel):
-    if method not in QUEUES:
+    if method not in (*QUEUES, "family"):
         return baseline(base, source, ref, method, panel)
     start = clock()
     log = base / "claims.bin"

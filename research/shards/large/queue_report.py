@@ -33,6 +33,7 @@ def render(
     methods=METHODS,
     seed=2073,
     routers=None,
+    queues=QUEUES,
     title="D48 · SciPy queue replay",
 ):
     audit(
@@ -43,23 +44,28 @@ def render(
         seed,
         routers=routers,
         methods=methods,
-        joint_routers={"joint_one": ROUTERS["joint_one"]},
-        dynamic={m: partial(reconstruct, method=m) for m in QUEUES},
+        joint_routers={"joint_one": ROUTERS["joint_one"]}
+        if "joint_one" in methods
+        else None,
+        dynamic={m: partial(reconstruct, method=m) for m in queues},
     )
     render_table(
         data,
         title,
         methods=methods,
-        first_only=("joint_one", "duration", "novelty"),
+        first_only=("joint_one", *(m for m in queues if m != "fifo")),
         unprofiled=("fifo",),
     )
     cost = data["source"]["jobs"][0]["wall_ns"]
+    label = (
+        "Joint_one, duration and novelty" if queues == QUEUES else "Novelty and family"
+    )
     print(
-        f"\nJoint_one, duration and novelty each charge {cost / 1e6:.2f} ms of calibration from scratch. FIFO needs no history."
+        f"\n{label} each charge {cost / 1e6:.2f} ms of calibration from scratch. FIFO needs no history."
     )
     rows = data["target"]["rows"]
     print("\nPaired warm ratios, ranges and queue wins.\n")
-    for m in QUEUES:
+    for m in queues:
         for control in ("median", "protocol_beam"):
             ratios = [r[control]["wall_ns"] / r[m]["wall_ns"] for r in rows]
             print(
@@ -74,7 +80,7 @@ def render(
     )
     print("| Queue | Batches | Claim sum (ms) | Peak share |")
     print("|:--|--:|--:|--:|")
-    for m in QUEUES:
+    for m in queues:
         shares = []
         costs = []
         for row in rows:

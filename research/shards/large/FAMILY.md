@@ -31,3 +31,34 @@ SciPy 1.16.0 → 1.17.0 and NumPy 2.3.1 fixed. Use D23's other package
 pins. Omit the scikit-learn-specific pool arm and mechanism check.
 Use seed 2076, the remaining methods in the same order and the same
 adoption rule. Do not tune the family cap after observing the replay.
+
+## D50 results
+
+[All 70 scikit-learn jobs](FAMILY_RESULTS.md) matched the 3,851-item
+reference. The intervention put the three scoring cases on one worker
+instead of three in every block. Their combined phase time fell by
+a paired median 2.48 s. The effect on full wall was much smaller.
+Family won five blocks against novelty at 1.014× and lost every block
+to hybrid. D40 pool won warm at 8.49 s. FIFO won from scratch at
+8.96 s. Family charged one prior job of 8.82 s.
+
+Matched tests took a paired median 2.23 s more summed phase time under
+family. Two RFE cases each grew by about a second in an exploratory
+breakdown. This is consistent with postponing process initialization
+until later tests on other workers. These timings cannot distinguish
+pool creation from contention. Summed phase time counts concurrent
+work, and separate medians need not add up. No production change is
+warranted by these results.
+
+### D50 reproduction
+
+Use the [D49 environments](QUEUE_SKLEARN.md) on one POSIX host.
+Use a fresh directory. As in D48 the offline audit reconstructs every
+queue and verifies each worker's recorded claims and test order.
+
+```sh
+build/queue-1.8.0/bin/python -m research.shards.large.family sklearn build/family-sk
+build/queue-1.9.0/bin/python -m research.shards.large.family sklearn build/family-sk
+python3 -m research.shards.large.family_report sklearn build/family-sk
+python3 -m research.shards.large.family_report sklearn | diff - research/shards/large/FAMILY_RESULTS.md
+```

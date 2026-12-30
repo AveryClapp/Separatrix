@@ -1,5 +1,6 @@
 """Deterministic queue construction and replay without a pytest dependency."""
 
+from itertools import groupby
 from statistics import median
 
 QUEUES = ("fifo", "duration", "novelty")
@@ -8,6 +9,18 @@ QUEUES = ("fifo", "duration", "novelty")
 def batches(source, ids, method):
     if method == "fifo":
         return [list(range(i, min(i + 8, len(ids)))) for i in range(0, len(ids), 8)]
+    if method == "family":
+        # Novelty always places unmatched singletons before all matched work.
+        plan = batches(source, ids, "novelty")
+        known = set(source["ids"])
+        count = sum(n not in known for n in ids)
+        result = []
+        for _, siblings in groupby(
+            plan[:count], key=lambda b: ids[b[0]].partition("[")[0]
+        ):
+            indices = [batch[0] for batch in siblings]
+            result.extend(indices[i : i + 8] for i in range(0, len(indices), 8))
+        return result + plan[count:]
     if method not in QUEUES:
         raise ValueError("Unknown queue")
     times = source["samples"][0]["us"]
