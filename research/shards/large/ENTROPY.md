@@ -38,3 +38,21 @@ with four wins and 5% lower paired median wall versus each no-history
 control. Also compare warm against hybrid and robust. Keep every
 upstream skip and abort on unexpected verdicts. No known failing
 revision is designated for this panel.
+
+## D43 aborted and D43R amendment
+
+The first 2.3.2 reference had 403 setup errors and one failed call.
+With cacheprovider disabled, the coercion class fixture cannot read
+pytest's last-failed option. With that provider restored, the fixture
+checks that the session contains every dtype combination. Splitting
+that file into individual tests violates this assumption. Keep the
+original checks and verify test_coercion.py separately as an intact
+suite on both releases. Exclude that file from all timed arms. The
+remaining failure was test_qcut_binning_issues, which needs cut_data.csv
+omitted from the wheels. Restore the exact file from each matching
+pandas release tag before collecting either reference. The two CSV
+files have the same SHA-256 digest. Keep the entire qcut file.
+
+This amendment precedes all target measurement. No aborted timings
+enter the analysis. Use fresh paths and the remaining 52 files in
+manifest order with all other rules unchanged.
