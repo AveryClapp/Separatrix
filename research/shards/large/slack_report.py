@@ -26,7 +26,9 @@ def cold_replay(source, ids, job, *, routes):
 
 
 def policies(project):
-    return [m for m in methods(project) if m in (*PARTIAL, "priced")]
+    return [
+        m for m in methods(project) if m in (*PARTIAL, "priced", "expanded", "budget")
+    ]
 
 
 def verify(data, project):
@@ -46,6 +48,10 @@ def verify(data, project):
         expected = (
             {f: v[:2] for f, v in values.items()} if m == "compressed" else values
         )
+        if m in ("expanded", "budget"):
+            expected = rows[0]["expanded"]["features"]
+            if {f: v[:3] for f, v in expected.items()} != values:
+                raise ValueError("Expansion proxy drift")
         if any(row[m]["features"] != expected for row in rows):
             raise ValueError("Feature drift")
         if m in policies(project):
@@ -72,6 +78,7 @@ def verify(data, project):
 def render(data, project):
     values = verify(data, project)
     title = {
+        "time": "D59R · pandas time series and temporal arrays",
         "arithmetic": "D58 · pandas arithmetic and scalars",
         "conversion": "D57 · pandas conversions and strings",
         "array": "D55 · pandas arrays",
@@ -91,6 +98,15 @@ def render(data, project):
     )
     worker_spreads(rows, methods(project))
     ids = data["target"]["ids"]
+    if "budget" in rows[0]:
+        job = rows[0]["budget"]
+        counts = {f: v[-1] for f, v in job["features"].items()}
+        files = {f for f, w in job["routes"].items() if len(w) > 1}
+        predicted = sum(counts[f] for f in files)
+        observed = sum(n.split("::", 1)[0] in files for n in ids)
+        print(
+            f"\nBudget shared {predicted}/{sum(counts.values())} estimated items ({predicted / sum(counts.values()):.2%}) and {observed}/{len(ids)} actual items ({observed / len(ids):.2%})."
+        )
     print(
         "\nLargest predicted private share across all workers and proxies. Measured share uses the median largest private worker phase sum divided by all phase time within each job. Claims sum worker lock times.\n"
     )

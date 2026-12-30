@@ -1200,3 +1200,38 @@ class PlannerTest(TestCase):
         row["priced"]["routes"] = row["slack"]["routes"]
         with self.assertRaisesRegex(ValueError, "Route drift"):
             verify(data, "arithmetic")
+
+    def test_static_parameter_expansion(self):
+        from .large.expansion import estimate
+
+        raw = b"""
+@pytest.mark.parametrize('a', [1,2,3])
+class TestGroup:
+    @pytest.mark.parametrize('b', argvalues=(4,5))
+    @pytest.mark.parametrize('c', unknown())
+    async def test_product(self,a,b,c): pass
+    def helper(self): pass
+    def test_single(self,a): pass
+@parametrize('a', [*unknown()])
+def test_dynamic(a): pass
+"""
+        self.assertEqual(estimate(raw), 3 * (2 * 2 + 1) + 2)
+        self.assertEqual(estimate(b"def helper(): pass"), 1)
+
+    def test_expansion_budget(self):
+        from .large.expansion import placement
+
+        for n, expected in [(4, 1), (5, 1), (6, 2), (10, 3)]:
+            names = [str(i) for i in range(n)]
+            values = {f: [1, 1, 1, 1] for f in reversed(names)}
+            panel = ("sample", names)
+            routes = placement(values, "budget", panel)
+            self.assertEqual(
+                [f for f in names if len(routes[f]) == 3], names[:expected]
+            )
+            values[names[-1]][3] = 1000
+            routes = placement(values, "budget", panel)
+            self.assertEqual([f for f in names if len(routes[f]) == 3], [names[-1]])
+            self.assertTrue(
+                all(len(w) == 1 for w in placement(values, "expanded", panel).values())
+            )

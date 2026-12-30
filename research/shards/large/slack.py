@@ -1,4 +1,4 @@
-"""D55–58. Size the shared queue under three file-size proxies."""
+"""D55–59. Size the shared queue under three file-size proxies."""
 
 import sys
 import sysconfig
@@ -9,15 +9,23 @@ from time import perf_counter_ns as clock
 
 from .entropy import features
 from .entropy import job as proxy_job
+from .expansion import estimate, placement
 from .frame import main
 from .replica import METHODS as CONTROLS
 from .reserve import job as baseline
 from .reserve import partial_trial
 from .route import routed_trial
-from .run import ARITHMETIC_PANEL, ARRAY_PANEL, CONVERSION_PANEL, WINDOW_PANEL
+from .run import (
+    ARITHMETIC_PANEL,
+    ARRAY_PANEL,
+    CONVERSION_PANEL,
+    TIME_PANEL,
+    WINDOW_PANEL,
+)
 from .series import size_route
 
 PANELS = {
+    "time": (TIME_PANEL, 2084),
     "array": (ARRAY_PANEL, 2080),
     "window": (WINDOW_PANEL, 2081),
     "conversion": (CONVERSION_PANEL, 2082),
@@ -29,6 +37,8 @@ METHODS = [*CONTROLS, *PROXIES, "fifo", "reserve_one", *PARTIAL]
 
 
 def methods(project):
+    if project == "time":
+        return METHODS + ["priced", "expanded", "budget"]
     return METHODS + (["priced"] if project in ("conversion", "arithmetic") else [])
 
 
@@ -52,6 +62,8 @@ def stress(weights, routes):
 
 
 def route(values, method, panel):
+    if method in ("expanded", "budget"):
+        return placement(values, method, panel)
     package, names = panel
     if (
         method not in (*PARTIAL, "priced")
@@ -93,16 +105,20 @@ def route(values, method, panel):
 def job(base, source, ref, method, *, panel):
     if method in PROXIES:
         return proxy_job(base, None, ref, method, panel)
-    if method not in (*PARTIAL, "priced"):
+    if method not in (*PARTIAL, "priced", "expanded", "budget"):
         return baseline(base, source, ref, method, panel)
     values = {}
 
     def router():
         package = Path(sysconfig.get_path("platlib")) / panel[0]
-        values.update({f: features((package / f).read_bytes()) for f in panel[1]})
+        for f in panel[1]:
+            raw = (package / f).read_bytes()
+            values[f] = features(raw)
+            if method in ("expanded", "budget"):
+                values[f].append(estimate(raw))
         return route(values, method, panel)
 
-    if method == "priced":
+    if method in ("priced", "expanded"):
         start = clock()
         routes = router()
         elapsed = clock() - start
