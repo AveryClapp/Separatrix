@@ -46,3 +46,20 @@ uv pip install --python "$P" -r research/shards/large/requirements.txt
 "$P" -m research.shards.large.run build/d22-local.json
 "$P" -m research.shards.large.report build/d22-local.json
 ```
+
+Check the [archived results](RESULTS.md) offline from the repository root.
+The standard library suffices. The report recomputes both plans from the
+serial samples, verifies coverage and block order, and checks that the
+reported job wall covers planning and the slowest measured process.
+
+```sh
+python3 -m research.shards.large.report | diff - research/shards/large/RESULTS.md
+python3 -m unittest research.shards.test_sharding
+```
+
+The residual column subtracts the sum of pytest phase durations from
+process elapsed time for the last worker by duration. It includes the
+cost of profiling itself, including writing phase reports. Medians of
+components need not add to the median total. Cold start assumes no
+existing profiles but an installed environment. The paired ranges are
+sample extrema. A single host and two suites limit generalization.

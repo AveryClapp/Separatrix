@@ -117,3 +117,14 @@ python3 -m research.shards.variability_report | diff - research/shards/TENACITY.
 "$P" -m research.shards.variability build/d21-local.json
 "$P" -m research.shards.variability_report build/d21-local.json
 ```
+
+## D22 · larger numerical suites
+
+The [multi-scenario experiment](large/README.md) used 15,493 NumPy and
+12,706 SciPy items and three local workers. [Paired timings](large/RESULTS.md)
+show a small gain on SciPy and a near tie on NumPy. The scenario planner
+won six and four of seven pairs respectively. Neither paired median
+cleared the 5% requirement. Keep the hybrid CLI default. NumPy's ratio
+of separate wall medians favors hybrid while its median paired ratio
+barely favors the scenario planner. Those statistics answer different
+questions. Both methods use the same parent-free, same-release profiles.

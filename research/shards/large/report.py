@@ -1,5 +1,6 @@
 """Check D22 assignments against raw serial timings and render paired results."""
 
+import gzip
 import json
 import sys
 from pathlib import Path
@@ -66,11 +67,31 @@ def audit(data):
                         raise ValueError("Missing costs")
 
 
+def stages(t):
+    slow = max(t["runs"], key=lambda r: r["process_ns"])
+    items = 1000 * sum(slow["us"])
+    return [
+        t["plan_ns"],
+        items,
+        slow["process_ns"] - items,
+        slow["process_ns"],
+        t["wall_ns"],
+    ]
+
+
+def archived():
+    with gzip.open(HERE / "results.json.gz", "rt") as f:
+        return json.load(f)
+
+
 def render(data):
     audit(data)
     print("# D22 · timing scenarios versus individual hybrid")
     print(
         f"\n{data['system']} {data['machine']}, Python {data['python']}. Times are medians in milliseconds."
+    )
+    print(
+        "\nItem and residual times refer to the longest process. Residual includes imports, collection, dispatch and shutdown."
     )
     for project, d in data["projects"].items():
         cold = d["calibration_ns"]
@@ -81,19 +102,13 @@ def render(data):
         print(
             f"\n{len(d['ids'])} collected, {skipped} skipped or expected failures. Three serial profiles cost {cold / 1e6:.1f} ms."
         )
-        print("\n| Policy | Planning | Longest process | Wall | Cold wall |")
-        print("|:--|--:|--:|--:|--:|")
+        print(
+            "\n| Policy | Planning | Items | Residual | Longest process | Wall | Cold wall |"
+        )
+        print("|:--|--:|--:|--:|--:|--:|--:|")
         for m in ("hybrid", "scenario"):
             runs = [row[m] for row in d["rows"]]
-            metrics = [
-                [
-                    t["plan_ns"],
-                    max(r["process_ns"] for r in t["runs"]),
-                    t["wall_ns"],
-                    cold + t["wall_ns"],
-                ]
-                for t in runs
-            ]
+            metrics = [stages(t) + [cold + t["wall_ns"]] for t in runs]
             print(
                 "|",
                 m,
@@ -108,5 +123,6 @@ def render(data):
 
 
 if __name__ == "__main__":
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "results.json"
-    render(json.loads(path.read_text()))
+    render(
+        json.loads(Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else archived()
+    )

@@ -142,3 +142,17 @@ class PlannerTest(TestCase):
                     )
                 expected[energies.index(min(energies))].append(i)
             self.assertEqual(scenario(samples, 3), [sorted(s) for s in expected])
+
+    def test_large_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.report import HERE, archived, audit, render
+
+        data = archived()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "RESULTS.md").read_text())
+        data["projects"]["numpy"]["rows"][0]["scenario"]["shards"][0].pop()
+        with self.assertRaisesRegex(ValueError, "Assignment drift"):
+            audit(data)
