@@ -112,3 +112,15 @@ for study in scout_stress scout_scipy scout_array; do
   python3 -m research.shards.large.combined_report "$study" | diff - "research/shards/large/COMBINED_$name.md" || exit 1
 done
 ```
+
+## D93 · fresh SciPy numerical methods
+
+Before timing, transfer D92 unchanged to SciPy 1.16.0 → 1.17.0
+with NumPy 2.3.1 and the D51 environments. Use seed 2117 and
+the same eight methods, charges, checks and thresholds. Take
+test modules in integrate and interpolate in sorted relative path
+order from 1.17.0, excluding files matching hypothesis, mark.slow,
+network, threadpool, workers= or mark.xslow in source. That leaves
+banded_ode_solvers, bvp, integrate, tanhsinh, bary_rational,
+bsplines, interpolate, ndgriddata, pade, polyint, rbf and rgi.
+No designated failures. Retain upstream skips. Abort on drift.
