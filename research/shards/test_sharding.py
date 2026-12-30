@@ -191,3 +191,14 @@ class PlannerTest(TestCase):
         data["numpy"]["target"]["rows"][0]["protocol"]["collect_ns"] = 0
         with self.assertRaisesRegex(ValueError, "Missing stage"):
             audit(data)
+
+    def test_backend_aliases(self):
+        from .large.backend import prediction_ids
+
+        prior = ["a[1]", "b", "c[2]", "d[x]"]
+        ids = ["a[1]", "a[numpy-1]", "b[numpy]", "c[numpy-2]", "d[other-x]", "new"]
+        self.assertEqual(
+            prediction_ids(prior, ids),
+            ["a[1]", "a[numpy-1]", "b", "c[2]", "d[other-x]", "new"],
+        )
+        self.assertEqual(prediction_ids(["a"], ["a[numpy]", "a"]), ["a[numpy]", "a"])

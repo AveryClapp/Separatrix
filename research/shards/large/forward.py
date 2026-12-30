@@ -45,11 +45,11 @@ def assign(source, ids, method):
     return schedule(tasks, {"suite": setup}, 3, "hybrid")["shards"]
 
 
-def trial(base, project, source, ref, method):
+def trial(base, project, source, ref, method, planner=assign):
     start = clock()
     ids = execute(base, project, reference=ref, collect=True)
     collected = clock()
-    shards = assign(source, ids, method)
+    shards = planner(source, ids, method)
     planned = clock()
     if sorted(i for s in shards for i in s) != list(range(len(ids))):
         raise ValueError("Incomplete plan")

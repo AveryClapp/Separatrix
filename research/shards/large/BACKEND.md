@@ -17,3 +17,23 @@ and wins for matched hybrid versus original and matched scenario versus
 both hybrids. Require at least four wins and 5% lower paired median wall
 against matched hybrid to credit the scenario planner. This is a repeat
 on a known target with a source-only timing model.
+
+## Reproduction
+
+Use the target environment specified in [D23](TRANSFER.md). The source
+profiles and target verification reference come from the committed D23
+archive. Run these commands from the root with an unused output path.
+
+```sh
+build/d23-new/bin/python -m research.shards.large.backend build/d24-local.json
+python3 -m research.shards.large.backend_report build/d24-local.json
+```
+
+Hybrid uses exact names and median phase sums. Matched uses the same
+planner and times with the backend fallback. Scenario uses that fallback,
+whole source protocol durations and the D22 marginal energy rule.
+Each method performs its own target collection, then three workers
+independently collect and execute their assigned subsets. Timing includes
+the mapping operation. The serial target verdict reference is experimental
+overhead shared with D23 and excluded from job wall. No timing from the
+target is used for training.

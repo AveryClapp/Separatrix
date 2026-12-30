@@ -70,26 +70,29 @@ def audit(data):
             or len(target["rows"]) != 7
         ):
             raise ValueError("Incomplete target measurements")
-        plans = {m: assign(source, ids, m) for m in METHODS}
-        for row in target["rows"]:
-            order = METHODS.copy()
-            rng.shuffle(order)
-            if list(row) != order:
-                raise ValueError("Block drift")
-            for m, t in row.items():
-                if t["shards"] != plans[m] or sorted(
-                    i for s in t["shards"] for i in s
-                ) != list(range(len(ids))):
-                    raise ValueError("Plan drift")
-                if len(t["runs"]) != 3 or min(t["plan_ns"], t["collect_ns"]) <= 0:
-                    raise ValueError("Missing stage")
-                for shard, run in zip(t["shards"], t["runs"]):
-                    check(run, len(shard))
-                    if (
-                        t["wall_ns"]
-                        < t["collect_ns"] + t["plan_ns"] + run["process_ns"]
-                    ):
-                        raise ValueError("Uncharged stage")
+        audit_rows(source, ids, target["rows"], rng, METHODS, assign)
+
+
+def audit_rows(source, ids, rows, rng, methods, planner):
+    if len(rows) != 7:
+        raise ValueError("Missing blocks")
+    plans = {m: planner(source, ids, m) for m in methods}
+    for row in rows:
+        order = methods.copy()
+        rng.shuffle(order)
+        if list(row) != order:
+            raise ValueError("Block drift")
+        for m, t in row.items():
+            if t["shards"] != plans[m] or sorted(
+                i for s in t["shards"] for i in s
+            ) != list(range(len(ids))):
+                raise ValueError("Plan drift")
+            if len(t["runs"]) != 3 or min(t["plan_ns"], t["collect_ns"]) <= 0:
+                raise ValueError("Missing stage")
+            for shard, run in zip(t["shards"], t["runs"]):
+                check(run, len(shard))
+                if t["wall_ns"] < t["collect_ns"] + t["plan_ns"] + run["process_ns"]:
+                    raise ValueError("Uncharged stage")
 
 
 def render(data):
