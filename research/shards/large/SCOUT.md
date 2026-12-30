@@ -50,3 +50,26 @@ blocks at 1.251×. Warm adaptive won all seven against scout with
 a standalone median of 8.141 s. Its scratch median was 20.156 s.
 The threshold was chosen with knowledge of D88. These results
 show the mechanism on that workload and need transfer checks.
+
+## D92 · fresh pandas index panel
+
+Before timing these files, freeze a first transfer to a separate
+pandas index suite. Include top-level tests/indexes/test_*.py plus
+base_class, categorical, datetimelike_, interval, numeric, object,
+ranges and string test modules in sorted relative path order.
+Exclude ranges/test_setops.py for Hypothesis. Keep the slow marker
+in base_class/test_indexing.py. This panel excludes the four
+directories used by D35. Use the D32R pandas environments, 2.3.2
+to 2.3.3, three fresh parallel byte profiles on the source release
+and fresh full serial references on each. Run every target case.
+Abort on unexpected phase or ID drift within a release.
+
+Use seed 2116 and seven blocks shuffling cyclic, static bytes,
+individual median hybrid, whole-file LPT with three source profiles,
+intact byte dispatch, top-file byte striping, pilot and scout.
+Use the D34 single-panel accounting with three-profile calibration
+and history reconstruction charged only to median hybrid and LPT.
+Report paired wall ratios, spread, collection and planning. Require
+four wins and at least 5% lower paired median time versus hybrid
+and within 5% of both fixed byte dispatch methods. No designated
+failures. Keep this separate from the D89–91 criterion.
