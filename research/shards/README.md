@@ -280,3 +280,10 @@ records an import dependency exposed by partial collection.
 placement [7/7 at 1.192×](large/ANCHOR_RESULTS.md) on the same NumPy
 suite. Individual hybrid still won all seven comparisons. Its median
 worker duration spread was 64 ms versus 961 ms for the split policy.
+
+## D46 · joint placement
+
+On a [new release of the D45 NumPy panel](large/JOINT.md), scheduling
+the dominant file's tests alongside intact files beat individual hybrid
+[7/7 at 1.045×](large/JOINT_RESULTS.md) using one prior job. Three
+scenarios won 6/7 at 1.031×. File size won from scratch.

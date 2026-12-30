@@ -46,12 +46,16 @@ def render(data):
             f for f, workers in rows[0][m]["routes"].items() if len(workers) > 1
         ]
         print(f"\n{m} replicated {', '.join(replicas) or 'no files'}.")
+    worker_spreads(rows, METHODS)
+
+
+def worker_spreads(rows, methods):
     print(
         "\nMedian worker spreads in ms, computed as the longest minus shortest time within a job. Phase sums include setup, call and teardown.\n"
     )
     print("| Method | Phase spread | Process spread | Process sum |")
     print("|:--|--:|--:|--:|")
-    for m in METHODS:
+    for m in methods:
         stats = []
         for row in rows:
             runs = row[m]["runs"]

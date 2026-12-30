@@ -27,3 +27,42 @@ and reconstruction to first use and only the first prior job for
 joint_one calibration. Favor joint with four wins and 5% lower paired
 median warm wall against every control. Compare each variant against
 individual hybrid separately. Keep all skips and abort on drift.
+
+## Results
+
+[All 77 jobs](JOINT_RESULTS.md) matched all 5,554 reference items
+including six skips or expected failures. Every ID matched the prior
+release. The heavy file was test_linalg.py. The three-scenario policy
+beat D45's split in every block at 1.105× paired median speedup.
+It beat individual hybrid 6/7 at 1.031× and missed the adoption rule.
+
+The first-profile variant had the lowest median warm wall, 3.37 s.
+It beat individual hybrid 7/7 at 1.045× and the three-scenario variant
+7/7. This supports joint placement on this panel. It gives no evidence
+that keeping multiple scenarios is worth the calibration cost here.
+The first-profile policy collected 6,436 entries versus hybrid's 16,662.
+Its worker process duration spread was 142 ms, close to hybrid's 132 ms
+and much lower than D45's 908 ms in this replay.
+
+File size won from scratch at 4.93 s. One calibration job took 4.70 s
+versus 14.09 s for three. The same panel informed the algorithm and
+only the target release was held out. Timings are local with three
+fresh processes, including setup through teardown and verification.
+Installation and the serial references are separate.
+
+## Reproduction
+
+Use isolated environments and a fresh path. The masked-records import
+from [D44R](COLD_NUMPY.md) applies to every worker. The last command
+checks the committed archive offline.
+
+```sh
+for v in 2.3.1 2.3.2; do
+  uv venv --python 3.12.16 "build/joint-$v"
+  sed "s/numpy==2.2.5/numpy==$v/" research/shards/large/requirements.txt > "build/joint-$v.txt"
+  uv pip install --python "build/joint-$v/bin/python" -r "build/joint-$v.txt"
+  "build/joint-$v/bin/python" -m research.shards.large.joint build/joint-local
+done
+python3 -m research.shards.large.joint_report build/joint-local
+python3 -m research.shards.large.joint_report | diff - research/shards/large/JOINT_RESULTS.md
+```

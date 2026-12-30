@@ -64,6 +64,23 @@ def route(source):
 
 def local_plan(source, ids, method, routes):
     """Return assignments in local collection coordinates for visible files."""
+    if method == "joint":
+        shards = [[], [], []]
+        for f, indices in positions(ids).items():
+            workers = routes[f]
+            new = 0
+            for i in indices:
+                if len(workers) == 1:
+                    w = workers[0]
+                elif ids[i] in source:
+                    w = source[ids[i]]
+                    if w not in workers:
+                        raise ValueError("Invalid owner")
+                else:
+                    w = workers[new % len(workers)]
+                    new += 1
+                shards[w].append(i)
+        return [sorted(s) for s in shards]
     if method == "static":
         shards = [[], [], []]
         for f, indices in positions(ids).items():
@@ -135,6 +152,8 @@ def routed_trial(
     routes = (
         router(source) if router else STATIC if method == "static" else route(source)
     )
+    if method == "joint":
+        routes, source = routes
     planned = clock()
     path = base / "profiles.json"
     if method != "static":

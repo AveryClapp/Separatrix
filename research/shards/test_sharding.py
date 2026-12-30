@@ -813,3 +813,50 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["anchor_one"]["shards"][0].pop()
         with self.assertRaisesRegex(ValueError, "Plan drift"):
             render(data)
+
+    def test_joint_placement_and_new_ids(self):
+        from .large.joint import joint
+        from .large.route import local_plan
+
+        source = {
+            "ids": ["a::p", "a::q", "a::r", "b::x", "c::y"],
+            "samples": [{"us": [800, 500, 100, 650, 50]}],
+        }
+        # Tasks in descending order are p, b, q, r, c (50 us collection per intact file).
+        routes, owners = joint(source)
+        self.assertEqual(routes, {"a": [0, 1, 2], "b": [1], "c": [2]})
+        self.assertEqual(owners, {"a::p": 0, "a::q": 2, "a::r": 2})
+        target = ["a::new1", "a::r", "a::new2", "a::p", "b::x", "c::y"]
+        self.assertEqual(
+            local_plan(owners, target, "joint", routes), [[0, 3], [2, 4], [1, 5]]
+        )
+        with self.assertRaisesRegex(ValueError, "Invalid owner"):
+            local_plan({"a::p": 4}, target, "joint", routes)
+
+    def test_joint_fallback_and_validation(self):
+        from .large.joint import joint
+        from .large.pool import placement
+
+        source = {
+            "ids": [f"{i}::x" for i in range(6)],
+            "samples": [{"us": [50] * 6}, {"us": [30] * 6}],
+        }
+        self.assertEqual(joint(source), (placement(source), {}))
+        source["ids"][1] = source["ids"][0]
+        with self.assertRaises(ValueError):
+            joint(source)
+
+    def test_joint_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.joint_report import HERE, archive, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "JOINT_RESULTS.md").read_text())
+        row = data["target"]["rows"][0]
+        row["joint"]["shards"] = row["joint_one"]["shards"]
+        with self.assertRaisesRegex(ValueError, "Plan drift"):
+            render(data)
