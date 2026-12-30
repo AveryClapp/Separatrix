@@ -385,3 +385,17 @@ class PlannerTest(TestCase):
             routes = beam(source, width=343)
             masks = tuple(sum(1 << w for w in routes[ids[i]]) for i in order)
             self.assertEqual(objective(masks, samples, order), best)
+
+    def test_groupby_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.groupby_report import HERE, audit, recorded, render
+
+        data = recorded()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "PANDAS.md").read_text())
+        data["target"]["rows"][0]["beam"]["routes"].clear()
+        with self.assertRaisesRegex(ValueError, "Invalid route"):
+            audit(data)

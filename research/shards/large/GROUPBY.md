@@ -68,3 +68,15 @@ untruncated search on small instances with exhaustive enumeration.
 python3 -m research.shards.large.groupby_report | diff - research/shards/large/PANDAS.md
 python3 -m unittest research.shards.test_sharding
 ```
+
+## Outcome
+
+[Beam routing](PANDAS.md) lost all seven pairs against every control.
+It reduced collection entries relative to full hybrid but the slowest
+worker had about 2.91 s of residual time. Post-run inspection found
+a substantial mismatch in the source model. On the first profile,
+438 skipped or expected-failure cases in test_categorical.py consumed
+1.37 s inside the pytest item protocol beyond reported phase durations.
+The file was assigned intact to one worker. A uniform 50 microseconds
+per item misses this concentration of overhead. This observation
+motivates a follow-up and does not prove the cause of the loss.
