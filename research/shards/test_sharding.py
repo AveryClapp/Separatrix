@@ -1760,7 +1760,7 @@ def test_dynamic(a): pass
 
         from .large.combined_report import HERE, archive, render
 
-        for project in ("scout_stress", "scout_scipy"):
+        for project in ("scout_stress", "scout_scipy", "scout_array"):
             with (
                 self.subTest(project=project),
                 redirect_stdout(io.StringIO()) as output,

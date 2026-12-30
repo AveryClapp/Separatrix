@@ -83,3 +83,32 @@ time spent checking for counts dropped from 360 ms for pilot to
 all three counts were available. Paired wall improved 1.028×
 against pilot, with six wins. Scout beat hybrid 7/7 at 1.135×
 and lost four blocks to intact byte dispatch at 0.998×.
+
+## D91 result
+
+[All 49 jobs](COMBINED_SCOUT_ARRAY.md) preserved 28,446 cases.
+Scout, cautious and pilot all replicated the first file only.
+Scout beat hybrid 7/7 at 1.150× and intact dispatch 7/7 at
+1.376×. Pilot won all seven against scout, with a small paired
+difference (pilot / scout 0.996×). Warm adaptive was fastest
+at 6.728 s and took 17.826 s from scratch versus scout's 6.975 s.
+
+D89–91 passed the stated criterion. The strongest cold comparison
+depends on the panel. Both pandas panels include the same arithmetic
+file, so they provide limited evidence about generalization.
+
+## D89–91 reproduction
+
+Use the [D79–81 environments](STREAM.md#reproduction) and fresh
+output paths. The final command per iteration checks the archives.
+
+```sh
+for study in scout_stress scout_scipy scout_array; do
+  python=build/series-2.3.3/bin/python
+  if [ "$study" = scout_scipy ]; then python=build/family-1.17.0/bin/python; fi
+  "$python" -m research.shards.large.combined "$study" "build/$study-local.json" || exit 1
+  python3 -m research.shards.large.combined_report "$study" "build/$study-local.json" || exit 1
+  name=$(printf '%s' "$study" | tr '[:lower:]' '[:upper:]')
+  python3 -m research.shards.large.combined_report "$study" | diff - "research/shards/large/COMBINED_$name.md" || exit 1
+done
+```

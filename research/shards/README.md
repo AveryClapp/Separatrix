@@ -519,3 +519,11 @@ On [SciPy](large/COMBINED_PILOT_SCIPY.md) helpers waited 353 ms.
 On [34,671 pandas cases](large/COMBINED_PILOT_STRESS.md) the giant
 ranked second by bytes and went undetected. All five studies made
 the same decisions under both thresholds.
+
+## D89–91 · asynchronous collection counts
+
+[Scout](large/SCOUT.md) found the giant file at byte rank two and
+beat hybrid [7/7 at 1.251× on 34,671 cases](large/COMBINED_SCOUT_STRESS.md).
+On SciPy, maximum polling time fell from 360 to 0.14 ms at the median.
+Scout also beat hybrid in all blocks on SciPy and a second pandas
+combination. Warm adaptive width won every pandas block against scout.
