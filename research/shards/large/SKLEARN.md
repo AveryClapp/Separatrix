@@ -53,3 +53,20 @@ Scratch also charges the three historical jobs to timing-based methods.
 Neither charge applies to byte or cyclic placement. Warm wall includes
 all per-job costs from planning through completion and validation.
 The local measurement excludes installation and serial reference runs.
+
+## Results and limitations
+
+[Selective placement](SKLEARN_RESULTS.md) reproduced the LPT file
+map exactly. The two tied on paired warm wall. The median paired
+speedup over full individual hybrid was 1.313× for selective and
+1.251× for protocol beam, with seven wins for each. The LPT control
+prevents attributing the gain to uncertainty modeling. From scratch,
+byte placement won because it incurred no prior timing runs. All
+2,242 target item names matched the previous release and 249 items
+were skipped or expected failures. This is a local component benchmark
+with exact name transfer. It does not test project-wide CI.
+
+```sh
+python3 -m research.shards.large.sklearn_report | diff - research/shards/large/SKLEARN_RESULTS.md
+python3 -m unittest research.shards.test_sharding
+```

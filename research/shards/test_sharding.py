@@ -568,3 +568,17 @@ class PlannerTest(TestCase):
         rows[0]["selective"]["routes"].clear()
         with self.assertRaisesRegex(ValueError, "Route drift"):
             audit(rows)
+
+    def test_sklearn_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.sklearn_report import HERE, archive, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "SKLEARN_RESULTS.md").read_text())
+        data["target"]["rows"][0]["median"]["runs"][0]["us"].pop()
+        with self.assertRaises(ValueError):
+            render(data)

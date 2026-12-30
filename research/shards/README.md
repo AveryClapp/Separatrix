@@ -219,3 +219,11 @@ kept every file intact on 4,050 NumPy lib items and reproduced whole-file
 LPT. On the [known pandas groupby workload](large/GROUPBY_REPLAY.md),
 it split one file and won seven warm pairs against each control. The
 gain over protocol beam was only 1.1%. No default changed.
+
+## D38 · scikit-learn project holdout
+
+On [eleven preprocessing and metrics files](large/SKLEARN.md),
+selective placement chose the same map as whole-file LPT. Its
+[median paired warm speedup](large/SKLEARN_RESULTS.md) over full
+individual hybrid was 1.313×. Whole-file LPT took a median 3.56 s,
+versus 4.65 s for individual hybrid. File size won from scratch.
