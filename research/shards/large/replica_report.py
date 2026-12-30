@@ -36,6 +36,7 @@ def audit(
     methods=METHODS,
     routers=None,
     static=None,
+    split_profiles=None,
 ):
     source = audit_history(data, panel, old, new)
     target = data["target"]
@@ -48,12 +49,17 @@ def audit(
         routes.update({m: route(source) for m, route in routers.items()})
     if static:
         routes.update(static)
+    split_profiles = split_profiles or {}
     byte_target = target["rows"][0]["bytes"]
 
     def replay(profile, ids, m):
         if m == "bytes":
             return bytes_plan(byte_target, ids, panel)
         if m in routes:
+            if m in split_profiles:
+                return local_plan(
+                    split_profiles[m](profile), ids, "protocol_beam", routes[m]
+                )
             return local_plan(
                 profile, ids, m if m == "protocol_beam" else "static", routes[m]
             )

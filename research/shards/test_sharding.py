@@ -781,3 +781,35 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["blend"]["shards"][0].pop()
         with self.assertRaisesRegex(ValueError, "Plan drift"):
             render(data)
+
+    def test_anchor_residual_assignment(self):
+        from .large.anchor import anchor, first, placement
+
+        source = {
+            "ids": ["a::1", "a::2", "a::3", "b::1", "c::1", "d::1"],
+            "samples": [{"us": [1000, 600, 100, 400, 200, 100]}],
+        }
+        routes = anchor(source)
+        self.assertEqual(routes["a"], [0, 1, 2])
+        self.assertEqual(routes["b"], [2])
+        self.assertEqual(routes["c"], [2])
+        self.assertEqual(routes["d"], [1])
+        source["samples"].append({"us": [5, 5, 5, 5000, 5, 5]})
+        self.assertEqual(anchor(first(source)), routes)
+        self.assertEqual(anchor(source)["b"], [0, 1, 2])
+        uniform = {"ids": [f"{i}::x" for i in range(6)], "samples": [{"us": [100] * 6}]}
+        self.assertEqual(anchor(uniform), placement(uniform))
+
+    def test_anchor_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.anchor_report import HERE, archive, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "ANCHOR_RESULTS.md").read_text())
+        data["target"]["rows"][0]["anchor_one"]["shards"][0].pop()
+        with self.assertRaisesRegex(ValueError, "Plan drift"):
+            render(data)

@@ -273,3 +273,10 @@ on 5,554 NumPy items. One file took 58% of measured phase time under
 byte placement. Individual hybrid won warm at 3.51 s and compressed
 size won from scratch at 4.77 s. The [protocol](large/COLD_NUMPY.md)
 records an import dependency exposed by partial collection.
+
+## D45 · split one dominant file
+
+[Splitting the heaviest file](large/ANCHOR.md) beat whole-file robust
+placement [7/7 at 1.192×](large/ANCHOR_RESULTS.md) on the same NumPy
+suite. Individual hybrid still won all seven comparisons. Its median
+worker duration spread was 64 ms versus 961 ms for the split policy.
