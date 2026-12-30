@@ -1777,7 +1777,7 @@ def test_dynamic(a): pass
 
         from .large.fresh_report import HERE, archive, render, verify
 
-        for project, filename in (("pandas", "FRESH.md"),):
+        for project, filename in (("pandas", "FRESH.md"), ("scipy", "FRESH_SCIPY.md")):
             data = archive(project)
             with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
                 render(data, project)

@@ -134,3 +134,33 @@ beat warm hybrid in seven blocks at 1.223×. It met the criterion.
 Intact byte dispatch was fastest cold at 2.124 s versus 2.135 s
 for scout. Whole-file LPT won warm in every block against scout
 at a median of 1.995 s but cost 8.545 s from scratch.
+
+## D93 result
+
+[All 56 SciPy jobs](FRESH_SCIPY.md) preserved 1,531 target
+cases across 12 files, including 27 skips or expected failures.
+There were 383 added IDs and 171 removed. Scout replicated no
+file and beat hybrid in seven blocks at 1.082×. It met the
+criterion. Its cold median was 2.586 s compared with 2.599 s
+for intact dispatch. Whole-file LPT won all seven warm comparisons
+against scout. The two fresh panels test the no-replication branch
+and cannot validate the replication threshold on an unseen giant.
+
+## D92–93 reproduction
+
+Use [D32R's pandas environments](SERIES.md) and [D51's SciPy
+environments](FAMILY.md) with fresh output directories. The last
+two commands verify the committed data offline.
+
+```sh
+for v in 2.3.2 2.3.3; do
+  build/series-$v/bin/python -m research.shards.large.fresh build/d92-local || exit 1
+done
+for v in 1.16.0 1.17.0; do
+  build/family-$v/bin/python -m research.shards.large.fresh build/d93-local scipy || exit 1
+done
+python3 -m research.shards.large.fresh_report build/d92-local
+python3 -m research.shards.large.fresh_report scipy build/d93-local
+python3 -m research.shards.large.fresh_report | diff - research/shards/large/FRESH.md
+python3 -m research.shards.large.fresh_report scipy | diff - research/shards/large/FRESH_SCIPY.md
+```

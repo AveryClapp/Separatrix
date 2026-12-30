@@ -527,3 +527,10 @@ beat hybrid [7/7 at 1.251× on 34,671 cases](large/COMBINED_SCOUT_STRESS.md).
 On SciPy, maximum polling time fell from 360 to 0.14 ms at the median.
 Scout also beat hybrid in all blocks on SciPy and a second pandas
 combination. Warm adaptive width won every pandas block against scout.
+
+## D92–93 · previously unprofiled suites
+
+Scout beat warm hybrid 7/7 at [1.223× on 12,447 pandas index
+cases](large/FRESH.md) and [1.082× on SciPy numerical methods](large/FRESH_SCIPY.md).
+Neither suite triggered replication. Whole-file LPT beat scout in
+all 14 warm comparisons and lost from scratch on both panels.
