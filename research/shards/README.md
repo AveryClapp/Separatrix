@@ -740,3 +740,11 @@ all 51,911 verdicts on 35 targets. Single-model dispatch saved
 21.28% versus hybrid with matched directory restore. Neither
 directory optimization met its threshold. The earlier source
 failure remains unexplained.
+
+## D148–152 · test a shortcut for empty output
+
+[The descriptor capture experiment](large/CAPTURE.md) regressed
+live time by 2.25% on NetworkX and 0.86% on SciPy. The three
+pandas panels rejected the experiment before measurement because
+their installed settings disable capture. Those same settings
+enable JUnit output, motivating the next experiment.

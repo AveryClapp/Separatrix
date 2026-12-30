@@ -65,3 +65,18 @@ attributes. It exercises escaped parameters, a property, skip,
 expected failure, call failure, setup error and teardown error.
 The large-panel checker assumes one testcase per scheduled ID
 and rejects double-failure XML with additional testcases.
+
+## D153 · historical dateutil change
+
+[All 28 target jobs](JUNIT_INDEX.md) preserved 12,447 verdicts,
+18 failed calls and two setup errors. Both fusion arms used the
+fast path for a median 12,054 cases per job. Paired completion
+savings were 2.71% on live dispatch and 3.09% on hybrid. Both
+won all seven blocks. Including the prior job reduced these gains
+to 1.24% and 1.54%.
+
+Live time to first failed call regressed 2.29%, inside the 5%
+tolerance. Medians were 593 ms with fusion and 580 ms with stock.
+Fixture priority with stock reporting reached that event 54.99%
+earlier than individual hybrid with stock reporting. Faster
+completion does not imply faster feedback.
