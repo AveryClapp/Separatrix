@@ -1853,6 +1853,19 @@ def test_dynamic(a): pass
             render()
         self.assertEqual(out.getvalue(), (HERE / "TRANSFER_DIAGNOSTIC.md").read_text())
 
+    def test_import_cost_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.transfer_report import HERE, archive, render
+
+        for project in ("graph", "numerical"):
+            data = archive(project, cost=True)
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(data, project, cost=True)
+                expected = HERE / f"IMPORT_COST_{project.upper()}.md"
+                self.assertEqual(out.getvalue(), expected.read_text())
+
     def test_cache_budget(self):
         from pathlib import Path
         from sys import implementation

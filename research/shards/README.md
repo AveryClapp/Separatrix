@@ -684,3 +684,12 @@ rule saved 1.86% versus empty caches on mixed pandas, missing the
 5% threshold despite seven wins. On the dateutil replay, fixture
 priority with half-budget reuse reached the first failed call in
 737 ms and preserved all 18 failures and two setup errors.
+
+## D133–134 · estimate the restore cost per file
+
+[A cutoff fitted on pandas](large/IMPORT_COST.md) admitted compiled
+files of at least 14,174 bytes. Holding robust placement fixed, it
+saved 10.70% on NetworkX and 6.02% on SciPy versus full local reuse,
+including validation and linking. Counting the source job reduced
+these gains to 4.95% and 2.79%. Concurrent full restore missed the
+5% target on both panels.

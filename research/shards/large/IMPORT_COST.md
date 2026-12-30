@@ -73,3 +73,24 @@ against threaded full and 3.06% against the serial threshold.
 Under identical serial full reuse, robust placement beat hybrid
 in seven blocks by a median 26.23%. All 49 target runs preserved
 2,244 verdicts.
+
+## D134 result and decision
+
+[The SciPy panel](IMPORT_COST_NUMERICAL.md) also met the serial
+threshold criterion. It restored 212 of 505 eligible files
+(9.68 of 11.08 MiB) in 122 ms versus 327 ms for full. It saved
+6.02% versus full and 5.12% versus largest-first, with six wins
+each. Source plus target savings versus full fell to 2.79%.
+With both schedulers restoring the full cache, robust placement
+saved 18.30% against hybrid in seven wins. All 49 target jobs
+matched 1,531 verdicts.
+
+Threaded full saved only 1.01%. Threading the threshold reduced
+restore time to 95 ms but lost 3.06% on target wall versus serial
+threshold. Neither panel cleared the threaded full criterion.
+
+Carry the frozen serial cutoff forward as an experimental control.
+It passed both transfer tests on this machine. Both panels used
+the same interpreter, storage and many of the same modules as the
+training job. The fitted costs can change on remote caches or
+other filesystems. These results do not establish a general cutoff.
