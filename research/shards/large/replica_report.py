@@ -99,7 +99,9 @@ def render(data):
     render_table(data, "D36 · NumPy lib transfer")
 
 
-def render_table(data, title, *, methods=METHODS, first_only=(), unprofiled=()):
+def render_table(
+    data, title, *, methods=METHODS, first_only=(), unprofiled=(), acquisition=None
+):
     prior, target = data["source"], data["target"]
     rows = target["rows"]
     groups = positions(target["ids"])
@@ -129,11 +131,12 @@ def render_table(data, title, *, methods=METHODS, first_only=(), unprofiled=()):
         )
         cold = 0 if m in ("bytes", "cyclic", *unprofiled) else cost
         calibration = prior["jobs"][0]["wall_ns"] if m in first_only else history
+        scratch = (acquisition or {}).get(m, calibration if cold else 0)
         values = [
             [
                 r[m].get("route_ns", 0),
                 *metrics(r[m], cold)[1:],
-                r[m]["wall_ns"] + cold + (calibration if cold else 0),
+                r[m]["wall_ns"] + cold + scratch,
             ]
             for r in rows
         ]

@@ -1278,3 +1278,39 @@ def test_dynamic(a): pass
         data["rows"][0]["focus_first"]["matches"].clear()
         with self.assertRaisesRegex(ValueError, "Focus feature drift"):
             render(data)
+
+    def test_manifest_worst_case_matches_explicit_scenarios(self):
+        from .large.manifest import score
+
+        weights = {"a": (7, 1), "b": (4, 3), "c": (1, 5), "d": (3, 6)}
+        for owners in ([1], [0, 1, 2]):
+            routes = {"a": owners, "b": [0], "c": [1], "d": [2]}
+            scores = []
+            for c in range(2):
+                for doubled in (None, *weights):
+                    loads = {f: v[c] * (1 + (f == doubled)) for f, v in weights.items()}
+                    private = max(
+                        sum(t for f, t in loads.items() if routes[f] == [w])
+                        for w in range(3)
+                    )
+                    copies = sum(v[0] for f, v in weights.items() if len(routes[f]) > 1)
+                    scores.append(
+                        max(12 * private, 4 * sum(loads.values())) + 3 * copies
+                    )
+            self.assertEqual(score(routes, weights), max(scores))
+
+    def test_manifest_choice_and_validation(self):
+        from .large.manifest import route
+
+        for n in (6, 7):
+            names = [str(i) for i in range(n)]
+            counts = {f: 10 for f in reversed(names)}
+            panel = ("sample", names)
+            routes = route(counts, counts, "hedge", panel)
+            self.assertEqual(
+                [f for f in names if len(routes[f]) > 1], [] if n == 6 else ["0"]
+            )
+            self.assertEqual(route(counts, counts, "largest", panel)["0"], [0, 1, 2])
+            for bad in ({}, {**counts, "0": True}, {**counts, "0": 0}):
+                with self.assertRaisesRegex(ValueError, "Invalid collection manifest"):
+                    route(bad, counts, "hedge", panel)

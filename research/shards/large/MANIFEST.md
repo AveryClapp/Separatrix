@@ -41,3 +41,29 @@ reserve_one and three for other timing methods. No cache flush.
   path. Exclude frame/test_arrow_interface.py (optional Arrow),
   frame/indexing/test_where.py (Hypothesis), frame/test_query_eval.py
   (expression evaluation) and frame/test_repr.py (display environment).
+
+## Implementation and reproduction
+
+For each candidate and proxy, the worst private load on each worker
+is its sum plus its largest file. The worst total is the panel sum
+plus the largest file anywhere. Take the maximum of these bounds
+after dividing total by three. Maximizing over shocks commutes with
+taking the maximum, even when the maximizing files differ. The
+penalty is constant within a candidate. Integer cross multiplication
+keeps ties exact. The tests compare the shortcut to explicit scenarios.
+
+From the repository root use a fresh directory per panel. Set panel
+to extension or containers. The last command replays archived results
+without the test dependencies. The median row is individual hybrid.
+First use adds timing history reconstruction where applicable. Count
+methods already include manifest loading in warm time. The serial
+validation jobs are separate controls.
+
+```sh
+panel=extension
+for version in 2.3.2 2.3.3; do
+  build/series-$version/bin/python -m research.shards.large.manifest "$panel" "build/manifest-$panel" || exit 1
+done
+python3 -m research.shards.large.manifest_report "$panel" "build/manifest-$panel"
+python3 -m research.shards.large.manifest_report "$panel" | diff - "research/shards/large/MANIFEST_$(echo "$panel" | tr a-z A-Z).md"
+```
