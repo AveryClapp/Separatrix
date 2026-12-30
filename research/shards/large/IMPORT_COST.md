@@ -35,3 +35,25 @@ for the threshold versus serial full on both panels and at most
 and 5% savings for threaded full versus serial full. Compare
 threaded threshold against threaded full without selecting a new
 cutoff from these results. Report all arms even if the rule fails.
+
+## Fitted value and reproduction
+
+The seven D129 crossover sizes in block order were 10,428.54,
+14,167.05, 12,393.72, 12,080.72, 14,173.87, 10,777.67 and
+13,483.87 bytes. Use exact rational arithmetic and include files
+from 14,174 bytes. The timed path uses the frozen integer. Offline
+verification recomputes it from the archived D129 records.
+
+Use the [D129–132 environments and job boundaries](TRANSFER_CACHE.md).
+The suffixes bound and bounded denote serial and threaded threshold
+admission respectively. Threaded denotes full concurrent admission.
+All three use robust dispatch. Record the same logical volume and
+include thread creation and teardown in restore.
+
+```sh
+for spec in 'graph nx-3.5' 'numerical family-1.17.0'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.transfer_cache "$1" "build/cost-$1.json" --cost || exit 1
+  python3 -m research.shards.large.transfer_report "$1" "build/cost-$1.json" --cost
+done
+```

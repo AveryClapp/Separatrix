@@ -114,3 +114,13 @@ seven blocks, so the experiment provides no evidence of a benefit
 from counting shared imports here. Shared admitted 79 files
 (8.55 MiB) versus 733 (17.02 MiB) for full. The first failed call
 arrived in 737 ms versus 777 ms for full and 1,045 ms for no reuse.
+
+## D130 result
+
+[NetworkX](TRANSFER_GRAPH.md) separated the selectors in all
+seven blocks. Shared saved 3.56% versus largest-first, 8.87%
+versus unrestricted reuse and 15.63% versus no reuse. It linked
+225 files (12.96 MiB), paying 129 ms at the median. With identical
+unrestricted reuse, robust dispatch saved 25.09% on target wall
+and 13.55% including the source job versus individual hybrid.
+The source and target had 2,207 and 2,244 cases respectively.
