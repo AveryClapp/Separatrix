@@ -1,0 +1,68 @@
+# D135–138 · independent file uncertainty under live claims
+
+The D130–132 diagnostic found no change in the initial assignment
+from adding the second global setup model. Test independent changes
+in file costs. Keep three workers, D126 writer switching and D129
+full local restore identical across **all** scheduling policies.
+Freeze before timing.
+
+## Model
+
+Use the D104 summary from one source scout. For each file let T
+be total protocol microseconds, N its case count and C observed
+collection. The setup interval spans 50N and min(C, 500N). Allow
+additional protocol work between zero and
+
+    E = max(2 max(two-way residue sums), 3 max(three-way residue sums)) − T.
+
+This is the extra work if all stripes were as expensive as the
+slowest under either division. It is a stress model. It carries no
+statistical coverage guarantee. For a split, allow all extra work
+to land on one worker, keeping observed residue costs as floors.
+
+Let L and U be T plus low setup, and T + E plus high setup.
+Let B be the sum of all L. Rank files by decreasing
+
+    q = U / (B − L + U).
+
+This is the largest possible fraction of original work in one file
+under independent intervals. Increasing its cost increases the
+fraction, and increasing any other cost decreases it. Break ties
+by source order. Compare leaving the leader intact with striping
+it cyclically across three workers. Score each choice by its worst
+lower bound on makespan normalized by the original total work.
+
+* Intact has score max(1/3, first q).
+* For split take the maximum of second q, the heaviest stripe
+  fraction (largest three-way residue + E + high setup) / (B − L + U),
+  and (1 + 2 high setup / (B − L + T + high setup)) / 3 for
+  the leader. The last term charges two extra collections.
+
+The stripe ratio grows with extra work assigned to that stripe and
+with setup. The average bound peaks with zero extra protocol work
+and maximum leader setup. Although these extrema can disagree,
+the supremum of a finite maximum is the maximum of the suprema.
+Split only on strict improvement. This minimizes a relaxation over
+one split candidate. Mandatory initial private files, startup,
+fixture interactions and claim timing can make actual wall worse.
+
+## Evaluation
+
+Use seven shuffled blocks on mixed pandas, NetworkX, SciPy and
+pooled pandas in that order, seeds 8111–8114. These are new
+cross-release measurements on known panels. Pooled overlaps mixed.
+Use D129–132 environments, timing boundaries, serial checks,
+property settings and source telemetry. Pooled uses D106 wheels
+and reference. No designated failures in these panels.
+
+Compare box, D104 robust (live), D104 single and individual-test
+hybrid (median) with the same unrestricted restore. All live arms
+read the same scout summary. Preserve every verdict and reconstruct
+all initial decisions and claims. Report changes in initial worker
+order and striping, paired median target savings, wins, two-job
+savings, calibration, planning, process and phase costs. Require
+at least four wins and 5% target savings versus hybrid, plus at
+least four wins and 2% target savings against each live control,
+on every panel to promote box. Assess robust versus single at the
+same 2% threshold separately. Do not attribute a hybrid win alone
+to uncertainty.
