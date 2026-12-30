@@ -2025,6 +2025,21 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         with self.assertRaisesRegex(ValueError, "Missing"):
             audit({**run, "notices": events * 2}, wall)
 
+    def test_worker_history_report(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.worker_history_report import HERE, archive, render
+
+        jobs = archive()
+        with redirect_stdout(io.StringIO()) as out:
+            self.assertTrue(render(jobs))
+        self.assertEqual(
+            out.getvalue(), (HERE / "WORKER_HISTORY_RESULTS.md").read_text()
+        )
+        with self.assertRaisesRegex(ValueError, "Incomplete history"):
+            render(jobs[:-1])
+
     def test_directory_restore(self):
         import os
         import py_compile

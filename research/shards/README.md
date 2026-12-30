@@ -764,3 +764,13 @@ for verification. Keep stock reporting.
 pandas 2.3.2 and 2.3.3, including 112 executions of the focal
 variants. These small collections do not resolve the two mixed
 suite failures. Keep the full verdict gate.
+
+## D157 · replay complete worker histories
+
+[All 28 fixed assignments](large/WORKER_HISTORY_RESULTS.md)
+matched their serial references across 1,451,128 case executions.
+Moving the Unicode file first left 444 cases before the Index
+variant on both releases. The original order had medians of
+16,574 and 12,727. [This replay](large/WORKER_HISTORY.md)
+uses previously successful assignments and leaves the cause
+of both live disagreements open.
