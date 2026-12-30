@@ -1762,10 +1762,13 @@ def test_dynamic(a): pass
 
         from .large.combined_report import HERE, archive, render
 
-        data = archive("stream")
-        with redirect_stdout(io.StringIO()) as report:
-            render(data, "stream")
-        self.assertEqual(report.getvalue(), (HERE / "COMBINED_STREAM.md").read_text())
+        for project in ("stream", "giant"):
+            data = archive(project)
+            with redirect_stdout(io.StringIO()) as report:
+                render(data, project)
+            self.assertEqual(
+                report.getvalue(), (HERE / f"COMBINED_{project.upper()}.md").read_text()
+            )
 
     def test_transfer_stripe_archive(self):
         import io

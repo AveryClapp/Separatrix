@@ -51,6 +51,12 @@ def verify(data, project):
             for p in pairs
             for f, v in p["target"]["rows"][0]["blend"]["features"].items()
         }
+    if project == "flow":
+        features = {
+            f: [size]
+            for p in pairs
+            for f, size in p["target"]["rows"][0]["bytes"]["sizes"].items()
+        }
     rng = Random(seed)
     for row in data["rows"]:
         order = methods.copy()
@@ -71,7 +77,7 @@ def verify(data, project):
                 if method in stream.POLICIES:
                     values = (
                         {f: v[:1] for f, v in features.items()}
-                        if method == "stream_bytes"
+                        if method in stream.BYTE_POLICIES
                         else features
                     )
                     if (
@@ -81,7 +87,7 @@ def verify(data, project):
                         raise ValueError("Stream feature or planning drift")
                     files = stream.order(panels[2], values, method)
                     expected = stream.replay(
-                        ids, files, method == "stream_top", t["trace"], t["runs"]
+                        ids, files, method in stream.STRIPED, t["trace"], t["runs"]
                     )
                 elif method in ("cyclic", "median"):
                     expected = planner(source, ids, method)
@@ -171,6 +177,7 @@ def render(data, project):
             "registry": "# D75 · pandas registration affinity",
             "transfer": "# D78 · pandas conversions and windows",
             "cold_stripe": "# D77 · cold stripes on pandas arithmetic and time",
+            "flow": "# D81 · file dispatch on SciPy signal and matrices",
             "stream": "# D79 · file dispatch on conversions and windows",
             "giant": "# D80 · file dispatch on arithmetic and time",
             "stripe": "# D76 · pandas arithmetic and time",
@@ -231,6 +238,8 @@ def render(data, project):
         comparisons += [
             (m, "stream") for m in ("median", "lpt_one", "slack", "stream_bytes")
         ]
+    if project == "flow":
+        comparisons = [(m, "stream_bytes") for m in methods if m != "stream_bytes"]
     for a, b in comparisons:
         ratios = [r[a]["wall_ns"] / r[b]["wall_ns"] for r in rows]
         print(
@@ -242,13 +251,15 @@ def render(data, project):
         print(
             f"\nCollection alone on the unprimed consumer worker took {diagnostic['wall_ns'] / 1e6:.2f} ms. Its {len(diagnostic['ids'])} items omitted only `{registry.EXTRA}`. This diagnostic is separate from timed jobs."
         )
-    if project in ("stream", "giant"):
+    if project in ("stream", "giant", "flow"):
         print(
             "\nCollection times sum all file collections on the longest-running worker, included in residual.\n"
         )
         print("| Method | File collections | Collection (ms) |")
         print("|:--|--:|--:|")
-        for m in stream.POLICIES:
+        for m in methods:
+            if m not in stream.POLICIES:
+                continue
             workers = [r[m]["jobs"][0]["runs"] for r in rows]
             totals = [
                 sum(max(group, key=lambda t: t["process_ns"])["collect_ns"])
@@ -256,7 +267,7 @@ def render(data, project):
             ]
             count = sum(len(w["collect_ns"]) for w in workers[0])
             print(f"| {m} | {count} | {median(totals) / 1e6:.2f} |")
-    if project in ("stripe", "cold_stripe", "transfer", "stream", "giant"):
+    if project in ("stripe", "cold_stripe", "transfer", "stream", "giant", "flow"):
         rate = slope.estimate([p["source"]["jobs"][0] for p in pairs])
         print(
             f"\nFitted overhead was {rate} µs per item. Counts include replicas. Spread is median longest minus shortest process time.\n"
@@ -275,7 +286,7 @@ def render(data, project):
             if m in stream.POLICIES:
                 files = stream.order(study(project)[2][2], jobs[0]["features"], m)
                 copies = [
-                    3 if m == "stream_top" and n.split("::", 1)[0] == files[0] else 1
+                    3 if m in stream.STRIPED and n.split("::", 1)[0] == files[0] else 1
                     for n in ids
                 ]
             spreads = []

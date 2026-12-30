@@ -68,6 +68,24 @@ METHODS = [
 
 
 def study(project):
+    if project == "flow":
+        target, _, panels, report, names = STUDIES["scipy"]
+        return (
+            target,
+            2106,
+            panels,
+            report,
+            names,
+            [
+                "cyclic",
+                "bytes",
+                "median",
+                "lpt_one",
+                "delta",
+                "adaptive",
+                *stream.BYTE_POLICIES,
+            ],
+        )
     if project in ("stream", "giant"):
         target, _, panels, report, names, _ = study(
             "transfer" if project == "stream" else "stripe"

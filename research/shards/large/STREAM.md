@@ -66,3 +66,13 @@ with seed 2106. Use only file sizes for dispatch. Require four wins
 and 5% lower paired median wall versus each other cold method for
 stream_bytes. Report warm comparisons separately. No designated
 failures. Preserve the existing D66R exclusion.
+
+## D80 result
+
+On [29,934 arithmetic and time cases](COMBINED_GIANT.md) all
+70 runs preserved every outcome. Leaving the giant file on one
+worker cost byte dispatch 9.762 s with 4.202 s worker spread.
+Stream_top reached 7.558 s and 352 ms spread, beating hybrid
+7/7 at 1.140×. It won cold by standalone median, but improved
+only 1.007× over static_single on paired wall. Warm adaptive
+won six blocks against it. The 5% threshold failed here too.

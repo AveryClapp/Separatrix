@@ -10,7 +10,10 @@ from .entropy import features
 from .route import positions
 from .run import execute
 
-POLICIES = ("stream_bytes", "stream", "stream_top")
+BYTE_POLICIES = ("stream_bytes", "stream_bytes_top")
+STRIPED = ("stream_top", "stream_bytes_top")
+PANDAS = ("stream_bytes", "stream", "stream_top")
+POLICIES = (*PANDAS, "stream_bytes_top")
 METHODS = [
     "cyclic",
     "bytes",
@@ -19,7 +22,7 @@ METHODS = [
     "adaptive",
     "slack",
     "static_single",
-    *POLICIES,
+    *PANDAS,
 ]
 
 
@@ -30,7 +33,7 @@ def order(panel, values, method):
         or set(values) != set(names)
         or len(names) < 4
         or any(
-            len(v) != (1 if method == "stream_bytes" else 3)
+            len(v) != (1 if method in BYTE_POLICIES else 3)
             or any(type(x) is not int or x <= 0 for x in v)
             for v in values.values()
         )
@@ -70,7 +73,7 @@ def replay(ids, files, shared, trace, runs, ref=None):
         collected = [i for f in owned for i in groups[f]]
         local = [
             i
-            for i, j in enumerate(collected)
+            for i in range(len(collected))
             if not shared or i >= len(groups[files[0]]) or i % 3 == w
         ]
         shard = [collected[i] for i in local]
@@ -92,12 +95,12 @@ def trial(base, ref, method, panel):
     root = Path(sysconfig.get_path("platlib")) / panel[0]
     values = {
         f: [(root / f).stat().st_size]
-        if method == "stream_bytes"
+        if method in BYTE_POLICIES
         else features((root / f).read_bytes())
         for f in panel[1]
     }
     files = order(panel, values, method)
-    shared = method == "stream_top"
+    shared = method in STRIPED
     planned = clock()
     log = base / "files.bin"
     log.write_bytes(b"")
