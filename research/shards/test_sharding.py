@@ -1839,6 +1839,65 @@ def test_dynamic(a): pass
                     (HERE / f"DIRECTORY_{project.upper()}.md").read_text(),
                 )
 
+    def test_capture_evidence(self):
+        from .large.capture_guard import audit
+
+        def arm(mode):
+            obs = {"mode": mode, "sections": [["file::one", "Captured stdout call"]]}
+            if mode == "guard":
+                obs["counts"] = [5, 1]
+            return {"job": {"runs": [{"capture_guard": obs}], "shards": [[0]]}}
+
+        row = {"single_stock": arm("stock"), "single_guard": arm("guard")}
+        audit(row, ["file::one"])
+        obs = row["single_guard"]["job"]["runs"][0]["capture_guard"]
+        obs["sections"] = []
+        with self.assertRaisesRegex(ValueError, "section drift"):
+            audit(row, ["file::one"])
+        obs["counts"] = [2, 1]
+        with self.assertRaisesRegex(ValueError, "snapshot counts"):
+            audit(row, ["file::one"])
+
+    def test_junit_audit(self):
+        from .large.junit_check import audit
+
+        state = {
+            "mode": "fused",
+            "fused": 1,
+            "cases": 2,
+            "check_ns": 100,
+            "errors": 1,
+            "skipped": 0,
+            "failures": 0,
+        }
+        job = {"shards": [[0, 1]], "runs": [{"us": [1, 2], "junit": state}]}
+        row = {"single_fused": {"job": job}}
+        outcomes = [[["call", "passed", False]], [["setup", "failed", False]]]
+        audit(row, outcomes)
+        for key, wrong in (
+            ("cases", 3),
+            ("errors", 0),
+            ("check_ns", 0),
+            ("fused", 2),
+            ("mode", "stock"),
+        ):
+            job["runs"][0]["junit"] = {**state, key: wrong}
+            with self.assertRaisesRegex(ValueError, "JUnit evidence"):
+                audit(row, outcomes)
+
+    def test_capture_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.capture_report import HERE, archive, render
+
+        for project in ("graph", "numerical"):
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(archive(project), project)
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"CAPTURE_{project.upper()}.md").read_text()
+                )
+
     def test_directory_restore(self):
         import os
         import py_compile

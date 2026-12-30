@@ -36,3 +36,32 @@ paired median target savings on both large live panels, with at
 most 2% index regression and at most 5% regression in time to
 first failed call. Report hybrid, source and calibration costs
 separately. These panels share suites.
+
+## Reproduction
+
+Use the [D141 environments](DIRECTORY.md). Every target worker
+gets its own directory. The worker's phase ledger is written by
+the existing plugin independently of the JUnit writer. The
+coordinator parses the resulting test-data.xml before returning
+a verdict. Require the same test order, converted pytest names,
+status tags and suite totals. Allow 502 microseconds of duration
+difference for rounding the three phase times in microseconds
+and the total in milliseconds. The offline audit reconstructs
+status totals per shard. Rechecking actual XML requires a fresh
+measurement. XML parsing is included in wall outside process time
+and can overlap across workers.
+
+```sh
+for spec in 'index d33-env' 'mixed series-2.3.3' 'pooled series-2.3.3'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.junit_probe || exit 1
+  "build/$2/bin/python" -m research.shards.large.transfer_cache "$1" "build/xml-$1.json" --junit &&
+    python3 -m research.shards.large.capture_report "$1" "build/xml-$1.json" --junit
+done
+```
+
+The isolated probe compares both XML trees after removing timing
+attributes. It exercises escaped parameters, a property, skip,
+expected failure, call failure, setup error and teardown error.
+The large-panel checker assumes one testcase per scheduled ID
+and rejects double-failure XML with additional testcases.

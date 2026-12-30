@@ -94,3 +94,17 @@ Live target time regressed 2.25% in paired medians. Hybrid saved
 empty fraction. Stock live dispatch saved 31.23% against stock
 hybrid. The sign change across schedulers limits the inference
 from this small sample.
+
+## D151 and D152
+
+D151 pooled stopped at the same session-start check as D148 and
+D149. On [SciPy](CAPTURE_NUMERICAL.md) all 28 jobs matched 1,531
+verdicts. The guard saw a median 9,210 empty snapshots in live
+jobs and zero median fallbacks. It regressed 0.86% versus stock
+live, inside the 2% tolerance. Hybrid saved 3.24%. Stock live
+beat stock hybrid by 19.87%.
+
+Do not adopt the guard. The two larger panels cannot measure it
+under upstream settings, and neither compatible live panel
+showed a median speedup. The standalone probe is where nonempty
+capture and fallback behavior were exercised.

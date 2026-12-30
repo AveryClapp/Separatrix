@@ -12,14 +12,14 @@ from .transfer_cache import design
 from .transfer_report import HERE, process_table, timing_table, verify
 
 
-def archive(project):
-    with gzip.open(HERE / f"capture_{project}.json.gz", "rt") as f:
+def archive(project, instrument="capture"):
+    with gzip.open(HERE / f"{instrument}_{project}.json.gz", "rt") as f:
         return json.load(f)
 
 
-def render(result, project):
-    number, _, arms = design(project, False, capture=True)
-    data = verify(result, project, capture=True)
+def render(result, project, instrument="capture"):
+    number, _, arms = design(project, False, instrument=instrument)
+    data = verify(result, project, instrument=instrument)
     rows = result["rows"]
     index = project == "index"
     times = timing_table(
@@ -28,33 +28,30 @@ def render(result, project):
         project,
         number,
         arms,
-        "empty capture",
+        "empty capture" if instrument == "capture" else "JUnit event fusion",
         "All arms admitted identical files per block. Median denotes individual hybrid.",
     )
-    print("""
-Median totals across all workers per job. Empty fraction is
-computed within each guarded job before taking the median.
-Sections count nonempty stdout and stderr sections for the
-current phase of each report.
+    if instrument == "junit":
+        print("""
+Median case counts and summed XML validation time over three workers.
+Validation runs in the coordinator and is included in target wall.
 
-| Arm | Empty | Fallback | Empty fraction | Sections |
-|:--|--:|--:|--:|--:|""")
-    for arm in arms:
-        counts = []
-        sections = []
-        for row in rows:
-            observations = [
-                r["capture_guard"] for r in row["targets"][arm]["job"]["runs"]
-            ]
-            sections.append(sum(len(o["sections"]) for o in observations))
-            if arm.endswith("_guard"):
-                a, b = map(sum, zip(*(o["counts"] for o in observations)))
-                counts.append((a, b, a / (a + b)))
-        body = "— | — | —"
-        if counts:
-            a, b, fraction = map(median, zip(*counts))
-            body = f"{a} | {b} | {fraction:.4%}"
-        print(f"| {arm} | {body} | {median(sections)} |")
+| Arm | Cases | Fused triples | XML check (ms) |
+|:--|--:|--:|--:|""")
+        for arm in arms:
+            totals = []
+            for row in rows:
+                runs = row["targets"][arm]["job"]["runs"]
+                totals.append(
+                    [
+                        sum(r["junit"][k] for r in runs)
+                        for k in ("cases", "fused", "check_ns")
+                    ]
+                )
+            total, fused, check = map(median, zip(*totals))
+            print(f"| {arm} | {total} | {fused} | {check / 1e6:.2f} |")
+    else:
+        capture_table(rows, arms)
     titles = ["Target", "Pair"]
     if index:
         titles += ["Failed call", "Setup error", "Either"]
@@ -99,11 +96,41 @@ All targets reproduced 18 failed calls and two setup errors.
     process_table(rows, arms)
 
 
+def capture_table(rows, arms):
+    print("""
+Median totals across all workers per job. Empty fraction is
+computed within each guarded job before taking the median.
+Sections count nonempty stdout and stderr sections for the
+current phase of each report.
+
+| Arm | Empty | Fallback | Empty fraction | Sections |
+|:--|--:|--:|--:|--:|""")
+    for arm in arms:
+        counts = []
+        sections = []
+        for row in rows:
+            observations = [
+                r["capture_guard"] for r in row["targets"][arm]["job"]["runs"]
+            ]
+            sections.append(sum(len(o["sections"]) for o in observations))
+            if arm.endswith("_guard"):
+                a, b = map(sum, zip(*(o["counts"] for o in observations)))
+                counts.append((a, b, a / (a + b)))
+        body = "— | — | —"
+        if counts:
+            a, b, fraction = map(median, zip(*counts))
+            body = f"{a} | {b} | {fraction:.4%}"
+        print(f"| {arm} | {body} | {median(sections)} |")
+
+
 if __name__ == "__main__":
     project = sys.argv[1]
+    instrument = "junit" if sys.argv[-1] == "--junit" else "capture"
+    paths = sys.argv[2:-1] if instrument == "junit" else sys.argv[2:]
     render(
-        archive(project)
-        if len(sys.argv) == 2
-        else json.loads(Path(sys.argv[2]).read_bytes()),
+        json.loads(Path(paths[0]).read_bytes())
+        if paths
+        else archive(project, instrument),
         project,
+        instrument,
     )

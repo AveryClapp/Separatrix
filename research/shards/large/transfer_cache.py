@@ -1,4 +1,4 @@
-"""D129–152. Pair each source scout with fresh released-wheel targets."""
+"""D129–155. Pair each source scout with fresh released-wheel targets."""
 
 import json
 import subprocess
@@ -16,6 +16,7 @@ from . import (
     chain,
     exposure,
     import_cache,
+    junit_check,
     learn,
     live,
     prefetch,
@@ -48,20 +49,29 @@ def design(
     intact=False,
     grouped=False,
     overlap=False,
-    capture=False,
+    instrument=None,
 ):
-    if capture:
+    if instrument:
         if cost or box or rates or intact or grouped or overlap:
             raise ValueError("Conflicting experiments")
-        i = ("index", "mixed", "graph", "pooled", "numerical").index(project)
+        if instrument == "junit":
+            number = 153 + ("index", "mixed", "pooled").index(project)
+            variant = "fused"
+        elif instrument == "capture":
+            number = 148 + ("index", "mixed", "graph", "pooled", "numerical").index(
+                project
+            )
+            variant = "guard"
+        else:
+            raise ValueError("Invalid study")
         live_policy = "live" if project == "index" else "single"
         return (
-            148 + i,
-            10148 + i,
+            number,
+            10000 + number,
             [
                 f"{policy}_{mode}"
                 for policy in ("median", live_policy)
-                for mode in ("stock", "guard")
+                for mode in ("stock", variant)
             ],
         )
     if overlap:
@@ -184,9 +194,11 @@ def measure(
     intact=False,
     grouped=False,
     overlap=False,
-    capture=False,
+    instrument=None,
 ):
-    _, seed, arms = design(project, cost, box, rates, intact, grouped, overlap, capture)
+    _, seed, arms = design(
+        project, cost, box, rates, intact, grouped, overlap, instrument
+    )
     panel = live.STUDIES[project][0]
     data, expected = study.inputs(project)
     require(expected)
@@ -257,7 +269,7 @@ def measure(
                         manifest = json.loads((folder / "manifest.json").read_bytes())
                         linked = import_cache.restore(
                             manifest,
-                            "compact" if capture else rule,
+                            "compact" if instrument else rule,
                             old_site,
                             folder / "cache",
                             prefix,
@@ -269,10 +281,18 @@ def measure(
                         ref,
                         feedback,
                         policy,
-                        ("switch", prefix, rule) if capture else ("switch", prefix),
+                        (
+                            "switch",
+                            prefix,
+                            "xml" + rule if instrument == "junit" else rule,
+                        )
+                        if instrument
+                        else ("switch", prefix),
                     )
                     row[arm] = {**run, "linked": linked, "restore_ns": restore}
-            if capture:
+            if instrument == "junit":
+                junit_check.audit(row, ref["outcomes"])
+            elif instrument == "capture":
                 capture_guard.audit(row, ref["ids"])
             result["rows"].append(
                 {"observed": observed, "entries": entries, "targets": row}
@@ -302,5 +322,9 @@ if __name__ == "__main__":
                 intact="--intact" in sys.argv,
                 grouped="--directory" in sys.argv,
                 overlap="--prefetch" in sys.argv,
-                capture="--capture-study" in sys.argv,
+                instrument="junit"
+                if "--junit" in sys.argv
+                else "capture"
+                if "--capture-study" in sys.argv
+                else None,
             )

@@ -11,6 +11,7 @@ from . import (
     capture_guard,
     exposure,
     import_cache,
+    junit_check,
     learn,
     literal,
     literal_report,
@@ -105,10 +106,12 @@ def verify(
     intact=False,
     grouped=False,
     overlap=False,
-    capture=False,
+    instrument=None,
 ):
-    _, seed, arms = design(project, cost, box, rates, intact, grouped, overlap, capture)
-    if (cost or grouped or overlap or capture) and int(
+    _, seed, arms = design(
+        project, cost, box, rates, intact, grouped, overlap, instrument
+    )
+    if (cost or grouped or overlap or instrument) and int(
         max(fit(archive("index")["rows"]))
     ) != import_cache.CUTOFF:
         raise ValueError("D129 cutoff drift")
@@ -142,9 +145,14 @@ def verify(
     targets = [r["targets"] for r in rows]
     for i, row in enumerate(blocks(targets, seed, arms)):
         audit_cache(
-            rows[i]["entries"], row, rows[i]["observed"].get("order"), capture=capture
+            rows[i]["entries"],
+            row,
+            rows[i]["observed"].get("order"),
+            capture=bool(instrument),
         )
-        if capture:
+        if instrument == "junit":
+            junit_check.audit(row, data["target"]["outcomes"])
+        elif instrument == "capture":
             capture_guard.audit(row, ids)
         observed = rows[i]["observed"]
         job = observed["job"]
@@ -175,7 +183,7 @@ def verify(
             plans = {"live": live.dispatch(compact, "robust")}
             if intact:
                 plans["intact"] = live.dispatch(compact, "intact")
-            if grouped or overlap or capture:
+            if grouped or overlap or instrument:
                 plans["single"] = live.dispatch(compact, "single")
             if box or intact:
                 plans.update({m: live.dispatch(compact, m) for m in ("box", "single")})
