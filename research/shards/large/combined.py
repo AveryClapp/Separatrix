@@ -95,9 +95,20 @@ def fixed(sources):
     return {**route(sources[0], "lpt_one"), **route(sources[1], "lpt_one")}
 
 
-def references(pairs):
+def references(pairs, project):
     refs = [{k: p["target"][k] for k in ("ids", "outcomes")} for p in pairs]
-    return [*refs, {k: refs[0][k] + refs[1][k] for k in refs[0]}]
+    union = {k: refs[0][k] + refs[1][k] for k in refs[0]}
+    if project == "large":
+        name = "tests/frame/indexing/test_setitem.py::TestDataFrameSetItem::test_setitem_with_ea_name"
+        position = union["ids"].index(name + "[datetime64[ns, UTC]]")
+        if name + "[decimal]" in union["ids"]:
+            raise ValueError("Decimal parameter already collected")
+        union["ids"].insert(position, name + "[decimal]")
+        union["outcomes"].insert(
+            position,
+            [[phase, "passed", False] for phase in ("setup", "call", "teardown")],
+        )
+    return [*refs, union]
 
 
 def measure(base, project):
@@ -108,7 +119,7 @@ def measure(base, project):
     start = clock()
     pairs, sources = histories(project)
     load = clock() - start
-    refs = references(pairs)
+    refs = references(pairs, project)
     oracles = [execute(base, panel) for panel in panels]
     if any(run[k] != ref[k] for run, ref in zip(oracles, refs) for k in ref):
         raise ValueError("Serial reference drift")

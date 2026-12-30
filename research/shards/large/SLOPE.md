@@ -75,3 +75,23 @@ One-profile LPT had the best warm median at 4.395 s versus
 4.436 s for robust. Cyclic won from scratch at 5.142 s.
 Robust needed 6.190 s of prior execution and 99 ms to load the
 archives. Reducing the worker spread did not pay for itself here.
+
+## D73R collection amendment
+
+D73 aborted before any timed comparisons. The separate serial jobs
+exactly matched D61 and D62. The pooled serial job collected 32,839
+items versus 32,838 separately. Importing pandas.tests.extension.decimal.array
+registers DecimalDtype. The frame setitem test enumerates the registry
+at collection, adding test_setitem_with_ea_name[decimal]. File
+assignment can therefore change coverage even when tests are never
+explicitly filtered.
+
+Keep all original IDs in order with every historical verdict. Require
+the additional decimal item at the observed location immediately
+before the UTC parameter and require all three phases to pass. Keep
+the combined serial reference unmodified. For every pooled parallel
+worker load the upstream decimal registration before collection and
+charge its cost. Do not add a timing sample for the new ID. If any
+other ID or phase changes, abort. Use fresh serial controls and a new
+output path. Keep the parameters and comparisons fixed. This is an
+explicit suite-specific import dependency.

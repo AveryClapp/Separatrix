@@ -743,6 +743,8 @@ def execute(
         *SKLEARN_PANELS,
     ):
         cmd.extend(["-p", "research.shards.large.fft_seed"])
+    if project == LARGE_PANEL and inline:
+        cmd.extend(["-p", "research.shards.large.decimal_setup"])
     if project == COLD_NUMPY_PANEL and inline:
         cmd.extend(["-p", "research.shards.large.ma_setup"])
     if protocol:

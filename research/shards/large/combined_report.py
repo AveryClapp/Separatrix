@@ -25,7 +25,7 @@ def verify(data, project):
     pairs, sources = histories(project)
     for p, name in zip(pairs, names):
         report.verify(p, name)
-    refs = references(pairs)
+    refs = references(pairs, project)
     if (
         data["packages"] != target
         or data["load_ns"] <= 0
@@ -120,7 +120,7 @@ def render(data, project):
             "scipy": "# D68 · SciPy process reuse",
             "pandas": "# D69 · pandas process reuse",
             "slope": "# D72 · worker overhead on arrays and windows",
-            "large": "# D73 · worker overhead on extensions and containers",
+            "large": "# D73R · worker overhead on extensions and containers",
             "delta": "# D71 · pandas incremental planning replay",
         }[project]
     )
