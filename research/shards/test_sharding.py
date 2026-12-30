@@ -750,3 +750,18 @@ class PlannerTest(TestCase):
             route(values, "minimax", panel),
             {"a": [0], "b": [1], "c": [2], "d": [0], "e": [1]},
         )
+
+    def test_entropy_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.entropy_report import HERE, archive, render, verify
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "ENTROPY_RESULTS.md").read_text())
+        features = data["target"]["rows"][1]["compressed"]["features"]
+        next(iter(features.values()))[1] += 1
+        with self.assertRaisesRegex(ValueError, "Feature drift"):
+            verify(data)

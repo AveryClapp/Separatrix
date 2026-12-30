@@ -258,3 +258,10 @@ Across [56 pandas jobs](large/REPLAY.md), file size with dependency
 priority detected the known failure in [843 ms versus 1,235 ms](large/REPLAY_RESULTS.md)
 for hybrid. Robust with priority took 855 ms. The small difference
 missed the adoption threshold. All jobs finished and preserved verdicts.
+
+## D43R · cold placement using compressed size
+
+On [52 pandas files](large/ENTROPY.md), balancing the worst of three
+static estimates lost to file size in six blocks. Their equal-weight
+blend [beat file size 7/7 at 1.095×](large/ENTROPY_RESULTS.md) with
+no timing history. Scenario-aware whole-file placement won warm.

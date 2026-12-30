@@ -56,3 +56,52 @@ files have the same SHA-256 digest. Keep the entire qcut file.
 This amendment precedes all target measurement. No aborted timings
 enter the analysis. Use fresh paths and the remaining 52 files in
 manifest order with all other rules unchanged.
+
+## Reproduction
+
+Create fresh [D32R environments](SERIES.md) through the installation
+step. Use the repository root and fresh output paths. This script
+restores the matching upstream fixture inside each disposable wheel
+environment and checks the separate class fixture before measurement.
+
+```sh
+set -e
+for v in 2.3.2 2.3.3; do
+  py="$PWD/build/series-$v/bin/python"
+  pkg=$("$py" -c 'import sysconfig; print(sysconfig.get_path("platlib") + "/pandas")')
+  csv="$pkg/tests/reshape/data/cut_data.csv"
+  mkdir -p "$(dirname "$csv")" "build/intact-$v"
+  curl -fsSL "https://raw.githubusercontent.com/pandas-dev/pandas/v$v/pandas/tests/reshape/data/cut_data.csv" -o "$csv"
+  echo "9f15829aaeb7a0314ced45f69575c735c3bc1e49fa8fb2676046ea677b7e016d  $csv" | shasum -a 256 -c -
+  (cd "build/intact-$v" && PYTHONPATH="$OLDPWD" PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONHASHSEED=0 "$py" -m pytest -q -o cache_dir="$PWD/cache" -p research.shards.large.fft_seed --rootdir "$pkg" "$pkg/tests/indexing/test_coercion.py")
+done
+for v in 2.3.2 2.3.3; do
+  "build/series-$v/bin/python" -m research.shards.large.entropy build/entropy-local
+done
+python3 -m research.shards.large.entropy_report build/entropy-local
+python3 -m research.shards.large.entropy_report | diff - research/shards/large/ENTROPY_RESULTS.md
+```
+
+The offline audit regenerates routes from archived feature vectors,
+checks all raw lengths against the independent byte arm and checks
+agreement across blocks and methods. Recomputing compressed lengths
+from source requires the original wheels and compatible zlib.
+
+## Results
+
+[All 70 timed jobs](ENTROPY_RESULTS.md) matched the 6,634-item target
+reference including 76 skips or expected failures. The separate
+coercion runs each passed 403 tests with 22 expected failures.
+
+Minimax missed the adoption criterion. It kept each estimated worker
+share below 34.5%, yet one worker accounted for a median 45.3% of
+phase time. Under byte placement test_pivot.py alone contributed 24.7%
+of phase time. No proxy assigned it more than 7.9%. Balancing the
+proxies cannot compensate for this missing information.
+
+The equal-weight blend was fastest from scratch at 2.56 s. In an
+exploratory comparison it beat bytes 7/7 at 1.095× and individual
+hybrid 7/7 at 1.125× paired median warm speedup. Robust whole-file
+placement was fastest warm at 2.41 s with 8.32 s of prior calibration.
+These local measurements include fresh worker processes. Cold means
+no timing history, with no attempt to flush the filesystem cache.

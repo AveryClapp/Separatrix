@@ -103,6 +103,12 @@ def render(data):
         print(f"| {m} | " + " | ".join(f"{v:.2%}" for v in shares) + " |")
 
     hotspots(data["target"], values)
+    print("\nExploratory paired warm ratios for blend.\n")
+    for m in ("bytes", "compressed", "median", "robust"):
+        ratios = [row[m]["wall_ns"] / row["blend"]["wall_ns"] for row in rows]
+        print(
+            f"* {m} / blend {median(ratios):.3f}× [{min(ratios):.3f}, {max(ratios):.3f}], {sum(x > 1 for x in ratios)}/{len(rows)} wins."
+        )
 
 
 if __name__ == "__main__":
