@@ -85,3 +85,16 @@ done
 
 The unit test independently enumerates 256 corners for each of
 20 small profiles and checks the exact order and split decision.
+
+## D135 · mixed pandas
+
+[All 28 targets](BOX_MIXED.md) preserved 51,911 verdicts. Box
+changed the initial assignment in every block against single,
+including two changes to the split decision. Yet box lost all
+seven target comparisons to single, trailing by 2.93%. It beat
+hybrid by 20.04% on target and 10.80% including the prior job.
+Single beat hybrid by 21.64% and 11.88% respectively. Robust
+trailed single by 0.17% despite a different queue every time.
+
+Neither uncertainty rule can pass the four-panel requirement.
+Continue the other panels unchanged to check transfer.
