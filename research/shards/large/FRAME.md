@@ -63,3 +63,12 @@ was designated.
 python3 -m research.shards.large.frame_report | diff - research/shards/large/FRAME_RESULTS.md
 python3 -m unittest research.shards.test_sharding
 ```
+
+## Outcome
+
+[Scenario beam](FRAME_RESULTS.md) beat individual hybrid on every
+pair, with a median ratio of 1.081×. It lost six pairs to median beam
+and five to the first observation alone. File-size placement won from
+scratch. On this panel, multiple historical jobs do not justify extra
+profiling. The history rule relies on preserved item identities and
+all IDs matched across these releases.

@@ -461,3 +461,17 @@ class PlannerTest(TestCase):
         prior["jobs"][0]["shards"][1] = [3]
         with self.assertRaisesRegex(ValueError, "Invalid history"):
             rebuild(prior)
+
+    def test_frame_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.frame_report import HERE, audit, recorded, render
+
+        data = recorded()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "FRAME_RESULTS.md").read_text())
+        data["source"]["jobs"][0]["runs"][0]["protocol_us"].pop()
+        with self.assertRaisesRegex(ValueError, "Incomplete protocol"):
+            audit(data)
