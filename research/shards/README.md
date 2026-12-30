@@ -431,3 +431,8 @@ wall from 3.572 s to 2.663 s with the same assignments on three
 workers. It won all seven blocks at 1.358×. The [study](large/CROSSING.md)
 compares against two sequential three-worker invocations. Combined
 cyclic won from scratch.
+
+On [15,853 pandas cases](large/COMBINED_PANDAS.md) fixed ownership
+won 6/7 at 1.082× with wide variation. Combined one-profile LPT was
+fastest warm. Refine beat combined hybrid 7/7 and lost every block
+to combined one-profile LPT.

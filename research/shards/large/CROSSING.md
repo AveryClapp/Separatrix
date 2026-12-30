@@ -180,3 +180,18 @@ python=build/family-1.17.0/bin/python
 python3 -m research.shards.large.combined_report "$project" "build/combined-$project.json"
 python3 -m research.shards.large.combined_report "$project" | diff - "research/shards/large/COMBINED_$(echo "$project" | tr a-z A-Z).md"
 ```
+
+## D69 result
+
+[All 63 comparisons](COMBINED_PANDAS.md) preserved 15,853 cases
+including 182 skips or expected failures. Fixed reduced warm wall
+from 4.973 to 4.571 s with identical ownership, winning six blocks
+at 1.082×. This met the criterion but varied widely (0.717–1.549×).
+Combined cyclic won from scratch at 5.524 s and improved only 1.015×
+over split cyclic. The benefit depends on the policy and suite.
+
+Combined refine beat combined individual hybrid 7/7 at 1.117× but
+lost every block to both fixed and combined lpt_one. The latter
+won warm at 4.552 s. Refine spent 222 ms in preparation on 82 files,
+compared with 4.8 ms for lpt_one. The local search repeatedly
+reconstructs whole maps and worker loads for each pair of files.
