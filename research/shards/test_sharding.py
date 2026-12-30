@@ -1728,6 +1728,39 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_pilot_replay(self):
+        from .large.pilot import split
+        from .large.stream import replay
+
+        files = list("abcd")
+        ids = ["a::1", "a::2", "a::3", "a::4", "b::1", "c::1", "d::1"]
+        self.assertFalse(split(4, (32, 384)))
+        self.assertTrue(split(4, (32, 383)))
+        runs = [
+            {
+                "pilot_count": 4,
+                "wait_ns": int(w > 0),
+                "plan_ns": 3,
+                "process_ns": 15,
+                "claims": [0] if w == 1 else [],
+                "collect_ns": [2] * (1 + int(w > 0) + int(w == 1)),
+            }
+            for w in range(3)
+        ]
+        self.assertEqual(
+            replay(ids, files, False, [1], runs, rule=(128, 384)),
+            [[0, 3], [4, 1, 6], [5, 2]],
+        )
+        for run in runs[1:]:
+            run["collect_ns"].pop()
+        self.assertEqual(
+            replay(ids, files, False, [1], runs, rule=(32, 384)),
+            [[0, 1, 2, 3], [4, 6], [5]],
+        )
+        runs[2]["pilot_count"] = 5
+        with self.assertRaisesRegex(ValueError, "observation"):
+            replay(ids, files, False, [1], runs, rule=(32, 384))
+
     def test_stream_file_claims(self):
         from .large.stream import order, replay
 

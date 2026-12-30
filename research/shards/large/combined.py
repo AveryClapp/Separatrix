@@ -11,6 +11,7 @@ from time import perf_counter_ns as clock
 from . import (
     cold_stripe,
     manifest_report,
+    pilot,
     registry,
     residual_report,
     slack_report,
@@ -31,6 +32,7 @@ from .run import (
     LARGE_PANEL,
     MATRICES_PANEL,
     PANDAS_COMBINED_PANEL,
+    PILOT_PANEL,
     SIGNAL_PANEL,
     STRIPE_PANEL,
     TIME_PANEL,
@@ -68,6 +70,19 @@ METHODS = [
 
 
 def study(project):
+    if project in pilot.STUDIES:
+        parent, seed = pilot.STUDIES[project]
+        if parent:
+            target, _, panels, report, names, _ = study(parent)
+            return target, seed, panels, report, names, pilot.METHODS
+        return (
+            STUDIES["pandas"][0],
+            seed,
+            [ARRAY_PANEL, CONVERSION_PANEL, PILOT_PANEL],
+            slack_report,
+            ("array", "conversion"),
+            pilot.METHODS,
+        )
     if project == "flow":
         target, _, panels, report, names = STUDIES["scipy"]
         return (

@@ -28,7 +28,10 @@ def pytest_runtestloop(session):
     data.update(plan_ns=0, collect_ns=[], claims=[], shards=[[], [], []])
     shard = data["shards"][worker]
 
+    rule = order.get("pilot")
+
     def run_file(index):
+        nonlocal shared
         start = clock()
         failures = session.testsfailed
         items = session.perform_collect([files[index]])
@@ -36,6 +39,13 @@ def pytest_runtestloop(session):
         if session.testsfailed != failures or not items:
             raise session.Interrupted("Incomplete file collection")
         start = clock()
+        if rule and index == 0 and worker == 0:
+            from .pilot import publish, split
+
+            publish(order["stream"], len(items))
+            data["pilot_count"] = len(items)
+            data["wait_ns"] = 0
+            shared = int(split(len(items), rule))
         offset = len(data["ids"])
         data["ids"].extend(item.nodeid for item in items)
         selection = (
@@ -55,17 +65,32 @@ def pytest_runtestloop(session):
             if session.shouldstop:
                 raise session.Interrupted(session.shouldstop)
 
-    if shared:
-        run_file(0)
-    run_file(shared + worker)
+    if rule:
+        run_file(worker)
+        if worker:
+            start = clock()
+            from .pilot import receive, split
+
+            count = receive(order["stream"])
+            data["pilot_count"] = count
+            shared = int(split(count, rule))
+            data["wait_ns"] = clock() - start
+            data["plan_ns"] += data["wait_ns"]
+            if shared:
+                run_file(0)
+    else:
+        if shared:
+            run_file(0)
+        run_file(shared + worker)
+    first = 3 if rule else shared + 3
     with open(order["stream"], "ab", buffering=0) as log:
         while True:
             start = clock()
-            index = claim(log, worker, len(files) - shared - 3)
+            index = claim(log, worker, len(files) - first)
             data["plan_ns"] += clock() - start
-            if index >= len(files) - shared - 3:
+            if index >= len(files) - first:
                 break
             data["claims"].append(index)
-            run_file(index + shared + 3)
+            run_file(index + first)
     session.testscollected = len(shard)
     return True
