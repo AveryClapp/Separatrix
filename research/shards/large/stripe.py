@@ -20,14 +20,24 @@ def placement(source, jobs, method):
         return tuple(work + r * copies for r in rates)
 
     costs = {f: price(g, len(g)) for f, g in groups.items()}
+
+    def stripes(heavy, width):
+        indices = groups[heavy]
+        return {w: price(indices[w::width], len(indices)) for w in range(width)}
+
+    return choose(
+        costs, {f: len(g) for f, g in groups.items()}, stripes, WIDTHS[method]
+    )
+
+
+def choose(costs, counts, stripes, widths):
     total = tuple(map(sum, zip(*costs.values())))
-    heavy, *rest = sorted(groups, key=lambda f: -costs[f][0])
-    indices = groups[heavy]
+    heavy, *rest = sorted(costs, key=lambda f: -costs[f][0])
 
     def candidate(width):
         # Integer keys are virtual, pinned stripes. File names are strings.
         owners = list(range(width))
-        weights = {w: price(indices[w::width], len(indices)) for w in owners}
+        weights = stripes(heavy, width)
         routes = {w: [w] for w in owners}
         loads = [weights[w][0] for w in owners] + [0] * (3 - width)
         for f in rest:
@@ -44,4 +54,4 @@ def placement(source, jobs, method):
         )
         return score, width, {heavy: owners, **{f: best[f] for f in rest}}
 
-    return min(candidate(w) for w in WIDTHS[method] if w <= len(indices))[2]
+    return min(candidate(w) for w in widths if w <= counts[heavy])[2]

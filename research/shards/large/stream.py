@@ -131,7 +131,17 @@ def replay(
     return shards
 
 
-def trial(base, ref, method, panel, *, feedback=False, priority=None, prior=None):
+def trial(
+    base,
+    ref,
+    method,
+    panel,
+    *,
+    feedback=False,
+    priority=None,
+    prior=None,
+    protocol=False,
+):
     start = clock()
     root = Path(sysconfig.get_path("platlib")) / panel[0]
     values = {
@@ -169,6 +179,7 @@ def trial(base, ref, method, panel, *, feedback=False, priority=None, prior=None
             base,
             panel,
             files_subset=files,
+            protocol=protocol,
             feedback_start=start if feedback else None,
             reference=ref if feedback else None,
             inline={

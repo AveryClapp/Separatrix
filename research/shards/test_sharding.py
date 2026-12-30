@@ -1728,6 +1728,33 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_residue_sums_match_item_placement(self):
+        from random import Random
+
+        from .large import learn, stripe
+
+        rng = Random(2118)
+        for _ in range(30):
+            ids = []
+            times = []
+            compact = {}
+            for name in "abcdef":
+                values = [rng.randrange(5000) for _ in range(rng.randrange(1, 20))]
+                ids.extend(f"{name}::{i}" for i in range(len(values)))
+                times.extend(values)
+                compact[name] = [
+                    len(values),
+                    50 * len(values),
+                    *[sum(values[k::n]) for n in (2, 3) for k in range(n)],
+                ]
+            source = {"ids": ids, "samples": [{"us": times}]}
+            expected = stripe.placement(source, [], "adaptive")
+            for method in ("fixed", "learned"):
+                self.assertEqual(learn.placement(compact, method), expected)
+        compact["a"][2] += 1
+        with self.assertRaisesRegex(ValueError, "residue sums"):
+            learn.placement(compact, "learned")
+
     def test_scout_transition(self):
         from .large.stream import replay
 
