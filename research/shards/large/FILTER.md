@@ -37,3 +37,27 @@ calibration rules. Require all historical IDs, phase verdicts,
 failure identities and report timestamps. Require four wins and
 5% lower paired median detection than uncached hint, with at most
 2% paired median full-wall regression. No unseen failures are tested.
+
+## Reproduction
+
+Use [D104–108 target wheels](LIVE.md) and [D82](STREAM_FAILURE.md)
+for the failure replay. Use fresh paths for measurements. Existing
+paths trigger replay. Omit the path to verify committed evidence.
+
+```sh
+for spec in 'index series-2.3.3' 'numerical family-1.17.0' 'mixed series-2.3.3'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.filter_study "$1" "build/filter-$1.json" || exit 1
+done
+build/d33-env/bin/python -m research.shards.large.filter_failures build/filter-failures.json
+python3 -m research.shards.large.filter_study mixed | diff - research/shards/large/FILTER_MIXED.md
+python3 -m research.shards.large.filter_failures | diff - research/shards/large/FILTER_FAILURES.md
+```
+
+D110 had one preliminary cached scout run to validate telemetry.
+Each cached job starts with empty caches. Counts include collection
+and session hooks. The cache wraps a private pytest hook dependency
+and uses CPython's private filter invalidation function. It assumes
+ordinary sequences of immutable filter entries and stable warning
+functions. The experiment compares test verdicts. It does not
+certify arbitrary warning handlers or concurrent filter changes.

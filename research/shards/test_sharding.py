@@ -1728,6 +1728,54 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_filter_reuse(self):
+        import sys
+        import warnings
+
+        from .large.filter_cache import memoize
+
+        if sys.implementation.name != "cpython" or sys.version_info[:2] != (3, 12):
+            self.skipTest("Filter experiment requires CPython 3.12")
+
+        def apply(config, cli):
+            for action in (*config, *cli):
+                warnings.filterwarnings(action, category=UserWarning)
+
+        counts = [0, 0]
+        cached = memoize(apply, counts)
+        with warnings.catch_warnings():
+            warnings.resetwarnings()
+            original = warnings.filters
+            for _ in range(2):
+                with warnings.catch_warnings(record=True) as seen:
+                    before = warnings.filters
+                    cached(["ignore"], ["always"])
+                    self.assertIs(warnings.filters, before)
+                    warnings.warn("probe", UserWarning, stacklevel=1)
+                    self.assertEqual(len(seen), 1)
+                    warnings.simplefilter("error", UserWarning)
+                    with self.assertRaises(UserWarning):
+                        warnings.warn("probe", UserWarning, stacklevel=1)
+            self.assertIs(warnings.filters, original)
+            self.assertEqual(warnings.filters, [])
+            self.assertEqual(counts, [1, 1])
+            cached(["ignore"], [])
+            warnings.simplefilter("always", RuntimeWarning)
+            cached(["ignore"], [])
+            self.assertEqual(counts, [1, 3])
+            self.assertEqual(warnings.filters[1][2], RuntimeWarning)
+
+    def test_filter_telemetry(self):
+        from .large.filter_cache import audit_counts
+
+        job = {"runs": [{"us": [1, 2], "filter_counts": [1, 1]}]}
+        audit_counts(job, True)
+        with self.assertRaisesRegex(ValueError, "Cached control"):
+            audit_counts(job, False)
+        job["runs"][0]["filter_counts"] = [0, 1]
+        with self.assertRaisesRegex(ValueError, "Invalid filter"):
+            audit_counts(job, True)
+
     def test_worker_budget(self):
         from .large.budget import parts
 

@@ -12,7 +12,7 @@ from statistics import median
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns as clock
 
-from . import chain, learn_report, mixed, stream
+from . import chain, filter_cache, learn_report, mixed, stream
 from .combined_report import replay_stream, timing
 from .forward_report import HERE, audit_job, check
 from .frame import rebuild
@@ -75,13 +75,15 @@ def history(project, result):
     return data
 
 
-def measure(base, project, folder):
+def measure(base, project, folder, *, methods=METHODS, seed_offset=300, prior=None):
     panel, _, target, seed = STUDIES[project]
     packages = {p: version(p) for p in target}
     if packages != target:
         raise ValueError("Target drift")
-    result = {"history": mixed.read(folder)} if project == "mixed" else {}
-    data = history(project, result)
+    result = (
+        {"history": mixed.read(folder)} if project == "mixed" and prior is None else {}
+    )
+    data = prior if prior is not None else history(project, result)
     ref = chain.reference(data)
     oracle = execute(base, panel)
     if any(oracle[k] != v for k, v in ref.items()):
@@ -93,16 +95,17 @@ def measure(base, project, folder):
     full.write_bytes(encode(vectors))
     if project == "mixed":
         result["write_ns"] = clock() - start
-    rng = Random(seed + 300)
+    rng = Random(seed + seed_offset)
     rows = []
     for i in range(7):
         path.write_bytes(encode(chain.profile(data, panel, i)))
-        order = METHODS.copy()
+        order = methods.copy()
         rng.shuffle(order)
         row = {}
-        for m in order:
+        for name in order:
+            m = name.removeprefix("cached_")
             if m == "scout":
-                job = stream.trial(base, ref, m, panel)
+                job = stream.trial(base, ref, m, panel, filter_cache=m != name)
                 load = 0
             else:
                 source = full if m == "median" else path
@@ -118,16 +121,17 @@ def measure(base, project, folder):
                         "stream_bytes",
                         panel,
                         dispatch=partial(dispatch, profile, m),
+                        filter_cache=m != name,
                     )
-            row[m] = {"job": job, "load_ns": load}
+            row[name] = {"job": job, "load_ns": load}
         rows.append(row)
         print(i, flush=True)
     return {**result, "packages": packages, "oracle": oracle, "rows": rows}
 
 
-def verify(result, project):
+def verify(result, project, *, methods=METHODS, seed_offset=300, prior=None):
     panel, _, target, seed = STUDIES[project]
-    data = history(project, result)
+    data = prior if prior is not None else history(project, result)
     ref = chain.reference(data)
     ids = ref["ids"]
     if result["packages"] != target or any(
@@ -142,10 +146,14 @@ def verify(result, project):
     else:
         features = data["target"]["rows"][0]["scout"]["features"]
     baseline = planner(rebuild(data["source"]), ids, "median")
-    for i, row in enumerate(learn_report.blocks(result["rows"], seed + 300, METHODS)):
+    for i, row in enumerate(
+        learn_report.blocks(result["rows"], seed + seed_offset, methods)
+    ):
         compact = chain.profile(data, panel, i)
-        for m, record in row.items():
+        for name, record in row.items():
+            m = name.removeprefix("cached_")
             t = record["job"]
+            filter_cache.audit_counts(t, m != name)
             load = record["load_ns"]
             if type(load) is not int or load < 0 or (m == "scout") != (load == 0):
                 raise ValueError("Profile load drift")

@@ -915,6 +915,8 @@ def execute(
         *SKLEARN_PANELS,
     ):
         cmd.extend(["-p", "research.shards.large.fft_seed"])
+    if inline and inline.get("filter_cache"):
+        cmd.extend(["-p", "research.shards.large.filter_cache"])
     if inline and "stream" in inline:
         cmd.extend(["-p", "research.shards.large.stream_runner"])
     if project == LARGE_PANEL and inline and not inline.get("natural_registration"):
@@ -972,6 +974,8 @@ def execute(
             f"Verdict drift for {ids[i]}: expected {reference['outcomes'][i]}, got {actual}"
         )
     result = {"process_ns": elapsed, "us": list(times.values())}
+    if "filter_counts" in raw:
+        result["filter_counts"] = raw["filter_counts"]
     if feedback_start is not None:
         failed = [
             ids[i]

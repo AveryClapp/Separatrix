@@ -142,6 +142,7 @@ def trial(
     prior=None,
     protocol=False,
     dispatch=None,
+    filter_cache=False,
 ):
     start = clock()
     root = Path(sysconfig.get_path("platlib")) / panel[0]
@@ -200,6 +201,7 @@ def trial(
                 "file_priority": priority,
                 "pilot": rule,
                 "scout": probe,
+                "filter_cache": filter_cache,
             },
         )
 
