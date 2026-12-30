@@ -1330,3 +1330,23 @@ def test_dynamic(a): pass
         data["collection"]["ids"].pop()
         with self.assertRaisesRegex(ValueError, "Collection drift"):
             verify(data, "extension")
+
+    def test_container_collection_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.manifest_report import HERE, archive, render, verify
+
+        data = archive("containers")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "containers")
+        self.assertEqual(
+            report.getvalue(), (HERE / "MANIFEST_CONTAINERS.md").read_text()
+        )
+        rows = data["target"]["rows"]
+        for row in rows:
+            self.assertEqual(row["hedge"]["routes"], row["largest"]["routes"])
+        counts = rows[0]["hedge"]["counts"]
+        counts[next(iter(counts))] += 1
+        with self.assertRaisesRegex(ValueError, "Transferred count or size drift"):
+            verify(data, "containers")

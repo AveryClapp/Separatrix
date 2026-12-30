@@ -89,3 +89,27 @@ spent only 1.34 s outside those phases. These are sums over workers
 and describe an association with outcomes. They do not isolate
 which pytest hooks caused the difference. No outcome labels entered
 the count planners.
+
+## D62 result
+
+[All 91 jobs](MANIFEST_CONTAINERS.md) matched the independent serial
+reference across 14,803 items, including 653 skips or expected failures.
+There were 14 new and two removed IDs. Three of 53 file counts changed.
+Acquiring the count manifest took 1.01 s versus 12.27 s for three
+execution profiles. Neither holdout had a designated failure for
+feedback timing.
+
+Hedge beat warm individual hybrid in all seven blocks at 1.103×
+and beat static count in all seven at 1.077×. Its 4.49 s median
+included 1.40 ms routing. Whole-file LPT won warm at 4.04 s.
+Byte placement won from scratch at 4.16 s versus 5.50 s for hedge.
+The adoption criterion failed. As on D61, hedge chose the exact
+same route as largest, so differences between those methods do
+not demonstrate a benefit from the uncertainty model.
+
+These results favor measuring full protocol overhead explicitly.
+On this panel the 653 prior skips or expected failures spent 1.42 s
+outside phases compared with 1.53 s for the other 14,138 items.
+A prior outcome summary may help explain why very accurate collection
+counts still fail to predict worker cost. It would require execution
+history and must be compared with one-profile scheduling.

@@ -388,3 +388,8 @@ priority took 901 ms and completed the suite faster.
 [7/7 on 18,035 extension cases](large/MANIFEST_EXTENSION.md) but lost
 to individual hybrid 5/7. Skips and expected failures accounted for
 9.34 s outside test phases summed over source workers.
+
+On [14,803 frame and Series cases](large/MANIFEST_CONTAINERS.md)
+hedge beat hybrid 7/7 at 1.103×. It made identical decisions to sharing
+the largest file on both panels. Bytes won from scratch on frames and
+Series, while whole-file LPT won warm.
