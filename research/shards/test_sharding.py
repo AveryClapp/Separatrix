@@ -1476,3 +1476,19 @@ def test_dynamic(a): pass
         self.assertEqual(best, {**routes, "d": [1]})
         self.assertEqual(continuous(best, costs, setup, None), 50)
         self.assertEqual(improve(best, costs, setup), best)
+
+    def test_continuous_signal_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.residual_report import HERE, archive, render, verify
+
+        data = archive("signal")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "signal")
+        self.assertEqual(report.getvalue(), (HERE / "RESIDUAL_SIGNAL.md").read_text())
+        row = data["target"]["rows"][0]
+        self.assertNotEqual(row["indivisible"]["routes"], row["crossing"]["routes"])
+        row["refine"]["trace"].append(0)
+        with self.assertRaisesRegex(ValueError, "Invalid ownership log"):
+            verify(data, "signal")

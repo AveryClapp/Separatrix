@@ -411,3 +411,11 @@ On a [replay of NumPy core](large/RESIDUAL_COMPILE.md), accounting for
 the longest shared test cut median worker spread from 936 to 39 ms.
 It beat individual hybrid 7/7 at 1.176× and the previous interval
 model 7/7 at 1.161×. One-profile LPT still won five blocks against it.
+
+## D66R–67 · changes in which worker finishes first
+
+The [continuous model and intact file search](large/CROSSING.md)
+beat warm individual hybrid [7/7 at 1.094× on SciPy signal](large/RESIDUAL_SIGNAL.md).
+Checking interior crossings changed five file assignments and lost
+four blocks to the endpoint rule. The original D66 aborted on a verdict
+mismatch. D66R excluded one file containing upstream-marked flaky tests.

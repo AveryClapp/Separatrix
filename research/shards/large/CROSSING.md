@@ -75,3 +75,19 @@ file from both releases before a fresh run. Keep the other sixteen
 files, the seed, the algorithms and all strict checks. This is a
 narrower panel and does not establish reproducibility of the excluded
 file. Include the first mismatched ID and phases in future errors.
+
+## D66R result
+
+[All 105 jobs](RESIDUAL_SIGNAL.md) passed all 1,162 cases.
+The target added 103 IDs and removed 65. Refine beat warm individual
+hybrid in all seven blocks at 1.094× but lost to one-profile whole-file
+LPT in four. The criterion failed.
+
+Checking crossings changed five file assignments relative to the
+endpoint rule. Crossing won only three blocks against that rule.
+Local search retained the initial whole-file map. Refine picked
+crossing. Indivisible had the best warm median at 1.593 s. Cyclic
+won from scratch at 1.766 s versus 3.123 s for refine including
+one prior job. On refine's slowest worker the median residual
+outside measured phases and planning was 1.188 s, against 406 ms
+of phases. Process costs merit a separate experiment.
