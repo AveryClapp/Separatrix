@@ -54,3 +54,26 @@ start. Session finish records the final flag and active prefix.
 The parent checks both flags and the exact prefix. Bytecode file
 counts include the experiment plugin when compiled. They cannot
 measure duplicate writes to the same destination.
+
+## D126–127 results
+
+[All 56 pandas index jobs](HANDOFF_INDEX.md) reproduced 18 failed
+calls and two setup errors. Switching cut first-job detection
+10.28% versus live all in seven of seven blocks. Repeat detection
+took 0.26% longer at the paired median. The two-job wall savings
+were 1.55% versus live all and 1.30% versus live one. The much
+larger 44.64% cold and 56.70% repeat detection gains against hybrid
+include the effect of changing the scheduler.
+
+[All 56 SciPy jobs](HANDOFF_NUMERICAL.md) preserved 1,531 verdicts.
+Switch saved 0.87% on two jobs against live all and 4.52% against
+live one. Both panels met the criterion, but improvements against
+live all were small outside cold detection.
+
+## D128 · graph transfer
+
+Freeze a transfer to NetworkX 3.5 using the D99R and D107 wheels
+and profiles. This is a known panel, new to the bytecode studies.
+Use D127's exact design and threshold with seed 5113. Require
+two-job wall within 2% of both live controls. Report matched
+hybrid and the two live comparisons separately.
