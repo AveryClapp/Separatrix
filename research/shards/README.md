@@ -599,3 +599,10 @@ work such as repeated collection and pytest protocol overhead.
 ```sh
 python3 -m research.shards.large.budget | diff - research/shards/large/BUDGET.md
 ```
+
+## D110–113 · reuse warning configuration
+
+[A one-entry cache](large/FILTER.md) saved 2.51% against uncached
+robust placement on 51,911 mixed pandas cases. It lost 2.33% on
+SciPy and did not improve historical failure detection. This
+experiment uses private APIs on pinned workers only.

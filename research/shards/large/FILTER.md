@@ -61,3 +61,23 @@ and uses CPython's private filter invalidation function. It assumes
 ordinary sequences of immutable filter entries and stable warning
 functions. The experiment compares test verdicts. It does not
 certify arbitrary warning handlers or concurrent filter changes.
+
+## Results
+
+All 105 transfer jobs preserved the serial verdicts. All 35
+[D113 replays](FILTER_FAILURES.md) preserved the three failure IDs
+and completed all 2,848 tests. No cache comparison met the 5%
+threshold. The table gives paired median warm savings.
+
+| Panel | Cached scout vs scout | Cached robust vs robust | Cached robust vs hybrid |
+|:--|--:|--:|--:|
+| [Indexes](FILTER_INDEX.md) | 4.51% | 3.02% | 21.84% |
+| [Numerical](FILTER_NUMERICAL.md) | 1.25% | −2.33% | 14.29% |
+| [Mixed](FILTER_MIXED.md) | 3.36% | 2.51% | 26.89% |
+
+On mixed pandas, cached robust won seven blocks against uncached
+robust with only three misses per job at the median. It still cost
+23.08 s from scratch versus 11.46 s for cached scout. On the
+historical replay caching saved 0.49% on full wall and increased
+detection time by 0.61%. The first failure occurs before most
+repeated setup. Keep this private-API optimization experimental.

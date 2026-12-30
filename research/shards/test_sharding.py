@@ -1728,6 +1728,23 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_filter_archives(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large import filter_failures, filter_study
+        from .large.live import HERE
+
+        for project in filter_study.PANELS:
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                filter_study.render(filter_study.archive(project), project)
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"FILTER_{project.upper()}.md").read_text()
+                )
+        with redirect_stdout(io.StringIO()) as out:
+            filter_failures.render(filter_failures.archive())
+            self.assertEqual(out.getvalue(), (HERE / "FILTER_FAILURES.md").read_text())
+
     def test_filter_reuse(self):
         import sys
         import warnings
