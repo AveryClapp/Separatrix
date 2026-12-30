@@ -1747,7 +1747,7 @@ def test_dynamic(a): pass
 
         from .large.learn_report import HERE, archive, render, verify
 
-        for project in ("index", "numerical", "pooled"):
+        for project in ("index", "numerical", "pooled", "graph"):
             data = archive(project)
             with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
                 render(data, project)

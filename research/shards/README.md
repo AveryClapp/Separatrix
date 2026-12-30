@@ -554,3 +554,12 @@ python3 -m research.shards.large.reuse_cost | diff - research/shards/large/REUSE
 python3 -m research.shards.large.route_cost | diff - research/shards/large/ROUTE_COST.md
 python3 -m research.shards.large.route_cost build/route-cost-local.json
 ```
+
+## D96–99 · transfer from a single completed run
+
+[Reusing compact timing summaries](large/LEARN.md) beat warm
+individual hybrid in 28 of 28 paired blocks on two pandas panels,
+SciPy and NetworkX. Paired median ratios ranged from 1.114× to
+1.332× by panel. On held-out NetworkX the learned schedule lost
+all seven comparisons with both fixed collection cost and live
+scout. Scout won all four panels from scratch by median wall time.

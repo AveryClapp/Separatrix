@@ -1,4 +1,4 @@
-# D96–98 · learn file costs while running cold dispatch
+# D96–99 · learn file costs while running cold dispatch
 
 D94–95 found that calibration dominated profile cost. Can one
 complete scout run on the previous release supply a useful schedule
@@ -114,3 +114,43 @@ so file assignment failed before transfer. Install pandas 2.3.3,
 python-dateutil 2.9.0.post0, six 1.17.0, pytz 2026.6 and tzdata
 2026.6 on both releases. Collection now gives 2,207 and 2,244
 items. Restart from scratch with the same files and checks.
+
+## Reproduce
+
+Use the [pandas](SERIES.md) and [SciPy](FAMILY.md) environment
+setup commands, including the SciPy 1.16.0 requirements file.
+From the repository root, use fresh output folders for each run.
+
+```sh
+for v in 3.4.2 3.5; do
+  uv venv --python 3.12.16 "build/nx-$v"
+  uv pip install --python "build/nx-$v/bin/python" -r build/family-1.16.0.txt "networkx==$v" pandas==2.3.3 python-dateutil==2.9.0.post0 six==1.17.0 pytz==2026.6 tzdata==2026.6
+done
+for spec in 'index series-2.3.2 series-2.3.3' 'numerical family-1.16.0 family-1.17.0' 'pooled series-2.3.2 series-2.3.3' 'graph nx-3.4.2 nx-3.5'; do
+  set -- $spec
+  for env in "$2" "$3"; do
+    "build/$env/bin/python" -m research.shards.large.learn "$1" "build/learn-$1" || exit 1
+  done
+  python3 -m research.shards.large.learn_report "$1" "build/learn-$1"
+done
+```
+
+With no directory argument the reporter audits the committed
+data offline, for example
+
+```sh
+python3 -m research.shards.large.learn_report index | diff - research/shards/large/LEARN_INDEX.md
+```
+
+## D99R result
+
+[NetworkX](LEARN_GRAPH.md) preserved 2,244 target verdicts across
+42 jobs. Learned beat individual hybrid in all seven blocks at
+1.332×. It missed the warm criterion, taking about 5.5% longer
+than whole-file LPT by paired median. It lost every block to
+fixed and scout. The second collection estimate moved 49 of 65
+files. Relative to fixed, learned cut median worker spread from
+455 to 231 ms while increasing summed worker time by 560 ms.
+Balancing workers alone can hide additional work. Plain scout
+finished in 2.574 s from scratch versus 5.158 s including learned
+calibration. As in D97, recording had variable cost of both signs.
