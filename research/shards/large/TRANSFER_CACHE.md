@@ -135,3 +135,24 @@ different valid inventories after installation changed. Shared
 linked 9.96 MiB versus 5.36 MiB for largest-first. Holding full
 reuse constant, robust dispatch saved 15.67% against hybrid on
 the target and 8.11% including the source job.
+
+## D132 result
+
+On [mixed pandas](TRANSFER_MIXED.md), all 35 targets matched
+51,911 verdicts. All seven scouts matched 51,741 source verdicts.
+With the same full cache and writer policy, robust placement beat
+individual hybrid in every block. Median target times were 12.65 s
+and 15.95 s respectively, a paired saving of 21.39%. Including the
+required preceding job reduced the gain to 11.76%. Hybrid calibration
+would separately cost 44.63 s if unavailable. The worker plan sums
+were 6.47 ms versus 336.95 ms. The longest worker also spent less
+time in test phases (6.32 s versus 8.10 s) and outside them
+(5.67 s versus 7.22 s). These components can overlap across workers.
+
+Shared beat no reuse seven times but saved just 1.86%, missing
+the 5% criterion. The two half-budget policies each linked 70 files
+with 68 in common in every block. Shared trailed largest-first by
+0.05%. The four-panel requirement therefore failed. Keep the cache
+heuristic experimental. The matched full-cache comparison tests
+the whole dispatch policy, including live claims. It cannot isolate
+the benefit of the two-model uncertainty rule.

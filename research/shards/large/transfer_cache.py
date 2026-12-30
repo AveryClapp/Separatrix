@@ -1,4 +1,4 @@
-"""D129–132. Pair each source scout with fresh released-wheel targets."""
+"""D129–134. Pair each source scout with fresh released-wheel targets."""
 
 import json
 import subprocess
@@ -22,6 +22,17 @@ ENVS = {
     "mixed": "series-2.3.2",
 }
 ARMS = ["median_full", "live_none", "live_full", "live_large", "live_shared"]
+
+
+COST_ARMS = [*ARMS[:-1], "live_bound", "live_threaded", "live_bounded"]
+
+
+def design(project, cost):
+    if cost:
+        offset = ("graph", "numerical").index(project)
+        return 133 + offset, 7112 + offset, COST_ARMS
+    offset = list(ENVS).index(project)
+    return 129 + offset, 6111 + offset, ARMS
 
 
 def require(expected):
@@ -74,7 +85,8 @@ def source(base, project):
     (base / "observed.json").write_bytes(learn.encode(result))
 
 
-def measure(base, project, path):
+def measure(base, project, path, *, cost=False):
+    _, seed, arms = design(project, cost)
     panel = live.STUDIES[project][0]
     data, expected = study.inputs(project)
     require(expected)
@@ -100,7 +112,7 @@ def measure(base, project, path):
         "packages": expected,
         "rows": [],
     }
-    rng = Random(6111 + list(ENVS).index(project))
+    rng = Random(seed)
     source_ref = {k: data["source"][k] for k in ("ids", "outcomes")}
     (base / "reference.json").write_bytes(learn.encode(source_ref))
     for i in range(7):
@@ -123,7 +135,7 @@ def measure(base, project, path):
             observed = json.loads((folder / "observed.json").read_bytes())
             old_site = Path(observed.pop("site"))
             entries = json.loads((folder / "manifest.json").read_bytes())
-            order = ARMS.copy()
+            order = arms.copy()
             rng.shuffle(order)
             row = {}
             for arm in order:
@@ -160,4 +172,4 @@ if __name__ == "__main__":
         if path.exists() or path.with_name(path.name + ".partial").exists():
             raise FileExistsError(path)
         with TemporaryDirectory(dir=ROOT / "build") as tmp:
-            measure(Path(tmp), name, path)
+            measure(Path(tmp), name, path, cost=sys.argv[-1] == "--cost")

@@ -1760,6 +1760,86 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "integer oracle"):
             verify(runs)
 
+    def test_import_cost(self):
+        from .large.import_cache import CUTOFF, choose
+        from .large.import_cost import crossover, fit
+        from .large.transfer_report import archive
+
+        rows = archive("index")["rows"]
+        self.assertEqual(int(max(fit(rows))), CUTOFF)
+        with self.assertRaisesRegex(ValueError, "seven"):
+            fit(rows[:-1])
+        row = rows[0]
+        row["targets"]["live_large"]["job"]["wall_ns"] = 0
+        with self.assertRaisesRegex(ValueError, "Nonpositive"):
+            crossover(row)
+        entries = {"b.py": [14174, 0, 0], "a.py": [14173, 7, 7]}
+        for rule in ("bound", "bounded"):
+            self.assertEqual(choose(entries, rule), ["b.py"])
+        self.assertEqual(choose(entries, "threaded"), ["a.py", "b.py"])
+
+    def test_threaded_restore(self):
+        import os
+        import py_compile
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        from .large.import_cache import cached, restore
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, site = root / "before", root / "site"
+            (site / "pkg").mkdir(parents=True)
+            entries = {}
+            for i in range(10):
+                path = site / "pkg" / f"mod{i}.py"
+                path.write_text("v=1")
+                pyc = cached(source, path)
+                py_compile.compile(
+                    str(path),
+                    str(pyc),
+                    doraise=True,
+                    invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP,
+                )
+                entries[f"wheel/pkg/{path.name}"] = [pyc.stat().st_size, 7, 7]
+            path.unlink()
+            with patch("sysconfig.get_path", return_value=str(site)):
+                actual = restore(entries, "threaded", site, source, root / "dest")
+                self.assertEqual(actual, sorted(entries)[:-1])
+                for key in actual:
+                    path = site / key.split("/", 1)[1]
+                    self.assertTrue(
+                        os.path.samefile(
+                            cached(source, path), cached(root / "dest", path)
+                        )
+                    )
+                with self.assertRaisesRegex(ValueError, "Invalid cache path"):
+                    restore(
+                        {"wheel/../oops.py": [20, 0, 0]},
+                        "threaded",
+                        site,
+                        source,
+                        root / "bad",
+                    )
+
+    def test_transfer_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.transfer_report import HERE, archive, audit_cache, render
+
+        for project in ("index", "graph", "numerical", "mixed"):
+            data = archive(project)
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(data, project)
+                expected = HERE / f"TRANSFER_{project.upper()}.md"
+                self.assertEqual(out.getvalue(), expected.read_text())
+            row = data["rows"][0]
+            row["targets"]["live_large"]["linked"].pop()
+            with self.assertRaisesRegex(ValueError, "Inconsistent cache admission"):
+                audit_cache(row["entries"], row["targets"])
+
     def test_cache_budget(self):
         from pathlib import Path
         from sys import implementation

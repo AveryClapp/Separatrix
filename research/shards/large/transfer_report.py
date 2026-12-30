@@ -12,12 +12,14 @@ from .bytecode_report import check_properties, metrics
 from .combined_report import replay_stream
 from .dependency_report import first
 from .forward_report import HERE, audit_job, check
+from .import_cost import fit
 from .learn_report import blocks
-from .transfer_cache import ARMS, ENVS, OLD
+from .transfer_cache import OLD, design
 
 
-def archive(project):
-    with gzip.open(HERE / f"transfer_cache_{project}.json.gz", "rt") as f:
+def archive(project, cost=False):
+    prefix = "import_cost" if cost else "transfer_cache"
+    with gzip.open(HERE / f"{prefix}_{project}.json.gz", "rt") as f:
         return json.load(f)
 
 
@@ -71,7 +73,10 @@ def audit_cache(entries, row):
                 raise ValueError("Writer drift")
 
 
-def verify(result, project):
+def verify(result, project, cost=False):
+    _, seed, arms = design(project, cost)
+    if cost and int(max(fit(archive("index")["rows"]))) != import_cache.CUTOFF:
+        raise ValueError("D129 cutoff drift")
     data, target = study.inputs(project)
     panel, old, _, _ = live.STUDIES[project]
     ids = data["target"]["ids"]
@@ -100,7 +105,7 @@ def verify(result, project):
     check(baseline, len(prior))
     source_features = rows[0]["observed"]["job"]["features"]
     targets = [r["targets"] for r in rows]
-    for i, row in enumerate(blocks(targets, 6111 + list(ENVS).index(project), ARMS)):
+    for i, row in enumerate(blocks(targets, seed, arms)):
         audit_cache(rows[i]["entries"], row)
         observed = rows[i]["observed"]
         job = observed["job"]
@@ -168,29 +173,34 @@ def verify(result, project):
     return data
 
 
-def render(result, project):
-    data = verify(result, project)
+def render(result, project, cost=False):
+    number, _, arms = design(project, cost)
+    data = verify(result, project, cost)
     rows = result["rows"]
     prior = [r["observed"]["record_ns"] + r["observed"]["catalog_ns"] for r in rows]
     inventories = [r["entries"] for r in rows]
-    changed = sum(
-        import_cache.choose(c, "large") != import_cache.choose(c, "shared")
-        for c in inventories
-    )
+    if cost:
+        note = f"Minimum admitted size for threshold arms {import_cache.CUTOFF + 1:,} bytes."
+    else:
+        changed = sum(
+            import_cache.choose(c, "large") != import_cache.choose(c, "shared")
+            for c in inventories
+        )
+        note = f"Half-budget selections differed in {changed}/7 blocks."
     calibration = (
         data["source"]["calibration_ns"]
         if project == "index"
         else sum(t["wall_ns"] for t in data["source"]["jobs"])
     ) + result["write_ns"]
-    print(f"# D{129 + list(ENVS).index(project)} · {project} cache transfer")
+    print(f"# D{number} · {project} cache transfer")
     print(
-        f"\nSeven scouts matched {len(data['source']['ids']):,} source verdicts and 35 target jobs matched {len(data['target']['ids']):,} verdicts."
+        f"\nSeven scouts matched {len(data['source']['ids']):,} source verdicts and {7 * len(arms)} target jobs matched {len(data['target']['ids']):,} verdicts."
     )
     print(
         f"\nMedian source job including telemetry and catalog {median(prior) / 1e6:.2f} ms. Catalog {median(r['observed']['catalog_ns'] for r in rows) / 1e6:.2f} ms. Hybrid calibration and vector write {calibration / 1e6:.2f} ms."
     )
     print(
-        f"\nMedian ordinary inventory {median(map(len, inventories))} files, {median(volume(c, c) for c in inventories) / 2**20:.2f} MiB. Half-budget selections differed in {changed}/7 blocks."
+        f"\nMedian ordinary inventory {median(map(len, inventories))} files, {median(volume(c, c) for c in inventories) / 2**20:.2f} MiB. {note}"
     )
     print("""
 Medians in ms. Target includes restore and profile read. Pair adds
@@ -200,7 +210,7 @@ MiB measures admitted logical bytes after invalidation.
 | Arm | Files | MiB | Restore | Read | Target | Pair | Scratch |
 |:--|--:|--:|--:|--:|--:|--:|--:|""")
     times = {}
-    for arm in ARMS:
+    for arm in arms:
         samples = []
         for r, p in zip(rows, prior):
             t = r["targets"][arm]
@@ -228,7 +238,15 @@ Paired median savings and wins out of seven.
 
 | Candidate | Control | Target | Pair |
 |:--|:--|--:|--:|""")
-    for a, b in [("live_shared", m) for m in ARMS[:-1]] + [
+    if cost:
+        pairs = [("live_bound", m) for m in arms[:4]] + [
+            ("live_threaded", "live_full"),
+            ("live_bounded", "live_threaded"),
+            ("live_bounded", "live_bound"),
+        ]
+    else:
+        pairs = [("live_shared", m) for m in arms[:-1]]
+    for a, b in pairs + [
         ("live_full", "live_none"),
         ("live_full", "median_full"),
     ]:
@@ -237,13 +255,25 @@ Paired median savings and wins out of seven.
             wins, gain, _, _ = live.compare(control, candidate)
             cells.append(f"{gain:.2%} ({wins})")
         print(f"| {a} | {b} | " + " | ".join(cells) + " |")
-    wins, gain, _, _ = live.compare(times["live_none"][0], times["live_shared"][0])
-    passed = (
-        wins >= 4
-        and gain >= 0.05
-        and live.compare(times["live_full"][0], times["live_shared"][0])[1] >= -0.05
-    )
-    print(f"\nTarget criterion {'met' if passed else 'missed'}.")
+
+    def meets(candidate, control):
+        wins, gain, _, _ = live.compare(times[control][0], times[candidate][0])
+        return wins >= 4 and gain >= 0.05
+
+    if cost:
+        passed = (
+            meets("live_bound", "live_full")
+            and live.compare(times["live_large"][0], times["live_bound"][0])[1] >= -0.02
+        )
+        threaded = meets("live_threaded", "live_full")
+        print(f"\nSerial threshold criterion {'met' if passed else 'missed'}.")
+        print(f"\nThreaded full criterion {'met' if threaded else 'missed'}.")
+    else:
+        passed = (
+            meets("live_shared", "live_none")
+            and live.compare(times["live_full"][0], times["live_shared"][0])[1] >= -0.05
+        )
+        print(f"\nTarget criterion {'met' if passed else 'missed'}.")
     if project == "index":
         print("""
 Time to feedback in ms, including restore and profile read.
@@ -251,7 +281,7 @@ Every job preserved 18 failed calls and two setup errors.
 
 | Arm | First setup error | First failed call | First of either |
 |:--|--:|--:|--:|""")
-        for arm in ARMS:
+        for arm in arms:
             vals = []
             for r in rows:
                 item = r["targets"][arm]
@@ -278,16 +308,17 @@ Plan and process sum workers. Phase and residual use the longest worker.
 
 | Arm | Prepare | Plan | Phase | Residual | Process |
 |:--|--:|--:|--:|--:|--:|""")
-    for arm in ARMS:
+    for arm in arms:
         cols = zip(*(metrics(r["targets"][arm])[:5] for r in rows))
         print(f"| {arm} | " + " | ".join(f"{median(c) / 1e6:.2f}" for c in cols) + " |")
 
 
 if __name__ == "__main__":
     project = sys.argv[1]
+    cost = sys.argv[-1] == "--cost"
+    args = sys.argv[2:-1] if cost else sys.argv[2:]
     render(
-        archive(project)
-        if len(sys.argv) == 2
-        else json.loads(Path(sys.argv[2]).read_bytes()),
+        json.loads(Path(args[0]).read_bytes()) if args else archive(project, cost),
         project,
+        cost,
     )

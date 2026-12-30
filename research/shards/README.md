@@ -673,3 +673,14 @@ saved 3.12% versus writing on all workers and 9.84% versus a
 single writer over two live jobs. Combined with robust placement,
 it saved 31.28% against hybrid with all writers. These are local
 same-release job pairs.
+
+## D129–132 · transfer ordinary bytecode between releases
+
+[Seven paired blocks per panel](large/TRANSFER_CACHE.md) compared
+robust live placement to individual hybrid under identical full
+reuse. Target savings were 25.09% on NetworkX, 15.67% on SciPy
+and 21.39% on 51,911 mixed pandas cases. A separate half-budget
+rule saved 1.86% versus empty caches on mixed pandas, missing the
+5% threshold despite seven wins. On the dateutil replay, fixture
+priority with half-budget reuse reached the first failed call in
+737 ms and preserved all 18 failures and two setup errors.

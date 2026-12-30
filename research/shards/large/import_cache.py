@@ -4,13 +4,16 @@ import os
 import struct
 import sys
 import sysconfig
+from concurrent.futures import ThreadPoolExecutor
 from importlib.util import MAGIC_NUMBER
 from pathlib import Path
 
 from .run import ROOT
 
 SUFFIX = f".{sys.implementation.cache_tag}.pyc"
-RULES = ("none", "full", "large", "shared")
+RULES = ("none", "full", "large", "shared", "threaded", "bound", "bounded")
+# Floor of the maximum D129 crossover. See import_cost.fit.
+CUTOFF = 14_173
 POPCOUNT = (0, 1, 1, 2, 1, 2, 2, 3)
 
 
@@ -51,7 +54,9 @@ def choose(entries, rule):
         raise ValueError("Unknown reuse rule")
     if rule == "none":
         return []
-    if rule == "full":
+    if rule in ("bound", "bounded"):
+        return sorted(n for n, entry in entries.items() if entry[0] > CUTOFF)
+    if rule in ("full", "threaded"):
         return sorted(entries)
 
     def priority(name):
@@ -93,8 +98,8 @@ def restore(entries, rule, old_site, source, dest):
     old = roots(old_site)
     new = roots(Path(sysconfig.get_path("platlib")))
     selected = choose(entries, rule)
-    linked = []
-    for name in selected:
+
+    def link(name):
         label, relative = name.split("/", 1)
         path = Path(relative)
         if path.is_absolute() or ".." in path.parts or path.suffix != ".py":
@@ -105,5 +110,15 @@ def restore(entries, rule, old_site, source, dest):
             target = cached(dest, after)
             target.parent.mkdir(exist_ok=True, parents=True)
             os.link(original, target)
-            linked.append(name)
-    return linked
+            return True
+        return False
+
+    def batch(names):
+        return [name for name in names if link(name)]
+
+    if rule not in ("threaded", "bounded"):
+        return batch(selected)
+    parts = [selected[i::3] for i in range(3)]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        linked = set().union(*pool.map(batch, parts))
+    return [name for name in selected if name in linked]
