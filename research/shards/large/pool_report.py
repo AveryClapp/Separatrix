@@ -69,6 +69,22 @@ def render(data):
         print(
             f"| {name} | {median(left) / 1e6:.2f} | {median(right) / 1e6:.2f} | {median(delta):.2f} | [{min(delta):.2f}, {max(delta):.2f}] | {sum(x > 0 for x in delta)}/{len(delta)} |"
         )
+    known = set(data["source"]["ids"])
+    new = [i for i, n in enumerate(target["ids"]) if n not in known]
+    skipped = sum(any(p[1] == "skipped" for p in target["outcomes"][i]) for i in new)
+    print(
+        f"\nExploratory transfer diagnostics. {len(new)} new IDs including {skipped} skips or expected failures. {len(known) - len(target['ids']) + len(new)} source IDs disappeared."
+    )
+    print(
+        "\nMedian worker sums and paired warm ratios for ungrouped robust placement.\n"
+    )
+    print("| Control | Worker sum (ms) | Control / robust | Robust wins |")
+    print("|:--|--:|--:|--:|")
+    for m in METHODS:
+        total = median(sum(run["process_ns"] for run in row[m]["runs"]) for row in rows)
+        ratios = [row[m]["wall_ns"] / row["robust"]["wall_ns"] for row in rows]
+        wins = "—" if m == "robust" else f"{sum(x > 1 for x in ratios)}/{len(rows)}"
+        print(f"| {m} | {total / 1e6:.2f} | {median(ratios):.3f}× | {wins} |")
     print("\n| File | Robust | Apart | Pool |")
     print("|:--|--:|--:|--:|")
     for f in PANEL[1]:

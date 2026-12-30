@@ -236,3 +236,11 @@ blocks](large/SHOCK_RESULTS.md) at 1.126× paired median speedup.
 The slowdown budget failed the adoption threshold against simpler
 one-run placement. Calibration fell from 18.48 to 6.13 seconds with
 one observation. Protocol beam won warm and cyclic won from scratch.
+
+## D40 · shared process setup
+
+On [25 scikit-learn files across releases](large/POOL.md), grouping two
+parallel test files saved a paired median 651 ms against moving just
+one of them away. Grouping beat individual hybrid [7/7 at 1.219×](large/POOL_RESULTS.md).
+Ungrouped scenario-aware placement had the lowest median warm wall,
+7.65 s. Cyclic won from scratch.

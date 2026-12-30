@@ -641,7 +641,7 @@ class PlannerTest(TestCase):
         apart = placement(source, affinity=affinity, apart=True)
         self.assertEqual(together["a"], together["b"])
         self.assertEqual([f for f in together if together[f] != apart[f]], ["a"])
-        self.assertEqual(set(w[0] for w in together.values()), {0, 1, 2})
+        self.assertEqual({w[0] for w in together.values()}, {0, 1, 2})
         with self.assertRaises(ValueError):
             placement(source, affinity=("a", "z"))
         with self.assertRaises(ValueError):
@@ -656,3 +656,18 @@ class PlannerTest(TestCase):
         }
         # d's expensive scenario coincides with a's cheap one.
         self.assertEqual(placement(source), {"a": [0], "b": [1], "c": [2], "d": [0]})
+
+    def test_pool_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.pool_report import HERE, archive, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "POOL_RESULTS.md").read_text())
+        row = data["target"]["rows"][0]
+        row["apart"]["routes"] = row["pool"]["routes"]
+        with self.assertRaisesRegex(ValueError, "Route drift"):
+            render(data)
