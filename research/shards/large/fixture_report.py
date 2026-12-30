@@ -1,4 +1,4 @@
-"""D119. Check dependency signals against installed wheel and observed failures."""
+"""D119–120. Check dependency signals against installed wheel and observed failures."""
 
 import sys
 import sysconfig
@@ -33,9 +33,9 @@ def check_files(root, panel, row):
 def render(*, wheel=False):
     if wheel and any(version(p) != v for p, v in PINS.items()):
         raise ValueError("Wheel drift")
-    print("""# D119 · how much failure coverage did ranking change?
+    print("""# D119–120 · how much failure coverage did ranking change?
 
-Exploratory replay of D117–118. Count target files and test IDs
+Exploratory replay of D117–118 and D120. Count target files and test IDs
 with a failed call or setup error. The first three files are each
 assigned to one worker before live claims. Counts describe potential
 exposure before accounting for within-file order or run time.

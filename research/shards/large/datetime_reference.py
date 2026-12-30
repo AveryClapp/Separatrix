@@ -14,12 +14,12 @@ from .dependency import PINS
 from .forward import calibrate
 from .learn import encode
 from .run import DATETIME_PANEL as PANEL
-from .run import ROOT, execute
+from .run import FRESH_PANEL, ROOT, execute
 
 OLD = {**PINS, "python-dateutil": "2.9.0.post0"}
 
 
-def changed(source, outcomes, *, extended=False):
+def changed(source, outcomes, *, extended=False, panel=PANEL):
     if len(source["ids"]) != len(outcomes) or len(source["outcomes"]) != len(outcomes):
         raise ValueError("Missing verdicts")
     failures = []
@@ -41,15 +41,15 @@ def changed(source, outcomes, *, extended=False):
         ]:
             raise ValueError(f"Unexpected verdict drift for {node}")
         failures.append(node)
-    if extended and (len(failures), len(errors)) != (133, 44):
+    if extended and panel == PANEL and (len(failures), len(errors)) != (133, 44):
         raise ValueError("Failure count drift")
     return failures, errors
 
 
-def discover(base, source, extended):
+def discover(base, source, extended, panel=PANEL):
     report = base / "oracle.json"
     report.write_text("null")
-    pkg = Path(sysconfig.get_path("platlib")) / PANEL[0]
+    pkg = Path(sysconfig.get_path("platlib")) / panel[0]
     env = dict(
         os.environ,
         PYTHONPATH=str(ROOT),
@@ -77,7 +77,7 @@ def discover(base, source, extended):
         "research.shards.large.fft_seed",
         "--rootdir",
         pkg,
-        *[pkg / f for f in PANEL[1]],
+        *[pkg / f for f in panel[1]],
     ]
     proc = subprocess.run(
         cmd, check=False, cwd=base, env=env, capture_output=True, timeout=180
@@ -91,18 +91,26 @@ def discover(base, source, extended):
     if raw["ids"] != source["ids"] or list(phases) != source["ids"]:
         raise ValueError("Serial ID drift")
     ref = {"ids": source["ids"], "outcomes": list(phases.values())}
-    failures, errors = changed(source, ref["outcomes"], extended=extended)
+    failures, errors = changed(source, ref["outcomes"], extended=extended, panel=panel)
     if [n for n, _ in raw.get("setup_failures", [])] != errors:
         raise ValueError("Serial setup drift")
     if [n for n, _ in raw.get("failures", [])] != failures or proc.returncode != int(
-        bool(failures)
+        bool(failures or errors)
     ):
         raise ValueError("Serial failure drift")
-    repeat = execute(base, PANEL, reference=ref, feedback_start=clock())
+    repeat = execute(base, panel, reference=ref, feedback_start=clock())
     return {**ref, "repeat": repeat, "failures": failures, "errors": errors}
 
 
-def main(folder, extended):
+def check_index(source):
+    from .learn_report import archive
+
+    prior = archive("index")["source"]
+    if any(source[k] != prior[k] for k in ("ids", "outcomes")):
+        raise ValueError("Index baseline drift")
+
+
+def main(folder, extended, panel=PANEL):
     pins = {p: version(p) for p in PINS}
     if pins not in (OLD, PINS):
         raise ValueError("Package drift")
@@ -113,16 +121,22 @@ def main(folder, extended):
     with TemporaryDirectory(dir=ROOT / "build") as tmp:
         base = Path(tmp)
         result = (
-            calibrate(base, PANEL)
+            calibrate(base, panel)
             if pins == OLD
             else discover(
-                base, json.loads((folder / "source.json").read_bytes()), extended
+                base, json.loads((folder / "source.json").read_bytes()), extended, panel
             )
         )
+    if panel == FRESH_PANEL and pins == OLD:
+        check_index(result)
     print(len(result["ids"]), len(result.get("failures", [])))
     with path.open("xb") as f:
         f.write(encode({"packages": pins, **result}))
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), sys.argv[2:] == ["--extended"])
+    main(
+        Path(sys.argv[1]),
+        sys.argv[2:] in (["--extended"], ["--index"]),
+        FRESH_PANEL if sys.argv[2:] == ["--index"] else PANEL,
+    )

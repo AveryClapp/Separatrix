@@ -622,3 +622,12 @@ Series failures into the initial file assignments. The first
 failure arrived 13.46% earlier than with literal matching. On
 datetime, both approaches started with files containing the same
 number of affected cases and fixture analysis lost 0.75%.
+
+## D120 · disjoint dependency replay
+
+[Fixture ranking on 12,447 pandas cases](large/FIXTURE_INDEX.md)
+reached the first failed call in 735 ms. Paired median detection
+was 48.24% faster than warm individual hybrid and 7.33% faster
+than literal ranking. Historical ID priority was 0.68% faster
+when warm. Every job reproduced 18 failed calls and two setup
+errors. This extends suite coverage for one dateutil change.

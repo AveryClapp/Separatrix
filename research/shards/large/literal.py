@@ -15,7 +15,11 @@ from .learn import ROOT, encode
 
 METHODS = ["median", "bytes", "bytes_first", "local", "hint", "literal"]
 EXTENDED = ["median", "bytes_first", "hint", "literal", "fixture"]
-PANELS = {"series": (series.PANEL, 3108), "datetime": (dates.PANEL, 3109)}
+PANELS = {
+    "series": (series.PANEL, 3108),
+    "datetime": (dates.PANEL, 3109),
+    "index": (dates.FRESH_PANEL, 3110),
+}
 
 
 def rank(files, matches):
@@ -101,7 +105,7 @@ def measure(base, project, folder, *, fixtures=False):
         target = json.loads((folder / "target.json").read_bytes())
         ref = {k: target[k] for k in ("ids", "outcomes")}
         if ref["ids"] != source["ids"] or dates.changed(
-            source, ref["outcomes"], extended=True
+            source, ref["outcomes"], extended=True, panel=panel
         ) != (target["failures"], target["errors"]):
             raise ValueError("Failure drift")
         data.update(source=source, target=target)

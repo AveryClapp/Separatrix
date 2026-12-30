@@ -85,3 +85,27 @@ observed, report the discovery outcome and omit detection timing.
 Otherwise repeat D117's five methods in seven blocks with seed
 4110 and the same joint criterion. No ranking parameters may
 change after discovery.
+
+### D120 results
+
+The two serial runs on the new dependency agreed on 18 failed calls
+and two setup errors. [All 35 jobs](FIXTURE_INDEX.md) preserved
+12,447 verdicts. Fixture ranking put 18 of 20 affected IDs into
+the first three files versus eight for literal. Median time to
+a failed call was 735 ms, including 7.89 ms of preparation. Paired
+median savings were 48.24% versus warm individual hybrid, 20.87%
+versus bytes_first and 7.33% versus literal. Full wall fell 14.95%
+versus hybrid. This panel passed the joint criterion.
+
+Historical hint won six of seven warm detection comparisons by
+a paired median of 0.68%. Its scratch cost includes three serial
+source runs even though the hint itself requires only test IDs.
+The main evidence for fixture propagation comes from the two
+history-free controls. Only one dependency change was tested.
+
+```sh
+build/series-2.3.2/bin/python -m research.shards.large.datetime_reference build/fixture-index --index
+build/d33-env/bin/python -m research.shards.large.datetime_reference build/fixture-index --index
+build/d33-env/bin/python -m research.shards.large.literal index build/fixture-index/live.json --fixtures
+python3 -m research.shards.large.literal_report index --fixtures | diff - research/shards/large/FIXTURE_INDEX.md
+```

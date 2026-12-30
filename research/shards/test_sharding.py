@@ -1784,7 +1784,7 @@ alias = indirect
         from .large import fixture_report
         from .large.literal_report import HERE, archive, render, verify
 
-        for project in ("series", "datetime"):
+        for project in ("series", "index", "datetime"):
             data = archive(project, True)
             with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
                 render(data, project, True)

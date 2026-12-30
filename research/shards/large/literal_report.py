@@ -45,7 +45,10 @@ def reference(data, project):
     source, target = data["source"], data["target"]
     if target["packages"] != dependency.PINS or source["ids"] != target["ids"]:
         raise ValueError("Reference drift")
-    verify_panel(source, dates.PANEL, dates.OLD)
+    panel = PANELS[project][0]
+    verify_panel(source, panel, dates.OLD)
+    if project == "index":
+        dates.check_index(source)
     samples = source["samples"]
     if len(samples) != 3 or source["calibration_ns"] < sum(
         t["process_ns"] for t in samples
@@ -57,7 +60,11 @@ def reference(data, project):
             t + 2 < phase for t, phase in zip(sample["protocol_us"], sample["us"])
         ):
             raise ValueError("Invalid protocol timings")
-    failed, errors = dates.changed(source, target["outcomes"], extended=True)
+    failed, errors = dates.changed(
+        source, target["outcomes"], extended=True, panel=panel
+    )
+    if project == "index" and (len(failed), len(errors)) != (18, 2):
+        raise ValueError("Index failure count drift")
     if (failed, errors) != (target["failures"], target["errors"]):
         raise ValueError("Reference failures changed")
     repeat = target["repeat"]
@@ -158,6 +165,8 @@ def render(data, project, fixtures=False):
         if project == "series"
         else (118 if fixtures else 116)
     )
+    if project == "index":
+        number = 120
     print(f"# D{number} · {project}")
     print(
         f"\nAll {7 * len(methods)} runs completed {len(source['ids']):,} cases with {len(failed)} failed calls and {len(errors)} setup errors. The {candidate} rule matched {len(rows[0][candidate]['matches'])} of {len(PANELS[project][0][1])} files."
