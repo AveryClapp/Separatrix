@@ -770,6 +770,13 @@ def execute(
         raise RuntimeError(proc.stdout[-1400:], proc.stderr[-500:])
     raw = json.loads(report.read_text())
     ids = raw["ids"]
+    # Dynamic files are known only after claiming. Project the reference
+    # by ID here, then verify the exact collected order against the log
+    # and the full reference in stream.replay.
+    stream_feedback = inline and "stream" in inline and feedback_start is not None
+    if stream_feedback:
+        by_id = dict(zip(reference["ids"], reference["outcomes"]))
+        reference = {"ids": ids, "outcomes": [by_id[n] for n in ids]}
     if not ids or len(set(ids)) != len(ids) or (reference and ids != reference["ids"]):
         raise ValueError("Collection drift")
     if collect:
@@ -820,7 +827,7 @@ def execute(
         if [n for n, _ in raw["protocol"]] != [ids[i] for i in selected]:
             raise ValueError("Protocol order drift")
         result["protocol_us"] = [v for _, v in raw["protocol"]]
-    if reference is None:
+    if reference is None or stream_feedback:
         result.update(ids=ids, outcomes=outcomes)
     return result
 

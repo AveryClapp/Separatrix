@@ -1756,6 +1756,44 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "File claim"):
             replay(ids, files, True, [1], runs)
 
+    def test_stream_priority_is_local(self):
+        from .large.stream import prioritize, replay
+
+        files = ["a", "b", "c", "d"]
+        ids = ["a::a", "a::hit", "b::b", "c::c", "d::d", "d::hit"]
+        self.assertEqual(prioritize(files, ids, "hit"), ["a", "d", "b", "c"])
+        runs = [
+            {
+                "claims": [0] if w == 0 else [],
+                "collect_ns": [2] * (1 + (w == 0)),
+                "plan_ns": 1,
+                "process_ns": 10,
+            }
+            for w in range(3)
+        ]
+        expected = replay(ids, files, False, [0], runs, priority="hit")
+        self.assertEqual(expected, [[1, 0, 5, 4], [2], [3]])
+        for w, part in enumerate(expected):
+            runs[w].update(
+                ids=[ids[i] for i in sorted(part)],
+                outcomes=["pass"] * len(part),
+                shards=[
+                    ([1, 0, 3, 2] if w == 0 else [0]) if w == i else []
+                    for i in range(3)
+                ],
+            )
+        runs[0]["outcomes"][0] = "skip"
+        with self.assertRaisesRegex(ValueError, "verdict drift"):
+            replay(
+                ids,
+                files,
+                False,
+                [0],
+                runs,
+                {"outcomes": ["pass"] * len(ids)},
+                priority="hit",
+            )
+
     def test_stream_archive(self):
         import io
         from contextlib import redirect_stdout

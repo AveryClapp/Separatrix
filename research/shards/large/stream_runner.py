@@ -30,9 +30,10 @@ def pytest_runtestloop(session):
 
     def run_file(index):
         start = clock()
+        failures = session.testsfailed
         items = session.perform_collect([files[index]])
         data["collect_ns"].append(clock() - start)
-        if session.testsfailed or not items:
+        if session.testsfailed != failures or not items:
             raise session.Interrupted("Incomplete file collection")
         start = clock()
         offset = len(data["ids"])
@@ -40,6 +41,9 @@ def pytest_runtestloop(session):
         selection = (
             range(worker, len(items), 3) if index < shared else range(len(items))
         )
+        priority = order.get("file_priority")
+        if priority:
+            selection = sorted(selection, key=lambda i: priority not in items[i].nodeid)
         shard.extend(offset + i for i in selection)
         data["plan_ns"] += clock() - start
         for pos, i in enumerate(selection):

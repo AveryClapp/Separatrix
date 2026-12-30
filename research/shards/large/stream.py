@@ -45,7 +45,12 @@ def order(panel, values, method):
     )
 
 
-def replay(ids, files, shared, trace, runs, ref=None):
+def prioritize(files, prior, dependency):
+    matches = {n.split("::", 1)[0] for n in prior if dependency in n}
+    return sorted(files, key=lambda f: f not in matches)
+
+
+def replay(ids, files, shared, trace, runs, ref=None, *, priority=None):
     groups = positions(ids)
     offset = int(shared) + 3
     if (
@@ -76,6 +81,14 @@ def replay(ids, files, shared, trace, runs, ref=None):
             for i in range(len(collected))
             if not shared or i >= len(groups[files[0]]) or i % 3 == w
         ]
+        if priority:
+            rank = {f: k for k, f in enumerate(owned)}
+
+            def key(i, collected=collected, rank=rank):
+                node = ids[collected[i]]
+                return rank[node.split("::", 1)[0]], priority not in node
+
+            local.sort(key=key)
         shard = [collected[i] for i in local]
         if ref is not None:
             if run.pop("ids") != [ids[i] for i in collected] or run.pop("outcomes") != [
@@ -90,7 +103,7 @@ def replay(ids, files, shared, trace, runs, ref=None):
     return shards
 
 
-def trial(base, ref, method, panel):
+def trial(base, ref, method, panel, *, feedback=False, priority=None, prior=None):
     start = clock()
     root = Path(sysconfig.get_path("platlib")) / panel[0]
     values = {
@@ -100,6 +113,8 @@ def trial(base, ref, method, panel):
         for f in panel[1]
     }
     files = order(panel, values, method)
+    if prior is not None:
+        files = prioritize(files, prior, priority)
     shared = method in STRIPED
     planned = clock()
     log = base / "files.bin"
@@ -111,13 +126,20 @@ def trial(base, ref, method, panel):
             base,
             panel,
             files_subset=files,
-            inline={"worker": w, "stream": str(log), "shared": shared},
+            feedback_start=start if feedback else None,
+            reference=ref if feedback else None,
+            inline={
+                "worker": w,
+                "stream": str(log),
+                "shared": shared,
+                "file_priority": priority,
+            },
         )
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         runs = list(pool.map(worker, range(3)))
     trace = list(log.read_bytes())
-    shards = replay(ref["ids"], files, shared, trace, runs, ref)
+    shards = replay(ref["ids"], files, shared, trace, runs, ref, priority=priority)
     return {
         "features": values,
         "trace": trace,
