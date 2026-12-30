@@ -515,6 +515,41 @@ MATRICES_PANEL = (
         "linalg/tests/test_special_matrices.py",
     ],
 )
+GRAPH_PANEL = (
+    "networkx",
+    [
+        f"{d}/tests/test_{name}.py"
+        for d, names in [
+            (
+                "algorithms/assortativity",
+                "connectivity correlation mixing neighbor_degree pairs",
+            ),
+            (
+                "algorithms/centrality",
+                "betweenness_centrality betweenness_centrality_subset closeness_centrality current_flow_betweenness_centrality current_flow_betweenness_centrality_subset current_flow_closeness degree_centrality dispersion eigenvector_centrality group harmonic_centrality katz_centrality laplacian_centrality load_centrality percolation_centrality reaching second_order_centrality subgraph trophic voterank",
+            ),
+            (
+                "algorithms/components",
+                "attracting biconnected connected semiconnected strongly_connected weakly_connected",
+            ),
+            ("algorithms/operators", "all binary product unary"),
+            (
+                "algorithms/shortest_paths",
+                "astar dense dense_numpy generic unweighted weighted",
+            ),
+            ("algorithms/traversal", "beamsearch bfs dfs edgebfs edgedfs"),
+            (
+                "algorithms/tree",
+                "branchings coding decomposition mst operations recognition",
+            ),
+            (
+                "classes",
+                "coreviews digraph digraph_historical filters function graph graph_historical graphviews multidigraph multigraph reportviews special subgraphviews",
+            ),
+        ]
+        for name in names.split()
+    ],
+)
 NUMERICAL_PANEL = (
     "scipy",
     [
@@ -769,6 +804,7 @@ def execute(
         SCOUT_PANEL,
         FRESH_PANEL,
         NUMERICAL_PANEL,
+        GRAPH_PANEL,
         *SKLEARN_PANELS,
     ):
         base = base / str(key)
@@ -842,6 +878,7 @@ def execute(
         SCOUT_PANEL,
         FRESH_PANEL,
         NUMERICAL_PANEL,
+        GRAPH_PANEL,
         *SKLEARN_PANELS,
     ):
         cmd.extend(["-p", "research.shards.large.fft_seed"])

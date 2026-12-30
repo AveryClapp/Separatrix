@@ -47,11 +47,11 @@ def blocks(rows, seed, methods):
 def verify(data, project):
     panel, old, new, seed = STUDIES[project]
     prior, target = data["source"], data["target"]
-    refs = previous(project)
+    refs = previous(project) if project != "graph" else None
     for side, versions in (("source", old), ("target", new)):
         d = data[side]
         verify_panel(d, panel, versions)
-        if any(d[k] != refs[side][k] for k in ("ids", "outcomes")):
+        if refs and any(d[k] != refs[side][k] for k in ("ids", "outcomes")):
             raise ValueError("Reference drift")
         check(d["oracle"], len(d["ids"]))
         if d["oracle_ns"] < d["oracle"]["process_ns"]:
@@ -119,6 +119,7 @@ def render(data, project):
         {
             "index": "D96 · pandas indexes",
             "numerical": "D97 · SciPy numerical methods",
+            "graph": "D99 · NetworkX graph algorithms",
             "pooled": "D98 · pandas arithmetic and conversions",
         }[project],
     )

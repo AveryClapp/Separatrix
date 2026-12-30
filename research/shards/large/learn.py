@@ -14,7 +14,7 @@ from . import frame, scout, stream, stripe
 from .replica import run_job
 from .residual import SCI, SCI_NEW
 from .route import positions, routed_trial
-from .run import FRESH_PANEL, NUMERICAL_PANEL, ROOT, STRESS_PANEL
+from .run import FRESH_PANEL, GRAPH_PANEL, NUMERICAL_PANEL, ROOT, STRESS_PANEL
 
 OLD = {**frame.SOURCE, "python-dateutil": "2.9.0.post0"}
 NEW = {**frame.TARGET, "python-dateutil": "2.9.0.post0"}
@@ -22,6 +22,12 @@ STUDIES = {
     "index": (FRESH_PANEL, OLD, NEW, 2118),
     "numerical": (NUMERICAL_PANEL, SCI, SCI_NEW, 2119),
     "pooled": (STRESS_PANEL, OLD, NEW, 2120),
+    "graph": (
+        GRAPH_PANEL,
+        {**SCI, "networkx": "3.4.2"},
+        {**SCI, "networkx": "3.5"},
+        2121,
+    ),
 }
 METHODS = ["median", "lpt", "adaptive", "scout", "fixed", "learned"]
 
