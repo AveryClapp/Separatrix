@@ -199,6 +199,10 @@ def verify(
             plans = {"live": live.dispatch(compact, "robust")}
             if intact:
                 plans["intact"] = live.dispatch(compact, "intact")
+            if instrument == "elastic":
+                plans.update(
+                    {m: live.dispatch(compact, m) for m in ("release", "elastic")}
+                )
             if instrument == "anchor":
                 plans.update(
                     {m: live.dispatch(compact, m) for m in ("anchor", "front")}

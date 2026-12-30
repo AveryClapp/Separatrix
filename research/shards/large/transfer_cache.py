@@ -55,6 +55,13 @@ def design(
     if instrument:
         if cost or box or rates or intact or grouped or overlap:
             raise ValueError("Conflicting experiments")
+        if instrument == "elastic":
+            number = 162 + ("pooled", "mixed", "graph", "numerical").index(project)
+            return (
+                number,
+                10000 + number,
+                ["median_stock", "single_stock", "release_stock", "elastic_stock"],
+            )
         if instrument == "anchor" and project == "mixed":
             return (
                 158,
@@ -368,7 +375,9 @@ if __name__ == "__main__":
                 intact="--intact" in sys.argv,
                 grouped="--directory" in sys.argv,
                 overlap="--prefetch" in sys.argv,
-                instrument="anchor"
+                instrument="elastic"
+                if "--elastic" in sys.argv
+                else "anchor"
                 if "--anchor" in sys.argv
                 else "junit"
                 if "--junit" in sys.argv

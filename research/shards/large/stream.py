@@ -53,6 +53,15 @@ def prioritize(files, prior, dependency):
     return sorted(files, key=lambda f: f not in matches)
 
 
+def layout(shared):
+    # Boolean plans retain the original private file after a stripe.
+    if type(shared) is bool:
+        return 0, 3 + int(shared)
+    if type(shared) is not int or shared not in (1, 2, 3):
+        raise ValueError("Invalid stripe width")
+    return shared, 4 - shared
+
+
 def replay(
     ids,
     files,
@@ -81,7 +90,11 @@ def replay(
                 or (w == 0) != (r["wait_ns"] == 0)
             ):
                 raise ValueError("Pilot observation drift")
-    offset = 3 if rule else int(shared) + 3
+    width, offset = layout(shared)
+    if width and (rule or probe or reserved or priority):
+        raise ValueError("Incompatible width plan")
+    if rule:
+        offset = 3
     if (
         len(runs) != 3
         or len(trace) != len(files) - offset
@@ -95,6 +108,8 @@ def replay(
         claimed = [files[offset + i] for i in claims]
         if probe:
             owned, replicas = scout.ownership(files, groups, probe, run, w, claimed)
+        elif width:
+            owned = [files[max(0, w - width + 1)]]
         elif rule:
             owned = [files[w]] + ([files[0]] if w and shared else [])
         else:
@@ -121,6 +136,10 @@ def replay(
                     range(pos + w, end, 3) if f in replicas else range(pos, end)
                 )
                 pos = end
+        elif width:
+            if w < width:
+                count = len(groups[files[0]])
+                local[:count] = range(w, count, width)
         elif shared:
             start = len(groups[owned[0]]) if (w and rule) or w == early else 0
             end = start + len(groups[files[0]])
@@ -180,8 +199,7 @@ def trial(
         if (
             method != "stream_bytes"
             or sorted(files) != sorted(panel[1])
-            or type(shared) is not bool
-            or len(files) < 3 + int(shared)
+            or len(files) < layout(shared)[1]
         ):
             raise ValueError("Invalid live dispatch")
     if prior is not None:
@@ -221,7 +239,8 @@ def trial(
             inline={
                 "worker": w,
                 "stream": str(log),
-                "shared": shared,
+                "shared": shared if type(shared) is bool else False,
+                "width": layout(shared)[0],
                 "file_priority": priority,
                 "private_first": w == early,
                 "pilot": rule,

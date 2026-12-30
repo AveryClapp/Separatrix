@@ -49,6 +49,13 @@ def box(profile):
 
 
 def dispatch(profile, method):
+    if method in ("release", "elastic"):
+        from .elastic import width
+
+        files, split = dispatch(profile, "single")
+        return files, (3 if split else 1) if method == "release" else width(
+            profile, files[0]
+        )
     if method in ("front", "anchor"):
         from .anchor_order import place
 

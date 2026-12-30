@@ -25,6 +25,7 @@ def pytest_runtestloop(session):
     worker = order["worker"]
     files = session.config.args
     shared = int(order["shared"])
+    width = order.get("width", 0)
     data.update(plan_ns=0, collect_ns=[], claims=[], shards=[[], [], []])
     shard = data["shards"][worker]
 
@@ -58,7 +59,10 @@ def pytest_runtestloop(session):
         striped = (
             scout.split(len(items), probe) if probe and index < 3 else index < shared
         )
-        selection = range(worker, len(items), 3) if striped else range(len(items))
+        if width and index == 0:
+            selection = range(worker, len(items), width)
+        else:
+            selection = range(worker, len(items), 3) if striped else range(len(items))
         priority = order.get("file_priority")
         if priority:
             selection = sorted(selection, key=lambda i: priority not in items[i].nodeid)
@@ -73,7 +77,9 @@ def pytest_runtestloop(session):
             if session.shouldstop:
                 raise session.Interrupted(session.shouldstop)
 
-    if rule:
+    if width:
+        run_file(max(0, worker - width + 1))
+    elif rule:
         run_file(worker)
         if worker:
             start = clock()
@@ -92,7 +98,7 @@ def pytest_runtestloop(session):
         run_file(shared + worker)
         if shared and order.get("private_first"):
             run_file(0)
-    first = 3 if rule else shared + 3
+    first = 4 - width if width else 3 if rule else shared + 3
 
     def help_peers(block):
         start = clock()

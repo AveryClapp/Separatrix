@@ -2065,6 +2065,32 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
                     out.getvalue(), (HERE / f"NOTICE_{project.upper()}.md").read_text()
                 )
 
+    def test_elastic_width(self):
+        from .large.live import dispatch
+        from .large.stream import replay
+
+        files = list("abcd")
+        for cost, expected in [(600, 1), (1800, 2), (6000, 3)]:
+            profile = {
+                f: [6, 300, t // 2, t // 2, t // 3, t // 3, t // 3]
+                for f, t in zip(files, [cost, 600, 600, 600])
+            }
+            self.assertEqual(dispatch(profile, "elastic"), (files, expected))
+        ids = ["a::0", "a::1", "a::2", "a::3", "b::0", "c::0", "d::0"]
+        for width, expected in [
+            (1, [[0, 1, 2, 3], [4], [5, 6]]),
+            (2, [[0, 2], [1, 3], [4, 5, 6]]),
+            (3, [[0, 3], [1], [2, 4, 5, 6]]),
+        ]:
+            runs = [
+                {"claims": [], "collect_ns": [1], "plan_ns": 1, "process_ns": 15}
+                for _ in range(3)
+            ]
+            runs[2].update(claims=list(range(width)), collect_ns=[1] * (1 + width))
+            self.assertEqual(replay(ids, files, width, [2] * width, runs), expected)
+        with self.assertRaisesRegex(ValueError, "Invalid stripe width"):
+            replay(ids, files, 4, [], runs)
+
     def test_directory_restore(self):
         import os
         import py_compile
