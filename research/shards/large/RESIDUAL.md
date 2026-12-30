@@ -1,0 +1,47 @@
+# D63–64 · uncertainty outside test phases
+
+Freeze two unseen panels before timing. D61–62 found substantial
+protocol time outside setup, call and teardown. Use the first prior
+job to forecast each test as phase time plus a common multiplier
+on the remaining protocol time (clamped at zero). Let that multiplier
+vary from one half to three halves. No skip labels or target durations
+enter the planner.
+
+Evaluate intact placement and each possible single shared file.
+For each candidate, assign private files by descending nominal
+protocol sum plus 50 µs per item for collection to the lightest
+worker, breaking ties in manifest and worker order. Charge that
+collection cost on all three workers for the shared file. Score
+each scenario by maximum private load including collection or
+one third of total work including replicated collection, whichever
+is higher. Subtract one third of the corresponding total without
+replication. Minimize the worst excess. The excess is a maximum of
+affine functions of the multiplier, so its maximum occurs at an
+endpoint. This bounds the model only. Actual batches are indivisible.
+Prefer no replication on ties then manifest order. Use D52's novelty
+queue with the first prior protocol observation for shared work.
+
+Use [D52](RESERVE.md) execution checks, three isolated workers,
+individual seeding, exact serial references, phase, ownership and
+claim validation. Keep all upstream skips and stop on unexpected
+failures. Neither panel has a designated regression. Use D36's six
+controls followed by reserve_one, lpt_one (intact first protocol),
+phase (multiplier zero for scoring and placement), nominal (one),
+and interval (both endpoints). Charge one source job for the last
+five methods, three for the other profiled methods. Include full
+history reconstruction on first use. Shuffle seven blocks. Require
+four wins and at least 5% lower paired median warm wall against
+every control on each panel before favoring interval. Report scratch
+separately. No tuning between panels.
+
+* D63 pandas 2.3.2 → 2.3.3, D32R pins, seed 2088. Use all test_*.py
+  recursively under tests/groupby in lexicographic order excluding
+  test_numba.py and the twelve files in the original D30 panel.
+* D64 NumPy 2.3.1 → 2.3.2, D22 pins otherwise, seed 2089.
+  Use _core/tests/test_NAME.py in this order. array_coercion,
+  array_interface, arrayobject, casting_floatingpoint_errors,
+  casting_unittests, conversion_utils, datetime, defchararray,
+  einsum, errstate, function_base, getlimits, half, indexerrors,
+  indexing, item_selection, longdouble, nditer, numerictypes,
+  overrides, records, scalar_ctors, scalarprint, shape_base,
+  stringdtype, strings, ufunc, umath_complex, unicode.
