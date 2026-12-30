@@ -108,3 +108,26 @@ single by 1.29% and robust by 1.76%. Robust trailed single by
 three live schedulers. Planning summed across workers took
 roughly 1 ms for each live policy versus 48 ms for hybrid. That
 gap alone cannot explain a second of elapsed savings.
+
+## D137 · SciPy
+
+[The numerical panel](BOX_NUMERICAL.md) reproduced all 1,531
+verdicts per job. Box saved 8.54% against hybrid yet lost every
+block to both live controls. It trailed single by 13.38%. Only
+box striped the leader, in every block. Averaged across blocks,
+the longest worker exceeded the mean by 209 ms for box and 17 ms
+for single. This suggests a specific follow-up isolating striping
+from ranking. Robust beat single by 0.40%, below threshold.
+
+## D140 · split ablation frozen after D137
+
+Repeat the D137 protocol on seven fresh SciPy blocks with seed
+8116. Keep hybrid, single and box. Replace robust with intact,
+which computes the same independent interval ranking as box but
+suppresses the three-way split. This is a diagnostic on a panel
+selected for a large loss. Require at least four wins and 5%
+paired target savings for intact against box, and at most 2%
+regression against single. Report all arms. Compute the paired
+change in longest-minus-mean worker duration. If box does not
+split, count the block anyway and report how often the two plans
+actually differ.
