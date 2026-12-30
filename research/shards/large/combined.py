@@ -8,7 +8,15 @@ from random import Random
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns as clock
 
-from . import manifest_report, registry, residual_report, slack_report, slope, stripe
+from . import (
+    cold_stripe,
+    manifest_report,
+    registry,
+    residual_report,
+    slack_report,
+    slope,
+    stripe,
+)
 from .crossing import exhaustive_step_search, improve
 from .frame import ROOT, TARGET, execute, rebuild
 from .residual import SCI_NEW, job, route, routed_trial
@@ -57,6 +65,9 @@ METHODS = [
 
 
 def study(project):
+    if project == "cold_stripe":
+        target, _, panels, report, names, _ = study("stripe")
+        return target, 2102, panels, report, names, cold_stripe.METHODS
     if project == "stripe":
         return (
             STUDIES["pandas"][0],
@@ -160,7 +171,9 @@ def measure(base, project):
         row = {}
         for method in order:
             start = clock()
-            if method in stripe.WIDTHS:
+            if method in cold_stripe.COLD:
+                jobs = [cold_stripe.job(base, refs[2], method, panels[2])]
+            elif method in stripe.WIDTHS:
                 jobs = [
                     routed_trial(
                         base,

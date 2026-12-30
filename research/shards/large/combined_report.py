@@ -7,10 +7,11 @@ from pathlib import Path
 from random import Random
 from statistics import median
 
-from . import registry, slope, stripe
+from . import cold_stripe, registry, slope, stripe
 from .combined import METHODS, fixed, histories, policy, references, study
 from .forward_report import HERE, audit_job, check
 from .replica_report import local_plan, lpt, planner
+from .reserve import replay_partial
 from .residual import route
 from .residual_report import replay
 
@@ -43,6 +44,12 @@ def verify(data, project):
         if any(run[k] != ref[k] for k in ref):
             raise ValueError("Serial reference drift")
         check(run, len(ref["ids"]))
+    if project == "cold_stripe":
+        features = {
+            f: v
+            for p in pairs
+            for f, v in p["target"]["rows"][0]["blend"]["features"].items()
+        }
     rng = Random(seed)
     for row in data["rows"]:
         order = methods.copy()
@@ -63,7 +70,11 @@ def verify(data, project):
                 if method in ("cyclic", "median"):
                     expected = planner(source, ids, method)
                 else:
-                    if method in stripe.WIDTHS:
+                    if method in cold_stripe.COLD:
+                        if t["features"] != features:
+                            raise ValueError("Cold feature drift")
+                        routes = cold_stripe.route(features, method, panels[2])
+                    elif method in stripe.WIDTHS:
                         routes = stripe.placement(
                             source, [p["source"]["jobs"][0] for p in pairs], method
                         )
@@ -81,7 +92,9 @@ def verify(data, project):
                         routes = route(source, method, search=search)
                     if routes != t["routes"] or not 0 < t["route_ns"] < t["publish_ns"]:
                         raise ValueError("Route drift")
-                    if method not in stripe.WIDTHS and any(
+                    if method in ("single", "slack"):
+                        expected = replay_partial(None, ids, t, routes)
+                    elif method not in (*stripe.WIDTHS, *cold_stripe.STATIC) and any(
                         len(w) > 1 for w in routes.values()
                     ):
                         expected = replay(source, ids, t, routes=routes)
@@ -136,6 +149,7 @@ def render(data, project):
             "slope": "# D72 · worker overhead on arrays and windows",
             "large": "# D73R · worker overhead on extensions and containers",
             "registry": "# D75 · pandas registration affinity",
+            "cold_stripe": "# D77 · cold stripes on pandas arithmetic and time",
             "stripe": "# D76 · pandas arithmetic and time",
             "delta": "# D71 · pandas incremental planning replay",
         }[project]
@@ -153,7 +167,11 @@ def render(data, project):
     for m in methods:
         method = m.removeprefix("split_")
         cost = (
-            0 if method == "cyclic" else full if method in ("median", "lpt") else first
+            0
+            if method in ("cyclic", *cold_stripe.COLD)
+            else full
+            if method in ("median", "lpt")
+            else first
         )
         values = [timing(row[m], data["load_ns"] if cost else 0, cost) for row in rows]
         print(
@@ -178,6 +196,10 @@ def render(data, project):
         comparisons = [(m, "bound") for m in methods[:-1]]
     if project == "stripe":
         comparisons = [(m, "adaptive") for m in methods[:-1]]
+    if project == "cold_stripe":
+        comparisons = [(m, "minimax_stripes") for m in methods[:-1]] + [
+            (m, "static_" + m) for m in ("single", "slack")
+        ]
     for a, b in comparisons:
         ratios = [r[a]["wall_ns"] / r[b]["wall_ns"] for r in rows]
         print(
@@ -189,7 +211,7 @@ def render(data, project):
         print(
             f"\nCollection alone on the unprimed consumer worker took {diagnostic['wall_ns'] / 1e6:.2f} ms. Its {len(diagnostic['ids'])} items omitted only `{registry.EXTRA}`. This diagnostic is separate from timed jobs."
         )
-    if project == "stripe":
+    if project in ("stripe", "cold_stripe"):
         rate = slope.estimate([p["source"]["jobs"][0] for p in pairs])
         print(
             f"\nFitted overhead was {rate} µs per item. Counts include replicas. Spread is median longest minus shortest process time.\n"

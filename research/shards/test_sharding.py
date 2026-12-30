@@ -1704,6 +1704,30 @@ def test_dynamic(a): pass
             with self.assertRaisesRegex(ValueError, "Unexpected registration"):
                 check_missing(ids + [EXTRA], [CONSUMER], observed)
 
+    def test_cold_stripe_score(self):
+        from .large.cold_stripe import route, score
+
+        weights = {"a": [3, 5, 9], "b": [7, 2, 5], "c": [4, 8, 2], "d": [5, 1, 5]}
+        panel = ("pandas", list(weights))
+        for n in range(4):
+            routes = {f: [0, 1, 2] if i < n else [i % 3] for i, f in enumerate(weights)}
+            brute = max(
+                sum(
+                    (3 + (36 if f == shock else 12) // len(owners)) * weights[f][c]
+                    for f, owners in routes.items()
+                    if w in owners
+                )
+                for w in range(3)
+                for c in range(3)
+                for shock in weights
+            )
+            self.assertEqual(score(routes, weights), brute)
+        r = route(weights, "minimax_stripes", panel)
+        scaled = {f: [x, 3 * y, 2 * z] for f, (x, y, z) in weights.items()}
+        self.assertEqual(r, route(scaled, "minimax_stripes", panel))
+        with self.assertRaisesRegex(ValueError, "Invalid cold"):
+            route({}, "minimax_stripes", panel)
+
     def test_stripe_archive(self):
         import io
         from contextlib import redirect_stdout
