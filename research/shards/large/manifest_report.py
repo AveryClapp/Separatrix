@@ -72,6 +72,34 @@ def verify(data, project):
     )
 
 
+def protocol_breakdown(source):
+    print(
+        "\nPrior elapsed times summed across workers in ms. Medians over three jobs. Outside phases is protocol minus setup, call and teardown.\n"
+    )
+    print("| Prior outcome | Items | Phases | Protocol | Outside phases |")
+    print("|:--|--:|--:|--:|--:|")
+    skips = {
+        i
+        for i, phases in enumerate(source["outcomes"])
+        if any(p[1] == "skipped" for p in phases)
+    }
+    for label, indices in [
+        ("Skip or expected failure", skips),
+        ("Other", set(range(len(source["ids"]))) - skips),
+    ]:
+        totals = []
+        for job in source["jobs"]:
+            phases = protocol = 0
+            for shard, run in zip(job["shards"], job["runs"]):
+                for i, t, u in zip(shard, run["protocol_us"], run["us"]):
+                    if i in indices:
+                        protocol += t
+                        phases += u
+            totals.append((phases, protocol, protocol - phases))
+        times = " | ".join(f"{median(v) / 1000:.2f}" for v in zip(*totals))
+        print(f"| {label} | {len(indices)} | {times} |")
+
+
 def render(data, project):
     verify(data, project)
     title = {
@@ -93,6 +121,7 @@ def render(data, project):
     print(
         f"\nCollection took {collection['collect_ns'] / 1e6:.2f} ms, {collection['wall_ns'] / 1e6:.2f} ms with counting and publication. Count, mixed, largest and hedge pay this from scratch and read the manifest on every job. {sum(old[f] != new[f] for f in new)} of {len(new)} file counts changed."
     )
+    protocol_breakdown(data["source"])
     worker_spreads(rows, METHODS)
     print("\nShared items and summed median worker claim time per job.\n")
     print("| Method | Shared files | Prior | Target | Claims (ms) |")

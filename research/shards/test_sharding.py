@@ -1314,3 +1314,19 @@ def test_dynamic(a): pass
             for bad in ({}, {**counts, "0": True}, {**counts, "0": 0}):
                 with self.assertRaisesRegex(ValueError, "Invalid collection manifest"):
                     route(bad, counts, "hedge", panel)
+
+    def test_extension_collection_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.manifest_report import HERE, archive, render, verify
+
+        data = archive("extension")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "extension")
+        self.assertEqual(
+            report.getvalue(), (HERE / "MANIFEST_EXTENSION.md").read_text()
+        )
+        data["collection"]["ids"].pop()
+        with self.assertRaisesRegex(ValueError, "Collection drift"):
+            verify(data, "extension")

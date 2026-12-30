@@ -67,3 +67,25 @@ done
 python3 -m research.shards.large.manifest_report "$panel" "build/manifest-$panel"
 python3 -m research.shards.large.manifest_report "$panel" | diff - "research/shards/large/MANIFEST_$(echo "$panel" | tr a-z A-Z).md"
 ```
+
+## D61 result
+
+[All 91 jobs](MANIFEST_EXTENSION.md) matched the serial reference for
+18,035 items including 4,921 skips or expected failures. Four new IDs
+changed one file's count. Collecting and publishing the prior counts
+took 864 ms versus 24.27 s for three prior execution profiles.
+
+Hedge shared the same 6,677 items as largest. It beat count in all
+seven blocks at 1.217× but lost to warm individual hybrid in five
+(0.967×) and to selective in all seven. Selective had the best
+warm median at 7.28 s. Cyclic won from scratch at 8.10 s. The
+adoption criterion failed.
+
+The number of items missed a large difference in per-item costs.
+The 4,919 skipped or expected failure items on the source release
+accounted for 10.09 s of aggregate protocol time per job, including
+9.34 s outside setup, call and teardown. The other 13,112 items
+spent only 1.34 s outside those phases. These are sums over workers
+and describe an association with outcomes. They do not isolate
+which pytest hooks caused the difference. No outcome labels entered
+the count planners.

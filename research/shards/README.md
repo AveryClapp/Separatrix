@@ -381,3 +381,10 @@ items against a predicted 26%.
 reached the first known failure in [927 ms](large/FOCUS_RESULTS.md)
 versus 1,312 ms for individual hybrid. Byte placement with dependency
 priority took 901 ms and completed the suite faster.
+
+## D61–62 · prior collection without timing tests
+
+[Count-based uncertainty](large/MANIFEST.md) beat count-only placement
+[7/7 on 18,035 extension cases](large/MANIFEST_EXTENSION.md) but lost
+to individual hybrid 5/7. Skips and expected failures accounted for
+9.34 s outside test phases summed over source workers.
