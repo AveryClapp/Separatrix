@@ -265,3 +265,11 @@ On [52 pandas files](large/ENTROPY.md), balancing the worst of three
 static estimates lost to file size in six blocks. Their equal-weight
 blend [beat file size 7/7 at 1.095×](large/ENTROPY_RESULTS.md) with
 no timing history. Scenario-aware whole-file placement won warm.
+
+## D44R · NumPy transfer
+
+The pandas blend [lost every comparison](large/COLD_NUMPY_RESULTS.md)
+on 5,554 NumPy items. One file took 58% of measured phase time under
+byte placement. Individual hybrid won warm at 3.51 s and compressed
+size won from scratch at 4.77 s. The [protocol](large/COLD_NUMPY.md)
+records an import dependency exposed by partial collection.

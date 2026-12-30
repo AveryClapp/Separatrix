@@ -55,22 +55,22 @@ def route(values, method, panel=PANEL):
     return result
 
 
-def job(base, source, ref, method):
+def job(base, source, ref, method, panel=PANEL):
     if method == "robust":
-        return routed_trial(base, source, ref, "static", panel=PANEL, router=placement)
+        return routed_trial(base, source, ref, "static", panel=panel, router=placement)
     if method not in COLD:
-        return run_job(base, source, ref, method, PANEL)
+        return run_job(base, source, ref, method, panel)
     values = {}
 
     def router(_):
-        root = Path(sysconfig.get_path("platlib")) / PANEL[0]
-        for f in PANEL[1]:
+        root = Path(sysconfig.get_path("platlib")) / panel[0]
+        for f in panel[1]:
             values[f] = features(
                 (root / f).read_bytes(), compressed_only=method == "compressed"
             )
-        return route(values, method)
+        return route(values, method, panel)
 
-    result = routed_trial(base, None, ref, "static", panel=PANEL, router=router)
+    result = routed_trial(base, None, ref, "static", panel=panel, router=router)
     result["features"] = values
     return result
 

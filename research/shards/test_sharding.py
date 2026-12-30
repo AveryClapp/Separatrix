@@ -765,3 +765,19 @@ class PlannerTest(TestCase):
         next(iter(features.values()))[1] += 1
         with self.assertRaisesRegex(ValueError, "Feature drift"):
             verify(data)
+
+    def test_cold_numpy_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.cold_numpy_report import HERE, archive, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(
+            report.getvalue(), (HERE / "COLD_NUMPY_RESULTS.md").read_text()
+        )
+        data["target"]["rows"][0]["blend"]["shards"][0].pop()
+        with self.assertRaisesRegex(ValueError, "Plan drift"):
+            render(data)

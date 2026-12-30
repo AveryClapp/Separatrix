@@ -33,3 +33,34 @@ controls. Charge this setup in worker elapsed time. Preserve all tests,
 upstream assertions, full phase comparisons and the original decision
 rule. No aborted measurements enter the new analysis. This manually
 specified prerequisite limits generalization to unfamiliar suites.
+
+## Results
+
+[All 70 target jobs](COLD_NUMPY_RESULTS.md) matched the independent
+5,554-item reference including six skips or expected failures.
+Two IDs were new. The blend lost every paired comparison. Its three
+proxies each put at most 34.4% of work on any worker, yet one worker
+accounted for a median 76.9% of phase time. Under byte placement
+test_linalg.py alone took 57.9% of phase time despite contributing
+only 12.7% of bytes. In this regime, placing an entire file on one
+worker imposes a substantial load imbalance.
+
+Individual hybrid was fastest warm at 3.51 s with selective replication
+close behind at 3.62 s. Compressed size was fastest from scratch at
+4.77 s. Three historical jobs added 16.32 s for profiled methods.
+These local measurements include worker startup and collection but
+exclude installation and the separate serial validation jobs. Cold
+denotes no prior timings. Filesystem caches were left intact.
+
+## Reproduction
+
+Follow [D36](REPLICA.md) to install the two pinned wheels in isolated
+environments. Use a fresh results directory. The last command audits
+the archive offline.
+
+```sh
+build/lib-2.2.5/bin/python -m research.shards.large.cold_numpy build/cold-local
+build/lib-2.3.1/bin/python -m research.shards.large.cold_numpy build/cold-local
+python3 -m research.shards.large.cold_numpy_report build/cold-local
+python3 -m research.shards.large.cold_numpy_report | diff - research/shards/large/COLD_NUMPY_RESULTS.md
+```

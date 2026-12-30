@@ -16,7 +16,7 @@ def archive():
         return json.load(f)
 
 
-def verify(data):
+def verify(data, *, panel=PANEL, old=SOURCE, new=TARGET, seed=2068, methods=METHODS):
     rows = data["target"]["rows"]
     if len(rows) != 7:
         raise ValueError("Missing blocks")
@@ -27,16 +27,16 @@ def verify(data):
     static = {}
     for m in COLD:
         observed = compressed if m == "compressed" else values
-        static[m] = route(observed, m)
+        static[m] = route(observed, m, panel)
         if any(row[m]["features"] != observed for row in rows):
             raise ValueError("Feature drift")
     audit(
         data,
-        PANEL,
-        SOURCE,
-        TARGET,
-        2068,
-        methods=METHODS,
+        panel,
+        old,
+        new,
+        seed,
+        methods=methods,
         routers={"robust": placement},
         static=static,
     )
@@ -81,6 +81,11 @@ def render(data):
     render_table(
         data, "D43R · pandas indexing and reshaping", methods=METHODS, unprofiled=COLD
     )
+    diagnostics(data, values)
+    blend_ratios(data["target"]["rows"])
+
+
+def diagnostics(data, values):
     rows = data["target"]["rows"]
     print(
         "\nExploratory largest worker shares. The phase column gives median maximum share of setup, call and teardown time combined. The last column includes process overhead.\n"
@@ -103,6 +108,9 @@ def render(data):
         print(f"| {m} | " + " | ".join(f"{v:.2%}" for v in shares) + " |")
 
     hotspots(data["target"], values)
+
+
+def blend_ratios(rows):
     print("\nExploratory paired warm ratios for blend.\n")
     for m in ("bytes", "compressed", "median", "robust"):
         ratios = [row[m]["wall_ns"] / row["blend"]["wall_ns"] for row in rows]
