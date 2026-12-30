@@ -53,3 +53,32 @@ mixed and pooled live jobs, at most 2% regression on every other
 live panel and at most 5% regression to first failed call. Report
 hybrid effects separately. Pooled overlaps mixed. These are
 repetitions on known release pairs.
+
+## Reproduction
+
+Use [D141 environments and job boundaries](DIRECTORY.md).
+Run the isolated differential probe on each target interpreter.
+It compares actual text, native writes, invalid bytes, teardown,
+silent tests and capture fixtures including repeated reads. The
+real panels compare section identities and retain normal capture
+and verdict checks. The offline cache check verifies the cutoff
+and identical admitted paths across arms within a block. These
+runs have no independent full restore control.
+
+```sh
+for spec in 'index d33-env' 'mixed series-2.3.3' 'graph nx-3.5' 'pooled series-2.3.3' 'numerical family-1.17.0'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.capture_probe || exit 1
+  "build/$2/bin/python" -m research.shards.large.transfer_cache "$1" "build/guard-$1.json" --capture-study &&
+    python3 -m research.shards.large.capture_report "$1" "build/guard-$1.json"
+done
+```
+
+## D148 incompatible configuration
+
+Pandas' installed pyproject.toml specifies --capture=no in addopts.
+The first index worker rejected the missing descriptor capture at
+session start. There was no complete block. The standalone probe
+ran in a temporary project and therefore did not detect this
+configuration. Leave upstream settings intact. This rules out
+descriptor capture as the source of D147's pandas overhead.

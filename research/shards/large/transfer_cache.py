@@ -1,4 +1,4 @@
-"""D129–146. Pair each source scout with fresh released-wheel targets."""
+"""D129–152. Pair each source scout with fresh released-wheel targets."""
 
 import json
 import subprocess
@@ -11,7 +11,16 @@ from tempfile import TemporaryDirectory
 from time import perf_counter_ns as clock
 
 from . import bytecode_study as study
-from . import chain, exposure, import_cache, learn, live, prefetch, stream
+from . import (
+    capture_guard,
+    chain,
+    exposure,
+    import_cache,
+    learn,
+    live,
+    prefetch,
+    stream,
+)
 from .datetime_reference import OLD
 from .run import ROOT, execute
 
@@ -32,8 +41,29 @@ BOX_ARMS = ["median_full", "live_full", "single_full", "box_full"]
 
 
 def design(
-    project, cost, box=False, rates=False, intact=False, grouped=False, overlap=False
+    project,
+    cost,
+    box=False,
+    rates=False,
+    intact=False,
+    grouped=False,
+    overlap=False,
+    capture=False,
 ):
+    if capture:
+        if cost or box or rates or intact or grouped or overlap:
+            raise ValueError("Conflicting experiments")
+        i = ("index", "mixed", "graph", "pooled", "numerical").index(project)
+        live_policy = "live" if project == "index" else "single"
+        return (
+            148 + i,
+            10148 + i,
+            [
+                f"{policy}_{mode}"
+                for policy in ("median", live_policy)
+                for mode in ("stock", "guard")
+            ],
+        )
     if overlap:
         if cost or box or rates or intact or grouped:
             raise ValueError("Conflicting experiments")
@@ -154,8 +184,9 @@ def measure(
     intact=False,
     grouped=False,
     overlap=False,
+    capture=False,
 ):
-    _, seed, arms = design(project, cost, box, rates, intact, grouped, overlap)
+    _, seed, arms = design(project, cost, box, rates, intact, grouped, overlap, capture)
     panel = live.STUDIES[project][0]
     data, expected = study.inputs(project)
     require(expected)
@@ -225,13 +256,24 @@ def measure(
                     if rule != "none":
                         manifest = json.loads((folder / "manifest.json").read_bytes())
                         linked = import_cache.restore(
-                            manifest, rule, old_site, folder / "cache", prefix
+                            manifest,
+                            "compact" if capture else rule,
+                            old_site,
+                            folder / "cache",
+                            prefix,
                         )
                     restore = clock() - start if rule != "none" else 0
                     run = study.job(
-                        folder, panel, ref, feedback, policy, ("switch", prefix)
+                        folder,
+                        panel,
+                        ref,
+                        feedback,
+                        policy,
+                        ("switch", prefix, rule) if capture else ("switch", prefix),
                     )
                     row[arm] = {**run, "linked": linked, "restore_ns": restore}
+            if capture:
+                capture_guard.audit(row, ref["ids"])
             result["rows"].append(
                 {"observed": observed, "entries": entries, "targets": row}
             )
@@ -260,4 +302,5 @@ if __name__ == "__main__":
                 intact="--intact" in sys.argv,
                 grouped="--directory" in sys.argv,
                 overlap="--prefetch" in sys.argv,
+                capture="--capture-study" in sys.argv,
             )

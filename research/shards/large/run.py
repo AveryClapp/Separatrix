@@ -889,8 +889,15 @@ def execute(
         OMP_NUM_THREADS="1",
         VECLIB_MAXIMUM_THREADS="1",
     )
+    capture_mode = None
     if bytecode is not None:
-        mode, prefix = bytecode
+        if len(bytecode) == 3:
+            mode, prefix, capture_mode = bytecode
+            if mode != "switch" or capture_mode not in ("stock", "guard"):
+                raise ValueError("Invalid capture mode")
+            env["D148_CAPTURE"] = capture_mode
+        else:
+            mode, prefix = bytecode
         if (
             mode not in ("off", "one", "all", "switch", "observe")
             or not prefix.is_absolute()
@@ -978,6 +985,8 @@ def execute(
         cmd.extend(["-p", "research.shards.large.import_observer"])
     if bytecode is not None and mode == "switch":
         cmd.extend(["-p", "research.shards.large.handoff"])
+    if capture_mode:
+        cmd.extend(["-p", "research.shards.large.capture_guard"])
     if stable_examples:
         cmd.extend(["-p", "research.shards.large.stable_examples"])
     if collect:
@@ -1044,6 +1053,8 @@ def execute(
         result["writer"] = writer
         if mode == "observe":
             result.update(at_start=raw["at_start"], at_finish=raw["at_finish"])
+    if capture_mode:
+        result["capture_guard"] = raw["capture_guard"]
     if stable_examples:
         result["properties"] = raw["properties"]
     if "filter_counts" in raw:

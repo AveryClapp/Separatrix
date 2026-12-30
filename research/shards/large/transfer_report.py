@@ -8,6 +8,7 @@ from statistics import median
 
 from . import bytecode_study as study
 from . import (
+    capture_guard,
     exposure,
     import_cache,
     learn,
@@ -42,7 +43,7 @@ def volume(entries, names):
     return sum(entries[n][0] for n in names)
 
 
-def audit_cache(entries, row, prior=None):
+def audit_cache(entries, row, prior=None, *, capture=False):
     if not entries or list(entries) != sorted(entries):
         raise ValueError("Invalid manifest")
     for name, values in entries.items():
@@ -56,12 +57,12 @@ def audit_cache(entries, row, prior=None):
             or any(v not in range(8) for v in values[1:])
         ):
             raise ValueError("Invalid module metadata")
-    control = next(k for k in row if k.endswith("_full"))
+    control = "median_stock" if capture else next(k for k in row if k.endswith("_full"))
     eligible = set(row[control]["linked"])
     if not eligible or not eligible <= set(entries):
         raise ValueError("Invalid full reuse")
     for arm, item in row.items():
-        rule = arm.split("_")[1]
+        rule = "compact" if capture else arm.split("_")[1]
         if rule in ("early", "lexical"):
             selection = prefetch.select(entries, rule, prior)
             prefetch.audit(item, selection, eligible)
@@ -104,9 +105,10 @@ def verify(
     intact=False,
     grouped=False,
     overlap=False,
+    capture=False,
 ):
-    _, seed, arms = design(project, cost, box, rates, intact, grouped, overlap)
-    if (cost or grouped or overlap) and int(
+    _, seed, arms = design(project, cost, box, rates, intact, grouped, overlap, capture)
+    if (cost or grouped or overlap or capture) and int(
         max(fit(archive("index")["rows"]))
     ) != import_cache.CUTOFF:
         raise ValueError("D129 cutoff drift")
@@ -139,7 +141,11 @@ def verify(
     source_features = rows[0]["observed"]["job"]["features"]
     targets = [r["targets"] for r in rows]
     for i, row in enumerate(blocks(targets, seed, arms)):
-        audit_cache(rows[i]["entries"], row, rows[i]["observed"].get("order"))
+        audit_cache(
+            rows[i]["entries"], row, rows[i]["observed"].get("order"), capture=capture
+        )
+        if capture:
+            capture_guard.audit(row, ids)
         observed = rows[i]["observed"]
         job = observed["job"]
         if (
@@ -169,7 +175,7 @@ def verify(
             plans = {"live": live.dispatch(compact, "robust")}
             if intact:
                 plans["intact"] = live.dispatch(compact, "intact")
-            if grouped or overlap:
+            if grouped or overlap or capture:
                 plans["single"] = live.dispatch(compact, "single")
             if box or intact:
                 plans.update({m: live.dispatch(compact, m) for m in ("box", "single")})
