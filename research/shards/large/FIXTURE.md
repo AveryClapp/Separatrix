@@ -71,3 +71,17 @@ installed target wheel. Omit --wheel to replay saved lists offline.
 ```sh
 build/d33-env/bin/python -m research.shards.large.fixture_report --wheel | diff - research/shards/large/FIXTURE_COVERAGE.md
 ```
+
+## D120 · change the dependency on a disjoint failure panel
+
+Before collecting failure labels, transfer the unchanged D117–118
+fixture rule to D96's 61 pandas modules, disjoint from D114–118.
+Their passing costs and IDs are known. Use pandas 2.3.2 with
+python-dateutil 2.9.0.post0 → 4.0.0 and D116's exact phase
+transition rules. The failure counts are unknown. Require all
+source IDs and phases to agree with D96, then both target serial
+runs to agree. Keep setup errors separate. If no failed calls are
+observed, report the discovery outcome and omit detection timing.
+Otherwise repeat D117's five methods in seven blocks with seed
+4110 and the same joint criterion. No ranking parameters may
+change after discovery.
