@@ -24,21 +24,32 @@ def reconstruct(source, ids, job, *, method):
     return replay(plan, job["trace"], job["runs"])
 
 
-def render(data):
+def render(
+    data,
+    *,
+    panel=PANEL,
+    old=SOURCE,
+    new=TARGET,
+    methods=METHODS,
+    seed=2073,
+    routers=None,
+    title="D48 · SciPy queue replay",
+):
     audit(
         data,
-        PANEL,
-        SOURCE,
-        TARGET,
-        2073,
-        methods=METHODS,
+        panel,
+        old,
+        new,
+        seed,
+        routers=routers,
+        methods=methods,
         joint_routers={"joint_one": ROUTERS["joint_one"]},
         dynamic={m: partial(reconstruct, method=m) for m in QUEUES},
     )
     render_table(
         data,
-        "D48 · SciPy queue replay",
-        methods=METHODS,
+        title,
+        methods=methods,
         first_only=("joint_one", "duration", "novelty"),
         unprofiled=("fifo",),
     )
@@ -54,7 +65,7 @@ def render(data):
             print(
                 f"* {control} / {m} {median(ratios):.3f}× [{min(ratios):.3f}, {max(ratios):.3f}], {sum(x > 1 for x in ratios)}/{len(rows)} wins."
             )
-    worker_spreads(rows, METHODS)
+    worker_spreads(rows, methods)
     known = set(data["source"]["ids"])
     ids = data["target"]["ids"]
     fresh = {i for i, n in enumerate(ids) if n not in known}

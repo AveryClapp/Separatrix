@@ -922,3 +922,19 @@ class PlannerTest(TestCase):
         trace[0] = (trace[0] + 1) % 3
         with self.assertRaisesRegex(ValueError, "Claim drift"):
             render(data)
+
+    def test_sklearn_queue_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.queue_sklearn_report import HERE, archive, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(
+            report.getvalue(), (HERE / "QUEUE_SKLEARN_RESULTS.md").read_text()
+        )
+        data["target"]["rows"][0]["fifo"]["runs"][0]["dispatch_ns"] = 0
+        with self.assertRaisesRegex(ValueError, "Claim drift"):
+            render(data)
