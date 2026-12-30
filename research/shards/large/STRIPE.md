@@ -31,3 +31,28 @@ use and scratch, report item copies and process spread. Require
 four wins and 5% lower paired median warm time against each control
 to favor adaptive width. No designated failures. These are known
 suites in a new combination.
+
+## Result
+
+[All 63 runs](COMBINED_STRIPE.md) preserved all 29,934 outcomes.
+Adaptive selected two copies. It beat hybrid in seven blocks at
+1.187× and the live queue in seven at 1.052×. Its paired ratio
+against three copies was only 1.006× with four wins. Three copies
+had a slightly lower standalone median (7.463 versus 7.469 s).
+The adoption threshold failed.
+
+Two copies cut collected items from 55,676 to 42,805 relative to
+three, but median worker spread increased from 197 to 427 ms.
+Calibration added 12.14 s before loading, leaving cyclic fastest
+from scratch at 8.760 s. This motivates a cold experiment.
+
+## Reproduction
+
+Use the [D59R environment](EXPANSION.md) and a fresh result path.
+The last line verifies the archive offline.
+
+```sh
+build/series-2.3.3/bin/python -m research.shards.large.combined stripe build/stripe-local.json
+python3 -m research.shards.large.combined_report stripe build/stripe-local.json
+python3 -m research.shards.large.combined_report stripe | diff - research/shards/large/COMBINED_STRIPE.md
+```

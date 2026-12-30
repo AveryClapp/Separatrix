@@ -474,3 +474,9 @@ All 70 jobs reproduced the three failures and finished the suite.
 one pandas case. Keeping both files on one worker preserved all
 32,839 cases and [beat individual hybrid 7/7 at 1.185×](large/COMBINED_REGISTRY.md).
 Gains over registered file schedules stayed below 2%.
+
+## D76 · choose a giant file's replica count
+
+[Two copies](large/STRIPE.md) beat individual hybrid 7/7 at 1.187×
+and a live queue 7/7 at 1.052× on [29,934 pandas cases](large/COMBINED_STRIPE.md).
+Three copies were competitive. Cyclic won from scratch.

@@ -1704,6 +1704,19 @@ def test_dynamic(a): pass
             with self.assertRaisesRegex(ValueError, "Unexpected registration"):
                 check_missing(ids + [EXTRA], [CONSUMER], observed)
 
+    def test_stripe_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.combined_report import HERE, archive, render
+
+        data = archive("stripe")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "stripe")
+        self.assertEqual(report.getvalue(), (HERE / "COMBINED_STRIPE.md").read_text())
+        routes = data["rows"][0]["adaptive"]["jobs"][0]["routes"]
+        self.assertEqual(max(map(len, routes.values())), 2)
+
     def test_registry_archive(self):
         import io
         from contextlib import redirect_stdout
