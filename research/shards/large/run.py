@@ -111,6 +111,7 @@ def execute(
     collect=False,
     inline=None,
     files_subset=None,
+    feedback_start=None,
 ):
     key = f"inline-{inline['worker']}" if inline else order[0] if order else "all"
     if project == SERIES_PANEL:
@@ -162,7 +163,9 @@ def execute(
         cmd, cwd=base, env=env, capture_output=True, timeout=180, check=False
     )
     elapsed = clock() - start
-    if proc.returncode:
+    if proc.returncode and not (
+        feedback_start is not None and proc.returncode == 1 and reference is not None
+    ):
         raise RuntimeError(proc.stdout[-1400:], proc.stderr[-500:])
     raw = json.loads(report.read_text())
     ids = raw["ids"]
@@ -175,6 +178,8 @@ def execute(
     if inline:
         order = raw["shards"][inline["worker"]]
     selected = list(range(len(ids))) if order is None else order
+    if inline and inline.get("priority"):
+        selected = sorted(selected, key=lambda i: inline["priority"] not in ids[i])
     phases = {}
     times = {}
     for n, p, outcome, xfail, us in raw["reports"]:
@@ -186,6 +191,17 @@ def execute(
     if reference and outcomes != [reference["outcomes"][i] for i in selected]:
         raise ValueError("Verdict drift")
     result = {"process_ns": elapsed, "us": list(times.values())}
+    if feedback_start is not None:
+        failed = [
+            ids[i]
+            for i in selected
+            if ["call", "failed", False] in reference["outcomes"][i]
+        ]
+        stamps = raw.get("failures", [])
+        if proc.returncode != int(bool(failed)) or [n for n, _ in stamps] != failed:
+            raise ValueError("Unexpected failure reports")
+        result["reports_ns"] = [[n, t - feedback_start] for n, t in stamps]
+        result["execution"] = [ids[i] for i in selected]
     if inline:
         result.update(shards=raw["shards"], plan_ns=raw["plan_ns"])
     if protocol:

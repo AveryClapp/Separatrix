@@ -190,3 +190,14 @@ outside phase timers on skipped or expected-failure cases. Using
 target reversed the loss. It won seven of seven warm pairs versus
 individual hybrid with a 1.037× paired median speedup. The 5% criterion
 was missed. Calibration cost 23.36 s and cyclic remained fastest cold.
+
+## D32R–D33 · Series routing and compatibility feedback
+
+On [20 new Series files](large/SERIES.md) protocol beam beat individual
+hybrid in seven warm pairs with a 1.110× median speedup. It lost six
+pairs against the same routing search using item medians alone. File
+size won cold. The initial source run exposed three timezone failures.
+A [controlled version replay](large/DATEUTIL.md) reproduced all three
+in every job. With original test order, the first failed call appeared
+at a median 864 ms under protocol beam versus 1,211 ms under hybrid.
+This is a known dependency compatibility case.

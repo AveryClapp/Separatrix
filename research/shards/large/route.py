@@ -119,7 +119,17 @@ def merge(ids, routes, results):
     return [[i for i in range(len(ids)) if agreed[i] == w] for w in range(3)]
 
 
-def routed_trial(base, source, ref, method, *, panel=NDIMAGE_PANEL, router=None):
+def routed_trial(
+    base,
+    source,
+    ref,
+    method,
+    *,
+    panel=NDIMAGE_PANEL,
+    router=None,
+    priority=None,
+    feedback=False,
+):
     start = clock()
     routes = (
         router(source) if router else STATIC if method == "static" else route(source)
@@ -140,7 +150,9 @@ def routed_trial(base, source, ref, method, *, panel=NDIMAGE_PANEL, router=None)
             panel,
             reference=subset,
             files_subset=files,
+            feedback_start=start if feedback else None,
             inline={
+                "priority": priority,
                 "source": None if method == "static" else str(path),
                 "worker": w,
                 "method": method,

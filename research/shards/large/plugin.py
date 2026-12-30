@@ -30,13 +30,18 @@ def pytest_collection_modifyitems(items):
             )
         else:
             data["shards"] = planner(source, data["ids"], order["method"])
+        priority = order.get("priority")
         order = data["shards"][order["worker"]]
+        if priority:
+            order = sorted(order, key=lambda i: priority not in data["ids"][i])
         data["plan_ns"] = perf_counter_ns() - start
     if order is not None:
         items[:] = [items[i] for i in order]
 
 
 def pytest_runtest_logreport(report):
+    if report.failed and report.when == "call":
+        data.setdefault("failures", []).append([report.nodeid, perf_counter_ns()])
     data["reports"].append(
         [
             report.nodeid,

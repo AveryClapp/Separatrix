@@ -427,3 +427,18 @@ class PlannerTest(TestCase):
         data["target"]["rows"][1]["bytes"]["sizes"].clear()
         with self.assertRaisesRegex(ValueError, "File size drift"):
             audit(data)
+
+    def test_dependency_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.dependency_report import HERE, archive, audit, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "FEEDBACK.md").read_text())
+        runs = data["rows"][0]["median_first"]["runs"]
+        next(r for r in runs if r["reports_ns"])["reports_ns"].clear()
+        with self.assertRaisesRegex(ValueError, "Failure identity drift"):
+            audit(data)

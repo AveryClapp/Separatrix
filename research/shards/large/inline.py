@@ -29,7 +29,9 @@ def agree(runs, n):
     return shards
 
 
-def inline_trial(base, source, ref, method, panel=PANEL):
+def inline_trial(
+    base, source, ref, method, panel=PANEL, *, priority=None, feedback=False
+):
     start = clock()
     path = base / "profiles.json"
     if method != "cyclic":
@@ -41,7 +43,9 @@ def inline_trial(base, source, ref, method, panel=PANEL):
             base,
             panel,
             reference=ref,
+            feedback_start=start if feedback else None,
             inline={
+                "priority": priority,
                 "source": None if method == "cyclic" else str(path),
                 "method": method,
                 "worker": i,
