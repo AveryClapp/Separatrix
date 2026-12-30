@@ -453,3 +453,10 @@ four blocks against the new implementation.
 [Balancing uncertainty in collection costs](large/SLOPE.md)
 beat warm individual hybrid [6/7 at 1.172× on arrays and windows](large/COMBINED_SLOPE.md).
 One-profile whole-file LPT was still fastest warm.
+
+On [32,839 pooled pandas cases](large/COMBINED_LARGE.md), robust
+won 7/7 at 1.171× over individual hybrid and 5/7 at 1.018× over
+one-profile LPT. Three-profile LPT and fixed50 each won four
+blocks against robust. The initial pooling attempt exposed an
+[additional test generated during import](large/SLOPE.md#d73r-collection-amendment).
+The rerun kept that case and all original verdicts.

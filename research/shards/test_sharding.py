@@ -1658,3 +1658,22 @@ def test_dynamic(a): pass
         self.assertLessEqual(100 * after[1], 105 * before[1])
         with self.assertRaisesRegex(ValueError, "Missing dependency"):
             prefix(source, "")
+
+    def test_large_pooled_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.combined_report import HERE, archive, render
+
+        data = archive("large")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "large")
+        self.assertEqual(report.getvalue(), (HERE / "COMBINED_LARGE.md").read_text())
+        left, right, merged = data["oracles"]
+        original = left["ids"] + right["ids"]
+        extra = set(merged["ids"]) - set(original)
+        self.assertEqual(len(extra), 1)
+        self.assertTrue(
+            next(iter(extra)).endswith("test_setitem_with_ea_name[decimal]")
+        )
+        self.assertEqual([n for n in merged["ids"] if n not in extra], original)

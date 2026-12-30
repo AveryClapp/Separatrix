@@ -95,3 +95,21 @@ charge its cost. Do not add a timing sample for the new ID. If any
 other ID or phase changes, abort. Use fresh serial controls and a new
 output path. Keep the parameters and comparisons fixed. This is an
 explicit suite-specific import dependency.
+
+## D73R result
+
+[All 56 comparisons](COMBINED_LARGE.md) preserved 32,839 items,
+including the additional decimal parameter and 5,574 skips or
+expected failures. The rate estimate was 46 µs per item. Robust
+changed 30 of 67 file assignments from one-profile LPT. It won
+all seven blocks against individual hybrid at 1.171× and five
+against one-profile LPT at 1.018×. Median preparation took 7.76 ms.
+
+Robust had the lowest warm median at 10.773 s versus 12.496 s
+for individual hybrid. In paired comparisons it lost four blocks
+to both three-profile LPT and fixed50. The adoption criterion failed.
+Cyclic won from scratch at 12.885 s versus 22.909 s for robust
+including 11.916 s of prior execution and 220 ms of loading.
+Combining suites required a specific import here. A general-purpose
+runner would need to check collection equivalence before relying
+on this placement.
