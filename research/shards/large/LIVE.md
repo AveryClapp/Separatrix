@@ -49,3 +49,24 @@ savings against hybrid, and no more than 2% paired median two-job
 regression against scout on every panel. Report the ablation
 separately. Keep scout as default unless the D100–103 two-job
 threshold of 5% savings also holds throughout.
+
+## Reproduce
+
+Run on the target wheels with the committed source observations.
+A new path starts a fresh experiment. An existing JSON path replays
+that run. Omit the path for offline verification of committed data.
+
+```sh
+for spec in 'index series-2.3.3' 'numerical family-1.17.0' 'pooled series-2.3.3' 'graph nx-3.5'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.live "$1" "build/live-$1.json" || exit 1
+done
+python3 -m research.shards.large.live index | diff - research/shards/large/LIVE_INDEX.md
+```
+
+The hybrid row is labeled median to match the D96 archive. The
+protocol vectors include fixture costs. Residual time includes
+interpreter and plugin startup, collection and other work outside
+measured phases and worker planning. The paired two-job estimates
+reuse historical source jobs, as in D100–103. The independent serial
+oracle and offline replay are validation costs outside job timing.

@@ -1728,6 +1728,29 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_live_ranking(self):
+        from .large.live import dispatch
+
+        profile = {f: [3, 1, 1600, 800, 800, 800, 800] for f in "abcd"}
+        profile["a"] = [3, 1, 2000, 1000, 1000, 1000, 1000]
+        profile["b"][1] = 1500
+        self.assertEqual(dispatch(profile, "single"), (list("abcd"), False))
+        self.assertEqual(dispatch(profile, "robust")[0], list("bacd"))
+        profile["a"] = [3, 150, 6000, 3000, 3000, 3000, 3000]
+        self.assertTrue(dispatch(profile, "robust")[1])
+        profile["a"][2:] = [9000, 0, 9000, 0, 0]
+        self.assertFalse(dispatch(profile, "robust")[1])
+        profile["a"][-1] = 1
+        with self.assertRaisesRegex(ValueError, "Invalid residue sums"):
+            dispatch(profile, "single")
+
+    def test_live_savings(self):
+        from .large.live import compare
+
+        self.assertEqual(compare([10] * 7, [9] * 4 + [11] * 3), (4, 0.1, -0.1, 0.1))
+        with self.assertRaisesRegex(ValueError, "Incomplete pairs"):
+            compare([10] * 7, [9] * 6)
+
     def test_chain_costs(self):
         from .large.chain import totals
 

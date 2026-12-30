@@ -141,6 +141,7 @@ def trial(
     priority=None,
     prior=None,
     protocol=False,
+    dispatch=None,
 ):
     start = clock()
     root = Path(sysconfig.get_path("platlib")) / panel[0]
@@ -150,10 +151,20 @@ def trial(
         else features((root / f).read_bytes())
         for f in panel[1]
     }
-    files = order(panel, values, method)
+    if dispatch is None:
+        files = order(panel, values, method)
+        shared = method in STRIPED
+    else:
+        files, shared = dispatch()
+        if (
+            method != "stream_bytes"
+            or sorted(files) != sorted(panel[1])
+            or type(shared) is not bool
+            or len(files) < 3 + int(shared)
+        ):
+            raise ValueError("Invalid live dispatch")
     if prior is not None:
         files = prioritize(files, prior, priority)
-    shared = method in STRIPED
     rule = (
         (pilot.RATES[method], sum(v[0] for v in values.values()))
         if method in pilot.RATES
