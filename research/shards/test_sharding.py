@@ -1408,3 +1408,19 @@ def test_dynamic(a): pass
         data["target"]["rows"][0]["interval"]["trace"].pop()
         with self.assertRaisesRegex(ValueError, "Invalid ownership log"):
             verify(data, "groupby")
+
+    def test_residual_core_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.residual_report import HERE, archive, render, verify
+
+        data = archive("core")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "core")
+        self.assertEqual(report.getvalue(), (HERE / "RESIDUAL_CORE.md").read_text())
+        row = data["target"]["rows"][0]
+        self.assertEqual(row["interval"]["routes"], row["nominal"]["routes"])
+        row["interval"]["routes"] = row["lpt_one"]["routes"]
+        with self.assertRaisesRegex(ValueError, "Route drift"):
+            verify(data, "core")

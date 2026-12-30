@@ -400,3 +400,7 @@ Series, while whole-file LPT won warm.
 [7/7 at 1.070× on 18,579 groupby cases](large/RESIDUAL_GROUPBY.md).
 Nominal placement won four blocks against interval. Cyclic won from
 scratch.
+
+On [9,555 NumPy core cases](large/RESIDUAL_CORE.md) interval beat
+hybrid 7/7 at 1.015×. It queued a single indivisible C fixture build
+after private work and lost all seven blocks to one-profile LPT.

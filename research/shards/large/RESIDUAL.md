@@ -112,3 +112,34 @@ uv venv --python 3.12.16 build/d64-tools
 uv pip install --python build/d64-tools/bin/python meson==1.8.3
 export PATH="$PWD/build/d64-tools/bin:$PATH"
 ```
+
+## D64R result
+
+[All 77 NumPy jobs](RESIDUAL_CORE.md) matched 9,555 items, including
+41 skips or expected failures and 14 IDs absent on 2.3.1. Interval
+beat warm individual hybrid 7/7 at 1.015×. It lost to one-profile
+whole-file LPT in all seven blocks, taking 3.616 s versus 3.080 s.
+Cyclic won from scratch at 4.104 s. The adoption criterion failed.
+
+Interval and nominal chose identical routes. Their shared file
+contained only test_cstruct. The C extension fixture therefore ran
+last on its worker in all seven interval jobs. In all seven lpt_one
+jobs it ran first. Median process spread was 934 ms versus 52 ms.
+The model treats shared work as divisible even when an entire
+compile must finish on one worker. That suggests a missing bound.
+
+## D65 · indivisible work replay
+
+Freeze before replaying the known D64R panel. Keep environments,
+independent references, calibration, verdict checks, timing rules and
+all eleven controls unchanged. Append indivisible before shuffling
+seven blocks with seed 2090. This policy adds one term to interval's
+maximum for each endpoint. The largest shared item cannot finish
+before the earliest private worker finishes its assigned work and
+collection plus the duration of that item. Use that sum as another
+lower bound before subtracting the scenario average. Compute the
+largest item separately at each endpoint. No fixture labels or
+target measurements enter the policy. Require four wins and 5%
+lower paired median warm wall against interval and lpt_one to
+favor the change on this panel. This diagnostic cannot establish
+transfer. Use panel name compile with the D64R commands.
