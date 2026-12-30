@@ -29,6 +29,7 @@ def main(
     job=run_job,
     old=SOURCE,
     new=TARGET,
+    include_phases=False,
 ):
     packages = {p: version(p) for p in old}
     if packages not in (old, new):
@@ -45,6 +46,7 @@ def main(
             methods=methods,
             seed=seed,
             run_job=partial(job, panel=panel),
+            include_phases=include_phases,
         )
     with path.open("x") as f:
         json.dump({"packages": packages, **data}, f, separators=(",", ":"))

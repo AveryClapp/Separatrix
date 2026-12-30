@@ -1,0 +1,111 @@
+"""D63–64. Minimize excess wall time under variable protocol overhead."""
+
+import sys
+from pathlib import Path
+from time import perf_counter_ns as clock
+
+from .frame import SOURCE, TARGET
+from .replica import METHODS as CONTROLS
+from .reserve import job as baseline
+from .reserve import partial_trial, positions, routed_trial
+from .run import AGGREGATE_PANEL, CORE_PANEL
+from .series import size_route
+from .sklearn_transfer import main
+
+NP = {"numpy": "2.3.1", "scipy": "1.15.2"}
+PANELS = {
+    "groupby": (
+        AGGREGATE_PANEL,
+        {**SOURCE, "python-dateutil": "2.9.0.post0"},
+        {**TARGET, "python-dateutil": "2.9.0.post0"},
+        2088,
+    ),
+    "core": (CORE_PANEL, NP, {**NP, "numpy": "2.3.2"}, 2089),
+}
+SCENARIOS = {"lpt_one": (2,), "phase": (0,), "nominal": (2,), "interval": (1, 3)}
+METHODS = [*CONTROLS, "reserve_one", *SCENARIOS]
+
+
+def excess(routes, costs, setup):
+    """Six times the excess over the no-replication average in microseconds."""
+    worst = 0
+    for scenario in range(len(next(iter(costs.values())))):
+        loads = [0, 0, 0]
+        total = extra = 0
+        for f, owners in routes.items():
+            work = costs[f][scenario]
+            total += work + setup[f]
+            for w in owners:
+                loads[w] += setup[f]
+            if len(owners) == 1:
+                loads[owners[0]] += work
+            else:
+                extra += 2 * setup[f]
+        worst = max(worst, 3 * max(loads) - total, extra)
+    return worst
+
+
+def route(source, method):
+    groups = positions(source["ids"])
+    phase = source["phase_us"]
+    protocol = source["samples"][0]["us"]
+    if (
+        len(groups) < 4
+        or len(phase) != len(protocol)
+        or len(phase) != len(source["ids"])
+        or any(min(t, u) < 0 or t + 2 < u for t, u in zip(protocol, phase))
+    ):
+        raise ValueError("Invalid phase profile")
+    setup = {f: 100 * len(g) for f, g in groups.items()}
+    costs = {}
+    weights = {}
+    for f, g in groups.items():
+        p = sum(phase[i] for i in g)
+        r = sum(max(0, protocol[i] - phase[i]) for i in g)
+        costs[f] = tuple(2 * p + k * r for k in SCENARIOS[method])
+        weights[f] = setup[f] + 2 * (p + (0 if method == "phase" else r))
+
+    def candidate(shared):
+        routes = size_route(weights, ("", [f for f in groups if f != shared]))
+        if shared is not None:
+            routes[shared] = [0, 1, 2]
+        return routes
+
+    if method == "lpt_one":
+        return candidate(None)
+    return min(
+        map(candidate, [None, *groups]), key=lambda routes: excess(routes, costs, setup)
+    )
+
+
+def job(base, source, ref, method, panel):
+    if method not in SCENARIOS:
+        profiles = {"ids": source["ids"], "samples": source["samples"]}
+        return baseline(base, profiles, ref, method, panel)
+    start = clock()
+    routes = route(source, method)
+    shared = any(len(v) > 1 for v in routes.values())
+    elapsed = clock() - start
+    if shared:
+        result = partial_trial(base, ref, method, panel, lambda: routes, source)
+    else:
+        result = routed_trial(
+            base, None, ref, "static", panel=panel, router=lambda _: routes
+        )
+    for k in ("route_ns", "publish_ns", "wall_ns"):
+        result[k] += elapsed
+    return result
+
+
+if __name__ == "__main__":
+    panel, old, new, seed = PANELS[sys.argv[1]]
+    main(
+        Path(sys.argv[2]),
+        panel=panel,
+        old=old,
+        new=new,
+        methods=METHODS,
+        job=job,
+        seed=seed,
+        include_phases=True,
+    )

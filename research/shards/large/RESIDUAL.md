@@ -45,3 +45,33 @@ separately. No tuning between panels.
   indexing, item_selection, longdouble, nditer, numerictypes,
   overrides, records, scalar_ctors, scalarprint, shape_base,
   stringdtype, strings, ufunc, umath_complex, unicode.
+
+## Reproduction
+
+Use the [D32R environment](SERIES.md) for pandas and the pinned
+requirements with the indicated NumPy versions for core. From the
+repository root use fresh result paths. The serial references are
+validation controls. The median row is individual hybrid. All worker
+planning, queue claims, teardown and validation are charged.
+
+```sh
+for v in 2.3.2 2.3.3; do
+  build/series-$v/bin/python -m research.shards.large.residual groupby build/residual-groupby || exit 1
+done
+for v in 2.3.1 2.3.2; do
+  uv venv --python 3.12.16 "build/core-$v"
+  sed "s/numpy==2.2.5/numpy==$v/" research/shards/large/requirements.txt > "build/core-$v.txt"
+  uv pip install --python "build/core-$v/bin/python" -r "build/core-$v.txt"
+  build/core-$v/bin/python -m research.shards.large.residual core build/residual-core || exit 1
+done
+for panel in groupby core; do
+  python3 -m research.shards.large.residual_report "$panel" "build/residual-$panel"
+  python3 -m research.shards.large.residual_report "$panel" | diff - "research/shards/large/RESIDUAL_$(echo "$panel" | tr a-z A-Z).md"
+done
+```
+
+Phase uses no residual for routing but, like nominal and interval,
+keeps protocol ordering inside shared queues. The comparison isolates
+file placement. The queue can change discontinuously when route scores
+are close. The one-job methods pay for loading the combined history
+archive even though only its first observation informs decisions.

@@ -458,6 +458,9 @@ class PlannerTest(TestCase):
 
         prior = {"ids": list("abcd"), "jobs": [job(), job(), job()]}
         self.assertEqual(rebuild(prior)["samples"][1]["us"], [10, 13, 12, 11])
+        prior["jobs"][1]["runs"][0]["us"][0] = 3
+        self.assertEqual(rebuild(prior, include_phases=True)["phase_us"], [5, 8, 7, 6])
+        self.assertNotIn("phase_us", rebuild(prior))
         prior["jobs"][0]["shards"][1] = [3]
         with self.assertRaisesRegex(ValueError, "Invalid history"):
             rebuild(prior)
@@ -1350,3 +1353,44 @@ def test_dynamic(a): pass
         counts[next(iter(counts))] += 1
         with self.assertRaisesRegex(ValueError, "Transferred count or size drift"):
             verify(data, "containers")
+
+    def test_residual_interval_decision(self):
+        from .large.residual import route
+
+        source = {
+            "ids": list("abcdef"),
+            "samples": [{"us": [600, 1600, 500, 200, 900, 1900]}],
+            "phase_us": [100, 1000, 400, 200, 900, 1100],
+        }
+        self.assertEqual(route(source, "nominal")["a"], [0, 1, 2])
+        self.assertEqual(route(source, "interval")["f"], [0, 1, 2])
+        source["samples"].append({"us": [90000] * 6})
+        self.assertEqual(route(source, "interval")["f"], [0, 1, 2])
+        source["phase_us"][0] = 603
+        with self.assertRaisesRegex(ValueError, "Invalid phase profile"):
+            route(source, "interval")
+
+    def test_residual_excess_matches_interior_grid(self):
+        from .large.residual import excess
+
+        setup = {"a": 100, "b": 300, "c": 100, "d": 200}
+        endpoints = {"a": (50, 250), "b": (900, 950), "c": (20, 130), "d": (200, 500)}
+        for owners in ([0, 1, 2], [1]):
+            routes = {"a": [0], "b": [1], "c": [2], "d": owners}
+            scores = []
+            for step in range(11):
+                costs = {
+                    f: (a * (10 - step) + b * step) // 10
+                    for f, (a, b) in endpoints.items()
+                }
+                base = sum(costs.values()) + sum(setup.values())
+                total = sum(costs.values()) + sum(
+                    setup[f] * len(w) for f, w in routes.items()
+                )
+                loads = [
+                    sum(setup[f] for f, w in routes.items() if i in w)
+                    + sum(costs[f] for f, w in routes.items() if w == [i])
+                    for i in range(3)
+                ]
+                scores.append(max(total, 3 * max(loads)) - base)
+            self.assertEqual(excess(routes, endpoints, setup), max(scores))

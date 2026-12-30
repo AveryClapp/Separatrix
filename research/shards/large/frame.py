@@ -15,10 +15,11 @@ from .series import SOURCE, TARGET, trial
 METHODS = ["cyclic", "bytes", "median", "one", "point", "protocol_beam"]
 
 
-def rebuild(prior):
+def rebuild(prior, *, include_phases=False):
     """Recover each full protocol timing vector in original collection order."""
     ids = prior["ids"]
     samples = []
+    phases = [None] * len(ids) if include_phases else None
     for job in prior["jobs"]:
         times = [None] * len(ids)
         if len(job["runs"]) != 3 or len(job["shards"]) != 3:
@@ -35,16 +36,28 @@ def rebuild(prior):
                 ):
                     raise ValueError("Invalid history")
                 times[i] = t
+                if phases is not None and not samples:
+                    phases[i] = u
         if None in times:
             raise ValueError("Missing item")
         samples.append({"us": times})
     if len(samples) != 3:
         raise ValueError("Missing job")
-    return {"ids": ids, "samples": samples}
+    result = {"ids": ids, "samples": samples}
+    if phases is not None:
+        result["phase_us"] = phases
+    return result
 
 
 def measure(
-    base, source_path, *, panel=PANEL, methods=METHODS, seed=2059, run_job=None
+    base,
+    source_path,
+    *,
+    panel=PANEL,
+    methods=METHODS,
+    seed=2059,
+    run_job=None,
+    include_phases=False,
 ):
     start = clock()
     oracle = execute(base, panel)
@@ -60,7 +73,7 @@ def measure(
     start = clock()
     prior = json.loads(source_path.read_text())
     loaded = clock()
-    profiles = rebuild(prior)
+    profiles = rebuild(prior, include_phases=include_phases)
     one = {"ids": profiles["ids"], "samples": profiles["samples"][:1]}
     result.update(load_ns=loaded - start, rebuild_ns=clock() - loaded, rows=[])
     rng = Random(seed)
