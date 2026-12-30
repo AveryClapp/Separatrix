@@ -69,3 +69,19 @@ restore and verifies exact path lists in every arm. Revalidating
 the actual files requires rerunning the experiment. Hard links,
 shared paths and host filesystem state limit transfer to other
 runners. Unavailable or changed sources cannot be reused.
+
+## D141 · dateutil replay
+
+[All 49 targets](DIRECTORY_INDEX.md) preserved 18 failed calls,
+two setup errors and all other verdicts. Directory full reduced
+restore time by 11.61% and target wall by 3.39% in paired medians.
+Directory cutoff saved 9.73% on restore and 0.87% on wall against
+standard cutoff. Both missed the 20% restore requirement.
+
+Cutoff with directory restore reached the first failed call in
+595 ms at the median versus 702 ms with directory full. Holding
+directory full fixed, fixture priority saved 50.71% to first
+failed call and 16.22% to completion against individual hybrid.
+All 305 admitted cutoff files in the first block were already
+present on all three source workers at session start. Startup
+presence alone cannot order these transfers.
