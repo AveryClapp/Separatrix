@@ -606,3 +606,11 @@ python3 -m research.shards.large.budget | diff - research/shards/large/BUDGET.md
 robust placement on 51,911 mixed pandas cases. It lost 2.33% on
 SciPy and did not improve historical failure detection. This
 experiment uses private APIs on pinned workers only.
+
+## D114–116 · cold dependency signals
+
+[Literal ranking](large/LITERAL.md) missed fixture-mediated
+timezone cases on Series. On a second datetime panel, 42 jobs
+each reproduced 133 failed calls and 44 setup errors. Literal
+beat hybrid to first failed call by 40.61% at the paired median
+but essentially tied live dispatch with local node priority.

@@ -11,13 +11,14 @@ from . import dependency, series, stream
 from .dependency_report import first
 from .forward_report import HERE, audit_job, check, verify_panel
 from .learn_report import blocks
-from .literal import METHODS, PANELS, rank
+from .literal import EXTENDED, METHODS, PANELS, rank
 from .live import compare
 from .series_report import local_plan, planner
 
 
-def archive(project):
-    with gzip.open(HERE / f"literal_{project}.json.gz", "rt") as f:
+def archive(project, fixtures=False):
+    prefix = "fixture" if fixtures else "literal"
+    with gzip.open(HERE / f"{prefix}_{project}.json.gz", "rt") as f:
         return json.load(f)
 
 
@@ -65,7 +66,7 @@ def reference(data, project):
     return source, set(failed), set(errors)
 
 
-def verify(data, project):
+def verify(data, project, fixtures=False):
     panel, seed = PANELS[project]
     if data["versions"] != dependency.PINS or data["load_ns"] <= 0:
         raise ValueError("Environment or load drift")
@@ -73,7 +74,7 @@ def verify(data, project):
     ids = source["ids"]
     profiles = series.history(source, "protocol_us")
     initial = data["rows"][0]
-    sizes = initial["bytes"]["sizes"]
+    sizes = initial["bytes_first"]["sizes"]
     matches = initial["literal"]["matches"]
     if set(sizes) != set(panel[1]) or any(
         type(n) is not int or n <= 0 for n in sizes.values()
@@ -84,7 +85,15 @@ def verify(data, project):
     route = series.size_route(sizes, panel)
     static = local_plan(None, ids, "static", route)
     hybrid = planner(profiles, ids, "median")
-    for row in blocks(data["rows"], seed, METHODS):
+    if fixtures:
+        names = initial["fixture"]["fixtures"]
+        if names != sorted(set(names)) or not set(matches) <= set(
+            initial["fixture"]["matches"]
+        ):
+            raise ValueError("Invalid fixture metadata")
+    for row in blocks(
+        data["rows"], seed + 1000 * fixtures, EXTENDED if fixtures else METHODS
+    ):
         for m, t in row.items():
             if m != "median" and not 0 < t["route_ns"] < t["publish_ns"]:
                 raise ValueError("Missing planning cost")
@@ -104,6 +113,13 @@ def verify(data, project):
                     if t["matches"] != matches:
                         raise ValueError("Literal drift")
                     order = rank(files, matches)
+                if m == "fixture":
+                    if (
+                        t["fixtures"] != names
+                        or t["matches"] != initial["fixture"]["matches"]
+                    ):
+                        raise ValueError("Fixture drift")
+                    order = rank(files, t["matches"])
                 expected = stream.replay(
                     ids, order, False, t["trace"], t["runs"], priority="dateutil"
                 )
@@ -132,12 +148,19 @@ def earliest(t):
     )
 
 
-def render(data, project):
-    source, failed, errors = verify(data, project)
+def render(data, project, fixtures=False):
+    source, failed, errors = verify(data, project, fixtures)
+    methods = EXTENDED if fixtures else METHODS
+    candidate = methods[-1]
     rows = data["rows"]
-    print("#", "D114 · Series" if project == "series" else "D116 · datetime")
+    number = (
+        (117 if fixtures else 114)
+        if project == "series"
+        else (118 if fixtures else 116)
+    )
+    print(f"# D{number} · {project}")
     print(
-        f"\nAll 42 runs completed {len(source['ids']):,} cases with {len(failed)} failed calls and {len(errors)} setup errors. Files matching the literal totaled {len(rows[0]['literal']['matches'])}."
+        f"\nAll {7 * len(methods)} runs completed {len(source['ids']):,} cases with {len(failed)} failed calls and {len(errors)} setup errors. The {candidate} rule matched {len(rows[0][candidate]['matches'])} of {len(PANELS[project][0][1])} files."
     )
     print(
         f"\nMedians in ms. Any includes setup errors. Call is the first failed call. Plan sums workers. Scratch charges {source['calibration_ns'] / 1e6:.2f} ms calibration and {data['load_ns'] / 1e6:.2f} ms loading for hybrid (median) and hint.\n"
@@ -147,7 +170,7 @@ def render(data, project):
     )
     print("|:--|--:|--:|--:|--:|--:|--:|--:|--:|")
     values = {}
-    for m in METHODS:
+    for m in methods:
         cost = (
             source["calibration_ns"] + data["load_ns"] if m in ("median", "hint") else 0
         )
@@ -167,16 +190,16 @@ def render(data, project):
         print(
             f"| {m} | " + " | ".join(f"{median(v) / 1e6:.2f}" for v in values[m]) + " |"
         )
-    print("\nPaired median time saved by literal with wins out of seven.\n")
+    print(f"\nPaired median time saved by {candidate} with wins out of seven.\n")
     print("| Baseline | Any | Call | Wall | Scratch call |")
     print("|:--|--:|--:|--:|--:|")
     passed = True
-    for m in METHODS[:-1]:
+    for m in methods[:-1]:
         cells = []
         for k in (2, 3, 4, 6):
-            wins, gain, _, _ = compare(values[m][k], values["literal"][k])
+            wins, gain, _, _ = compare(values[m][k], values[candidate][k])
             cells.append(f"{gain:.2%} ({wins})")
-            if m in ("bytes_first", "local"):
+            if m in ("bytes_first", "literal" if fixtures else "local"):
                 if k == 3:
                     passed &= wins >= 4 and gain >= 0.05
                 if k == 4:
@@ -187,9 +210,9 @@ def render(data, project):
 
 if __name__ == "__main__":
     project = sys.argv[1]
-    render(
-        archive(project)
-        if len(sys.argv) == 2
-        else json.loads(Path(sys.argv[2]).read_bytes()),
-        project,
+    fixtures = sys.argv[-1] == "--fixtures"
+    args = sys.argv[2:-1] if fixtures else sys.argv[2:]
+    data = (
+        json.loads(Path(args[0]).read_bytes()) if args else archive(project, fixtures)
     )
+    render(data, project, fixtures)

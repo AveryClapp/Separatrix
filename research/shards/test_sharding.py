@@ -1728,6 +1728,72 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_fixture_dependency_closure(self):
+        from .large.fixture_signal import fixtures, pattern
+
+        names = fixtures(
+            b"""
+from dateutil.tz import gettz as zone
+values = ["dateutil/UTC"]
+derived = list(values)
+@pytest.fixture(params=derived)
+def indirect(): pass
+@pytest.fixture(params=[zone()])
+def direct(): pass
+@pytest.fixture(params=["other"])
+def unrelated(): pass
+alias = indirect
+""",
+            "dateutil",
+        )
+        self.assertEqual(names, ["alias", "direct", "indirect"])
+        match = pattern(names)
+        self.assertTrue(match.search(b"def test_example(alias):"))
+        self.assertFalse(match.search(b"def test_example(alias_2):"))
+        self.assertIsNone(pattern([]))
+
+    def test_dependency_feedback_checks(self):
+        from .large.datetime_reference import changed
+        from .large.literal_report import events
+
+        source = {
+            "ids": ["a"],
+            "outcomes": [[[k, "passed", False] for k in ("setup", "call", "teardown")]],
+        }
+        with self.assertRaisesRegex(ValueError, "Unexpected verdict"):
+            changed(
+                source, [[["setup", "failed", False], ["teardown", "passed", False]]]
+            )
+        run = {
+            "execution": ["a", "b"],
+            "reports_ns": [["b", 9]],
+            "setup_ns": [["a", 6]],
+        }
+        events(run, ["a", "b"], {"b"}, {"a"}, 5, 12)
+        run["setup_ns"][0][1] = 10
+        with self.assertRaisesRegex(ValueError, "Failure order"):
+            events(run, ["a", "b"], {"b"}, {"a"}, 5, 12)
+        run["setup_ns"] = []
+        with self.assertRaisesRegex(ValueError, "Failure identity"):
+            events(run, ["a", "b"], {"b"}, {"a"}, 5, 12)
+
+    def test_literal_archives(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.literal_report import HERE, archive, render, verify
+
+        for project in ("series", "datetime"):
+            data = archive(project)
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(data, project)
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"LITERAL_{project.upper()}.md").read_text()
+                )
+        data["target"]["errors"].pop()
+        with self.assertRaisesRegex(ValueError, "Reference failures"):
+            verify(data, "datetime")
+
     def test_filter_archives(self):
         import io
         from contextlib import redirect_stdout

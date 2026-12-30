@@ -78,3 +78,20 @@ during measurement. Rechecking those bytes requires the same wheel.
 Scratch charges three passing serial runs and loading for the two
 historical methods. This favors a history-free policy when a project
 already has usable IDs. The warm comparison omits those costs.
+
+## Results
+
+[Series](LITERAL_SERIES.md) preserved all three failures in every
+job. The only matching file was test_fillna.py. Literal missed the
+fixture-mediated describe failures in its file ranking. First
+detection took 843 ms versus 786 ms for bytes_first and 716 ms for
+warm hint. It missed the criterion.
+
+[Datetime](LITERAL_DATETIME.md) completed 42 jobs, each reproducing
+133 failed calls and 44 setup errors. Literal reached a failed
+call in 745 ms versus 1,256 ms for hybrid and 813 ms for bytes_first.
+It saved only 0.03% at the paired median versus local, missing the
+criterion. The historical hint achieved similar warm detection and
+cost 7.85 s from scratch. All these failures arise in the same
+dependency-change experiment. A count of failing tests cannot be
+interpreted as a count of independent regressions.

@@ -10,10 +10,11 @@ from tempfile import TemporaryDirectory
 from time import perf_counter_ns as clock
 
 from . import datetime_reference as dates
-from . import dependency, series, stream
+from . import dependency, fixture_signal, series, stream
 from .learn import ROOT, encode
 
 METHODS = ["median", "bytes", "bytes_first", "local", "hint", "literal"]
+EXTENDED = ["median", "bytes_first", "hint", "literal", "fixture"]
 PANELS = {"series": (series.PANEL, 3108), "datetime": (dates.PANEL, 3109)}
 
 
@@ -47,13 +48,19 @@ def trial(base, panel, ref, m, profiles):
         t["sizes"] = sizes
         return t
     matches = []
+    names = []
 
     def dispatch():
         values = {}
+        if m == "fixture":
+            names.extend(
+                fixture_signal.fixtures((root / "conftest.py").read_bytes(), "dateutil")
+            )
+        pattern = fixture_signal.pattern(names)
         for f in panel[1]:
             content = (root / f).read_bytes()
             values[f] = [len(content)]
-            if b"dateutil" in content:
+            if b"dateutil" in content or (pattern and pattern.search(content)):
                 matches.append(f)
         return rank(stream.order(panel, values, "stream_bytes"), matches), False
 
@@ -65,14 +72,16 @@ def trial(base, panel, ref, m, profiles):
         feedback=True,
         priority="dateutil",
         prior=profiles["ids"] if m == "hint" else None,
-        dispatch=dispatch if m == "literal" else None,
+        dispatch=dispatch if m in ("literal", "fixture") else None,
     )
-    if m == "literal":
+    if m in ("literal", "fixture"):
         t["matches"] = matches
+    if m == "fixture":
+        t["fixtures"] = names
     return t
 
 
-def measure(base, project, folder):
+def measure(base, project, folder, *, fixtures=False):
     versions = {p: version(p) for p in dependency.PINS}
     if versions != dependency.PINS:
         raise ValueError("Dependency drift")
@@ -96,9 +105,9 @@ def measure(base, project, folder):
         ) != (target["failures"], target["errors"]):
             raise ValueError("Failure drift")
         data.update(source=source, target=target)
-    rng = Random(seed)
+    rng = Random(seed + 1000 * fixtures)
     for i in range(7):
-        order = METHODS.copy()
+        order = (EXTENDED if fixtures else METHODS).copy()
         rng.shuffle(order)
         row = {}
         for m in order:
@@ -115,6 +124,8 @@ if __name__ == "__main__":
     if path.exists():
         raise FileExistsError(path)
     with TemporaryDirectory(dir=ROOT / "build") as tmp:
-        result = measure(Path(tmp), sys.argv[1], path.parent)
+        result = measure(
+            Path(tmp), sys.argv[1], path.parent, fixtures=sys.argv[3:] == ["--fixtures"]
+        )
     with path.open("xb") as out:
         out.write(encode(result))

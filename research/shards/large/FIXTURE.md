@@ -29,3 +29,16 @@ against both literal and bytes_first with at most 5% paired median
 wall regression on each panel. Compare against historical hint
 separately. Both suites are known now. This does not establish
 transfer to another dependency change.
+
+## Reproduction
+
+Use [D114–116](LITERAL.md) environments and the saved datetime
+source and target references in build/literal-dates.
+
+```sh
+PY=build/d33-env/bin/python
+"$PY" -m research.shards.large.literal series build/fixture-series.json --fixtures
+"$PY" -m research.shards.large.literal datetime build/literal-dates/fixture.json --fixtures
+python3 -m research.shards.large.literal_report series build/fixture-series.json --fixtures
+python3 -m research.shards.large.literal_report datetime --fixtures | diff - research/shards/large/FIXTURE_DATETIME.md
+```
