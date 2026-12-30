@@ -1754,6 +1754,23 @@ def test_dynamic(a): pass
             with self.assertRaisesRegex(ValueError, "Scout observation"):
                 replay(ids, files, False, [0, 0], broken, probe=(64, 500))
 
+    def test_scout_archives(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.combined_report import HERE, archive, render
+
+        for project in ("scout_stress",):
+            with (
+                self.subTest(project=project),
+                redirect_stdout(io.StringIO()) as output,
+            ):
+                render(archive(project), project)
+                self.assertEqual(
+                    output.getvalue(),
+                    (HERE / f"COMBINED_{project.upper()}.md").read_text(),
+                )
+
     def test_scout_publication(self):
         from tempfile import TemporaryDirectory
 

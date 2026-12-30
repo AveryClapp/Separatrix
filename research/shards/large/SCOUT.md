@@ -35,3 +35,18 @@ panel, within 5% of both fixed dispatch variants on each, and at
 least 5% lower paired wall versus pilot on D89. Keep warm adaptive
 as a separate comparison. These panels have previously measured
 components and cannot establish broad generalization.
+
+## D89 result
+
+[All 49 jobs](COMBINED_SCOUT_STRESS.md) preserved 34,671 tests.
+Scout replicated only the second file. Cautious saw the same
+12,871 items but kept that file intact. Scout beat cautious
+and the original pilot in all seven blocks, each at 1.210×.
+Median worker spread fell from 3.784 s with pilot to 457 ms.
+The extra copies raised collected items from 34,671 to 60,413.
+
+Scout took 8.252 s from scratch and beat warm hybrid in all seven
+blocks at 1.251×. Warm adaptive won all seven against scout with
+a standalone median of 8.141 s. Its scratch median was 20.156 s.
+The threshold was chosen with knowledge of D88. These results
+show the mechanism on that workload and need transfer checks.
