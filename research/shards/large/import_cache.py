@@ -11,7 +11,17 @@ from pathlib import Path
 from .run import ROOT
 
 SUFFIX = f".{sys.implementation.cache_tag}.pyc"
-RULES = ("none", "full", "large", "shared", "threaded", "bound", "bounded")
+RULES = (
+    "directory",
+    "none",
+    "full",
+    "large",
+    "shared",
+    "threaded",
+    "bound",
+    "bounded",
+    "compact",
+)
 # Floor of the maximum D129 crossover. See import_cost.fit.
 CUTOFF = 14_173
 POPCOUNT = (0, 1, 1, 2, 1, 2, 2, 3)
@@ -54,9 +64,9 @@ def choose(entries, rule):
         raise ValueError("Unknown reuse rule")
     if rule == "none":
         return []
-    if rule in ("bound", "bounded"):
+    if rule in ("bound", "bounded", "compact"):
         return sorted(n for n, entry in entries.items() if entry[0] > CUTOFF)
-    if rule in ("full", "threaded"):
+    if rule in ("full", "threaded", "directory"):
         return sorted(entries)
 
     def priority(name):
@@ -98,6 +108,10 @@ def restore(entries, rule, old_site, source, dest):
     old = roots(old_site)
     new = roots(Path(sysconfig.get_path("platlib")))
     selected = choose(entries, rule)
+    if rule in ("directory", "compact"):
+        from .directory import restore as grouped
+
+        return grouped(selected, old, new, source, dest)
 
     def link(name):
         label, relative = name.split("/", 1)

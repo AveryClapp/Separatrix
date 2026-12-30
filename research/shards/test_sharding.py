@@ -1778,6 +1778,62 @@ def test_dynamic(a): pass
             self.assertEqual(choose(entries, rule), ["b.py"])
         self.assertEqual(choose(entries, "threaded"), ["a.py", "b.py"])
 
+    def test_directory_restore(self):
+        import os
+        import py_compile
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from .large.directory import restore
+        from .large.import_cache import cached
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            old, new, source, dest = (
+                root / k for k in ("old", "new", "source", "dest")
+            )
+            for base in (old, new):
+                (base / "pkg").mkdir(parents=True)
+            entries = []
+            for i in range(8):
+                rel = Path("pkg") / f"module{i}.py"
+                a, b = old / rel, new / rel
+                a.write_text("v=1")
+                b.write_text("v=2" if i == 2 else "v=1")
+                os.utime(b, ns=(a.stat().st_atime_ns, a.stat().st_mtime_ns))
+                pyc = cached(source, a)
+                py_compile.compile(
+                    str(a),
+                    str(pyc),
+                    doraise=True,
+                    invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP,
+                )
+                if i == 1:
+                    b.unlink()
+                    os.link(a, b)
+                if i == 3:
+                    b.unlink()
+                if i == 4:
+                    b.unlink()
+                    b.symlink_to(a)
+                if i == 5:
+                    pyc.write_bytes(b"bad")
+                if i == 6:
+                    pyc.rename(pyc.with_suffix(".other"))
+                    pyc.symlink_to(pyc.with_suffix(".other"))
+                if i == 7:
+                    os.utime(b, (1, 1))
+                entries.append("wheel/" + str(rel))
+            linked = restore(entries, {"wheel": old}, {"wheel": new}, source, dest)
+            self.assertEqual(linked, entries[:2])
+            for key in linked:
+                rel = key.split("/", 1)[1]
+                self.assertTrue(
+                    cached(source, old / rel).samefile(cached(dest, new / rel))
+                )
+            with self.assertRaisesRegex(ValueError, "Invalid cache path"):
+                restore(["wheel/../bad.py"], {}, {}, source, dest)
+
     def test_threaded_restore(self):
         import os
         import py_compile

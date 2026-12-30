@@ -47,7 +47,8 @@ def audit_cache(entries, row):
             or any(v not in range(8) for v in values[1:])
         ):
             raise ValueError("Invalid module metadata")
-    eligible = set(row["live_full" if "live_full" in row else "median_full"]["linked"])
+    control = next(k for k in row if k.endswith("_full"))
+    eligible = set(row[control]["linked"])
     if not eligible or not eligible <= set(entries):
         raise ValueError("Invalid full reuse")
     for arm, item in row.items():
@@ -79,9 +80,13 @@ def audit_cache(entries, row):
                 raise ValueError("Writer drift")
 
 
-def verify(result, project, cost=False, box=False, rates=False, intact=False):
-    _, seed, arms = design(project, cost, box, rates, intact)
-    if cost and int(max(fit(archive("index")["rows"]))) != import_cache.CUTOFF:
+def verify(
+    result, project, cost=False, box=False, rates=False, intact=False, grouped=False
+):
+    _, seed, arms = design(project, cost, box, rates, intact, grouped)
+    if (cost or grouped) and int(
+        max(fit(archive("index")["rows"]))
+    ) != import_cache.CUTOFF:
         raise ValueError("D129 cutoff drift")
     data, target = study.inputs(project)
     panel, old, _, _ = live.STUDIES[project]
@@ -142,6 +147,8 @@ def verify(result, project, cost=False, box=False, rates=False, intact=False):
             plans = {"live": live.dispatch(compact, "robust")}
             if intact:
                 plans["intact"] = live.dispatch(compact, "intact")
+            if grouped:
+                plans["single"] = live.dispatch(compact, "single")
             if box or intact:
                 plans.update({m: live.dispatch(compact, m) for m in ("box", "single")})
         for arm, item in row.items():
@@ -260,7 +267,6 @@ def render(result, project, cost=False, box=False, rates=False, intact=False):
     number, _, arms = design(project, cost, box, rates, intact)
     data = verify(result, project, cost, box, rates, intact)
     rows = result["rows"]
-    prior = [r["observed"]["record_ns"] + r["observed"]["catalog_ns"] for r in rows]
     inventories = [r["entries"] for r in rows]
     if box or rates or intact:
         note = "All schedulers restore the same eligible files."
@@ -272,57 +278,12 @@ def render(result, project, cost=False, box=False, rates=False, intact=False):
             for c in inventories
         )
         note = f"Half-budget selections differed in {changed}/7 blocks."
-    calibration = (
-        data["source"]["calibration_ns"]
-        if project == "index"
-        else sum(t["wall_ns"] for t in data["source"]["jobs"])
-    ) + result["write_ns"]
     title = "independent uncertainty" if box else "cache transfer"
     if rates:
         title = "dependency exposure"
     if intact:
         title = "split ablation"
-    print(f"# D{number} · {project} {title}")
-    print(
-        f"\nSeven scouts matched {len(data['source']['ids']):,} source verdicts and {7 * len(arms)} target jobs matched {len(data['target']['ids']):,} verdicts."
-    )
-    print(
-        f"\nMedian source job including telemetry and catalog {median(prior) / 1e6:.2f} ms. Catalog {median(r['observed']['catalog_ns'] for r in rows) / 1e6:.2f} ms. Hybrid calibration and vector write {calibration / 1e6:.2f} ms."
-    )
-    print(
-        f"\nMedian ordinary inventory {median(map(len, inventories))} files, {median(volume(c, c) for c in inventories) / 2**20:.2f} MiB. {note}"
-    )
-    print("""
-Medians in ms. Target includes restore and profile read. Pair adds
-the required source job. Scratch also charges hybrid calibration.
-MiB measures admitted logical bytes after invalidation.
-
-| Arm | Files | MiB | Restore | Read | Target | Pair | Scratch |
-|:--|--:|--:|--:|--:|--:|--:|--:|""")
-    times = {}
-    for arm in arms:
-        samples = []
-        for r, p in zip(rows, prior):
-            t = r["targets"][arm]
-            wall = t["job"]["wall_ns"] + t["restore_ns"] + t["load_ns"]
-            samples.append(
-                [
-                    len(t["linked"]),
-                    volume(r["entries"], t["linked"]) / 2**20,
-                    t["restore_ns"],
-                    t["load_ns"],
-                    wall,
-                    p + wall,
-                    p + wall + (calibration if arm == "median_full" else 0),
-                ]
-            )
-        cols = list(zip(*samples))
-        times[arm] = cols[4:6]
-        print(
-            f"| {arm} | {median(cols[0])} | {median(cols[1]):.2f} | "
-            + " | ".join(f"{median(c) / 1e6:.2f}" for c in cols[2:])
-            + " |"
-        )
+    times = timing_table(result, data, project, number, arms, title, note)
     print("""
 Paired median savings and wins out of seven.
 
@@ -459,6 +420,63 @@ Paired feedback savings and wins out of seven.
                 print(f"| {a} | {b} | " + " | ".join(cells) + " |")
             print(f"\nUpper criterion {'met' if passed else 'missed'}.")
             exposure_detail(data, rows)
+    process_table(rows, arms)
+
+
+def timing_table(result, data, project, number, arms, title, note):
+    rows = result["rows"]
+    prior = [r["observed"]["record_ns"] + r["observed"]["catalog_ns"] for r in rows]
+    inventories = [r["entries"] for r in rows]
+    calibration = (
+        data["source"]["calibration_ns"]
+        if project == "index"
+        else sum(t["wall_ns"] for t in data["source"]["jobs"])
+    ) + result["write_ns"]
+    print(f"# D{number} · {project} {title}")
+    print(
+        f"\nSeven scouts matched {len(data['source']['ids']):,} source verdicts and {7 * len(arms)} target jobs matched {len(data['target']['ids']):,} verdicts."
+    )
+    print(
+        f"\nMedian source job including telemetry and catalog {median(prior) / 1e6:.2f} ms. Catalog {median(r['observed']['catalog_ns'] for r in rows) / 1e6:.2f} ms. Hybrid calibration and vector write {calibration / 1e6:.2f} ms."
+    )
+    print(
+        f"\nMedian ordinary inventory {median(map(len, inventories))} files, {median(volume(c, c) for c in inventories) / 2**20:.2f} MiB. {note}"
+    )
+    print("""
+Medians in ms. Target includes restore and profile read. Pair adds
+the required source job. Scratch also charges hybrid calibration.
+MiB measures admitted logical bytes after invalidation.
+
+| Arm | Files | MiB | Restore | Read | Target | Pair | Scratch |
+|:--|--:|--:|--:|--:|--:|--:|--:|""")
+    times = {}
+    for arm in arms:
+        samples = []
+        for r, p in zip(rows, prior):
+            t = r["targets"][arm]
+            wall = t["job"]["wall_ns"] + t["restore_ns"] + t["load_ns"]
+            samples.append(
+                [
+                    len(t["linked"]),
+                    volume(r["entries"], t["linked"]) / 2**20,
+                    t["restore_ns"],
+                    t["load_ns"],
+                    wall,
+                    p + wall,
+                    p + wall + (calibration if arm.startswith("median_") else 0),
+                ]
+            )
+        cols = list(zip(*samples))
+        times[arm] = cols[4:6]
+        print(
+            f"| {arm} | {median(cols[0])} | {median(cols[1]):.2f} | "
+            + " | ".join(f"{median(c) / 1e6:.2f}" for c in cols[2:])
+            + " |"
+        )
+    return times
+
+
+def process_table(rows, arms):
     print("""
 Target process detail in ms. Prepare includes publication.
 Plan and process sum workers. Phase and residual use the longest worker.

@@ -1,4 +1,4 @@
-"""D129–140. Pair each source scout with fresh released-wheel targets."""
+"""D129–144. Pair each source scout with fresh released-wheel targets."""
 
 import json
 import subprocess
@@ -31,7 +31,20 @@ COST_ARMS = [*ARMS[:-1], "live_bound", "live_threaded", "live_bounded"]
 BOX_ARMS = ["median_full", "live_full", "single_full", "box_full"]
 
 
-def design(project, cost, box=False, rates=False, intact=False):
+def design(project, cost, box=False, rates=False, intact=False, grouped=False):
+    if grouped:
+        if cost or box or rates or intact:
+            raise ValueError("Conflicting experiments")
+        i = ("index", "graph", "numerical", "mixed").index(project)
+        policy = "live" if project == "index" else "single"
+        rules = ["full", "directory", "bound", "compact"]
+        if project != "mixed":
+            rules.extend(("large", "none"))
+        return (
+            141 + i,
+            9111 + i,
+            ["median_directory", *(policy + "_" + rule for rule in rules)],
+        )
     if intact:
         if rates or cost or box or project != "numerical":
             raise ValueError("Invalid split ablation")
@@ -110,8 +123,18 @@ def source(base, project):
     (base / "observed.json").write_bytes(learn.encode(result))
 
 
-def measure(base, project, path, *, cost=False, box=False, rates=False, intact=False):
-    _, seed, arms = design(project, cost, box, rates, intact)
+def measure(
+    base,
+    project,
+    path,
+    *,
+    cost=False,
+    box=False,
+    rates=False,
+    intact=False,
+    grouped=False,
+):
+    _, seed, arms = design(project, cost, box, rates, intact, grouped)
     panel = live.STUDIES[project][0]
     data, expected = study.inputs(project)
     require(expected)
@@ -207,4 +230,5 @@ if __name__ == "__main__":
                 box="--box" in sys.argv,
                 rates="--exposure" in sys.argv,
                 intact="--intact" in sys.argv,
+                grouped="--directory" in sys.argv,
             )

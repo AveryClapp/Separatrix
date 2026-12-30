@@ -46,3 +46,26 @@ wins each on every panel. Require the same against standard cutoff
 separately for directory cutoff. On index additionally require 5%
 faster first failed call in four or more wins for each comparison
 using paired median savings. Report misses and retain all controls.
+
+## Reproduction
+
+Use the [D129 environments and timing boundaries](TRANSFER_CACHE.md)
+on a POSIX host supporting directory-relative hard links and
+no-follow opens. Use a fresh output path per measurement. For
+offline replay omit the JSON argument. Directory uses all eligible
+files, compact uses the frozen D133 cutoff of 14,174 bytes. Bound
+is the original implementation of that cutoff.
+
+```sh
+for spec in 'index d33-env' 'graph nx-3.5' 'numerical family-1.17.0' 'mixed series-2.3.3'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.transfer_cache "$1" "build/dir-$1.json" --directory || exit 1
+  python3 -m research.shards.large.directory_report "$1" "build/dir-$1.json"
+done
+```
+
+The offline audit derives the eligible set from standard full
+restore and verifies exact path lists in every arm. Revalidating
+the actual files requires rerunning the experiment. Hard links,
+shared paths and host filesystem state limit transfer to other
+runners. Unavailable or changed sources cannot be reused.
