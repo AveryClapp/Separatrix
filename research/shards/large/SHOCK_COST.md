@@ -1,0 +1,37 @@
+# D57 · price the extra collections before sharing
+
+D55 and D56 showed that improved balance can cost more than it
+saves. Freeze this alternative before timing a fresh pandas holdout.
+For each D55 proxy normalize file weights to unit total. Simulate a
+single file taking triple its estimated time, including the nominal
+case. For each candidate route and scenario score the larger of
+
+* the heaviest private worker load, and
+* total work divided by three, assuming perfectly divisible shared work.
+
+Add one quarter of the nominal shared mass to that maximum as a
+replication cost. This is a fixed heuristic representing two extra
+collections per shared file. The execution term is a lower bound in
+the divisible model. Batch granularity, setup and fixture repetition
+can all raise actual wall time. The penalty is an assumption, not an
+estimate from target runs. Minimize worst score across all scenarios,
+breaking ties toward less sharing. Test zero through three files,
+in D55 peak order with the same private blend placement. Zero uses
+plain static execution. Otherwise use the same FIFO claims of eight.
+No reference IDs or history enter the decision.
+
+Use previously unused pandas tests under tests/FOLDER/test_NAME.py
+in this order, with D32R environments for 2.3.2 → 2.3.3.
+
+* dtypes — common concat dtypes generic inference missing
+* dtypes/cast — can_hold_element construct_from_scalar construct_ndarray construct_object_arr dict_compat downcast find_common_type infer_datetimelike infer_dtype maybe_box_native promote
+* strings — api case_justify cat extract find_replace get_dummies split_partition string_array strings
+* tools — to_datetime to_numeric to_time to_timedelta
+
+Use all [D55 controls and checks](SLACK.md), adding priced last
+before shuffling seven blocks with seed 2082. Charge all selection,
+routing and validation. No designated failures. Require four wins
+and at least 5% lower paired median wall against each history-free
+alternative to favor priced. Report warm individual hybrid and
+whole-file LPT separately. Preserve upstream skips and abort on
+unexpected results.
