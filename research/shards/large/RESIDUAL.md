@@ -75,3 +75,23 @@ keeps protocol ordering inside shared queues. The comparison isolates
 file placement. The queue can change discontinuously when route scores
 are close. The one-job methods pay for loading the combined history
 archive even though only its first observation informs decisions.
+
+## D63 result
+
+[All 77 groupby jobs](RESIDUAL_GROUPBY.md) preserved 18,579 items
+including 79 skips or expected failures. IDs were stable across the
+two releases. Those 79 items alone accounted for 3.71 s outside test
+phases per prior job, summed across workers.
+
+Interval won all seven blocks against warm individual hybrid at
+1.070×. It collected 20,105 entries versus 55,737 for hybrid,
+taking 7.195 s including 4.03 ms for routing. Compared with nominal,
+17 files changed worker sets. Interval shared test_transform.py
+instead of a single-item file. It beat nominal in only three blocks
+and selective replication in two. The adoption criterion failed.
+
+Selective was fastest warm at 7.096 s but took 30.612 s from scratch.
+Interval required one calibration and took 14.947 s from scratch.
+Cyclic had the best scratch median at 7.906 s. This panel supports
+reducing duplicate collection on warm jobs. It provides little
+evidence for the added uncertainty model over nominal placement.

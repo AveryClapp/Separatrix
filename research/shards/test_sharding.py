@@ -1394,3 +1394,17 @@ def test_dynamic(a): pass
                 ]
                 scores.append(max(total, 3 * max(loads)) - base)
             self.assertEqual(excess(routes, endpoints, setup), max(scores))
+
+    def test_residual_groupby_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.residual_report import HERE, archive, render, verify
+
+        data = archive("groupby")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "groupby")
+        self.assertEqual(report.getvalue(), (HERE / "RESIDUAL_GROUPBY.md").read_text())
+        data["target"]["rows"][0]["interval"]["trace"].pop()
+        with self.assertRaisesRegex(ValueError, "Invalid ownership log"):
+            verify(data, "groupby")

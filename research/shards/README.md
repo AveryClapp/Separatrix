@@ -393,3 +393,10 @@ On [14,803 frame and Series cases](large/MANIFEST_CONTAINERS.md)
 hedge beat hybrid 7/7 at 1.103×. It made identical decisions to sharing
 the largest file on both panels. Bytes won from scratch on frames and
 Series, while whole-file LPT won warm.
+
+## D63–64 · protocol overhead uncertainty
+
+[Interval placement](large/RESIDUAL.md) beat warm individual hybrid
+[7/7 at 1.070× on 18,579 groupby cases](large/RESIDUAL_GROUPBY.md).
+Nominal placement won four blocks against interval. Cyclic won from
+scratch.
