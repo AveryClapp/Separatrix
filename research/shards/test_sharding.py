@@ -1760,6 +1760,56 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "integer oracle"):
             verify(runs)
 
+    def test_cache_budget(self):
+        from pathlib import Path
+        from sys import implementation
+
+        from .large.import_cache import cached, choose
+
+        entries = {
+            "wheel/b.py": [30, 7, 7],
+            "wheel/a.py": [60, 0, 7],
+            "wheel/c.py": [30, 7, 7],
+        }
+        self.assertEqual(choose(entries, "large"), ["wheel/a.py"])
+        self.assertEqual(choose(entries, "shared"), ["wheel/b.py", "wheel/c.py"])
+        self.assertEqual(choose(entries, "none"), [])
+        self.assertEqual(choose(entries, "full"), sorted(entries))
+        with self.assertRaises(ValueError):
+            choose(entries, "bogus")
+        self.assertEqual(
+            cached(Path("/cache"), Path("/env/pkg/mod.py")),
+            Path(f"/cache/env/pkg/mod.{implementation.cache_tag}.pyc"),
+        )
+
+    def test_reuse_requires_identical_source(self):
+        import os
+        import py_compile
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from .large.import_cache import eligible
+
+        with TemporaryDirectory() as tmp:
+            a, b, pyc = (Path(tmp) / name for name in ("a.py", "b.py", "a.pyc"))
+            a.write_text("x=1")
+            b.write_text("x=1")
+            os.utime(b, ns=(a.stat().st_atime_ns, a.stat().st_mtime_ns))
+            py_compile.compile(
+                str(a),
+                str(pyc),
+                doraise=True,
+                invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP,
+            )
+            self.assertTrue(eligible(pyc, a, b))
+            b.write_text("x=2")
+            os.utime(b, ns=(a.stat().st_atime_ns, a.stat().st_mtime_ns))
+            self.assertFalse(eligible(pyc, a, b))
+            b.unlink()
+            self.assertFalse(eligible(pyc, a, b))
+            pyc.write_bytes(b"invalid")
+            self.assertFalse(eligible(pyc, a, a))
+
     def test_bytecode_reports(self):
         import io
         from contextlib import redirect_stdout

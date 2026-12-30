@@ -64,3 +64,42 @@ size-only control, hybrid, first failure and complete wall
 separately. Count first failed calls and setup errors independently.
 Reuse has no effect on test selection. Report misses and any
 profile or materialization overhead.
+
+## Reproduction
+
+Use the [D96–99 environments](LEARN.md), [D120 regression
+environment](FIXTURE.md) and [D125 mixed settings](BYTECODE.md).
+Each target interpreter launches the corresponding pinned source
+interpreter from the build directory. All installed wheels must
+remain immutable for the duration. Measure into fresh paths.
+An interrupted run leaves a partial file for diagnosis only.
+
+```sh
+for spec in 'index d33-env' 'graph nx-3.5' 'numerical family-1.17.0' 'mixed series-2.3.3'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.transfer_cache "$1" "build/cache-$1.json" || exit 1
+  python3 -m research.shards.large.transfer_report "$1" "build/cache-$1.json"
+done
+python3 -m research.shards.large.transfer_report index | diff - research/shards/large/TRANSFER_INDEX.md
+```
+
+The target clock includes loading and sorting the inventory,
+validating files, linking, reading the scheduling profile and
+running workers through verdict checks. The source clock includes
+instrumentation, summary generation and inventory writing.
+Interpreter launches for the experiment coordinator, temporary
+directory cleanup, prefix enumeration after the target, serial
+controls, and offline checks are outside job time. In the no-reuse
+arm the source still pays for observation. Pair totals model
+a required prior job. They do not justify adding a source job
+solely for reuse. Prior hybrid calibration is reported separately.
+
+Archives retain the relative module inventory and worker presence
+masks, admitted paths, all timing records and assignment evidence.
+Offline checks reconstruct the selection and ensure every arm
+admits the intersection of that selection with the full arm's
+validated paths. The installed files and compiled code are not
+distributed. Rechecking the source bytes requires a fresh run.
+The timestamp header check intentionally rejects identical sources
+whose installation times differ. Successful linking does not
+establish that Python loaded every file.

@@ -892,12 +892,14 @@ def execute(
     if bytecode is not None:
         mode, prefix = bytecode
         if (
-            mode not in ("off", "one", "all", "switch")
+            mode not in ("off", "one", "all", "switch", "observe")
             or not prefix.is_absolute()
             or not prefix.is_dir()
         ):
             raise ValueError("Invalid bytecode configuration")
-        writer = mode == "all" or (mode in ("one", "switch") and inline["worker"] == 0)
+        writer = mode in ("all", "observe") or (
+            mode in ("one", "switch") and inline["worker"] == 0
+        )
         env["PYTHONPYCACHEPREFIX"] = str(prefix)
         if writer:
             del env["PYTHONDONTWRITEBYTECODE"]
@@ -972,6 +974,8 @@ def execute(
         cmd.extend(["-p", "research.shards.large.ma_setup"])
     if protocol:
         cmd.extend(["-p", "research.shards.large.protocol"])
+    if bytecode is not None and mode == "observe":
+        cmd.extend(["-p", "research.shards.large.import_observer"])
     if bytecode is not None and mode == "switch":
         cmd.extend(["-p", "research.shards.large.handoff"])
     if stable_examples:
@@ -1038,6 +1042,8 @@ def execute(
         if raw["bytecode"] != [str(prefix), writer]:
             raise ValueError("Bytecode flags drift")
         result["writer"] = writer
+        if mode == "observe":
+            result.update(at_start=raw["at_start"], at_finish=raw["at_finish"])
     if stable_examples:
         result["properties"] = raw["properties"]
     if "filter_counts" in raw:

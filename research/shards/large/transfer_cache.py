@@ -1,0 +1,163 @@
+"""D129–132. Pair each source scout with fresh released-wheel targets."""
+
+import json
+import subprocess
+import sys
+import sysconfig
+from importlib.metadata import version
+from pathlib import Path
+from random import Random
+from tempfile import TemporaryDirectory
+from time import perf_counter_ns as clock
+
+from . import bytecode_study as study
+from . import chain, import_cache, learn, live, stream
+from .datetime_reference import OLD
+from .run import ROOT, execute
+
+ENVS = {
+    "index": "series-2.3.2",
+    "graph": "nx-3.4.2",
+    "numerical": "family-1.16.0",
+    "mixed": "series-2.3.2",
+}
+ARMS = ["median_full", "live_none", "live_full", "live_large", "live_shared"]
+
+
+def require(expected):
+    if (
+        sys.version_info[:3] != (3, 12, 16)
+        or sys.implementation.name != "cpython"
+        or sys.flags.optimize
+        or any(version(p) != v for p, v in expected.items())
+    ):
+        raise ValueError("Environment drift")
+
+
+def source(base, project):
+    panel, old, _, _ = live.STUDIES[project]
+    expected = OLD if project == "index" else old
+    require(expected)
+    ref = json.loads((base / "reference.json").read_bytes())
+    stable = project == "mixed"
+    prefix = base / "cache"
+    prefix.mkdir()
+    start = clock()
+    job = stream.trial(
+        base,
+        ref,
+        "scout",
+        panel,
+        protocol=True,
+        bytecode=("observe", prefix),
+        stable_examples=stable,
+    )
+    summary = learn.summary(ref["ids"], panel, job)
+    (base / "live.json").write_bytes(learn.encode(summary))
+    recorded = clock()
+    site = Path(sysconfig.get_path("platlib"))
+    entries = import_cache.catalog(prefix, site, job)
+    (base / "manifest.json").write_bytes(learn.encode(entries))
+    cataloged = clock()
+    if sys.argv[-1] == "--serial":
+        oracle = execute(base, panel, reference=ref, stable_examples=stable)
+    else:
+        oracle = None
+    result = {
+        "job": job,
+        "record_ns": recorded - start,
+        "catalog_ns": cataloged - recorded,
+        "site": str(site),
+        "oracle": oracle,
+        "packages": expected,
+    }
+    (base / "observed.json").write_bytes(learn.encode(result))
+
+
+def measure(base, project, path):
+    panel = live.STUDIES[project][0]
+    data, expected = study.inputs(project)
+    require(expected)
+    ref = chain.reference(data)
+    feedback = project == "index"
+    start = clock()
+    oracle = execute(
+        base,
+        panel,
+        reference=ref,
+        feedback_start=start if feedback else None,
+        stable_examples=project == "mixed",
+    )
+    elapsed = clock() - start
+    vectors = study.profiles(data, project)
+    start = clock()
+    (base / "median.json").write_bytes(learn.encode(vectors))
+    write = clock() - start
+    result = {
+        "oracle": oracle,
+        "oracle_ns": elapsed,
+        "write_ns": write,
+        "packages": expected,
+        "rows": [],
+    }
+    rng = Random(6111 + list(ENVS).index(project))
+    source_ref = {k: data["source"][k] for k in ("ids", "outcomes")}
+    (base / "reference.json").write_bytes(learn.encode(source_ref))
+    for i in range(7):
+        with TemporaryDirectory(dir=base) as tmp:
+            folder = Path(tmp)
+            (folder / "reference.json").hardlink_to(base / "reference.json")
+            (folder / "median.json").hardlink_to(base / "median.json")
+            cmd = [
+                ROOT / "build" / ENVS[project] / "bin/python",
+                "-B",
+                "-m",
+                __spec__.name,
+                project,
+                folder,
+                "--source",
+            ]
+            if i == 0:
+                cmd.append("--serial")
+            subprocess.run(cmd, check=True, cwd=ROOT)
+            observed = json.loads((folder / "observed.json").read_bytes())
+            old_site = Path(observed.pop("site"))
+            entries = json.loads((folder / "manifest.json").read_bytes())
+            order = ARMS.copy()
+            rng.shuffle(order)
+            row = {}
+            for arm in order:
+                policy, rule = arm.split("_")
+                with TemporaryDirectory(dir=folder) as tmp2:
+                    prefix = Path(tmp2)
+                    start = clock()
+                    linked = []
+                    if rule != "none":
+                        manifest = json.loads((folder / "manifest.json").read_bytes())
+                        linked = import_cache.restore(
+                            manifest, rule, old_site, folder / "cache", prefix
+                        )
+                    restore = clock() - start if rule != "none" else 0
+                    run = study.job(
+                        folder, panel, ref, feedback, policy, ("switch", prefix)
+                    )
+                    row[arm] = {**run, "linked": linked, "restore_ns": restore}
+            result["rows"].append(
+                {"observed": observed, "entries": entries, "targets": row}
+            )
+            temp = path.with_name(path.name + ".partial")
+            temp.write_bytes(learn.encode(result))
+            print(i, flush=True)
+    temp.rename(path)
+
+
+if __name__ == "__main__":
+    name = sys.argv[1]
+    path = Path(sys.argv[2])
+    if "--source" in sys.argv:
+        source(path, name)
+    else:
+        if path.exists() or path.with_name(path.name + ".partial").exists():
+            raise FileExistsError(path)
+        with TemporaryDirectory(dir=ROOT / "build") as tmp:
+            measure(Path(tmp), name, path)
