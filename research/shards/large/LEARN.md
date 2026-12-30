@@ -65,3 +65,16 @@ at 1.293× and scout in seven at 1.056×. It met the warm criterion
 but lost every block to three-profile LPT. The collection endpoint
 changed six assignments and lost five blocks to fixed. From scratch
 scout won at 2.118 s versus 4.026 s for learned.
+
+## D99 · held-out graph algorithms
+
+Freeze transfer to NetworkX 3.4.2 → 3.5, outside the pandas and
+SciPy panels used to design the method. Use the 65 test_*.py
+modules in classes/tests and algorithms/{assortativity, centrality,
+components, operators, shortest_paths, traversal, tree}/tests, sorted
+by package-relative path. Both wheels contain the same files.
+Use D51's SciPy 1.16.0 environment with NumPy 2.3.1, adding only
+the corresponding NetworkX version. Use the same D96 design,
+thresholds, upstream selection, seed policy and checks with seed
+2121. Retain slow-test skips and verify exact serial verdicts on
+each release. No designated failures. Report this separately.
