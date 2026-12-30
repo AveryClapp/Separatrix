@@ -105,3 +105,12 @@ a consistent benefit from using measured collection as a second
 endpoint. Both new policies used the same first recorded source
 job for every target repetition. [D100–103](CHAIN.md) test the
 effect of varying that observation.
+
+## D99R dependency correction
+
+D99 stopped after the 2,183-case source reference. A class-level
+pandas import skip removed every collected item from test_group.py,
+so file assignment failed before transfer. Install pandas 2.3.3,
+python-dateutil 2.9.0.post0, six 1.17.0, pytz 2026.6 and tzdata
+2026.6 on both releases. Collection now gives 2,207 and 2,244
+items. Restart from scratch with the same files and checks.
