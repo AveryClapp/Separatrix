@@ -73,6 +73,54 @@ SERIES_PANEL = (
         ]
     ],
 )
+ARRAY_PANEL = (
+    "pandas",
+    [
+        f"tests/{folder}/test_{name}.py"
+        for folder, names in [
+            [
+                "arrays/boolean",
+                "arithmetic astype comparison construction function indexing logical ops reduction repr",
+            ],
+            [
+                "arrays/categorical",
+                "algos analytics api astype constructors dtypes indexing map missing operators replace repr sorting subclass take warnings",
+            ],
+            [
+                "arrays/floating",
+                "arithmetic astype comparison concat construction contains function repr to_numpy",
+            ],
+            [
+                "arrays/integer",
+                "arithmetic comparison concat construction dtypes function indexing reduction repr",
+            ],
+            ["arrays/interval", "astype formats interval overlaps"],
+            ["arrays/masked", "arithmetic function indexing"],
+            [
+                "arrays/sparse",
+                "accessor arithmetics array astype combine_concat constructors dtype indexing libsparse reductions unary",
+            ],
+        ]
+        for name in names.split()
+    ],
+)
+WINDOW_PANEL = (
+    "pandas",
+    [
+        f"tests/{folder}/test_{name}.py"
+        for folder, names in [
+            [
+                "window",
+                "api apply base_indexer cython_aggregations dtypes ewm expanding groupby pairwise rolling rolling_functions rolling_quantile timeseries_window",
+            ],
+            [
+                "resample",
+                "base datetime_index period_index resample_api resampler_grouper time_grouper timedelta",
+            ],
+        ]
+        for name in names.split()
+    ],
+)
 RESHAPE_PANEL = (
     "pandas",
     [
@@ -306,6 +354,8 @@ def execute(
         FRAME_PANEL,
         INDEX_PANEL,
         RESHAPE_PANEL,
+        ARRAY_PANEL,
+        WINDOW_PANEL,
         LIB_PANEL,
         COLD_NUMPY_PANEL,
         GEOMETRY_PANEL,
@@ -358,6 +408,8 @@ def execute(
         FRAME_PANEL,
         INDEX_PANEL,
         RESHAPE_PANEL,
+        ARRAY_PANEL,
+        WINDOW_PANEL,
         LIB_PANEL,
         COLD_NUMPY_PANEL,
         GEOMETRY_PANEL,

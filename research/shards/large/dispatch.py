@@ -72,11 +72,14 @@ def replay(plan, trace, runs):
 
 def partition(source, ids, shared):
     """Return private tests and globally consistent queue in local coordinates."""
+    files = {shared} if isinstance(shared, str) else set(shared)
     private = []
     indices = []
     for i, n in enumerate(ids):
-        (indices if n.split("::", 1)[0] == shared else private).append(i)
-    if not indices:
+        (indices if n.split("::", 1)[0] in files else private).append(i)
+    if not indices or {ids[i].split("::", 1)[0] for i in indices} != files:
         raise ValueError("Missing shared file")
-    plan = batches(source, [ids[i] for i in indices], "novelty")
+    plan = batches(
+        source, [ids[i] for i in indices], "fifo" if source is None else "novelty"
+    )
     return private, [[indices[i] for i in batch] for batch in plan]

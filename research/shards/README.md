@@ -344,3 +344,9 @@ On the [known pandas dependency failures](large/RESERVE_FEEDBACK.md),
 the prioritized partial queue reported failure in 906 ms versus
 1,259 ms for individual hybrid. File size with priority won at 860 ms.
 All 70 jobs completed the full suite.
+
+## D55–56 · sizing a shared queue without timing history
+
+The [three-proxy rule](large/SLACK.md) beat individual hybrid
+[7/7 at 1.117× on pandas arrays](large/SLACK_ARRAY.md).
+Static blend beat it in all seven blocks without calibration.

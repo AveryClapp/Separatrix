@@ -58,7 +58,12 @@ def reconstruct(source, ids, job, *, method, priority=None):
     routes = routing(source, method)
     if routes != job["routes"] or not 0 < job["route_ns"] < job["publish_ns"]:
         raise ValueError("Reserve route drift")
-    private, plan = partition(first(source), ids, shared_file(routes))
+    return replay_partial(first(source), ids, job, routes, priority)
+
+
+def replay_partial(profile, ids, job, routes, priority=None):
+    shared = [f for f, workers in routes.items() if len(workers) > 1]
+    private, plan = partition(profile, ids, shared)
     if priority:
         private.sort(key=lambda i: priority not in ids[i])
     shards = replay(plan, job["trace"], job["runs"])
@@ -73,15 +78,31 @@ def job(base, source, ref, method, panel, *, feedback=False, priority=None):
         return routed_trial(base, source, ref, "static", panel=panel, router=reserve)
     if method not in ("reserve_one", "reserve"):
         return baseline(base, source, ref, method, panel)
+    return partial_trial(
+        base,
+        ref,
+        method,
+        panel,
+        lambda: routing(source, method),
+        source,
+        feedback=feedback,
+        priority=priority,
+    )
+
+
+def partial_trial(
+    base, ref, method, panel, router, source=None, *, feedback=False, priority=None
+):
     start = clock()
-    routes = routing(source, method)
-    shared = shared_file(routes)
+    routes = router()
+    shared = [f for f, workers in routes.items() if len(workers) > 1]
     planned = clock()
     log = base / "claims.bin"
     log.write_bytes(b"")
     path = base / "queue.json"
-    profile = first(source)
-    path.write_text(json.dumps(profile))
+    profile = first(source) if source is not None else None
+    if profile:
+        path.write_text(json.dumps(profile))
     groups = positions(ref["ids"])
     published = clock()
 
@@ -101,7 +122,7 @@ def job(base, source, ref, method, panel, *, feedback=False, priority=None):
                 "shared": shared,
                 "method": method,
                 "worker": w,
-                "source": str(path),
+                "source": str(path) if profile else None,
             },
         )
         return indices, run
@@ -114,7 +135,7 @@ def job(base, source, ref, method, panel, *, feedback=False, priority=None):
     shards = replay(plan, trace, runs)
     for w, (indices, run) in enumerate(results):
         observed = [[indices[i] for i in batch] for batch in run.pop("batches")]
-        private = [i for i in indices if ref["ids"][i].split("::", 1)[0] != shared]
+        private = [i for i in indices if ref["ids"][i].split("::", 1)[0] not in shared]
         if priority:
             private.sort(key=lambda i: priority not in ref["ids"][i])
         shards[w] = private + shards[w]

@@ -50,3 +50,37 @@ panels. No parameter changes between panels.
 
 * window — api apply base_indexer cython_aggregations dtypes ewm expanding groupby pairwise rolling rolling_functions rolling_quantile timeseries_window
 * resample — base datetime_index period_index resample_api resampler_grouper time_grouper timedelta
+
+## Reproduction
+
+Use the [D32R pinned environments](SERIES.md). From the repository
+root, set panel to array or window and use a fresh output directory.
+
+```sh
+panel=array
+for version in 2.3.2 2.3.3; do
+  build/series-$version/bin/python -m research.shards.large.slack "$panel" "build/slack-$panel" || exit 1
+done
+python3 -m research.shards.large.slack_report "$panel" "build/slack-$panel"
+python3 -m research.shards.large.slack_report "$panel" | diff - "research/shards/large/SLACK_$(echo "$panel" | tr a-z A-Z).md"
+```
+
+The last command uses the compressed archive alone. The median row
+uses individual hybrid with three prior protocol timings per test.
+First use includes history loading and reconstruction where applicable.
+Scratch also charges source jobs. Serial reference jobs are separate
+experimental controls. All comparisons use local three-worker runs.
+
+## D55 result
+
+[Array report](SLACK_ARRAY.md) · 62 files and 5,141 items per job.
+Slack beat warm individual hybrid in seven of seven blocks at 1.117×.
+Sharing three files reduced the largest measured private share from
+62.44% to 39.60% compared with sharing one, still above the 29.71%
+proxy estimate. Even the estimate missed the threshold at the cap.
+
+The cold criterion failed. Blend won all seven blocks against slack
+with 1,161 ms median versus 1,197 ms. Slack collected 2,024 extra
+items and cut median worker wall spread, but that balance did not
+pay for replication. Warm whole-file LPT took 1,066 ms and cost
+4,758 ms from scratch. Keep slack experimental.

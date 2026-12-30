@@ -1075,3 +1075,42 @@ class PlannerTest(TestCase):
         next(r for r in runs if r["reports_ns"])["reports_ns"].pop()
         with self.assertRaisesRegex(ValueError, "Failure identity drift"):
             render(data)
+
+    def test_cold_reserve_threshold_and_cap(self):
+        from .large.slack import route
+
+        # Uniform 7-file panel leaves 2/7 on each worker after sharing one.
+        for n, expected in [(7, 1), (8, 2), (9, 3), (12, 3), (4, 1)]:
+            names = [str(i) for i in range(n)]
+            values = {f: [100, 40, 2] for f in reversed(names)}
+            panel = ("pandas", names)
+            routes = route(values, "slack", panel)
+            self.assertEqual([f for f in names if len(routes[f]) > 1], names[:expected])
+            self.assertEqual(
+                sum(len(v) > 1 for v in route(values, "single", panel).values()), 1
+            )
+            self.assertEqual({v[0] for v in routes.values() if len(v) == 1}, {0, 1, 2})
+
+    def test_cold_partition_across_files(self):
+        from .large.dispatch import partition
+
+        ids = ["a::x", "b::x", "c::x", *(f"d::{i}" for i in range(8))]
+        private, plan = partition(None, ids, ["d", "b"])
+        self.assertEqual(private, [0, 2])
+        self.assertEqual(plan, [[1, *range(3, 10)], [10]])
+        with self.assertRaisesRegex(ValueError, "Missing shared file"):
+            partition(None, ids, ["a", "missing"])
+
+    def test_cold_array_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.slack_report import HERE, archive, render, verify
+
+        data = archive("array")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "array")
+        self.assertEqual(report.getvalue(), (HERE / "SLACK_ARRAY.md").read_text())
+        data["target"]["rows"][0]["slack"]["trace"].pop()
+        with self.assertRaisesRegex(ValueError, "Invalid ownership log"):
+            verify(data, "array")
