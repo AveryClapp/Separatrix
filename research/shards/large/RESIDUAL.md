@@ -95,3 +95,20 @@ Interval required one calibration and took 14.947 s from scratch.
 Cyclic had the best scratch median at 7.906 s. This panel supports
 reducing duplicate collection on warm jobs. It provides little
 evidence for the added uncertainty model over nominal placement.
+
+## D64R environment amendment
+
+D64 stopped during the 2.3.1 serial reference. The C extension fixture
+in test_array_interface.py::test_cstruct requires Meson, which was
+missing. The run ended with 9,499 passes, 24 skips, 17 expected
+failures and one setup error before any calibration or target timing.
+For D64R keep all tests and settings, supply Meson from a separate
+environment and rerun in a fresh directory. The fixture build is
+charged on every invocation. Run these commands before the NumPy
+loop above with a working C compiler and Ninja (1.13.2 here).
+
+```sh
+uv venv --python 3.12.16 build/d64-tools
+uv pip install --python build/d64-tools/bin/python meson==1.8.3
+export PATH="$PWD/build/d64-tools/bin:$PATH"
+```

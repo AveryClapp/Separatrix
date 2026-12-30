@@ -39,7 +39,7 @@ def verify(data, project):
 
 def render(data, project):
     verify(data, project)
-    title = {"groupby": "D63 · pandas groupby", "core": "D64 · NumPy core"}[project]
+    title = {"groupby": "D63 · pandas groupby", "core": "D64R · NumPy core"}[project]
     single = ("reserve_one", *SCENARIOS)
     render_table(data, title, methods=METHODS, first_only=single)
     source = data["source"]
