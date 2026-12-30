@@ -693,3 +693,13 @@ saved 10.70% on NetworkX and 6.02% on SciPy versus full local reuse,
 including validation and linking. Counting the source job reduced
 these gains to 4.95% and 2.79%. Concurrent full restore missed the
 5% target on both panels.
+
+## D135–138 · separate uncertainty from live scheduling
+
+[Independent file intervals](large/BOX.md) changed the initial
+placement on 23 of 28 paired blocks versus single-model dispatch.
+Single beat individual hybrid in all 28 comparisons with matched
+full restore. Paired median target savings ranged from 16.72% to
+27.12%. Neither uncertainty rule met its criterion on any panel.
+[The largest imbalance](large/BOX_BUDGET.md) left by single was
+1.04% of target time. Reducing total work is the next priority.

@@ -9,7 +9,7 @@ from random import Random
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns as clock
 
-from . import chain, dependency, literal, literal_report, live, series, stream
+from . import chain, dependency, exposure, literal, literal_report, live, series, stream
 from .frame import rebuild
 from .learn import ROOT, encode
 from .run import MIXED_PANEL, execute
@@ -57,7 +57,7 @@ def job(base, panel, ref, feedback, policy, cache):
     start = clock()
     path = base / ("median.json" if policy == "median" else "live.json")
     profile = (
-        json.loads(path.read_bytes()) if policy == "median" or not feedback else None
+        json.loads(path.read_bytes()) if policy != "live" or not feedback else None
     )
     load = clock() - start if profile is not None else 0
     if policy == "median":
@@ -70,6 +70,17 @@ def job(base, panel, ref, feedback, policy, cache):
             feedback=feedback,
             bytecode=cache,
             stable_examples=panel == MIXED_PANEL,
+        )
+    elif feedback and policy in exposure.METHODS:
+        t = stream.trial(
+            base,
+            ref,
+            "stream_bytes",
+            panel,
+            feedback=True,
+            bytecode=cache,
+            priority="dateutil",
+            dispatch=partial(exposure.dispatch, profile, policy),
         )
     elif feedback:
         t = literal.trial(base, panel, ref, "fixture", None, bytecode=cache)

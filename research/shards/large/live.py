@@ -49,7 +49,7 @@ def box(profile):
 
 
 def dispatch(profile, method):
-    if len(profile) < 4 or method not in ("single", "robust", "box"):
+    if len(profile) < 4 or method not in ("single", "robust", "box", "intact"):
         raise ValueError("Invalid live model")
     for row in profile.values():
         if (
@@ -59,8 +59,9 @@ def dispatch(profile, method):
             or sum(row[2:4]) != sum(row[4:])
         ):
             raise ValueError("Invalid residue sums")
-    if method == "box":
-        return box(profile)
+    if method in ("box", "intact"):
+        order, split = box(profile)
+        return order, split and method == "box"
     scenarios = []
     for observed in range(1 + int(method == "robust")):
         setup = {}

@@ -131,3 +131,26 @@ regression against single. Report all arms. Compute the paired
 change in longest-minus-mean worker duration. If box does not
 split, count the block anyway and report how often the two plans
 actually differ.
+
+## D138 · pooled pandas and overall decision
+
+[The overlapping 34,671-case panel](BOX_POOLED.md) nearly tied.
+Box saved 0.04% against single and 0.59% against robust, with four
+wins each. Single beat hybrid in seven blocks by a paired median
+16.72%. Both uncertainty criteria missed on every panel. Retain
+single as the live control for subsequent work. No default changes.
+
+[Elapsed-time accounting](BOX_BUDGET.md) bounds what redistribution
+alone can do. Single's longest worker exceeded the average by at
+most 1.04% of target wall across all 28 jobs. At fixed summed worker
+duration and outside cost, even free, perfect balance would have
+missed 2% everywhere. In mixed pandas the average gain against
+hybrid was 3.62 s, including 1.70 s in worker time outside test
+phases and 1.26 s from reduced imbalance. The live baseline
+leaves more scope for removing work than for balancing it.
+
+```sh
+python3 -m research.shards.large.box_budget | diff - research/shards/large/BOX_BUDGET.md
+build/family-1.17.0/bin/python -m research.shards.large.transfer_cache numerical build/intact.json --intact
+python3 -m research.shards.large.transfer_report numerical build/intact.json --intact
+```

@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import median
 
 from . import bytecode_study as study
-from . import import_cache, learn, literal, literal_report, live, stream
+from . import exposure, import_cache, learn, literal, literal_report, live, stream
 from .bytecode_report import check_properties, metrics
 from .combined_report import replay_stream
 from .dependency_report import first
@@ -17,10 +17,14 @@ from .learn_report import blocks
 from .transfer_cache import OLD, design
 
 
-def archive(project, cost=False, box=False):
+def archive(project, cost=False, box=False, rates=False, intact=False):
     prefix = "import_cost" if cost else "transfer_cache"
     if box:
         prefix = "box"
+    if rates:
+        prefix = "exposure"
+    if intact:
+        prefix = "intact"
     with gzip.open(HERE / f"{prefix}_{project}.json.gz", "rt") as f:
         return json.load(f)
 
@@ -43,7 +47,7 @@ def audit_cache(entries, row):
             or any(v not in range(8) for v in values[1:])
         ):
             raise ValueError("Invalid module metadata")
-    eligible = set(row["live_full"]["linked"])
+    eligible = set(row["live_full" if "live_full" in row else "median_full"]["linked"])
     if not eligible or not eligible <= set(entries):
         raise ValueError("Invalid full reuse")
     for arm, item in row.items():
@@ -75,8 +79,8 @@ def audit_cache(entries, row):
                 raise ValueError("Writer drift")
 
 
-def verify(result, project, cost=False, box=False):
-    _, seed, arms = design(project, cost, box)
+def verify(result, project, cost=False, box=False, rates=False, intact=False):
+    _, seed, arms = design(project, cost, box, rates, intact)
     if cost and int(max(fit(archive("index")["rows"]))) != import_cache.CUTOFF:
         raise ValueError("D129 cutoff drift")
     data, target = study.inputs(project)
@@ -128,10 +132,17 @@ def verify(result, project, cost=False, box=False):
             files = literal.rank(
                 stream.order(panel, known["features"], "stream_bytes"), known["matches"]
             )
-            shared = False
+            plans = {"live": (files, False)}
+            if rates:
+                summary = exposure.summary(prior, compact)
+                plans.update(
+                    {m: exposure.dispatch(summary, m) for m in exposure.METHODS}
+                )
         else:
             plans = {"live": live.dispatch(compact, "robust")}
-            if box:
+            if intact:
+                plans["intact"] = live.dispatch(compact, "intact")
+            if box or intact:
                 plans.update({m: live.dispatch(compact, m) for m in ("box", "single")})
         for arm, item in row.items():
             t = item["job"]
@@ -141,18 +152,21 @@ def verify(result, project, cost=False, box=False):
             if (
                 type(load) is not int
                 or load < 0
-                or (load == 0) != (feedback and is_live)
+                or (load == 0) != (feedback and policy == "live")
             ):
                 raise ValueError("Read cost drift")
             if is_live:
-                if not feedback:
-                    files, shared = plans[policy]
+                files, shared = plans[policy]
                 if (
                     t["features"] != known["features"]
                     or not 0 < t["route_ns"] < t["publish_ns"]
                 ):
                     raise ValueError("Feature drift")
-                if feedback and any(t[k] != known[k] for k in ("matches", "fixtures")):
+                if (
+                    feedback
+                    and policy == "live"
+                    and any(t[k] != known[k] for k in ("matches", "fixtures"))
+                ):
                     raise ValueError("Fixture drift")
                 expected = stream.replay(
                     ids,
@@ -206,13 +220,13 @@ Live uses robust dispatch.
         print(f"| {a} | {b} | {any_change} | {start} | {split} |")
 
 
-def render(result, project, cost=False, box=False):
-    number, _, arms = design(project, cost, box)
-    data = verify(result, project, cost, box)
+def render(result, project, cost=False, box=False, rates=False, intact=False):
+    number, _, arms = design(project, cost, box, rates, intact)
+    data = verify(result, project, cost, box, rates, intact)
     rows = result["rows"]
     prior = [r["observed"]["record_ns"] + r["observed"]["catalog_ns"] for r in rows]
     inventories = [r["entries"] for r in rows]
-    if box:
+    if box or rates or intact:
         note = "All schedulers restore the same eligible files."
     elif cost:
         note = f"Minimum admitted size for threshold arms {import_cache.CUTOFF + 1:,} bytes."
@@ -228,6 +242,10 @@ def render(result, project, cost=False, box=False):
         else sum(t["wall_ns"] for t in data["source"]["jobs"])
     ) + result["write_ns"]
     title = "independent uncertainty" if box else "cache transfer"
+    if rates:
+        title = "dependency exposure"
+    if intact:
+        title = "split ablation"
     print(f"# D{number} · {project} {title}")
     print(
         f"\nSeven scouts matched {len(data['source']['ids']):,} source verdicts and {7 * len(arms)} target jobs matched {len(data['target']['ids']):,} verdicts."
@@ -274,7 +292,15 @@ Paired median savings and wins out of seven.
 
 | Candidate | Control | Target | Pair |
 |:--|:--|--:|--:|""")
-    if box:
+    if intact:
+        pairs = [("intact_full", m) for m in arms[:-1]] + [
+            ("box_full", "single_full"),
+            ("single_full", "median_full"),
+            ("box_full", "median_full"),
+        ]
+    elif rates:
+        pairs = [("upper_full", m) for m in arms[:-1]] + [("live_full", "median_full")]
+    elif box:
         pairs = [("box_full", m) for m in arms[:-1]] + [
             ("live_full", "single_full"),
             ("single_full", "median_full"),
@@ -288,7 +314,7 @@ Paired median savings and wins out of seven.
         ]
     else:
         pairs = [("live_shared", m) for m in arms[:-1]]
-    if not box:
+    if not box and not rates and not intact:
         pairs += [
             ("live_full", "live_none"),
             ("live_full", "median_full"),
@@ -304,7 +330,28 @@ Paired median savings and wins out of seven.
         wins, gain, _, _ = live.compare(times[control][0], times[candidate][0])
         return wins >= 4 and gain >= threshold
 
-    if box:
+    if intact:
+        passed = (
+            meets("intact_full", "box_full")
+            and live.compare(times["single_full"][0], times["intact_full"][0])[1]
+            >= -0.02
+        )
+        print(f"\nIntact criterion {'met' if passed else 'missed'}.")
+
+        def gap(item):
+            values = [r["process_ns"] for r in item["job"]["runs"]]
+            return max(values) - sum(values) / 3
+
+        differences = []
+        changes = 0
+        for row in rows:
+            a, b = (row["targets"][m] for m in ("box_full", "intact_full"))
+            differences.append(gap(a) - gap(b))
+            changes += len(a["job"]["trace"]) != len(b["job"]["trace"])
+        print(
+            f"\nSplit differed in {changes}/7 blocks. Paired median reduction in longest minus mean worker duration {median(differences) / 1e6:.2f} ms."
+        )
+    elif box:
         passed = meets("box_full", "median_full") and all(
             meets("box_full", arm, 0.02) for arm in ("single_full", "live_full")
         )
@@ -320,7 +367,7 @@ Paired median savings and wins out of seven.
         threaded = meets("live_threaded", "live_full")
         print(f"\nSerial threshold criterion {'met' if passed else 'missed'}.")
         print(f"\nThreaded full criterion {'met' if threaded else 'missed'}.")
-    else:
+    elif not rates:
         passed = (
             meets("live_shared", "live_none")
             and live.compare(times["live_full"][0], times["live_shared"][0])[1] >= -0.05
@@ -333,6 +380,7 @@ Every job preserved 18 failed calls and two setup errors.
 
 | Arm | First setup error | First failed call | First of either |
 |:--|--:|--:|--:|""")
+        events = {}
         for arm in arms:
             vals = []
             for r in rows:
@@ -349,11 +397,31 @@ Every job preserved 18 failed calls and two setup errors.
                         start + literal_report.earliest(job),
                     ]
                 )
+            events[arm] = list(zip(*vals))[1:]
             print(
                 f"| {arm} | "
                 + " | ".join(f"{median(c) / 1e6:.2f}" for c in zip(*vals))
                 + " |"
             )
+        if rates:
+            print("""
+Paired feedback savings and wins out of seven.
+
+| Candidate | Control | First failed call | First of either |
+|:--|:--|--:|--:|""")
+            passed = (
+                live.compare(times["live_full"][0], times["upper_full"][0])[1] >= -0.02
+            )
+            for a, b in pairs:
+                cells = []
+                for i, (candidate, control) in enumerate(zip(events[a], events[b])):
+                    wins, gain, _, _ = live.compare(control, candidate)
+                    cells.append(f"{gain:.2%} ({wins})")
+                    if i == 0 and a == "upper_full":
+                        threshold = 0.05 if b in ("live_full", "median_full") else 0.02
+                        passed = passed and wins >= 4 and gain >= threshold
+                print(f"| {a} | {b} | " + " | ".join(cells) + " |")
+            print(f"\nUpper criterion {'met' if passed else 'missed'}.")
     print("""
 Target process detail in ms. Prepare includes publication.
 Plan and process sum workers. Phase and residual use the longest worker.
@@ -369,10 +437,16 @@ if __name__ == "__main__":
     project = sys.argv[1]
     cost = sys.argv[-1] == "--cost"
     box = sys.argv[-1] == "--box"
-    args = sys.argv[2:-1] if cost or box else sys.argv[2:]
+    rates = sys.argv[-1] == "--exposure"
+    intact = sys.argv[-1] == "--intact"
+    args = sys.argv[2:-1] if cost or box or rates or intact else sys.argv[2:]
     render(
-        json.loads(Path(args[0]).read_bytes()) if args else archive(project, cost, box),
+        json.loads(Path(args[0]).read_bytes())
+        if args
+        else archive(project, cost, box, rates, intact),
         project,
         cost,
         box,
+        rates,
+        intact,
     )

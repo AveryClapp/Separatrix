@@ -1,4 +1,4 @@
-"""D129–138. Pair each source scout with fresh released-wheel targets."""
+"""D129–140. Pair each source scout with fresh released-wheel targets."""
 
 import json
 import subprocess
@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter_ns as clock
 
 from . import bytecode_study as study
-from . import chain, import_cache, learn, live, stream
+from . import chain, exposure, import_cache, learn, live, stream
 from .datetime_reference import OLD
 from .run import ROOT, execute
 
@@ -31,7 +31,19 @@ COST_ARMS = [*ARMS[:-1], "live_bound", "live_threaded", "live_bounded"]
 BOX_ARMS = ["median_full", "live_full", "single_full", "box_full"]
 
 
-def design(project, cost, box=False):
+def design(project, cost, box=False, rates=False, intact=False):
+    if intact:
+        if rates or cost or box or project != "numerical":
+            raise ValueError("Invalid split ablation")
+        return 140, 8116, ["median_full", "single_full", "box_full", "intact_full"]
+    if rates:
+        if cost or box or project != "index":
+            raise ValueError("Invalid exposure experiment")
+        return (
+            139,
+            8115,
+            ["median_full", "live_full", *(m + "_full" for m in exposure.METHODS)],
+        )
     if box:
         if cost:
             raise ValueError("Conflicting experiments")
@@ -75,6 +87,8 @@ def source(base, project):
         stable_examples=stable,
     )
     summary = learn.summary(ref["ids"], panel, job)
+    if "--exposure" in sys.argv:
+        summary = exposure.summary(ref["ids"], summary)
     (base / "live.json").write_bytes(learn.encode(summary))
     recorded = clock()
     site = Path(sysconfig.get_path("platlib"))
@@ -96,8 +110,8 @@ def source(base, project):
     (base / "observed.json").write_bytes(learn.encode(result))
 
 
-def measure(base, project, path, *, cost=False, box=False):
-    _, seed, arms = design(project, cost, box)
+def measure(base, project, path, *, cost=False, box=False, rates=False, intact=False):
+    _, seed, arms = design(project, cost, box, rates, intact)
     panel = live.STUDIES[project][0]
     data, expected = study.inputs(project)
     require(expected)
@@ -140,6 +154,8 @@ def measure(base, project, path, *, cost=False, box=False):
                 folder,
                 "--source",
             ]
+            if rates:
+                cmd.append("--exposure")
             if i == 0:
                 cmd.append("--serial")
             subprocess.run(cmd, check=True, cwd=ROOT)
@@ -189,4 +205,6 @@ if __name__ == "__main__":
                 path,
                 cost="--cost" in sys.argv,
                 box="--box" in sys.argv,
+                rates="--exposure" in sys.argv,
+                intact="--intact" in sys.argv,
             )

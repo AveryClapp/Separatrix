@@ -43,3 +43,14 @@ full wall and two-job totals. Require four wins and 5% median
 improvement to first failed call against fixture and hybrid,
 four wins and 2% against each ablation, and no more than 2% slower
 completion than fixture. Retain all misses.
+
+Use the [D129 environment and timing boundaries](TRANSFER_CACHE.md).
+Only exposure arms read the enhanced scout summary. All arms
+pay for writing it in pair totals. No target failures or target
+node IDs inform the rates. Local priority uses the IDs collected
+on that worker.
+
+```sh
+build/d33-env/bin/python -m research.shards.large.transfer_cache index build/exposure.json --exposure
+python3 -m research.shards.large.transfer_report index build/exposure.json --exposure
+```

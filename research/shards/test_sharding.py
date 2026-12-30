@@ -1840,6 +1840,47 @@ def test_dynamic(a): pass
             with self.assertRaisesRegex(ValueError, "Inconsistent cache admission"):
                 audit_cache(row["entries"], row["targets"])
 
+    def test_exposure_orders(self):
+        from .large.exposure import dispatch, summary
+
+        ids = [
+            f"{name}::test_{'dateutil' if i < hits else 'other'}_{i}"
+            for name, hits in zip("abcd", (3, 2, 1, 0))
+            for i in range(6)
+        ]
+        profile = {
+            "a": [6, 300, 6000, 6000, 4000, 4000, 4000],
+            "b": [6, 300, 600, 0, 600, 0, 0],
+            "c": [6, 300, 300, 300, 200, 200, 200],
+            "d": [6, 300, 9000, 9000, 6000, 6000, 6000],
+        }
+        rates = summary(ids, profile)
+        self.assertEqual(dispatch(rates, "count"), (list("abcd"), False))
+        self.assertEqual(dispatch(rates, "point"), (list("bcad"), False))
+        self.assertEqual(dispatch(rates, "upper"), (list("cbad"), False))
+        with self.assertRaisesRegex(ValueError, "population"):
+            summary(ids[:-1], profile)
+        rates["b"][-1] = 7
+        with self.assertRaisesRegex(ValueError, "Invalid exposure"):
+            dispatch(rates, "upper")
+
+    def test_box_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large import box_budget
+        from .large.transfer_report import HERE, archive, render
+
+        for project in ("mixed", "graph", "numerical", "pooled"):
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(archive(project, box=True), project, box=True)
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"BOX_{project.upper()}.md").read_text()
+                )
+        with redirect_stdout(io.StringIO()) as out:
+            box_budget.render()
+        self.assertEqual(out.getvalue(), (HERE / "BOX_BUDGET.md").read_text())
+
     def test_box_corners(self):
         from fractions import Fraction
 
