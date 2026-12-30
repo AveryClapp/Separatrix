@@ -30,3 +30,25 @@ lpt_one, adaptive, slack, static_single, stream_bytes, stream,
 stream_top. Require four wins and at least 5% lower paired median
 scratch wall against each other cold control on both panels to
 favor stream_top. No designated failures.
+
+## D79 result
+
+All [70 measured comparisons](COMBINED_STREAM.md) preserved the
+22,078 outcomes. A single untimed-for-comparison stream_top smoke
+run on the same target preceded the randomized blocks. Stream_top
+beat hybrid in all blocks at 1.151× and slack at 1.054×, yet lost
+all blocks to stream_bytes. The adoption threshold failed.
+
+Exploratory comparison of byte ordering with static byte placement
+shows spread falling from 4,086 to 242 ms. Byte dispatch had the
+lowest cold median at 5.506 s. It beat warm hybrid 7/7 at 1.183×
+and slack 7/7 at 1.077×. Warm one-profile LPT won six blocks against
+it with a 5.421 s median but cost 12.636 s including calibration.
+
+Each stream collection calls pytest's session collector with one
+path. The last item of each file receives no next item, so even
+session fixtures can tear down at file boundaries. Directory hooks,
+global collection ordering and plugins may assume a single collection.
+The results apply to the tested manifests with plugin autoload off.
+Collection is a component of residual time. Its measurement excludes
+interpreter startup and initial plugin loading.

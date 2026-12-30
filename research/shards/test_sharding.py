@@ -1756,6 +1756,17 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "File claim"):
             replay(ids, files, True, [1], runs)
 
+    def test_stream_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.combined_report import HERE, archive, render
+
+        data = archive("stream")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "stream")
+        self.assertEqual(report.getvalue(), (HERE / "COMBINED_STREAM.md").read_text())
+
     def test_transfer_stripe_archive(self):
         import io
         from contextlib import redirect_stdout
