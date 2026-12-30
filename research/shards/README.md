@@ -732,3 +732,11 @@ on the dateutil replay and 11.78% on NetworkX versus serial cutoff.
 Median time to first failed call fell from 596 ms to 488 ms.
 Ordering transfers by source timestamps reduced collisions but
 saved less than 0.3% against lexical order on either panel.
+
+## D147 · one mixed replication
+
+[The predefined repeat](large/DIRECTORY.md#d147-result) matched
+all 51,911 verdicts on 35 targets. Single-model dispatch saved
+21.28% versus hybrid with matched directory restore. Neither
+directory optimization met its threshold. The earlier source
+failure remains unexplained.

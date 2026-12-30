@@ -1824,6 +1824,21 @@ def test_dynamic(a): pass
                     (HERE / f"PREFETCH_{project.upper()}.md").read_text(),
                 )
 
+    def test_directory_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.directory_report import archive, render
+        from .large.transfer_report import HERE
+
+        for project in ("index", "graph", "numerical", "mixed"):
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(archive(project), project)
+                self.assertEqual(
+                    out.getvalue(),
+                    (HERE / f"DIRECTORY_{project.upper()}.md").read_text(),
+                )
+
     def test_directory_restore(self):
         import os
         import py_compile

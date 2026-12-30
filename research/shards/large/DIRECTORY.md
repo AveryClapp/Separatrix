@@ -132,3 +132,18 @@ visible even if the failure does not recur. Any complete blocks
 from this replication are conditional on passing the source and
 target checks. They cannot establish general verdict reliability.
 If any verdict drifts again, stop and retain the new diagnostic.
+
+## D147 result
+
+[The single replication](DIRECTORY_MIXED.md) completed. Seven
+scouts matched 51,741 source verdicts and all 35 targets matched
+51,911 verdicts. The D144 failure did not recur. Its cause remains
+unresolved, so these timings describe the completed invocation
+only. The source failure remains a blocker for assuming reliable
+unattended execution of this panel.
+
+Directory full saved 7.56% on restore and 0.36% on target wall.
+Directory cutoff saved 15.84% on restore but regressed 0.64%
+on wall. Neither passed. With identical directory full reuse,
+single-model dispatch saved 21.28% against hybrid on target
+wall and 11.66% including the source job.
