@@ -171,3 +171,26 @@ all seven blocks. Keep the same wheels and machine throughout.
 build/series-2.3.3/bin/python -m research.shards.large.bytecode_study mixed build/d125.json
 python3 -m research.shards.large.bytecode_report mixed build/d125.json
 ```
+
+## D125 result
+
+[All 84 jobs](BYTECODE_MIXED.md) preserved 51,911 target verdicts
+including the eight property items observed by the deterministic
+serial reference. The first complete block was checkpointed, then
+the remaining six ran after serial revalidation. No D123 timing
+entered this comparison. The property manifest verifies execution
+and settings. It does not record every generated value.
+
+With all workers writing, live scheduling completed two jobs in
+24.30 s versus 30.92 s for individual hybrid at the median. Paired
+median savings were 21.91% cold, 20.39% on repeat and 21.14% for
+the pair. Live won in every block. The second job's summed worker
+planning time was 6.37 ms versus 302.82 ms. Summed process time
+was 33.62 s versus 38.54 s. Prior calibration increased two-job
+medians to 36.15 s and 75.55 s respectively.
+
+Single-writer live saved 0.43% on the first job versus all writers
+but lost all seven repeat jobs, with 3.56% higher paired median
+wall. The first job left 824 files compared with 940 under all
+writers. Single-writer hybrid saved only 0.41% over two jobs.
+None of the three panels cleared the 5% single-writer threshold.

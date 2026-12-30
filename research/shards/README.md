@@ -649,3 +649,11 @@ found five disagreements with the upstream test body in each of
 pandas 2.3.2 and 2.3.3. Both releases agreed with integer nearest-even
 rounding for all 30 inputs. The original generated input was lost,
 so the diagnosis cannot establish what caused that particular run.
+
+## D125 · deterministic mixed-panel restart
+
+[84 jobs on 51,911 pandas cases](large/BYTECODE_MIXED.md) preserved
+the serial verdicts with deterministic property generation. With
+all workers writing bytecode, robust dispatch saved 21.14% over
+two jobs versus hybrid, including 20.39% on the warm repeat.
+Restricting writes to one live worker lost every warm comparison.
