@@ -96,3 +96,13 @@ Comparing identical full directory reuse, single-model live
 dispatch saved 27.26% against hybrid, or 14.47% including the
 prior job. Cutoff and directory restore together saved 20.20%
 against empty caches on single-model dispatch.
+
+## D143 · SciPy
+
+[The numerical transfer](DIRECTORY_NUMERICAL.md) illustrates why
+restore timing alone is insufficient. Directory full reduced
+restore cost in six of seven blocks by a paired median of 9.54%.
+Target completion regressed 1.16%. With the cutoff, 6.06% lower
+restore cost accompanied a 2.06% regression. Both variants missed.
+All 49 targets matched 1,531 verdicts. Single-model dispatch beat
+hybrid in seven blocks by 13.28% with matched directory full.
