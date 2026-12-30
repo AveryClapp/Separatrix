@@ -1677,3 +1677,18 @@ def test_dynamic(a): pass
             next(iter(extra)).endswith("test_setitem_with_ea_name[decimal]")
         )
         self.assertEqual([n for n in merged["ids"] if n not in extra], original)
+
+    def test_constrained_prefix_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.prefix_report import HERE, archive, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "PREFIX_RESULTS.md").read_text())
+        runs = data["rows"][0]["prefix_first"]["runs"]
+        next(run for run in runs if run["reports_ns"])["reports_ns"].pop()
+        with self.assertRaisesRegex(ValueError, "Failure identity drift"):
+            render(data)

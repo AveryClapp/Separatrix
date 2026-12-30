@@ -460,3 +460,10 @@ one-profile LPT. Three-profile LPT and fixed50 each won four
 blocks against robust. The initial pooling attempt exposed an
 [additional test generated during import](large/SLOPE.md#d73r-collection-amendment).
 The rerun kept that case and all original verdicts.
+
+## D74 · bounded dependency feedback
+
+[Constrained placement](large/PREFIX.md) detected a known failure
+in [874 ms versus 1,293 ms for hybrid](large/PREFIX_RESULTS.md).
+Its paired gain over dependency-first bytes was only 1.010×.
+All 70 jobs reproduced the three failures and finished the suite.
