@@ -98,3 +98,13 @@ trailed single by 0.17% despite a different queue every time.
 
 Neither uncertainty rule can pass the four-panel requirement.
 Continue the other panels unchanged to check transfer.
+
+## D136 · NetworkX
+
+[The 2,244-case graph panel](BOX_GRAPH.md) changed the split in
+all seven blocks. Box saved 26.13% against hybrid but trailed
+single by 1.29% and robust by 1.76%. Robust trailed single by
+2.48%. All seven paired hybrid comparisons favored each of the
+three live schedulers. Planning summed across workers took
+roughly 1 ms for each live policy versus 48 ms for hybrid. That
+gap alone cannot explain a second of elapsed savings.
