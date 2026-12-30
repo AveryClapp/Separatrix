@@ -1,0 +1,130 @@
+"""D68–69. Compare sequential CI steps with one pooled three-worker job."""
+
+import json
+import sys
+from importlib.metadata import version
+from pathlib import Path
+from random import Random
+from tempfile import TemporaryDirectory
+from time import perf_counter_ns as clock
+
+from . import residual_report, slack_report
+from .frame import ROOT, TARGET, execute, rebuild
+from .residual import SCI_NEW, job, route, routed_trial
+from .run import (
+    ARRAY_PANEL,
+    COMBINED_PANEL,
+    MATRICES_PANEL,
+    PANDAS_COMBINED_PANEL,
+    SIGNAL_PANEL,
+    WINDOW_PANEL,
+)
+
+STUDIES = {
+    "scipy": (
+        SCI_NEW,
+        2093,
+        [SIGNAL_PANEL, MATRICES_PANEL, COMBINED_PANEL],
+        residual_report,
+        ("signal", "matrices"),
+    ),
+    "pandas": (
+        {**TARGET, "python-dateutil": "2.9.0.post0"},
+        2094,
+        [ARRAY_PANEL, WINDOW_PANEL, PANDAS_COMBINED_PANEL],
+        slack_report,
+        ("array", "window"),
+    ),
+}
+METHODS = [
+    "split_cyclic",
+    "split_median",
+    "split_lpt_one",
+    "cyclic",
+    "median",
+    "lpt_one",
+    "lpt",
+    "fixed",
+    "refine",
+]
+
+
+def histories(project):
+    _, _, _, report, names = STUDIES[project]
+    pairs = [report.archive(p) for p in names]
+    sources = [rebuild(p["source"], include_phases=True) for p in pairs]
+    a, b = sources
+    joined = {k: a[k] + b[k] for k in ("ids", "phase_us")}
+    joined["samples"] = [
+        {"us": x["us"] + y["us"]} for x, y in zip(a["samples"], b["samples"])
+    ]
+    return pairs, [*sources, joined]
+
+
+def fixed(sources):
+    return {**route(sources[0], "lpt_one"), **route(sources[1], "lpt_one")}
+
+
+def references(pairs):
+    refs = [{k: p["target"][k] for k in ("ids", "outcomes")} for p in pairs]
+    return [*refs, {k: refs[0][k] + refs[1][k] for k in refs[0]}]
+
+
+def measure(base, project):
+    target, seed, panels, _, _ = STUDIES[project]
+    packages = {p: version(p) for p in target}
+    if packages != target:
+        raise ValueError("Target drift")
+    start = clock()
+    pairs, sources = histories(project)
+    load = clock() - start
+    refs = references(pairs)
+    oracles = [execute(base, panel) for panel in panels]
+    if any(run[k] != ref[k] for run, ref in zip(oracles, refs) for k in ref):
+        raise ValueError("Serial reference drift")
+    rng = Random(seed)
+    rows = []
+    for i in range(7):
+        order = METHODS.copy()
+        rng.shuffle(order)
+        row = {}
+        for method in order:
+            start = clock()
+            if method == "fixed":
+                jobs = [
+                    routed_trial(
+                        base,
+                        None,
+                        refs[2],
+                        "static",
+                        panel=panels[2],
+                        router=lambda _: fixed(sources),
+                    )
+                ]
+            else:
+                parts = (0, 1) if method.startswith("split_") else (2,)
+                jobs = [
+                    job(
+                        base,
+                        sources[j],
+                        refs[j],
+                        method.removeprefix("split_"),
+                        panels[j],
+                    )
+                    for j in parts
+                ]
+            row[method] = {"wall_ns": clock() - start, "jobs": jobs}
+        rows.append(row)
+        print(i, flush=True)
+    return {"packages": packages, "oracles": oracles, "load_ns": load, "rows": rows}
+
+
+if __name__ == "__main__":
+    project = sys.argv[1]
+    path = Path(sys.argv[2])
+    if path.exists():
+        raise FileExistsError(path)
+    with TemporaryDirectory(dir=ROOT / "build") as tmp:
+        data = measure(Path(tmp), project)
+    with path.open("x") as out:
+        json.dump(data, out, separators=(",", ":"))

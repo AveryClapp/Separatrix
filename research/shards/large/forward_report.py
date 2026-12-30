@@ -90,26 +90,30 @@ def audit_rows(
             raise ValueError("Block drift")
         for m, t in row.items():
             expected = dynamic[m](source, ids, t) if m in dynamic else plans[m]
-            if t["shards"] != expected or sorted(
-                i for s in t["shards"] for i in s
-            ) != list(range(len(ids))):
-                raise ValueError("Plan drift")
-            if m in inline_methods:
-                overhead = t["publish_ns"]
-                if overhead <= 0 or any(
-                    not 0 < r["plan_ns"] < r["process_ns"] for r in t["runs"]
-                ):
-                    raise ValueError("Invalid inline timing")
-            else:
-                overhead = t["collect_ns"] + t["plan_ns"]
-                if min(t["plan_ns"], t["collect_ns"]) <= 0:
-                    raise ValueError("Missing stage")
-            if len(t["runs"]) != 3:
-                raise ValueError("Missing stage")
-            for shard, run in zip(t["shards"], t["runs"]):
-                check(run, len(shard))
-                if t["wall_ns"] < overhead + run["process_ns"]:
-                    raise ValueError("Uncharged stage")
+            audit_job(t, ids, expected, inline=m in inline_methods)
+
+
+def audit_job(t, ids, expected, *, inline):
+    if t["shards"] != expected or sorted(i for s in t["shards"] for i in s) != list(
+        range(len(ids))
+    ):
+        raise ValueError("Plan drift")
+    if inline:
+        overhead = t["publish_ns"]
+        if overhead <= 0 or any(
+            not 0 < r["plan_ns"] < r["process_ns"] for r in t["runs"]
+        ):
+            raise ValueError("Invalid inline timing")
+    else:
+        overhead = t["collect_ns"] + t["plan_ns"]
+        if min(t["plan_ns"], t["collect_ns"]) <= 0:
+            raise ValueError("Missing stage")
+    if len(t["runs"]) != 3:
+        raise ValueError("Missing stage")
+    for shard, run in zip(t["shards"], t["runs"]):
+        check(run, len(shard))
+        if t["wall_ns"] < overhead + run["process_ns"]:
+            raise ValueError("Uncharged stage")
 
 
 def render(data):

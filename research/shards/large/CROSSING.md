@@ -149,3 +149,34 @@ with D32R pins. This panel has more items and different startup costs.
 Both panels use previously measured suites. Neither has designated
 regressions. Mixing these suites is experimental and requires that
 every independent and combined verdict agree.
+
+## D68 result
+
+[All 63 comparisons](COMBINED_SCIPY.md) preserved 4,283 items including
+282 skips or expected failures. The fixed map reduced median warm
+wall from 3.572 s to 2.663 s. It beat split lpt_one 7/7 at a paired
+median 1.358×, meeting the criterion. Median residual on the critical
+workers fell from 2.473 s to 1.373 s while their measured phase sum
+rose from 1.081 s to 1.282 s. The residual includes more than startup,
+so the difference cannot all be attributed to imports.
+
+Combined refine took 2.651 s and beat combined individual hybrid
+7/7 at 1.153×. It beat fixed in only three blocks. Combining cyclic
+also won all seven blocks over split cyclic at 1.358× and was fastest
+from scratch at 3.052 s. Here process reuse was the more consistent
+improvement. No calibration is required for cyclic.
+
+### D68–69 reproduction
+
+Use the D51 SciPy target environment or D32R pandas target environment
+with the archived panels in this checkout. Select scipy or pandas
+and set the interpreter accordingly. The last command is offline.
+
+```sh
+project=scipy
+python=build/family-1.17.0/bin/python
+# For pandas use project=pandas and python=build/series-2.3.3/bin/python
+"$python" -m research.shards.large.combined "$project" "build/combined-$project.json"
+python3 -m research.shards.large.combined_report "$project" "build/combined-$project.json"
+python3 -m research.shards.large.combined_report "$project" | diff - "research/shards/large/COMBINED_$(echo "$project" | tr a-z A-Z).md"
+```

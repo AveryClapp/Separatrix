@@ -423,3 +423,11 @@ mismatch. D66R excluded one file containing upstream-marked flaky tests.
 On [3,121 SciPy matrix cases](large/RESIDUAL_MATRICES.md) refine
 beat hybrid 7/7 at 1.203× and lost 7/7 to reserve_one. Local search
 alone beat one-profile LPT in five blocks.
+
+## D68–69 · process reuse with identical file ownership
+
+[Combining the two SciPy panels](large/COMBINED_SCIPY.md) cut warm
+wall from 3.572 s to 2.663 s with the same assignments on three
+workers. It won all seven blocks at 1.358×. The [study](large/CROSSING.md)
+compares against two sequential three-worker invocations. Combined
+cyclic won from scratch.

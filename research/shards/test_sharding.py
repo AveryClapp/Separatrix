@@ -1508,3 +1508,23 @@ def test_dynamic(a): pass
         row["local"]["routes"] = row["lpt_one"]["routes"]
         with self.assertRaisesRegex(ValueError, "Route drift"):
             verify(data, "matrices")
+
+    def test_scipy_process_reuse(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.combined_report import HERE, archive, render, verify
+
+        data = archive("scipy")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "scipy")
+        self.assertEqual(report.getvalue(), (HERE / "COMBINED_SCIPY.md").read_text())
+        row = data["rows"][0]
+        split = row["split_lpt_one"]["jobs"]
+        self.assertEqual(
+            row["fixed"]["jobs"][0]["routes"],
+            {**split[0]["routes"], **split[1]["routes"]},
+        )
+        row["split_lpt_one"]["wall_ns"] = split[0]["wall_ns"]
+        with self.assertRaisesRegex(ValueError, "Uncharged job"):
+            verify(data, "scipy")

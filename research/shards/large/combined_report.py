@@ -1,0 +1,151 @@
+"""Audit D68–69 paired branches with the exact split and pooled plans."""
+
+import gzip
+import json
+import sys
+from pathlib import Path
+from random import Random
+from statistics import median
+
+from .combined import METHODS, STUDIES, fixed, histories, references
+from .forward_report import HERE, audit_job, check
+from .replica_report import local_plan, lpt, planner
+from .residual import route
+from .residual_report import replay
+
+
+def archive(project):
+    with gzip.open(HERE / f"combined_{project}.json.gz", "rt") as stream:
+        return json.load(stream)
+
+
+def verify(data, project):
+    target, seed, _, report, names = STUDIES[project]
+    pairs, sources = histories(project)
+    for p, name in zip(pairs, names):
+        report.verify(p, name)
+    refs = references(pairs)
+    if (
+        data["packages"] != target
+        or data["load_ns"] <= 0
+        or len(data["rows"]) != 7
+        or len(data["oracles"]) != 3
+    ):
+        raise ValueError("Invalid study")
+    for ref, run in zip(refs, data["oracles"]):
+        if any(run[k] != ref[k] for k in ref):
+            raise ValueError("Serial reference drift")
+        check(run, len(ref["ids"]))
+    rng = Random(seed)
+    for row in data["rows"]:
+        order = METHODS.copy()
+        rng.shuffle(order)
+        if list(row) != order:
+            raise ValueError("Block drift")
+        for m, record in row.items():
+            method = m.removeprefix("split_")
+            parts = (0, 1) if m.startswith("split_") else (2,)
+            jobs = record["jobs"]
+            if len(jobs) != len(parts) or record["wall_ns"] < sum(
+                t["wall_ns"] for t in jobs
+            ):
+                raise ValueError("Uncharged job")
+            for j, t in zip(parts, jobs):
+                source = sources[j]
+                ids = refs[j]["ids"]
+                if method in ("cyclic", "median"):
+                    expected = planner(source, ids, method)
+                else:
+                    if method == "fixed":
+                        routes = fixed(sources)
+                    elif method == "lpt":
+                        routes = lpt(source)
+                    else:
+                        routes = route(source, method)
+                    if routes != t["routes"] or not 0 < t["route_ns"] < t["publish_ns"]:
+                        raise ValueError("Route drift")
+                    if any(len(w) > 1 for w in routes.values()):
+                        expected = replay(source, ids, t, routes=routes)
+                    else:
+                        if "trace" in t:
+                            raise ValueError("Unexpected queue")
+                        expected = local_plan(source, ids, "static", routes)
+                audit_job(t, ids, expected, inline=True)
+        left, right = row["split_lpt_one"]["jobs"]
+        if row["fixed"]["jobs"][0]["routes"] != {**left["routes"], **right["routes"]}:
+            raise ValueError("Ownership drift")
+    return pairs, refs
+
+
+def timing(record, load, calibration):
+    jobs = record["jobs"]
+    slow = [max(j["runs"], key=lambda r: r["process_ns"]) for j in jobs]
+    phases = sum(sum(r["us"]) for r in slow) * 1000
+    residual = sum(r["process_ns"] - r["plan_ns"] for r in slow) - phases
+    wall = record["wall_ns"]
+    return (
+        sum(t["publish_ns"] for t in jobs),
+        sum(r["plan_ns"] for t in jobs for r in t["runs"]),
+        phases,
+        residual,
+        sum(r["process_ns"] for t in jobs for r in t["runs"]),
+        wall,
+        wall + load,
+        wall + load + calibration,
+    )
+
+
+def render(data, project):
+    pairs, refs = verify(data, project)
+    rows = data["rows"]
+    first = sum(p["source"]["jobs"][0]["wall_ns"] for p in pairs)
+    full = sum(j["wall_ns"] for p in pairs for j in p["source"]["jobs"])
+    print(
+        "# D68 · SciPy process reuse"
+        if project == "scipy"
+        else "# D69 · pandas process reuse"
+    )
+    print(
+        f"\n{len(refs[-1]['ids'])} items per comparison. All 63 timed comparisons preserved both suites. Loading took {data['load_ns'] / 1e6:.2f} ms. One prior job per suite cost {first / 1e6:.2f} ms and three each cost {full / 1e6:.2f} ms."
+    )
+    print(
+        "\nMedians in ms. Phase and residual sum the longest worker of each invocation. Process and plan sum all workers. Preparation includes routing.\n"
+    )
+    print(
+        "| Method | Prepare | Plan | Phase | Residual | Process | Warm | First use | Scratch |"
+    )
+    print("|:--|--:|--:|--:|--:|--:|--:|--:|--:|")
+    for m in METHODS:
+        method = m.removeprefix("split_")
+        cost = (
+            0 if method == "cyclic" else full if method in ("median", "lpt") else first
+        )
+        values = [timing(row[m], data["load_ns"] if cost else 0, cost) for row in rows]
+        print(
+            f"| {m} | "
+            + " | ".join(f"{median(col) / 1e6:.2f}" for col in zip(*values))
+            + " |"
+        )
+    print("\nPaired warm ratios and wins for the second method.\n")
+    for a, b in [
+        ("split_lpt_one", "fixed"),
+        ("split_lpt_one", "lpt_one"),
+        ("split_cyclic", "cyclic"),
+        ("split_median", "median"),
+        ("fixed", "lpt_one"),
+        *((m, "refine") for m in METHODS[3:-1]),
+    ]:
+        ratios = [r[a]["wall_ns"] / r[b]["wall_ns"] for r in rows]
+        print(
+            f"* {a} / {b} {median(ratios):.3f}× [{min(ratios):.3f}, {max(ratios):.3f}], {sum(x > 1 for x in ratios)}/7 wins."
+        )
+
+
+if __name__ == "__main__":
+    project = sys.argv[1]
+    render(
+        json.loads(Path(sys.argv[2]).read_text())
+        if len(sys.argv) > 2
+        else archive(project),
+        project,
+    )
