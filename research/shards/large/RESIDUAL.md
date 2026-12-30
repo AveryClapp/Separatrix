@@ -143,3 +143,21 @@ target measurements enter the policy. Require four wins and 5%
 lower paired median warm wall against interval and lpt_one to
 favor the change on this panel. This diagnostic cannot establish
 transfer. Use panel name compile with the D64R commands.
+
+## D65 result
+
+[All 84 jobs](RESIDUAL_COMPILE.md) preserved the 9,555-item reference.
+With the new bound, test_einsum.py entered the shared queue and the
+native build ran first on its worker in seven of seven blocks.
+Median worker process spread fell from 936 to 39 ms. Compilation
+itself took longer within the test phases (1,169 versus 985 ms),
+but the job finished sooner. Other file assignments changed too.
+
+The candidate took 3.154 s including 3.35 ms routing, beating
+interval 7/7 at 1.161× and individual hybrid 7/7 at 1.176×.
+One-profile whole-file LPT took 3.114 s and beat the candidate in
+five blocks. The criterion failed. The new bound addresses the
+single-item scheduling mistake on this known panel. It has yet to
+justify sharing over simpler whole-file placement. Cyclic still won
+from scratch at 4.139 s versus 7.223 s including calibration for
+the candidate.

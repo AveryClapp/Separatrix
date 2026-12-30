@@ -1,4 +1,4 @@
-"""D63–64. Minimize excess wall time under variable protocol overhead."""
+"""D63–65. Minimize excess wall time under variable protocol overhead."""
 
 import sys
 from pathlib import Path
@@ -21,17 +21,22 @@ PANELS = {
         2088,
     ),
     "core": (CORE_PANEL, NP, {**NP, "numpy": "2.3.2"}, 2089),
+    "compile": (CORE_PANEL, NP, {**NP, "numpy": "2.3.2"}, 2090),
 }
 SCENARIOS = {"lpt_one": (2,), "phase": (0,), "nominal": (2,), "interval": (1, 3)}
 METHODS = [*CONTROLS, "reserve_one", *SCENARIOS]
 
 
-def excess(routes, costs, setup):
+def methods(project):
+    return METHODS + (["indivisible"] if project == "compile" else [])
+
+
+def excess(routes, costs, setup, peaks=None):
     """Six times the excess over the no-replication average in microseconds."""
     worst = 0
     for scenario in range(len(next(iter(costs.values())))):
         loads = [0, 0, 0]
-        total = extra = 0
+        total = extra = largest = 0
         for f, owners in routes.items():
             work = costs[f][scenario]
             total += work + setup[f]
@@ -41,7 +46,9 @@ def excess(routes, costs, setup):
                 loads[owners[0]] += work
             else:
                 extra += 2 * setup[f]
-        worst = max(worst, 3 * max(loads) - total, extra)
+                if peaks is not None:
+                    largest = max(largest, peaks[f][scenario])
+        worst = max(worst, 3 * max(max(loads), min(loads) + largest) - total, extra)
     return worst
 
 
@@ -58,11 +65,18 @@ def route(source, method):
         raise ValueError("Invalid phase profile")
     setup = {f: 100 * len(g) for f, g in groups.items()}
     costs = {}
+    peaks = {} if method == "indivisible" else None
+    scenarios = SCENARIOS["interval" if peaks is not None else method]
     weights = {}
     for f, g in groups.items():
         p = sum(phase[i] for i in g)
         r = sum(max(0, protocol[i] - phase[i]) for i in g)
-        costs[f] = tuple(2 * p + k * r for k in SCENARIOS[method])
+        costs[f] = tuple(2 * p + k * r for k in scenarios)
+        if peaks is not None:
+            peaks[f] = tuple(
+                max(2 * phase[i] + k * max(0, protocol[i] - phase[i]) for i in g)
+                for k in scenarios
+            )
         weights[f] = setup[f] + 2 * (p + (0 if method == "phase" else r))
 
     def candidate(shared):
@@ -74,12 +88,13 @@ def route(source, method):
     if method == "lpt_one":
         return candidate(None)
     return min(
-        map(candidate, [None, *groups]), key=lambda routes: excess(routes, costs, setup)
+        map(candidate, [None, *groups]),
+        key=lambda routes: excess(routes, costs, setup, peaks),
     )
 
 
 def job(base, source, ref, method, panel):
-    if method not in SCENARIOS:
+    if method not in SCENARIOS and method != "indivisible":
         profiles = {"ids": source["ids"], "samples": source["samples"]}
         return baseline(base, profiles, ref, method, panel)
     start = clock()
@@ -104,7 +119,7 @@ if __name__ == "__main__":
         panel=panel,
         old=old,
         new=new,
-        methods=METHODS,
+        methods=methods(sys.argv[1]),
         job=job,
         seed=seed,
         include_phases=True,

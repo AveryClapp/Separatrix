@@ -12,7 +12,7 @@ from .frame import rebuild
 from .manifest_report import protocol_breakdown
 from .replica_report import HERE, audit, read, render_table
 from .reserve import first, reconstruct, replay_partial
-from .residual import METHODS, PANELS, SCENARIOS, route
+from .residual import PANELS, SCENARIOS, methods, route
 
 
 def archive(project):
@@ -24,31 +24,49 @@ def replay(source, ids, job, *, routes):
     return replay_partial(first(source), ids, job, routes)
 
 
+def planners(project):
+    return [m for m in methods(project) if m in SCENARIOS or m == "indivisible"]
+
+
 def verify(data, project):
     panel, old, new, seed = PANELS[project]
     source = rebuild(data["source"], include_phases=True)
-    static = {m: route(source, m) for m in SCENARIOS}
+    static = {m: route(source, m) for m in planners(project)}
     dynamic = {"reserve_one": partial(reconstruct, method="reserve_one")}
     for m, routes in static.items():
         if any(len(w) > 1 for w in routes.values()):
             dynamic[m] = partial(replay, routes=routes)
         elif any("trace" in row[m] for row in data["target"]["rows"]):
             raise ValueError("Unexpected shared queue")
-    audit(data, panel, old, new, seed, methods=METHODS, static=static, dynamic=dynamic)
+    audit(
+        data,
+        panel,
+        old,
+        new,
+        seed,
+        methods=methods(project),
+        static=static,
+        dynamic=dynamic,
+    )
 
 
 def render(data, project):
     verify(data, project)
-    title = {"groupby": "D63 · pandas groupby", "core": "D64R · NumPy core"}[project]
-    single = ("reserve_one", *SCENARIOS)
-    render_table(data, title, methods=METHODS, first_only=single)
+    title = {
+        "groupby": "D63 · pandas groupby",
+        "core": "D64R · NumPy core",
+        "compile": "D65 · indivisible NumPy fixture replay",
+    }[project]
+    single = ("reserve_one", *planners(project))
+    count = "six" if project == "compile" else "five"
+    render_table(data, title, methods=methods(project), first_only=single)
     source = data["source"]
     rows = data["target"]["rows"]
     print(
-        f"\nOne source job cost {source['jobs'][0]['wall_ns'] / 1e6:.2f} ms. The last five methods use only that job for placement and charge full history loading on first use."
+        f"\nOne source job cost {source['jobs'][0]['wall_ns'] / 1e6:.2f} ms. The last {count} methods use only that job for placement and charge full history loading on first use."
     )
     protocol_breakdown(source)
-    worker_spreads(rows, METHODS)
+    worker_spreads(rows, methods(project))
     print(
         "\nShared files and median summed claim time. Changed routes count files assigned to different worker sets than nominal.\n"
     )
@@ -67,6 +85,26 @@ def render(data, project):
         print(
             f"| {m} | {', '.join(shared) or 'none'} | {claims / 1e6:.2f} | {changes} |"
         )
+
+    if project in ("core", "compile"):
+        item = data["target"]["ids"].index(
+            "_core/tests/test_array_interface.py::test_cstruct"
+        )
+        print(
+            "\nNative fixture position on its assigned worker. Median phase time includes compilation.\n"
+        )
+        print("| Method | First | Last | Phase time (ms) |")
+        print("|:--|--:|--:|--:|")
+        for m in single:
+            observations = [
+                (shard.index(item), len(shard), run["us"][shard.index(item)])
+                for row in rows
+                for shard, run in zip(row[m]["shards"], row[m]["runs"])
+                if item in shard
+            ]
+            print(
+                f"| {m} | {sum(i == 0 for i, n, t in observations)} | {sum(i == n - 1 for i, n, t in observations)} | {median(t for i, n, t in observations) / 1000:.2f} |"
+            )
 
 
 if __name__ == "__main__":

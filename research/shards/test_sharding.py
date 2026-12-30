@@ -1424,3 +1424,32 @@ def test_dynamic(a): pass
         row["interval"]["routes"] = row["lpt_one"]["routes"]
         with self.assertRaisesRegex(ValueError, "Route drift"):
             verify(data, "core")
+
+    def test_indivisible_work_bound(self):
+        from .large.residual import excess
+
+        routes = {"a": [0], "b": [1], "c": [2], "d": [0, 1, 2]}
+        costs = {"a": (100, 100), "b": (120, 120), "c": (130, 130), "d": (150, 300)}
+        setup = {k: 10 for k in costs}
+        self.assertEqual(excess(routes, costs, setup), 20)
+        self.assertEqual(
+            excess(routes, costs, setup, costs), 3 * (100 + 20 + 300) - (650 + 40)
+        )
+        peaks = {**costs, "d": (1, 2)}
+        self.assertEqual(excess(routes, costs, setup, peaks), 20)
+
+    def test_indivisible_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.residual_report import HERE, archive, render, verify
+
+        data = archive("compile")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "compile")
+        self.assertEqual(report.getvalue(), (HERE / "RESIDUAL_COMPILE.md").read_text())
+        row = data["target"]["rows"][0]
+        self.assertNotEqual(row["interval"]["routes"], row["indivisible"]["routes"])
+        row["indivisible"]["trace"].append(0)
+        with self.assertRaisesRegex(ValueError, "Invalid ownership log"):
+            verify(data, "compile")

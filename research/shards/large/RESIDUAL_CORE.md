@@ -67,3 +67,13 @@ Shared files and median summed claim time. Changed routes count files assigned t
 | phase | _core/tests/test_array_interface.py | 0.05 | 16 |
 | nominal | _core/tests/test_array_interface.py | 0.05 | 0 |
 | interval | _core/tests/test_array_interface.py | 0.05 | 0 |
+
+Native fixture position on its assigned worker. Median phase time includes compilation.
+
+| Method | First | Last | Phase time (ms) |
+|:--|--:|--:|--:|
+| reserve_one | 7 | 0 | 1198.75 |
+| lpt_one | 7 | 0 | 1184.96 |
+| phase | 0 | 7 | 976.00 |
+| nominal | 0 | 7 | 968.61 |
+| interval | 0 | 7 | 963.00 |

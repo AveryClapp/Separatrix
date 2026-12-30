@@ -404,3 +404,10 @@ scratch.
 On [9,555 NumPy core cases](large/RESIDUAL_CORE.md) interval beat
 hybrid 7/7 at 1.015×. It queued a single indivisible C fixture build
 after private work and lost all seven blocks to one-profile LPT.
+
+## D65 · indivisible native build
+
+On a [replay of NumPy core](large/RESIDUAL_COMPILE.md), accounting for
+the longest shared test cut median worker spread from 936 to 39 ms.
+It beat individual hybrid 7/7 at 1.176× and the previous interval
+model 7/7 at 1.161×. One-profile LPT still won five blocks against it.
