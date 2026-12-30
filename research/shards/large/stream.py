@@ -6,7 +6,7 @@ from fractions import Fraction
 from pathlib import Path
 from time import perf_counter_ns as clock
 
-from . import pilot
+from . import pilot, scout
 from .entropy import features
 from .route import positions
 from .run import execute
@@ -14,7 +14,7 @@ from .run import execute
 BYTE_POLICIES = ("stream_bytes", "stream_bytes_top")
 STRIPED = ("stream_top", "stream_bytes_top")
 PANDAS = ("stream_bytes", "stream", "stream_top")
-POLICIES = (*PANDAS, "stream_bytes_top", *pilot.RATES)
+POLICIES = (*PANDAS, "stream_bytes_top", *pilot.RATES, *scout.RATES)
 METHODS = [
     "cyclic",
     "bytes",
@@ -34,7 +34,8 @@ def order(panel, values, method):
         or set(values) != set(names)
         or len(names) < 4
         or any(
-            len(v) != (1 if method in (*BYTE_POLICIES, *pilot.RATES) else 3)
+            len(v)
+            != (1 if method in (*BYTE_POLICIES, *pilot.RATES, *scout.RATES) else 3)
             or any(type(x) is not int or x <= 0 for x in v)
             for v in values.values()
         )
@@ -51,7 +52,9 @@ def prioritize(files, prior, dependency):
     return sorted(files, key=lambda f: f not in matches)
 
 
-def replay(ids, files, shared, trace, runs, ref=None, *, priority=None, rule=None):
+def replay(
+    ids, files, shared, trace, runs, ref=None, *, priority=None, rule=None, probe=None
+):
     groups = positions(ids)
     if rule:
         count = len(groups[files[0]])
@@ -75,11 +78,15 @@ def replay(ids, files, shared, trace, runs, ref=None, *, priority=None, rule=Non
     shards = []
     for w, run in enumerate(runs):
         claims = [i for i, owner in enumerate(trace) if owner == w]
-        if rule:
+        claimed = [files[offset + i] for i in claims]
+        if probe:
+            owned, replicas = scout.ownership(files, groups, probe, run, w, claimed)
+        elif rule:
             owned = [files[w]] + ([files[0]] if w and shared else [])
         else:
             owned = files[: int(shared)] + [files[int(shared) + w]]
-        owned += [files[offset + i] for i in claims]
+        if not probe:
+            owned += claimed
         if (
             claims != run["claims"]
             or len(run["collect_ns"]) != len(owned)
@@ -89,7 +96,16 @@ def replay(ids, files, shared, trace, runs, ref=None, *, priority=None, rule=Non
             raise ValueError("File claim drift")
         collected = [i for f in owned for i in groups[f]]
         local = list(range(len(collected)))
-        if shared:
+        if probe:
+            local = []
+            pos = 0
+            for f in owned:
+                end = pos + len(groups[f])
+                local.extend(
+                    range(pos + w, end, 3) if f in replicas else range(pos, end)
+                )
+                pos = end
+        elif shared:
             start = len(groups[files[w]]) if w and rule else 0
             end = start + len(groups[files[0]])
             local[start:end] = range(start + w, end, 3)
@@ -120,7 +136,7 @@ def trial(base, ref, method, panel, *, feedback=False, priority=None, prior=None
     root = Path(sysconfig.get_path("platlib")) / panel[0]
     values = {
         f: [(root / f).stat().st_size]
-        if method in (*BYTE_POLICIES, *pilot.RATES)
+        if method in (*BYTE_POLICIES, *pilot.RATES, *scout.RATES)
         else features((root / f).read_bytes())
         for f in panel[1]
     }
@@ -133,11 +149,19 @@ def trial(base, ref, method, panel, *, feedback=False, priority=None, prior=None
         if method in pilot.RATES
         else None
     )
+    probe = (
+        (scout.RATES[method], sum(v[0] for v in values.values()))
+        if method in scout.RATES
+        else None
+    )
     planned = clock()
     log = base / "files.bin"
     log.write_bytes(b"")
     if rule:
         Path(str(log) + ".count").unlink(missing_ok=True)
+    if probe:
+        for path in scout.logs(str(log)):
+            Path(path + ".count").unlink(missing_ok=True)
     published = clock()
 
     def worker(w):
@@ -153,6 +177,7 @@ def trial(base, ref, method, panel, *, feedback=False, priority=None, prior=None
                 "shared": shared,
                 "file_priority": priority,
                 "pilot": rule,
+                "scout": probe,
             },
         )
 
@@ -160,7 +185,15 @@ def trial(base, ref, method, panel, *, feedback=False, priority=None, prior=None
         runs = list(pool.map(worker, range(3)))
     trace = list(log.read_bytes())
     shards = replay(
-        ref["ids"], files, shared, trace, runs, ref, priority=priority, rule=rule
+        ref["ids"],
+        files,
+        shared,
+        trace,
+        runs,
+        ref,
+        priority=priority,
+        rule=rule,
+        probe=probe,
     )
     return {
         "features": values,

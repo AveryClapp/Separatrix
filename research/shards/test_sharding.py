@@ -1728,6 +1728,47 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_scout_transition(self):
+        from .large.stream import replay
+
+        files = list("abcde")
+        ids = ["a::t", "b::0", "b::1", "b::2", "b::3", "c::t", "d::t", "e::t"]
+        runs = [
+            {
+                "counts": [1, 4, 1],
+                "transition": int(w == 0),
+                "wait_ns": 1,
+                "plan_ns": 3,
+                "process_ns": 20,
+                "claims": [0, 1] if w == 0 else [],
+                "collect_ns": [1] * [4, 1, 2][w],
+            }
+            for w in range(3)
+        ]
+        self.assertEqual(
+            replay(ids, files, False, [0, 0], runs, probe=(64, 500)),
+            [[0, 6, 1, 4, 7], [2], [5, 3]],
+        )
+        for field, value in (("transition", 3), ("counts", [1, 5, 1]), ("wait_ns", 3)):
+            broken = [{**runs[0], field: value}, *runs[1:]]
+            with self.assertRaisesRegex(ValueError, "Scout observation"):
+                replay(ids, files, False, [0, 0], broken, probe=(64, 500))
+
+    def test_scout_publication(self):
+        from tempfile import TemporaryDirectory
+
+        from .large import pilot, scout
+
+        with TemporaryDirectory() as base:
+            log = base + "/files"
+            for i, path in enumerate(scout.logs(log)):
+                self.assertIsNone(scout.observe(log, block=False))
+                pilot.publish(path, i + 1)
+            self.assertEqual(scout.observe(log, block=False), [1, 2, 3])
+            self.assertEqual(scout.observe(log, block=True), [1, 2, 3])
+        self.assertFalse(scout.split(4, (32, 384)))
+        self.assertTrue(scout.split(4, (64, 384)))
+
     def test_pilot_replay(self):
         from .large.pilot import split
         from .large.stream import replay

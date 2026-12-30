@@ -29,6 +29,11 @@ def pytest_runtestloop(session):
     shard = data["shards"][worker]
 
     rule = order.get("pilot")
+    probe = order.get("scout")
+    if probe:
+        from . import pilot, scout
+
+        data["wait_ns"] = 0
 
     def run_file(index):
         nonlocal shared
@@ -46,11 +51,14 @@ def pytest_runtestloop(session):
             data["pilot_count"] = len(items)
             data["wait_ns"] = 0
             shared = int(split(len(items), rule))
+        if probe and index == worker:
+            pilot.publish(scout.logs(order["stream"])[worker], len(items))
         offset = len(data["ids"])
         data["ids"].extend(item.nodeid for item in items)
-        selection = (
-            range(worker, len(items), 3) if index < shared else range(len(items))
+        striped = (
+            scout.split(len(items), probe) if probe and index < 3 else index < shared
         )
+        selection = range(worker, len(items), 3) if striped else range(len(items))
         priority = order.get("file_priority")
         if priority:
             selection = sorted(selection, key=lambda i: priority not in items[i].nodeid)
@@ -83,12 +91,31 @@ def pytest_runtestloop(session):
             run_file(0)
         run_file(shared + worker)
     first = 3 if rule else shared + 3
+
+    def help_peers(block):
+        start = clock()
+        counts = scout.observe(order["stream"], block=block)
+        if counts is not None:
+            data["counts"] = counts
+            data["transition"] = len(data["claims"])
+        elapsed = clock() - start
+        data["wait_ns"] += elapsed
+        data["plan_ns"] += elapsed
+        if counts is not None:
+            for i, n in enumerate(counts):
+                if i != worker and scout.split(n, probe):
+                    run_file(i)
+
     with open(order["stream"], "ab", buffering=0) as log:
         while True:
+            if probe and "counts" not in data:
+                help_peers(False)
             start = clock()
             index = claim(log, worker, len(files) - first)
             data["plan_ns"] += clock() - start
             if index >= len(files) - first:
+                if probe and "counts" not in data:
+                    help_peers(True)
                 break
             data["claims"].append(index)
             run_file(index + first)

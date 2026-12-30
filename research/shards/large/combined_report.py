@@ -7,7 +7,7 @@ from pathlib import Path
 from random import Random
 from statistics import median
 
-from . import cold_stripe, pilot, registry, slope, stream, stripe
+from . import cold_stripe, pilot, registry, scout, slope, stream, stripe
 from .combined import METHODS, fixed, histories, policy, references, study
 from .forward_report import HERE, audit_job, check
 from .replica_report import local_plan, lpt, planner
@@ -51,7 +51,7 @@ def verify(data, project):
             for p in pairs
             for f, v in p["target"]["rows"][0]["blend"]["features"].items()
         }
-    if project in ("flow", *pilot.STUDIES):
+    if project in ("flow", *pilot.STUDIES, *scout.STUDIES):
         features = {
             f: [size]
             for p in pairs
@@ -77,7 +77,7 @@ def verify(data, project):
                 if method in stream.POLICIES:
                     values = (
                         {f: v[:1] for f, v in features.items()}
-                        if method in (*stream.BYTE_POLICIES, *pilot.RATES)
+                        if method in (*stream.BYTE_POLICIES, *pilot.RATES, *scout.RATES)
                         else features
                     )
                     if (
@@ -92,6 +92,9 @@ def verify(data, project):
                         method in stream.STRIPED,
                         t["trace"],
                         t["runs"],
+                        probe=(scout.RATES[method], sum(v[0] for v in values.values()))
+                        if method in scout.RATES
+                        else None,
                         rule=(pilot.RATES[method], sum(v[0] for v in values.values()))
                         if method in pilot.RATES
                         else None,
@@ -184,6 +187,9 @@ def render(data, project):
             "registry": "# D75 · pandas registration affinity",
             "transfer": "# D78 · pandas conversions and windows",
             "cold_stripe": "# D77 · cold stripes on pandas arithmetic and time",
+            "scout_stress": "# D89 · concurrent counts on arithmetic and conversions",
+            "scout_scipy": "# D90 · concurrent counts on SciPy signal and matrices",
+            "scout_array": "# D91 · concurrent counts on arrays and arithmetic",
             "pilot_giant": "# D84 · online replication on arithmetic and time",
             "pilot_window": "# D85 · online replication on conversions and windows",
             "pilot_stress": "# D88 · threshold disagreement on arithmetic and conversions",
@@ -256,6 +262,8 @@ def render(data, project):
         comparisons = [(m, "pilot") for m in methods[:-1]]
         if project == "pilot_stress":
             comparisons += [(m, "eager") for m in ("median", "adaptive", "pilot")]
+    if project in scout.STUDIES:
+        comparisons = [(m, "scout") for m in methods[:-1]]
     for a, b in comparisons:
         ratios = [r[a]["wall_ns"] / r[b]["wall_ns"] for r in rows]
         print(
@@ -280,7 +288,43 @@ def render(data, project):
             decision = pilot.split(count, (pilot.RATES[m], size))
             wait = median(max(run["wait_ns"] for run in job["runs"]) for job in jobs)
             print(f"| {m} | {count} | {size} | {decision} | {wait / 1e6:.2f} |")
-    if project in ("stream", "giant", "flow", *pilot.STUDIES):
+    if project in scout.STUDIES:
+        print(
+            "\nInitial files in byte order. Poll time is the median maximum per worker, including any final wait. Early claims count ordinary files taken before seeing all counts, summed per job then median.\n"
+        )
+        print("| File | Items |")
+        print("|:--|--:|")
+        job = rows[0]["scout"]["jobs"][0]
+        files = stream.order(study(project)[2][2], job["features"], "scout")
+        counts = job["runs"][0]["counts"]
+        size = sum(v[0] for v in job["features"].values())
+        for f, n in zip(files, counts):
+            print(f"| `{f}` | {n} |")
+        print(f"\nTotal file size {size} bytes.\n")
+        print("| Method | Replicated ranks | Poll (ms) | Early claims |")
+        print("|:--|:--|--:|--:|")
+        for m in ("pilot", *scout.RATES):
+            jobs = [r[m]["jobs"][0] for r in rows]
+            wait = median(max(run["wait_ns"] for run in j["runs"]) for j in jobs)
+            if m == "pilot":
+                ranks = (
+                    "1" if pilot.split(counts[0], (pilot.RATES[m], size)) else "none"
+                )
+                early = 0
+            else:
+                ranks = (
+                    ", ".join(
+                        str(i + 1)
+                        for i, n in enumerate(counts)
+                        if scout.split(n, (scout.RATES[m], size))
+                    )
+                    or "none"
+                )
+                early = median(
+                    sum(run["transition"] for run in j["runs"]) for j in jobs
+                )
+            print(f"| {m} | {ranks} | {wait / 1e6:.2f} | {early} |")
+    if project in ("stream", "giant", "flow", *pilot.STUDIES, *scout.STUDIES):
         print(
             "\nCollection times sum all file collections on the longest-running worker, included in residual.\n"
         )
@@ -304,6 +348,7 @@ def render(data, project):
         "giant",
         "flow",
         *pilot.STUDIES,
+        *scout.STUDIES,
     ):
         rate = slope.estimate([p["source"]["jobs"][0] for p in pairs])
         print(
@@ -328,9 +373,15 @@ def render(data, project):
                     shared = pilot.split(
                         jobs[0]["runs"][0]["pilot_count"], (pilot.RATES[m], size)
                     )
-                copies = [
-                    3 if shared and n.split("::", 1)[0] == files[0] else 1 for n in ids
-                ]
+                replicated = {files[0]} if shared else set()
+                if m in scout.RATES:
+                    size = sum(v[0] for v in jobs[0]["features"].values())
+                    replicated = {
+                        f
+                        for f, n in zip(files, jobs[0]["runs"][0]["counts"])
+                        if scout.split(n, (scout.RATES[m], size))
+                    }
+                copies = [3 if n.split("::", 1)[0] in replicated else 1 for n in ids]
             spreads = []
             for t in jobs:
                 times = [r["process_ns"] for r in t["runs"]]

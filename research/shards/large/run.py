@@ -515,6 +515,7 @@ MATRICES_PANEL = (
         "linalg/tests/test_special_matrices.py",
     ],
 )
+SCOUT_PANEL = ("pandas", ARRAY_PANEL[1] + ARITHMETIC_PANEL[1])
 STRESS_PANEL = ("pandas", ARITHMETIC_PANEL[1] + CONVERSION_PANEL[1])
 PILOT_PANEL = ("pandas", ARRAY_PANEL[1] + CONVERSION_PANEL[1])
 TRANSFER_PANEL = ("pandas", CONVERSION_PANEL[1] + WINDOW_PANEL[1])
@@ -682,6 +683,7 @@ def execute(
         TRANSFER_PANEL,
         PILOT_PANEL,
         STRESS_PANEL,
+        SCOUT_PANEL,
         *SKLEARN_PANELS,
     ):
         base = base / str(key)
@@ -752,6 +754,7 @@ def execute(
         TRANSFER_PANEL,
         PILOT_PANEL,
         STRESS_PANEL,
+        SCOUT_PANEL,
         *SKLEARN_PANELS,
     ):
         cmd.extend(["-p", "research.shards.large.fft_seed"])
@@ -825,6 +828,8 @@ def execute(
         result["execution"] = [ids[i] for i in selected]
     if inline:
         result.update(shards=raw["shards"], plan_ns=raw["plan_ns"])
+        if inline.get("scout"):
+            result.update({k: raw[k] for k in ("transition", "counts", "wait_ns")})
         if inline.get("pilot"):
             result.update(pilot_count=raw["pilot_count"], wait_ns=raw["wait_ns"])
         if "stream" in inline:

@@ -14,6 +14,7 @@ from . import (
     pilot,
     registry,
     residual_report,
+    scout,
     slack_report,
     slope,
     stream,
@@ -33,6 +34,7 @@ from .run import (
     MATRICES_PANEL,
     PANDAS_COMBINED_PANEL,
     PILOT_PANEL,
+    SCOUT_PANEL,
     SIGNAL_PANEL,
     STRESS_PANEL,
     STRIPE_PANEL,
@@ -71,6 +73,19 @@ METHODS = [
 
 
 def study(project):
+    if project in scout.STUDIES:
+        parent, seed = scout.STUDIES[project]
+        if parent:
+            target, _, panels, report, names, _ = study(parent)
+            return target, seed, panels, report, names, scout.METHODS
+        return (
+            STUDIES["pandas"][0],
+            seed,
+            [ARRAY_PANEL, ARITHMETIC_PANEL, SCOUT_PANEL],
+            slack_report,
+            ("array", "arithmetic"),
+            scout.METHODS,
+        )
     if project in pilot.STUDIES:
         parent, seed = pilot.STUDIES[project]
         if parent:
