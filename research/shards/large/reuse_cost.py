@@ -19,15 +19,7 @@ def costs(load, calibration, rows, method):
     )
 
 
-def render():
-    print("# D94 · modeled profile reuse against scout")
-    print(
-        "\nEach workload uses its measured profile cost and paired warm wall savings in ms. A positive saving favors the profiled scheduler. Reuse counts are the first integer number of identical jobs at which its cumulative wall is lower.\n"
-    )
-    print(
-        "| Panel | Warm method | Calibration | Load | Saving | Load once | Reload each time | Range with reload |"
-    )
-    print("|:--|:--|--:|--:|--:|--:|--:|:--|")
+def panels():
     for panel, project in enumerate(
         ("scout_stress", "scout_scipy", "scout_array", "pandas", "scipy"), 89
     ):
@@ -46,6 +38,19 @@ def render():
             calibration = sum(j["wall_ns"] for j in data["source"]["jobs"])
             rows = target["rows"]
             method = "lpt"
+        yield panel, load, calibration, rows, method
+
+
+def render():
+    print("# D94 · modeled profile reuse against scout")
+    print(
+        "\nEach workload uses its measured profile cost and paired warm wall savings in ms. A positive saving favors the profiled scheduler. Reuse counts are the first integer number of identical jobs at which its cumulative wall is lower.\n"
+    )
+    print(
+        "| Panel | Warm method | Calibration | Load | Saving | Load once | Reload each time | Range with reload |"
+    )
+    print("|:--|:--|--:|--:|--:|--:|--:|:--|")
+    for panel, load, calibration, rows, method in panels():
         gain, once, (high, typical, low) = costs(load, calibration, rows, method)
         print(
             f"| D{panel} | {method} | {calibration / 1e6:.2f} | {load / 1e6:.2f} | {gain / 1e6:.2f} | {once or 'never'} | {typical or 'never'} | {low or 'never'} to {high or 'never'} |"

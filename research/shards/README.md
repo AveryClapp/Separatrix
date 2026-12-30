@@ -541,3 +541,16 @@ all 14 warm comparisons and lost from scratch on both panels.
 put the modeled break-even for whole-file LPT at 56 repeated pandas
 index jobs or 81 SciPy numerical jobs when reloading on each run.
 This assumes unchanged costs, no invalidation and fresh calibration.
+
+## D95 · precomputed route costs
+
+[Reading and checking a fixed local file map](large/ROUTE_COST.md)
+took 25–67 µs at the median across five panels. Replacing route
+planning alone in the D94 model does little for the calibration
+cost. This is a local microbenchmark. No CI cache is enabled.
+
+```sh
+python3 -m research.shards.large.reuse_cost | diff - research/shards/large/REUSE_COST.md
+python3 -m research.shards.large.route_cost | diff - research/shards/large/ROUTE_COST.md
+python3 -m research.shards.large.route_cost build/route-cost-local.json
+```

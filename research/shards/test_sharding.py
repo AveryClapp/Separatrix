@@ -1786,6 +1786,39 @@ def test_dynamic(a): pass
                 with self.assertRaisesRegex(ValueError, "Scout observation"):
                     verify(data, project)
 
+    def test_reuse_cost_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large import reuse_cost, route_cost
+
+        for render, name in (
+            (reuse_cost.render, "REUSE_COST.md"),
+            (route_cost.report, "ROUTE_COST.md"),
+        ):
+            with self.subTest(name=name), redirect_stdout(io.StringIO()) as out:
+                render()
+                self.assertEqual(out.getvalue(), (route_cost.HERE / name).read_text())
+
+    def test_cached_route_checks(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from .large.route_cost import read
+
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "route.json"
+            expected = {"a": [0, 1], "b": [2]}
+            path.write_text(json.dumps(expected))
+            self.assertEqual(read(path, set(expected)), expected)
+            with self.assertRaises(ValueError):
+                read(path, {"a", "b", "c"})
+            for owners in ([], [1], [0, 1, 3], [0, True], [0, 0, 1], [1, 0]):
+                path.write_text(json.dumps({**expected, "a": owners}))
+                with self.assertRaises(ValueError):
+                    read(path, set(expected))
+
     def test_scout_publication(self):
         from tempfile import TemporaryDirectory
 
