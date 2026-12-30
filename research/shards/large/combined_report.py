@@ -7,7 +7,7 @@ from pathlib import Path
 from random import Random
 from statistics import median
 
-from . import registry, slope
+from . import registry, slope, stripe
 from .combined import METHODS, fixed, histories, policy, references, study
 from .forward_report import HERE, audit_job, check
 from .replica_report import local_plan, lpt, planner
@@ -63,7 +63,11 @@ def verify(data, project):
                 if method in ("cyclic", "median"):
                     expected = planner(source, ids, method)
                 else:
-                    if method == "fixed":
+                    if method in stripe.WIDTHS:
+                        routes = stripe.placement(
+                            source, [p["source"]["jobs"][0] for p in pairs], method
+                        )
+                    elif method == "fixed":
                         routes = fixed(sources)
                     elif method == "bound":
                         routes = registry.bound(source)
@@ -77,7 +81,9 @@ def verify(data, project):
                         routes = route(source, method, search=search)
                     if routes != t["routes"] or not 0 < t["route_ns"] < t["publish_ns"]:
                         raise ValueError("Route drift")
-                    if any(len(w) > 1 for w in routes.values()):
+                    if method not in stripe.WIDTHS and any(
+                        len(w) > 1 for w in routes.values()
+                    ):
                         expected = replay(source, ids, t, routes=routes)
                     else:
                         if "trace" in t:
@@ -130,6 +136,7 @@ def render(data, project):
             "slope": "# D72 · worker overhead on arrays and windows",
             "large": "# D73R · worker overhead on extensions and containers",
             "registry": "# D75 · pandas registration affinity",
+            "stripe": "# D76 · pandas arithmetic and time",
             "delta": "# D71 · pandas incremental planning replay",
         }[project]
     )
@@ -169,6 +176,8 @@ def render(data, project):
         comparisons = [(m, "robust") for m in methods[:-1]]
     if project == "registry":
         comparisons = [(m, "bound") for m in methods[:-1]]
+    if project == "stripe":
+        comparisons = [(m, "adaptive") for m in methods[:-1]]
     for a, b in comparisons:
         ratios = [r[a]["wall_ns"] / r[b]["wall_ns"] for r in rows]
         print(
@@ -180,6 +189,29 @@ def render(data, project):
         print(
             f"\nCollection alone on the unprimed consumer worker took {diagnostic['wall_ns'] / 1e6:.2f} ms. Its {len(diagnostic['ids'])} items omitted only `{registry.EXTRA}`. This diagnostic is separate from timed jobs."
         )
+    if project == "stripe":
+        rate = slope.estimate([p["source"]["jobs"][0] for p in pairs])
+        print(
+            f"\nFitted overhead was {rate} µs per item. Counts include replicas. Spread is median longest minus shortest process time.\n"
+        )
+        print("| Method | Maximum copies per file | Items collected | Spread (ms) |")
+        print("|:--|--:|--:|--:|")
+        ids = refs[-1]["ids"]
+        for m in methods:
+            jobs = [r[m]["jobs"][0] for r in rows]
+            routes = jobs[0].get("routes")
+            copies = (
+                [len(routes[n.split("::", 1)[0]]) for n in ids]
+                if routes
+                else [3] * len(ids)
+            )
+            spreads = []
+            for t in jobs:
+                times = [r["process_ns"] for r in t["runs"]]
+                spreads.append(max(times) - min(times))
+            print(
+                f"| {m} | {max(copies)} | {sum(copies)} | {median(spreads) / 1e6:.2f} |"
+            )
     if project in ("slope", "large"):
         rate = slope.estimate([p["source"]["jobs"][0] for p in pairs])
         print(

@@ -76,13 +76,16 @@ def shifted(excesses, src, dst, x, y):
     return max(a - x, b - y, c + x, d + y, e, f)
 
 
-def improve(routes, costs, setup):
+def improve(routes, costs, setup, *, pinned=(), total_cost=None):
     """Score the same neighborhood using constant work per move or swap."""
     current = {f: routes[f] for f in costs}
     weights = {
         f: (3 * (a + setup[f]), 3 * (b + setup[f])) for f, (a, b) in costs.items()
     }
     total = [sum(v[k] + setup[f] for f, v in costs.items()) for k in range(2)]
+    if total_cost is not None:
+        total = total_cost
+    movable = [f for f in current if f not in pinned]
     for _ in range(4):
         loads = loads_for(current, costs, setup)
         excesses = [(3 * a - total[0], 3 * b - total[1]) for a, b in loads]
@@ -91,7 +94,8 @@ def improve(routes, costs, setup):
         counts = [0, 0, 0]
         for (w,) in current.values():
             counts[w] += 1
-        for f, (src,) in current.items():
+        for f in movable:
+            (src,) = current[f]
             if counts[src] < 2:
                 continue
             for dst in range(3):
@@ -101,7 +105,7 @@ def improve(routes, costs, setup):
                 if score < best:
                     best = score
                     change = (f, None, src, dst)
-        for f, g in combinations(current, 2):
+        for f, g in combinations(movable, 2):
             src, dst = current[f][0], current[g][0]
             if src == dst:
                 continue

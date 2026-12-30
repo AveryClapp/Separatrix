@@ -8,11 +8,12 @@ from random import Random
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns as clock
 
-from . import manifest_report, registry, residual_report, slack_report, slope
+from . import manifest_report, registry, residual_report, slack_report, slope, stripe
 from .crossing import exhaustive_step_search, improve
 from .frame import ROOT, TARGET, execute, rebuild
 from .residual import SCI_NEW, job, route, routed_trial
 from .run import (
+    ARITHMETIC_PANEL,
     ARRAY_PANEL,
     COMBINED_PANEL,
     CONTAINER_PANEL,
@@ -21,6 +22,8 @@ from .run import (
     MATRICES_PANEL,
     PANDAS_COMBINED_PANEL,
     SIGNAL_PANEL,
+    STRIPE_PANEL,
+    TIME_PANEL,
     WINDOW_PANEL,
 )
 
@@ -54,6 +57,15 @@ METHODS = [
 
 
 def study(project):
+    if project == "stripe":
+        return (
+            STUDIES["pandas"][0],
+            2101,
+            [ARITHMETIC_PANEL, TIME_PANEL, STRIPE_PANEL],
+            slack_report,
+            ("arithmetic", "time"),
+            stripe.METHODS,
+        )
     if project == "registry":
         target, _, panels, report, names, _ = study("large")
         return (
@@ -148,7 +160,20 @@ def measure(base, project):
         row = {}
         for method in order:
             start = clock()
-            if method == "bound":
+            if method in stripe.WIDTHS:
+                jobs = [
+                    routed_trial(
+                        base,
+                        None,
+                        refs[2],
+                        "static",
+                        panel=panels[2],
+                        router=lambda _, method=method: stripe.placement(
+                            sources[2], [p["source"]["jobs"][0] for p in pairs], method
+                        ),
+                    )
+                ]
+            elif method == "bound":
                 jobs = [
                     routed_trial(
                         base,

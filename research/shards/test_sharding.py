@@ -1561,6 +1561,34 @@ def test_dynamic(a): pass
                     exhaustive_step_search(routes, costs, setup),
                 )
 
+    def test_stripe_width_and_coverage(self):
+        from .large.route import local_plan
+        from .large.stripe import placement
+
+        ids = [f"a::{i}" for i in range(6)] + ["b::1", "c::1", "d::1"]
+        for cost, width in ((110, 1), (1000, 2), (1500, 3)):
+            source = {"ids": ids, "samples": [{"us": [cost] * 6 + [1000] * 3}]}
+            routes = placement(source, [], "adaptive")
+            self.assertEqual(routes["a"], list(range(width)))
+            target = ids + ["a::new"]
+            shards = local_plan(None, target, "static", routes)
+            self.assertTrue(all(shards))
+            self.assertEqual(
+                sorted(i for part in shards for i in part), list(range(len(target)))
+            )
+            for i in range(6):
+                self.assertIn(i, shards[i % width])
+            self.assertIn(9, shards[0])
+
+    def test_pinned_search(self):
+        from .large.crossing import improve
+
+        routes = {"a": [0], "b": [0], "c": [1], "d": [2]}
+        costs = {f: (v, v) for f, v in zip(routes, (4, 8, 3, 6))}
+        setup = dict.fromkeys(costs, 0)
+        self.assertNotEqual(improve(routes, costs, setup), routes)
+        self.assertEqual(improve(routes, costs, setup, pinned=("a", "b")), routes)
+
     def test_delta_archive(self):
         import io
         import json
