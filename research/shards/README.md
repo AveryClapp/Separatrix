@@ -419,3 +419,7 @@ beat warm individual hybrid [7/7 at 1.094× on SciPy signal](large/RESIDUAL_SIGN
 Checking interior crossings changed five file assignments and lost
 four blocks to the endpoint rule. The original D66 aborted on a verdict
 mismatch. D66R excluded one file containing upstream-marked flaky tests.
+
+On [3,121 SciPy matrix cases](large/RESIDUAL_MATRICES.md) refine
+beat hybrid 7/7 at 1.203× and lost 7/7 to reserve_one. Local search
+alone beat one-profile LPT in five blocks.

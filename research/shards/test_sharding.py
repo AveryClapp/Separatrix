@@ -1492,3 +1492,19 @@ def test_dynamic(a): pass
         row["refine"]["trace"].append(0)
         with self.assertRaisesRegex(ValueError, "Invalid ownership log"):
             verify(data, "signal")
+
+    def test_continuous_matrix_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.residual_report import HERE, archive, render, verify
+
+        data = archive("matrices")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "matrices")
+        self.assertEqual(report.getvalue(), (HERE / "RESIDUAL_MATRICES.md").read_text())
+        row = data["target"]["rows"][0]
+        self.assertNotEqual(row["local"]["routes"], row["lpt_one"]["routes"])
+        row["local"]["routes"] = row["lpt_one"]["routes"]
+        with self.assertRaisesRegex(ValueError, "Route drift"):
+            verify(data, "matrices")

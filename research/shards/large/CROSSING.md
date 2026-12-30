@@ -124,3 +124,17 @@ versus split lpt_one to support reuse here. Compare refine to combined
 controls separately. This is a known-suite scheduling experiment with
 a fixed three-worker ceiling. It cannot establish isolation for other
 suites or speedups over six concurrently available workers.
+
+## D67 result
+
+[All 105 matrix jobs](RESIDUAL_MATRICES.md) preserved 3,121 cases
+including 282 skips or expected failures. The target added 312 IDs
+and removed 74. Refine beat individual hybrid 7/7 at 1.203× but
+lost all seven blocks to reserve_one. That earlier method won warm
+at 1.833 s. Bytes won from scratch at 2.024 s versus 4.536 s for
+refine including calibration. The adoption criterion failed.
+
+Local search changed eight files and beat lpt_one in five blocks
+at 1.045×. Refine chose the same shared map as crossing, losing to
+local in five blocks. Checking the interior changed no routes here.
+These panels do not justify adopting the more expensive selector.
