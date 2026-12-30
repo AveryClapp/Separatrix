@@ -82,3 +82,15 @@ session start. There was no complete block. The standalone probe
 ran in a temporary project and therefore did not detect this
 configuration. Leave upstream settings intact. This rules out
 descriptor capture as the source of D147's pandas overhead.
+
+## D149 and D150
+
+D149 mixed stopped on the same missing global descriptor capture
+at session start. No target block completed. On [NetworkX](CAPTURE_GRAPH.md)
+all 28 jobs matched 2,244 verdicts. The guard observed a median
+13,590 empty snapshots in live jobs, with zero median fallbacks.
+Live target time regressed 2.25% in paired medians. Hybrid saved
+2.31%. The guard failed the live requirement even with this high
+empty fraction. Stock live dispatch saved 31.23% against stock
+hybrid. The sign change across schedulers limits the inference
+from this small sample.
