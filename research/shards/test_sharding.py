@@ -1728,6 +1728,19 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_chain_costs(self):
+        from .large.chain import totals
+
+        source = [{"plain": {"wall_ns": 100}, "record": {"wall_ns": 105}}]
+        rows = [
+            {
+                "scout": {"job": {"wall_ns": 30}, "load_ns": 0},
+                "learned": {"job": {"wall_ns": 20}, "load_ns": 2},
+            }
+        ]
+        self.assertEqual(totals(rows, source, "scout"), ([100], [30], [130]))
+        self.assertEqual(totals(rows, source, "learned"), ([105], [22], [127]))
+
     def test_learn_archives(self):
         import io
         from contextlib import redirect_stdout
