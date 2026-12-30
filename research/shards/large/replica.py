@@ -65,17 +65,17 @@ def selective(source):
     return {f: [w for w in range(3) if m & (1 << w)] for f, m in zip(groups, masks)}
 
 
-def run_job(base, source, ref, method):
+def run_job(base, source, ref, method, panel=PANEL):
     if method in ("lpt", "selective"):
         return routed_trial(
             base,
             source,
             ref,
             "static",
-            panel=PANEL,
+            panel=panel,
             router=lpt if method == "lpt" else selective,
         )
-    return trial(base, source, ref, method, PANEL)
+    return trial(base, source, ref, method, panel)
 
 
 def main(folder):
