@@ -148,3 +148,12 @@ each pytest worker removed a redundant serial collection and gave a
 The first unseeded experiment was rejected after a numerical failure.
 The repeat fixed NumPy's legacy random stream per test ID. The
 uncertainty-aware policy did not beat matched hybrid on this panel.
+
+## D26 · testing the cost of timing history
+
+On [SciPy ndimage](large/NDIMAGE.md), moving a backend parameter restored
+timing matches for 4,718 additional items. The [paired measurements](large/CYCLIC.md)
+showed only 1.3% median speedup for scenario scheduling over unprofiled
+round-robin assignment. The scenario method lost four of seven pairs
+to hybrid with the same timing lookup. Dedicated calibration cost 6.49 s,
+over four times the median unprofiled job.

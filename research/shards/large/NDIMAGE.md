@@ -53,3 +53,19 @@ item i to worker i modulo three. Cold figures exclude installation and
 the experimental verification reference. As in D25R, each worker runs
 a fresh pytest process, including collection, and verifies its plan
 through the parent. The shared timing file is local.
+
+## Interpretation
+
+[Results](CYCLIC.md) show much better timing coverage with backend
+rotation. It recovered 4,718 additional names. Nevertheless, all three
+profiled methods fell short of 5% median savings over cyclic. Scenario
+lost four pairs to extended hybrid. Even the smallest estimated payback
+was 331 jobs. Small paired differences make those counts unstable.
+The worker residual alone was longer than the summed pytest phases on
+the slowest worker in the median breakdown. The evidence favors trying
+cyclic first on this suite when profiles would require dedicated runs.
+
+```sh
+python3 -m research.shards.large.ndimage_report | diff - research/shards/large/CYCLIC.md
+python3 -m unittest research.shards.test_sharding
+```

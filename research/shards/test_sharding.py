@@ -265,3 +265,17 @@ class PlannerTest(TestCase):
         ]
         self.assertEqual(amortization(rows, "candidate", 101), "11")
         self.assertEqual(amortization(rows, "cyclic", 101), "none")
+
+    def test_ndimage_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.ndimage_report import HERE, archive, audit, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "CYCLIC.md").read_text())
+        data["target"]["rows"][0]["cyclic"]["shards"][0].pop()
+        with self.assertRaisesRegex(ValueError, "Plan drift"):
+            audit(data)
