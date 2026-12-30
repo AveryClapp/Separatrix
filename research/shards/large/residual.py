@@ -1,10 +1,11 @@
 """D63–67. Minimize excess wall time under variable protocol overhead."""
 
 import sys
+from functools import partial
 from pathlib import Path
 from time import perf_counter_ns as clock
 
-from .crossing import continuous, improve
+from .crossing import continuous, exhaustive_step_search, improve
 from .frame import SOURCE, TARGET
 from .replica import METHODS as CONTROLS
 from .reserve import job as baseline
@@ -123,12 +124,12 @@ def route(source, method, *, search=improve):
     )
 
 
-def job(base, source, ref, method, panel):
+def job(base, source, ref, method, panel, *, search=improve):
     if method not in SCENARIOS and method not in ("indivisible", *SEARCH):
         profiles = {"ids": source["ids"], "samples": source["samples"]}
         return baseline(base, profiles, ref, method, panel)
     start = clock()
-    routes = route(source, method)
+    routes = route(source, method, search=search)
     shared = any(len(v) > 1 for v in routes.values())
     elapsed = clock() - start
     if shared:
@@ -150,7 +151,8 @@ if __name__ == "__main__":
         old=old,
         new=new,
         methods=methods(sys.argv[1]),
-        job=job,
+        # Reproduce the original D66–67 planning cost.
+        job=partial(job, search=exhaustive_step_search),
         seed=seed,
         include_phases=True,
     )

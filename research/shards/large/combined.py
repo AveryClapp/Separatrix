@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter_ns as clock
 
 from . import residual_report, slack_report
+from .crossing import exhaustive_step_search, improve
 from .frame import ROOT, TARGET, execute, rebuild
 from .residual import SCI_NEW, job, route, routed_trial
 from .run import (
@@ -49,8 +50,22 @@ METHODS = [
 ]
 
 
+def study(project):
+    if project == "delta":
+        target, _, panels, report, names = STUDIES["pandas"]
+        return target, 2096, panels, report, names, ["lpt_one", "original", "delta"]
+    return (*STUDIES[project], METHODS)
+
+
+def policy(method):
+    if method in ("original", "delta"):
+        return "refine", exhaustive_step_search if method == "original" else improve
+    # D68–69 predate incremental scoring.
+    return method.removeprefix("split_"), exhaustive_step_search
+
+
 def histories(project):
-    _, _, _, report, names = STUDIES[project]
+    _, _, _, report, names, _ = study(project)
     pairs = [report.archive(p) for p in names]
     sources = [rebuild(p["source"], include_phases=True) for p in pairs]
     a, b = sources
@@ -71,7 +86,7 @@ def references(pairs):
 
 
 def measure(base, project):
-    target, seed, panels, _, _ = STUDIES[project]
+    target, seed, panels, _, _, methods = study(project)
     packages = {p: version(p) for p in target}
     if packages != target:
         raise ValueError("Target drift")
@@ -85,7 +100,7 @@ def measure(base, project):
     rng = Random(seed)
     rows = []
     for i in range(7):
-        order = METHODS.copy()
+        order = methods.copy()
         rng.shuffle(order)
         row = {}
         for method in order:
@@ -103,17 +118,25 @@ def measure(base, project):
                 ]
             else:
                 parts = (0, 1) if method.startswith("split_") else (2,)
+                name, search = policy(method)
                 jobs = [
                     job(
                         base,
                         sources[j],
                         refs[j],
-                        method.removeprefix("split_"),
+                        name,
                         panels[j],
+                        search=search,
                     )
                     for j in parts
                 ]
             row[method] = {"wall_ns": clock() - start, "jobs": jobs}
+        if (
+            project == "delta"
+            and row["original"]["jobs"][0]["routes"]
+            != row["delta"]["jobs"][0]["routes"]
+        ):
+            raise ValueError("Placement drift")
         rows.append(row)
         print(i, flush=True)
     return {"packages": packages, "oracles": oracles, "load_ns": load, "rows": rows}

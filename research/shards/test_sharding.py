@@ -1575,3 +1575,18 @@ def test_dynamic(a): pass
         data["signal"]["rows"][0]["delta"] = 0
         with self.assertRaisesRegex(ValueError, "Timing block drift"):
             render(data)
+
+    def test_delta_execution_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.combined_report import HERE, archive, render
+
+        data = archive("delta")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "delta")
+        self.assertEqual(report.getvalue(), (HERE / "COMBINED_DELTA.md").read_text())
+        for row in data["rows"]:
+            self.assertEqual(
+                row["original"]["jobs"][0]["routes"], row["delta"]["jobs"][0]["routes"]
+            )

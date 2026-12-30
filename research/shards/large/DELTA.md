@@ -51,3 +51,27 @@ Compare full wall, preparation and process costs. Require four wins
 and 2% lower paired median warm wall against original to claim a
 measurable end-to-end gain here. Compare with LPT separately and
 retain losses. This is a diagnostic on known data.
+
+## D71 result
+
+[All 21 jobs](COMBINED_DELTA.md) preserved 15,853 cases. The two
+refine implementations chose identical routes throughout. Median
+preparation fell from 193.62 to 18.34 ms. Delta beat original in
+all seven blocks at a paired median 1.075× for full warm wall,
+meeting the criterion. Median worker process sums differed too,
+so the wall difference cannot all be attributed to faster planning.
+
+One-profile LPT remained faster at 4.523 s versus 4.683 s for delta.
+Delta won only three blocks against LPT. Both paid 6.190 s of prior
+execution and 107 ms of archive loading from scratch. This change
+improves refine on the replay without establishing a reason to
+prefer it over LPT.
+
+The D66–69 commands keep their original scoring implementation
+for reproducibility. D71 runs both on the same inputs.
+
+```sh
+build/series-2.3.3/bin/python -m research.shards.large.combined delta build/delta-execution.json
+python3 -m research.shards.large.combined_report delta build/delta-execution.json
+python3 -m research.shards.large.combined_report delta | diff - research/shards/large/COMBINED_DELTA.md
+```

@@ -7,7 +7,7 @@ from pathlib import Path
 from random import Random
 from statistics import median
 
-from .combined import METHODS, STUDIES, fixed, histories, references
+from .combined import METHODS, fixed, histories, policy, references, study
 from .forward_report import HERE, audit_job, check
 from .replica_report import local_plan, lpt, planner
 from .residual import route
@@ -20,7 +20,7 @@ def archive(project):
 
 
 def verify(data, project):
-    target, seed, _, report, names = STUDIES[project]
+    target, seed, _, report, names, methods = study(project)
     pairs, sources = histories(project)
     for p, name in zip(pairs, names):
         report.verify(p, name)
@@ -38,12 +38,12 @@ def verify(data, project):
         check(run, len(ref["ids"]))
     rng = Random(seed)
     for row in data["rows"]:
-        order = METHODS.copy()
+        order = methods.copy()
         rng.shuffle(order)
         if list(row) != order:
             raise ValueError("Block drift")
         for m, record in row.items():
-            method = m.removeprefix("split_")
+            method, search = policy(m)
             parts = (0, 1) if m.startswith("split_") else (2,)
             jobs = record["jobs"]
             if len(jobs) != len(parts) or record["wall_ns"] < sum(
@@ -61,7 +61,7 @@ def verify(data, project):
                     elif method == "lpt":
                         routes = lpt(source)
                     else:
-                        routes = route(source, method)
+                        routes = route(source, method, search=search)
                     if routes != t["routes"] or not 0 < t["route_ns"] < t["publish_ns"]:
                         raise ValueError("Route drift")
                     if any(len(w) > 1 for w in routes.values()):
@@ -71,6 +71,13 @@ def verify(data, project):
                             raise ValueError("Unexpected queue")
                         expected = local_plan(source, ids, "static", routes)
                 audit_job(t, ids, expected, inline=True)
+        if project == "delta":
+            if (
+                row["original"]["jobs"][0]["routes"]
+                != row["delta"]["jobs"][0]["routes"]
+            ):
+                raise ValueError("Placement drift")
+            continue
         left, right = row["split_lpt_one"]["jobs"]
         if row["fixed"]["jobs"][0]["routes"] != {**left["routes"], **right["routes"]}:
             raise ValueError("Ownership drift")
@@ -100,13 +107,16 @@ def render(data, project):
     rows = data["rows"]
     first = sum(p["source"]["jobs"][0]["wall_ns"] for p in pairs)
     full = sum(j["wall_ns"] for p in pairs for j in p["source"]["jobs"])
+    methods = study(project)[-1]
     print(
-        "# D68 · SciPy process reuse"
-        if project == "scipy"
-        else "# D69 · pandas process reuse"
+        {
+            "scipy": "# D68 · SciPy process reuse",
+            "pandas": "# D69 · pandas process reuse",
+            "delta": "# D71 · pandas incremental planning replay",
+        }[project]
     )
     print(
-        f"\n{len(refs[-1]['ids'])} items per comparison. All 63 timed comparisons preserved both suites. Loading took {data['load_ns'] / 1e6:.2f} ms. One prior job per suite cost {first / 1e6:.2f} ms and three each cost {full / 1e6:.2f} ms."
+        f"\n{len(refs[-1]['ids'])} items per comparison. All {len(methods) * len(rows)} timed comparisons preserved both suites. Loading took {data['load_ns'] / 1e6:.2f} ms. One prior job per suite cost {first / 1e6:.2f} ms and three each cost {full / 1e6:.2f} ms."
     )
     print(
         "\nMedians in ms. Phase and residual sum the longest worker of each invocation. Process and plan sum all workers. Preparation includes routing.\n"
@@ -115,7 +125,7 @@ def render(data, project):
         "| Method | Prepare | Plan | Phase | Residual | Process | Warm | First use | Scratch |"
     )
     print("|:--|--:|--:|--:|--:|--:|--:|--:|--:|")
-    for m in METHODS:
+    for m in methods:
         method = m.removeprefix("split_")
         cost = (
             0 if method == "cyclic" else full if method in ("median", "lpt") else first
@@ -127,14 +137,17 @@ def render(data, project):
             + " |"
         )
     print("\nPaired warm ratios and wins for the second method.\n")
-    for a, b in [
+    comparisons = [
         ("split_lpt_one", "fixed"),
         ("split_lpt_one", "lpt_one"),
         ("split_cyclic", "cyclic"),
         ("split_median", "median"),
         ("fixed", "lpt_one"),
         *((m, "refine") for m in METHODS[3:-1]),
-    ]:
+    ]
+    if project == "delta":
+        comparisons = [("original", "delta"), ("lpt_one", "delta")]
+    for a, b in comparisons:
         ratios = [r[a]["wall_ns"] / r[b]["wall_ns"] for r in rows]
         print(
             f"* {a} / {b} {median(ratios):.3f}× [{min(ratios):.3f}, {max(ratios):.3f}], {sum(x > 1 for x in ratios)}/7 wins."

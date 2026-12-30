@@ -442,3 +442,8 @@ to combined one-profile LPT.
 [Updating only affected loads](large/DELTA.md) retained identical
 routes on six panels. Full planning ran [12.877× faster on 82 pandas
 files](large/DELTA_RESULTS.md). This ratio covers scheduling alone.
+
+On the [D71 execution replay](large/COMBINED_DELTA.md), faster
+planning translated to 1.075× paired median warm speedup over the
+original planner, winning seven blocks. One-profile LPT still won
+four blocks against the new implementation.
