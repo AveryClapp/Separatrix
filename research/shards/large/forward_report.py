@@ -127,6 +127,13 @@ def render(data):
                 " | ".join(f"{median(col) / 1e6:.2f}" for col in zip(*metrics)),
                 "|",
             )
+        gaps = []
+        for row in target["rows"]:
+            times = [r["process_ns"] for r in row["hybrid"]["runs"]]
+            gaps.append(max(times) - sum(times) / len(times))
+        print(
+            f"\nHybrid process imbalance (longest minus mean, median over pairs) {median(gaps) / 1e6:.2f} ms."
+        )
         ratios = [
             r["hybrid"]["wall_ns"] / r["protocol"]["wall_ns"] for r in target["rows"]
         ]

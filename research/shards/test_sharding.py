@@ -177,3 +177,17 @@ class PlannerTest(TestCase):
         source["samples"][0]["protocol_us"][0] = 100
         self.assertEqual(assign(source, target, "hybrid"), [[0], [1], [2, 3]])
         self.assertEqual(assign(source, target, "protocol")[0][0], 2)
+
+    def test_release_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.forward_report import HERE, audit, read, render
+
+        data = read()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "FORWARD.md").read_text())
+        data["numpy"]["target"]["rows"][0]["protocol"]["collect_ns"] = 0
+        with self.assertRaisesRegex(ValueError, "Missing stage"):
+            audit(data)

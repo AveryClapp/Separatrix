@@ -24,3 +24,48 @@ Report paired hybrid / candidate ratios, ranges and wins. Require at least
 5% lower paired median warm wall time and four wins on each project
 to recommend a switch. Report cold times too. D22 motivated this test.
 The held-out units are releases of the same components.
+
+## Reproduction
+
+Install the pinned wheels in two fresh environments using the commands
+below from the repository root. Use a disposable machine without credentials.
+The output folder must contain no previous source or target records.
+The source invocation saves profiles and the target invocation reads them.
+The target's serial reference supplies only collection and outcome checks.
+The planner receives the freshly collected target IDs and the source data.
+
+```sh
+uv venv --python 3.12.16 build/d23-old
+uv venv --python 3.12.16 build/d23-new
+req=research/shards/large/requirements.txt
+sed 's/numpy==2.2.5/numpy==2.3.1/;s/scipy==1.15.2/scipy==1.16.0/' "$req" > build/d23-target.txt
+uv pip install --python build/d23-old/bin/python -r "$req"
+uv pip install --python build/d23-new/bin/python -r build/d23-target.txt
+build/d23-old/bin/python -m research.shards.large.forward build/d23-local
+build/d23-new/bin/python -m research.shards.large.forward build/d23-local
+python3 -m research.shards.large.forward_report build/d23-local
+```
+
+The item and residual columns refer to the longest worker as in D22.
+The item column uses reported phases in both arms. Whole-protocol timing
+is enabled only in the source processes. The imbalance diagnostic was
+added after launch. It measures the gap between the slowest process and
+the average, assuming no change in total process work. It is descriptive,
+since moving items can change fixture reuse, contention and total work.
+
+## Interpretation
+
+[Observed results](FORWARD.md) failed the switch criterion on both targets.
+NumPy had little imbalance relative to its collection cost. On SciPy,
+only 148 of 12,654 target IDs matched by exact name. Many parametrized
+IDs acquired an explicit NumPy backend label. For example, the
+test_real_manylens cases now start with `[numpy-`. An unmatched ID
+does not imply a new test. Both D23 methods fell back to generic costs
+for nearly the entire target. The experiment therefore measures transfer
+under identifier churn. It cannot isolate the quality of the uncertainty
+model. The offline audit reads the compressed records directly.
+
+```sh
+python3 -m research.shards.large.forward_report | diff - research/shards/large/FORWARD.md
+python3 -m unittest research.shards.test_sharding
+```
