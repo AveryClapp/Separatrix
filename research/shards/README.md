@@ -584,3 +584,18 @@ model beat the two-model version in 19 of 28 warm comparisons.
 cases from five new suites. Robust live placement saved 24.10%
 against warm individual hybrid and 0.68% over two jobs against
 plain scout. All 28 parallel runs matched the serial reference.
+
+## D109 · how much can balancing alone save?
+
+[Warm wall-time accounting](large/BUDGET.md) shows that only SciPy
+had enough imbalance for even perfect redistribution to save 5%
+against scout, holding aggregate process time and outside costs
+fixed. On mixed pandas the average ceiling was 0.71%. The robust
+gain against hybrid there averaged 3.665 s, including 1.830 s of
+lower per-worker time outside test phases and 1.182 s from balance.
+Further savings against scout on this workload require reducing
+work such as repeated collection and pytest protocol overhead.
+
+```sh
+python3 -m research.shards.large.budget | diff - research/shards/large/BUDGET.md
+```

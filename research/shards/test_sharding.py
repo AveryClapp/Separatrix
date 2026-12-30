@@ -1728,6 +1728,28 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_worker_budget(self):
+        from .large.budget import parts
+
+        runs = [{"process_ns": n, "us": [1]} for n in (2000, 3000, 4000)]
+        job = {"wall_ns": 5000, "runs": runs}
+        self.assertEqual(parts(job), (3000, 6000, 3000, 3000))
+        self.assertEqual(sum(parts(job)), 3 * job["wall_ns"])
+        job["wall_ns"] = 3999
+        with self.assertRaisesRegex(ValueError, "Invalid worker budget"):
+            parts(job)
+
+    def test_worker_budget_report(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.budget import render
+        from .large.live import HERE
+
+        with redirect_stdout(io.StringIO()) as out:
+            render()
+        self.assertEqual(out.getvalue(), (HERE / "BUDGET.md").read_text())
+
     def test_live_ranking(self):
         from .large.live import dispatch
 
