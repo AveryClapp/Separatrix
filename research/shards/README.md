@@ -211,3 +211,11 @@ was competitive. In a [repeat comparing intact files](large/INTACT.md),
 the simple rule of placing the longest historical file first achieved
 the lowest warm median, 2.37 s. The byte-size rule won from scratch.
 No default changed.
+
+## D36–D37 · selective file replication
+
+[Simulating round-robin load](large/REPLICA.md) from prior job timings
+kept every file intact on 4,050 NumPy lib items and reproduced whole-file
+LPT. On the [known pandas groupby workload](large/GROUPBY_REPLAY.md),
+it split one file and won seven warm pairs against each control. The
+gain over protocol beam was only 1.1%. No default changed.

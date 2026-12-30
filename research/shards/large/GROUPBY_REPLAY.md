@@ -28,3 +28,14 @@ python3 -m research.shards.large.groupby_replay_report build/groupby-replay.json
 python3 -m research.shards.large.groupby_replay_report | diff - research/shards/large/SPLIT.md
 python3 -m unittest research.shards.test_sharding
 ```
+
+## Outcome
+
+[Selective replication](SPLIT.md) split the 6,918-item dropna file and
+kept the other eleven intact. It won all seven pairs against each
+control. Median warm wall was 3.976 s. The median paired speedup was
+1.166× against whole-file LPT, 1.046× against full individual hybrid
+and 1.011× against protocol beam. The last two comparisons missed the
+5% decision threshold. The 23.36 s calibration cost dominates cold wall.
+The experiment did not isolate the timing model from the simpler
+round-robin placement within each assigned file.

@@ -554,3 +554,17 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["selective"]["routes"].clear()
         with self.assertRaisesRegex(ValueError, "Route drift"):
             audit(data)
+
+    def test_groupby_replication_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.groupby_replay_report import HERE, archive, audit, render
+
+        rows = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(rows)
+        self.assertEqual(report.getvalue(), (HERE / "SPLIT.md").read_text())
+        rows[0]["selective"]["routes"].clear()
+        with self.assertRaisesRegex(ValueError, "Route drift"):
+            audit(rows)
