@@ -635,6 +635,39 @@ FRESH_PANEL = (
 )
 SCOUT_PANEL = ("pandas", ARRAY_PANEL[1] + ARITHMETIC_PANEL[1])
 STRESS_PANEL = ("pandas", ARITHMETIC_PANEL[1] + CONVERSION_PANEL[1])
+MIXED_PANEL = (
+    "pandas",
+    STRESS_PANEL[1]
+    + FRESH_PANEL[1]
+    + [
+        "tests/apply/test_frame_apply.py",
+        "tests/apply/test_frame_apply_relabeling.py",
+        "tests/apply/test_frame_transform.py",
+        "tests/apply/test_invalid_arg.py",
+        "tests/apply/test_numba.py",
+        "tests/apply/test_series_apply.py",
+        "tests/apply/test_series_apply_relabeling.py",
+        "tests/apply/test_series_transform.py",
+        "tests/apply/test_str.py",
+        "tests/base/test_constructors.py",
+        "tests/base/test_conversion.py",
+        "tests/base/test_fillna.py",
+        "tests/base/test_misc.py",
+        "tests/base/test_transpose.py",
+        "tests/base/test_unique.py",
+        "tests/base/test_value_counts.py",
+        "tests/construction/test_extract_array.py",
+        "tests/generic/test_duplicate_labels.py",
+        "tests/generic/test_finalize.py",
+        "tests/generic/test_frame.py",
+        "tests/generic/test_generic.py",
+        "tests/generic/test_label_or_level_utils.py",
+        "tests/generic/test_series.py",
+        "tests/generic/test_to_xarray.py",
+        "tests/reductions/test_reductions.py",
+        "tests/reductions/test_stat_reductions.py",
+    ],
+)
 PILOT_PANEL = ("pandas", ARRAY_PANEL[1] + CONVERSION_PANEL[1])
 TRANSFER_PANEL = ("pandas", CONVERSION_PANEL[1] + WINDOW_PANEL[1])
 STRIPE_PANEL = ("pandas", ARITHMETIC_PANEL[1] + TIME_PANEL[1])
@@ -805,6 +838,7 @@ def execute(
         FRESH_PANEL,
         NUMERICAL_PANEL,
         GRAPH_PANEL,
+        MIXED_PANEL,
         *SKLEARN_PANELS,
     ):
         base = base / str(key)
@@ -879,6 +913,7 @@ def execute(
         FRESH_PANEL,
         NUMERICAL_PANEL,
         GRAPH_PANEL,
+        MIXED_PANEL,
         *SKLEARN_PANELS,
     ):
         cmd.extend(["-p", "research.shards.large.fft_seed"])

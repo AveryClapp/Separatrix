@@ -98,8 +98,10 @@ by 453 ms. The largest workload still needs less total work.
 
 Freeze a larger transfer before collecting timings. Combine pooled
 pandas and indexes in that order, then add all 26 test modules under
-tests/dtypes and tests/strings in path order. These added suites are
-new to this experiment series. Reuse the D104–107 decisions and
+tests/{apply,base,construction,generic,reductions} in path order.
+The initial manifest proposed dtypes and strings. The uniqueness
+check caught all 26 were already in the combined manifest, so this
+substitution precedes collection. These five suites are new here. Reuse the D104–107 decisions and
 criteria unchanged. Run fresh source and target serial references,
 three new byte profiles and seven new source pairs using D96's
 protocol. Use seed 2122 plus 100 on source and plus 300 on target.
