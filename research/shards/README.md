@@ -157,3 +157,11 @@ showed only 1.3% median speedup for scenario scheduling over unprofiled
 round-robin assignment. The scenario method lost four of seven pairs
 to hybrid with the same timing lookup. Dedicated calibration cost 6.49 s,
 over four times the median unprofiled job.
+
+## D27 · learning from completed jobs
+
+[Reusing timing records](large/REUSE.md) from three completed D26 jobs
+required 13.33 ms to load and reassemble locally. On the next patch
+release [scenario scheduling](large/HISTORY.md) won six of seven pairs
+against median hybrid, with only a 0.6% median paired speedup. Keep the
+current default. These figures assume a shared local filesystem.

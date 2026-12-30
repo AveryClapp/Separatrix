@@ -22,3 +22,38 @@ median wall against three-job hybrid and cyclic to recommend scenario.
 Treat prior jobs as sunk only when users already have those records.
 This is a new patch release of previously seen components. There is
 no historical failure oracle. Reject any unexpected failure.
+
+## Reproduction
+
+Run from the repository root on a disposable host without credentials.
+The live job reads the committed D26 archive and executes upstream tests.
+Use a fresh output path.
+
+```sh
+uv venv --python 3.12.16 build/d27-env
+sed 's/numpy==2.2.5/numpy==2.3.1/;s/scipy==1.15.2/scipy==1.16.1/' research/shards/large/requirements.txt > build/d27-req.txt
+uv pip install --python build/d27-env/bin/python -r build/d27-req.txt
+build/d27-env/bin/python -m research.shards.large.reuse build/d27-local.json
+python3 -m research.shards.large.reuse_report build/d27-local.json
+```
+
+All D26 alias, seed, phase and worker agreement checks still apply.
+The first policy receives only one vector for publication and planning.
+The first-use figure charges it for loading the whole D26 archive and
+reconstructing all three vectors, as done once by the harness. The
+scratch estimate for this policy adds just the first historical job.
+Neither estimate includes installation or running the verification oracle.
+
+## Interpretation
+
+[Scenario placement](HISTORY.md) won six pairs against median hybrid
+and six against cyclic. Median paired speedups were 1.006× and 1.013×.
+Neither cleared 5%. Even with 5,106 exact timing matches, differences
+in the slowest worker's item times were partly offset by its residual
+costs. A single prior job was competitive. This panel provides no
+reason to run extra calibration jobs solely for scheduling.
+
+```sh
+python3 -m research.shards.large.reuse_report | diff - research/shards/large/HISTORY.md
+python3 -m unittest research.shards.test_sharding
+```

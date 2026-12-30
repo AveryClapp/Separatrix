@@ -279,3 +279,31 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["cyclic"]["shards"][0].pop()
         with self.assertRaisesRegex(ValueError, "Plan drift"):
             audit(data)
+
+    def test_cyclic_history(self):
+        from .large.reuse import reconstruct
+
+        job = {
+            "shards": [[0, 3], [1, 4], [2]],
+            "runs": [{"us": [5, 6]}, {"us": [7, 8]}, {"us": [9]}],
+        }
+        target = {"ids": list("abcde"), "rows": [{"cyclic": job} for _ in range(3)]}
+        history = reconstruct(target)
+        self.assertEqual(history["samples"][0]["us"], [5, 7, 9, 6, 8])
+        job["runs"][0]["us"].pop()
+        with self.assertRaisesRegex(ValueError, "Missing timing"):
+            reconstruct(target)
+
+    def test_reuse_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.reuse_report import HERE, audit, recorded, render
+
+        data = recorded()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "HISTORY.md").read_text())
+        data["rebuild_ns"] = 0
+        with self.assertRaisesRegex(ValueError, "Missing costs"):
+            audit(data)

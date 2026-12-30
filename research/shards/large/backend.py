@@ -56,6 +56,10 @@ def extended_ids(prior, ids):
 def planner(source, ids, method):
     if method == "cyclic":
         return [list(range(w, len(ids), 3)) for w in range(3)]
+    if method in ("first", "median", "scenarios"):
+        from .reuse import place
+
+        return place(source, ids, method)
     if method in ("extended", "energy"):
         mapped = extended_ids(source["ids"], ids)
         return assign(source, mapped, "protocol" if method == "energy" else "hybrid")
