@@ -1728,6 +1728,21 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_property_coverage(self):
+        from .large.bytecode_report import check_properties
+
+        ids = ["a", "b::test_round_sanity[round]", "c"]
+        job = {
+            "shards": [[1, 0], [2], []],
+            "runs": [{"properties": [ids[1]]}, {"properties": []}, {"properties": []}],
+        }
+        check_properties(ids, [ids[1]], job)
+        with self.assertRaisesRegex(ValueError, "manifest"):
+            check_properties(ids, [], job)
+        job["runs"][0]["properties"].clear()
+        with self.assertRaisesRegex(ValueError, "coverage drift"):
+            check_properties(ids, [ids[1]], job)
+
     def test_rounding_limits(self):
         import io
         import json

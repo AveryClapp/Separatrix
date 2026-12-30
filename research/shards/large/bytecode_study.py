@@ -12,7 +12,7 @@ from time import perf_counter_ns as clock
 from . import chain, dependency, literal, literal_report, live, series, stream
 from .frame import rebuild
 from .learn import ROOT, encode
-from .run import execute
+from .run import MIXED_PANEL, execute
 
 PANELS = ("index", "numerical", "mixed")
 MODES = ("off", "one", "all")
@@ -51,7 +51,14 @@ def job(base, panel, ref, feedback, policy, cache):
     load = clock() - start if profile is not None else 0
     if policy == "median":
         t = series.inline_trial(
-            base, profile, ref, "median", panel, feedback=feedback, bytecode=cache
+            base,
+            profile,
+            ref,
+            "median",
+            panel,
+            feedback=feedback,
+            bytecode=cache,
+            stable_examples=panel == MIXED_PANEL,
         )
     elif feedback:
         t = literal.trial(base, panel, ref, "fixture", None, bytecode=cache)
@@ -63,11 +70,12 @@ def job(base, panel, ref, feedback, policy, cache):
             panel,
             dispatch=partial(live.dispatch, profile, "robust"),
             bytecode=cache,
+            stable_examples=panel == MIXED_PANEL,
         )
     return {"job": t, "load_ns": load, "cache": footprint(cache[1])}
 
 
-def measure(base, project):
+def measure(base, project, checkpoint, through):
     panel = live.STUDIES[project][0]
     data, target = inputs(project)
     if any(version(p) != v for p, v in target.items()):
@@ -76,7 +84,11 @@ def measure(base, project):
     feedback = project == "index"
     start = clock()
     oracle = execute(
-        base, panel, reference=ref, feedback_start=start if feedback else None
+        base,
+        panel,
+        reference=ref,
+        feedback_start=start if feedback else None,
+        stable_examples=panel == MIXED_PANEL,
     )
     elapsed = clock() - start
     vectors = profiles(data, project)
@@ -84,12 +96,31 @@ def measure(base, project):
     (base / "median.json").write_bytes(encode(vectors))
     write = clock() - start
     rng = Random(4111 + PANELS.index(project))
-    rows = []
-    for i in range(7):
+    result = {
+        "packages": target,
+        "oracle": oracle,
+        "oracle_ns": elapsed,
+        "write_ns": write,
+        "rows": [],
+    }
+    if checkpoint.exists():
+        result = json.loads(checkpoint.read_bytes())
+        if result["packages"] != target or result["oracle"].get(
+            "properties"
+        ) != oracle.get("properties"):
+            raise ValueError("Checkpoint drift")
+    rows = result["rows"]
+    if not len(rows) < through <= 7:
+        raise ValueError("Invalid block limit")
+    for i in range(through):
         if not feedback:
             (base / "live.json").write_bytes(encode(chain.profile(data, panel, i)))
         order = ARMS.copy()
         rng.shuffle(order)
+        if i < len(rows):
+            if list(rows[i]) != order:
+                raise ValueError("Checkpoint order drift")
+            continue
         row = {}
         for arm in order:
             policy, mode = arm.split("_")
@@ -99,14 +130,10 @@ def measure(base, project):
                     job(base, panel, ref, feedback, policy, cache) for _ in range(2)
                 ]
         rows.append(row)
+        temp_path = checkpoint.with_suffix(".tmp")
+        temp_path.write_bytes(encode(result))
+        temp_path.replace(checkpoint)
         print(i, flush=True)
-    return {
-        "packages": target,
-        "oracle": oracle,
-        "oracle_ns": elapsed,
-        "write_ns": write,
-        "rows": rows,
-    }
 
 
 if __name__ == "__main__":
@@ -114,7 +141,9 @@ if __name__ == "__main__":
     path = Path(sys.argv[2])
     if path.exists():
         raise FileExistsError(path)
+    checkpoint = path.with_name(path.name + ".partial")
+    through = int(sys.argv[3]) if len(sys.argv) > 3 else 7
     with TemporaryDirectory(dir=ROOT / "build") as temp:
-        result = measure(Path(temp), project)
-    with path.open("xb") as f:
-        f.write(encode(result))
+        measure(Path(temp), project, checkpoint, through)
+    if through == 7:
+        checkpoint.rename(path)

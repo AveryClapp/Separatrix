@@ -836,6 +836,7 @@ def execute(
     files_subset=None,
     feedback_start=None,
     bytecode=None,
+    stable_examples=False,
 ):
     key = f"inline-{inline['worker']}" if inline else order[0] if order else "all"
     if project in (
@@ -971,6 +972,8 @@ def execute(
         cmd.extend(["-p", "research.shards.large.ma_setup"])
     if protocol:
         cmd.extend(["-p", "research.shards.large.protocol"])
+    if stable_examples:
+        cmd.extend(["-p", "research.shards.large.stable_examples"])
     if collect:
         cmd.append("--collect-only")
     start = clock()
@@ -981,6 +984,10 @@ def execute(
     if proc.returncode and not (
         feedback_start is not None and proc.returncode == 1 and reference is not None
     ):
+        if stable_examples:
+            diagnostics = json.loads(report.read_bytes())
+            if isinstance(diagnostics, dict) and diagnostics.get("diagnostics"):
+                raise RuntimeError(diagnostics["diagnostics"])
         raise RuntimeError(proc.stdout[-1400:], proc.stderr[-500:])
     raw = json.loads(report.read_text())
     ids = raw["ids"]
@@ -1024,6 +1031,8 @@ def execute(
         if raw["bytecode"] != [str(prefix), writer]:
             raise ValueError("Bytecode flags drift")
         result["writer"] = writer
+    if stable_examples:
+        result["properties"] = raw["properties"]
     if "filter_counts" in raw:
         result["filter_counts"] = raw["filter_counts"]
     if feedback_start is not None:

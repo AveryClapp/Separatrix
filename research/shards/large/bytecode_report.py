@@ -39,6 +39,17 @@ def validate_cache(pair, mode):
                 raise ValueError("Invalid writer")
 
 
+def check_properties(ids, properties, t):
+    expected = set(properties)
+    if not any(
+        n.endswith("::test_round_sanity[round]") for n in properties
+    ) or properties != [n for n in ids if n in expected]:
+        raise ValueError("Invalid property manifest")
+    for indices, run in zip(t["shards"], t["runs"]):
+        if run["properties"] != [ids[i] for i in indices if ids[i] in expected]:
+            raise ValueError("Property coverage drift")
+
+
 def verify(result, project):
     panel = live.STUDIES[project][0]
     data, target = inputs(project)
@@ -106,6 +117,8 @@ def verify(result, project):
                         priority="dateutil" if feedback else None,
                     )
                 audit_job(t, ids, expected, inline=True)
+                if project == "mixed":
+                    check_properties(ids, oracle["properties"], t)
                 if feedback:
                     for shard, r in zip(t["shards"], t["runs"]):
                         literal_report.events(
@@ -140,7 +153,9 @@ def metrics(item):
 
 def render(result, project):
     data = verify(result, project)
-    print(f"# D{121 + PANELS.index(project)} · {project} bytecode reuse")
+    print(
+        f"# D{125 if project == 'mixed' else 121 + PANELS.index(project)} · {project} bytecode reuse"
+    )
     print(
         f"\nAll 84 jobs reproduced {len(data['target']['ids']):,} target verdicts on three workers. Times are medians in ms. Hybrid is median. Live is {'fixture priority' if project == 'index' else 'robust dispatch'}."
     )

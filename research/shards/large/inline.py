@@ -39,6 +39,7 @@ def inline_trial(
     priority=None,
     feedback=False,
     bytecode=None,
+    stable_examples=False,
 ):
     start = clock()
     path = base / "profiles.json"
@@ -52,6 +53,7 @@ def inline_trial(
             panel,
             reference=ref,
             bytecode=bytecode,
+            stable_examples=stable_examples,
             feedback_start=start if feedback else None,
             inline={
                 "priority": priority,

@@ -139,3 +139,35 @@ Require the serial result to match D108. Persist each completed
 block to allow interruption between blocks. Never reuse a prefix
 across pairs. Record the failing node and exception detail on a
 worker failure. No conclusion until the full experiment is checked.
+
+## Reproduce D124 and D125
+
+The first two calls produce independent observations. Compare
+them in release order with the committed JSON. The reporter checks
+the exact input grid and independently derives nearest-even results.
+
+```sh
+for v in 2.3.2 2.3.3; do
+  "build/series-$v/bin/python" -m research.shards.large.rounding "build/rounding-$v.json"
+done
+python3 - <<'PY'
+import json
+from pathlib import Path
+runs = [json.loads(Path(f"build/rounding-{v}.json").read_bytes()) for v in ("2.3.2", "2.3.3")]
+assert runs == json.loads(Path("research/shards/large/rounding.json").read_bytes())
+PY
+python3 -m research.shards.large.rounding | diff - research/shards/large/ROUNDING.md
+```
+
+The mixed command now runs D125. D123 used the original harness
+at commit e613de1. Pass a block limit of 1 to checkpoint after
+the first block. Omit the limit to complete all seven, resuming
+from the same path with a .partial suffix if present. Resume
+reruns serial validation, checks the property manifest and
+regenerates the original block order. The final report requires
+all seven blocks. Keep the same wheels and machine throughout.
+
+```sh
+build/series-2.3.3/bin/python -m research.shards.large.bytecode_study mixed build/d125.json
+python3 -m research.shards.large.bytecode_report mixed build/d125.json
+```
