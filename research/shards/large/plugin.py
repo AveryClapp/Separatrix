@@ -29,6 +29,11 @@ def pytest_collection_modifyitems(items):
                 data["private"], data["batches"] = partition(
                     source, data["ids"], order["shared"]
                 )
+                private_priority = order.get("private_priority")
+                if private_priority:
+                    data["private"].sort(
+                        key=lambda i: private_priority not in data["ids"][i]
+                    )
             else:
                 data["batches"] = batches(source, data["ids"], order["method"])
             data["queue_order"] = order

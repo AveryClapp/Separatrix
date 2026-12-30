@@ -16,7 +16,7 @@ def archive():
         return json.load(f)
 
 
-def audit(data, *, methods=METHODS, seed=2058, static=None):
+def audit(data, *, methods=METHODS, seed=2058, static=None, dynamic=None):
     if data["versions"] != PINS:
         raise ValueError("Dependency drift")
     source = recorded()["source"]
@@ -39,10 +39,11 @@ def audit(data, *, methods=METHODS, seed=2058, static=None):
         methods,
         replay,
         inline_methods=methods,
+        dynamic=dynamic,
     )
     for row in data["rows"]:
         for m, t in row.items():
-            if not m.startswith("median"):
+            if not m.startswith("median") and m not in (dynamic or {}):
                 expected = routes if m.startswith("protocol") else static[m]
                 if t["routes"] != expected or not 0 < t["route_ns"] < t["publish_ns"]:
                     raise ValueError("Route drift")

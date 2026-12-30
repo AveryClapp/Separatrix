@@ -122,3 +122,29 @@ Compare reserve_first against every control by paired detection time,
 requiring at least four wins and 5% lower paired median detection for
 adoption. Report complete wall and scratch times. This known failure
 replay cannot assess blind prediction.
+
+## D54 results
+
+[All 70 jobs](RESERVE_FEEDBACK.md) ran the full 2,848-item suite
+and reproduced exactly the three expected failures. Median first
+detection fell from 1,034 to 906 ms with dependency priority on
+private files. Reserve_first beat individual hybrid in all seven blocks
+at 1.385×, or 1.146× with the same priority rule on hybrid. It lost
+all seven blocks to byte placement with priority, which detected failure
+in 860 ms and needed no calibration. The adoption criterion failed.
+
+The prioritized partial queue finished in 1,448 ms warm, close to
+prioritized robust placement at 1,431 ms. Three archived profiles
+added 9.83 s from scratch. These are worker report times on a known
+dependency regression. No failing case fell inside the shared file.
+
+### D54 reproduction
+
+Use the [D33 environment](DATEUTIL.md) and a new output file. The
+last command checks the committed ownership and failure traces.
+
+```sh
+build/d33-env/bin/python -m research.shards.large.reserve_feedback build/partial-feedback.json
+python3 -m research.shards.large.reserve_feedback_report build/partial-feedback.json
+python3 -m research.shards.large.reserve_feedback_report | diff - research/shards/large/RESERVE_FEEDBACK.md
+```

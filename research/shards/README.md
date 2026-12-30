@@ -337,3 +337,10 @@ The [same partial queue](large/RESERVE.md) beat individual hybrid
 [7/7 at 1.067×](large/RESERVE_NUMPY.md) and the equivalent static
 map at 1.095×. A single profile performed similarly and cut calibration
 from 14.93 s to 5.08 s. Cyclic won from scratch.
+
+## D54 · partial queue feedback
+
+On the [known pandas dependency failures](large/RESERVE_FEEDBACK.md),
+the prioritized partial queue reported failure in 906 ms versus
+1,259 ms for individual hybrid. File size with priority won at 860 ms.
+All 70 jobs completed the full suite.

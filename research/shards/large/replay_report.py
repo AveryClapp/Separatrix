@@ -15,7 +15,7 @@ def archive():
         return json.load(f)
 
 
-def verify(data):
+def verify(data, *, methods=METHODS, seed=2067, dynamic=None):
     if data["load_ns"] <= 0 or len(data["rows"]) != 7:
         raise ValueError("Missing history cost or blocks")
     sizes = data["rows"][0]["bytes"]["sizes"]
@@ -34,17 +34,25 @@ def verify(data):
         "bytes": cold,
         "bytes_first": cold,
     }
-    return audit(data, methods=METHODS, seed=2067, static=routes)
+    return audit(data, methods=methods, seed=seed, static=routes, dynamic=dynamic)
 
 
-def render(data):
-    source = verify(data)
+def render(
+    data,
+    *,
+    methods=METHODS,
+    seed=2067,
+    dynamic=None,
+    title="D42 · time to first failure on pandas Series",
+    comparisons=None,
+):
+    source = verify(data, methods=methods, seed=seed, dynamic=dynamic)
     rows = data["rows"]
     load = data["load_ns"]
     calibration = source["calibration_ns"]
-    print("# D42 · time to first failure on pandas Series")
+    print("#", title)
     print(
-        f"\n{len(source['ids'])} items per job. All {len(rows) * len(METHODS)} jobs reproduced the three expected failures. History loading and reconstruction took {load / 1e6:.2f} ms. Calibration took {calibration / 1e6:.2f} ms."
+        f"\n{len(source['ids'])} items per job. All {len(rows) * len(methods)} jobs reproduced the three expected failures. History loading and reconstruction took {load / 1e6:.2f} ms. Calibration took {calibration / 1e6:.2f} ms."
     )
     print(
         "\nMedians in ms. Preparation includes routing. Plan sums worker calls. Detection starts at job launch and ends at the first failed call report. Scratch adds loading and calibration for history methods.\n"
@@ -53,7 +61,7 @@ def render(data):
         "| Method | Route | Prepare | Plan | Detection | Wall | Scratch detection | Scratch wall |"
     )
     print("|:--|--:|--:|--:|--:|--:|--:|--:|")
-    for m in METHODS:
+    for m in methods:
         cost = 0 if m.startswith("bytes") else load + calibration
         values = []
         for row in rows:
@@ -75,7 +83,7 @@ def render(data):
             + " |"
         )
     print("\nPaired warm detection ratios, ranges and candidate wins.\n")
-    for candidate, controls in (
+    for candidate, controls in comparisons or (
         ("bytes_first", METHODS[:-1]),
         ("robust_first", ["median_first", "protocol_beam_first"]),
     ):

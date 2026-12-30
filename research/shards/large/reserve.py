@@ -54,11 +54,13 @@ def shared_file(routes):
     return shared
 
 
-def reconstruct(source, ids, job, *, method):
+def reconstruct(source, ids, job, *, method, priority=None):
     routes = routing(source, method)
     if routes != job["routes"] or not 0 < job["route_ns"] < job["publish_ns"]:
         raise ValueError("Reserve route drift")
     private, plan = partition(first(source), ids, shared_file(routes))
+    if priority:
+        private.sort(key=lambda i: priority not in ids[i])
     shards = replay(plan, job["trace"], job["runs"])
     return [
         [i for i in private if routes[ids[i].split("::", 1)[0]] == [w]] + part
@@ -66,7 +68,7 @@ def reconstruct(source, ids, job, *, method):
     ]
 
 
-def job(base, source, ref, method, panel):
+def job(base, source, ref, method, panel, *, feedback=False, priority=None):
     if method == "fixed":
         return routed_trial(base, source, ref, "static", panel=panel, router=reserve)
     if method not in ("reserve_one", "reserve"):
@@ -92,7 +94,9 @@ def job(base, source, ref, method, panel):
             panel,
             reference=subset,
             files_subset=files,
+            feedback_start=start if feedback else None,
             inline={
+                "private_priority": priority,
                 "queue": str(log),
                 "shared": shared,
                 "method": method,
@@ -111,6 +115,8 @@ def job(base, source, ref, method, panel):
     for w, (indices, run) in enumerate(results):
         observed = [[indices[i] for i in batch] for batch in run.pop("batches")]
         private = [i for i in indices if ref["ids"][i].split("::", 1)[0] != shared]
+        if priority:
+            private.sort(key=lambda i: priority not in ref["ids"][i])
         shards[w] = private + shards[w]
         if observed != plan or [indices[i] for i in run.pop("shards")[w]] != shards[w]:
             raise ValueError("Partial queue disagreement")

@@ -1060,3 +1060,18 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["reserve_one"]["trace"].pop()
         with self.assertRaisesRegex(ValueError, "Invalid ownership log"):
             render(data, "numpy")
+
+    def test_partial_feedback_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.reserve_feedback_report import HERE, archive, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "RESERVE_FEEDBACK.md").read_text())
+        runs = data["rows"][0]["reserve_first"]["runs"]
+        next(r for r in runs if r["reports_ns"])["reports_ns"].pop()
+        with self.assertRaisesRegex(ValueError, "Failure identity drift"):
+            render(data)
