@@ -71,3 +71,27 @@ private load adds twice its largest private file. The worst total
 adds twice the largest file overall. Maximization over scenarios
 commutes with taking the maximum of these terms. The unit tests
 compare this shortcut with exhaustive enumeration.
+
+## D58 result
+
+[All 91 timed jobs](SLACK_ARITHMETIC.md) preserved 23,305 items,
+including 185 skips or expected failures. All IDs matched the prior
+release. Neither D57 nor D58 had designated regressions, so neither
+measures time to failure.
+
+Priced lost to individual hybrid in five of seven blocks (0.992×)
+and to slack in all seven. The cold criterion failed. Adding numeric
+to the shared set increased collection by 6,264 entries and median
+process spread from 59 to 89 ms. Summed claim time increased by
+only 1.06 ms. The first shared file alone contained 12,871 items,
+over half the suite. With just that file shared, measured private
+work peaked at 8.70% of total phase time against a 32.27% prediction.
+File size and marker counts missed how heavily parameters expanded.
+
+Slack had the lowest cold median at 6,406 ms. Its paired ratio against
+individual hybrid was 1.041× with six wins. Warm protocol beam was
+fastest at 6,029 ms but took 35,157 ms from scratch. For these ratios
+divide each block's median-policy wall by the comparison wall and
+take the median across blocks. Keep priced experimental. A useful
+next test is a cap on replica volume based on estimated parameter
+counts, charging the inference cost before placement.

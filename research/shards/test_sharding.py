@@ -1183,3 +1183,20 @@ class PlannerTest(TestCase):
         row["priced"]["route_ns"] = row["priced"]["publish_ns"]
         with self.assertRaisesRegex(ValueError, "Route drift"):
             verify(data, "conversion")
+
+    def test_priced_arithmetic_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.slack_report import HERE, archive, render, verify
+
+        data = archive("arithmetic")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "arithmetic")
+        self.assertEqual(report.getvalue(), (HERE / "SLACK_ARITHMETIC.md").read_text())
+        row = data["target"]["rows"][0]
+        for n, method in enumerate(("single", "slack", "priced"), 1):
+            self.assertEqual(sum(len(v) > 1 for v in row[method]["routes"].values()), n)
+        row["priced"]["routes"] = row["slack"]["routes"]
+        with self.assertRaisesRegex(ValueError, "Route drift"):
+            verify(data, "arithmetic")

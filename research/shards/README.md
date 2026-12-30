@@ -362,3 +362,8 @@ LPT had the best warm median on both panels.
 individual hybrid [7/7 at 1.162× on conversions](large/SLACK_CONVERSION.md).
 The three cold queue policies chose identical routes. Whole-file LPT
 won warm, while bytes was within 1% of priced on paired median time.
+
+On [23,305 arithmetic and scalar cases](large/SLACK_ARITHMETIC.md)
+priced lost to individual hybrid 5/7 and to slack 7/7. Slack won
+cold at 6.41 s and beat individual hybrid 6/7 at 1.041×. Protocol
+beam won warm at 6.03 s.
