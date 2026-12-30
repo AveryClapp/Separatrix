@@ -466,7 +466,6 @@ SIGNAL_PANEL = (
     "scipy",
     [
         "signal/tests/test_array_tools.py",
-        "signal/tests/test_bsplines.py",
         "signal/tests/test_cont2discrete.py",
         "signal/tests/test_dltisys.py",
         "signal/tests/test_fir_filter_design.py",
@@ -772,7 +771,14 @@ def execute(
         raise ValueError("Order drift")
     outcomes = list(phases.values())
     if reference and outcomes != [reference["outcomes"][i] for i in selected]:
-        raise ValueError("Verdict drift")
+        i, actual = next(
+            (i, phases)
+            for i, phases in zip(selected, outcomes)
+            if phases != reference["outcomes"][i]
+        )
+        raise ValueError(
+            f"Verdict drift for {ids[i]}: expected {reference['outcomes'][i]}, got {actual}"
+        )
     result = {"process_ns": elapsed, "us": list(times.values())}
     if feedback_start is not None:
         failed = [

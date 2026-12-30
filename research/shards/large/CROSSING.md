@@ -62,3 +62,16 @@ done
 python3 -m research.shards.large.residual_report "$panel" "build/crossing-$panel"
 python3 -m research.shards.large.residual_report "$panel" | diff - "research/shards/large/RESIDUAL_$(echo "$panel" | tr a-z A-Z).md"
 ```
+
+## D66R amendment
+
+D66 stopped in the second target block on a phase verdict mismatch.
+No D66 timing comparison is retained. The harness reported no item ID,
+so the exact mismatch is unknown. The only source cases marked expected
+failure were in test_bsplines.py. Upstream explicitly marks these
+strided filter cases flaky and the source reference included both
+expected failures and unexpected passes. For D66R remove that whole
+file from both releases before a fresh run. Keep the other sixteen
+files, the seed, the algorithms and all strict checks. This is a
+narrower panel and does not establish reproducibility of the excluded
+file. Include the first mismatched ID and phases in future errors.

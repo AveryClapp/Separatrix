@@ -57,7 +57,7 @@ def render(data, project):
     title = {
         "groupby": "D63 · pandas groupby",
         "core": "D64R · NumPy core",
-        "signal": "D66 · SciPy signal processing",
+        "signal": "D66R · SciPy signal processing",
         "matrices": "D67 · SciPy sparse and dense matrices",
         "compile": "D65 · indivisible NumPy fixture replay",
     }[project]
