@@ -976,3 +976,19 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["family"]["trace"].pop()
         with self.assertRaisesRegex(ValueError, "Invalid ownership log"):
             render(data)
+
+    def test_family_transfer_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.family_report import HERE, archive, render
+
+        data = archive(scipy=True)
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, scipy=True)
+        self.assertEqual(
+            report.getvalue(), (HERE / "FAMILY_SCIPY_RESULTS.md").read_text()
+        )
+        data["target"]["rows"][0]["family"]["runs"][0]["claims"].pop()
+        with self.assertRaisesRegex(ValueError, "Claim drift"):
+            render(data, scipy=True)

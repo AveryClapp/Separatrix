@@ -317,3 +317,10 @@ D40 grouped placement was fastest warm and file size won from scratch.
 median 2.48 s on three scoring cases. Matched tests cost 2.23 s
 more in summed phase time. Family [lost 7/7 to hybrid](large/FAMILY_RESULTS.md)
 on the scikit-learn replay.
+
+## D51 · SciPy release holdout
+
+On [SciPy 1.17.0](large/FAMILY_SCIPY_RESULTS.md), grouping unmatched
+cases won three of seven blocks against hybrid. Whole-file LPT won
+warm at 5.22 s versus 5.86 s for the family queue, despite a median
+worker duration spread of just 9 ms for the queue. Cyclic won cold.

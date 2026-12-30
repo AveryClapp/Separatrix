@@ -62,3 +62,36 @@ build/queue-1.9.0/bin/python -m research.shards.large.family sklearn build/famil
 python3 -m research.shards.large.family_report sklearn build/family-sk
 python3 -m research.shards.large.family_report sklearn | diff - research/shards/large/FAMILY_RESULTS.md
 ```
+
+## D51 results
+
+[All 63 SciPy jobs](FAMILY_SCIPY_RESULTS.md) preserved the independent
+reference for 2,221 tests including 17 skips or expected failures.
+There were 353 unmatched IDs. Family won three of seven blocks against
+hybrid and three against novelty. It missed the adoption criterion.
+
+The family queue cut claims from 640 to 445 and finished workers within
+a median 9 ms of one another. Whole-file LPT still won warm at 5.22 s
+versus 5.86 s for family. A likely source of the difference is redundant
+collection. Family collected 6,663 entries versus LPT's 2,221. On the
+longest worker, time outside measured phases and planning was 1.31 s
+versus 0.63 s. That residual includes imports and other pytest overhead.
+It does not isolate collection. LPT needed 22.33 s of calibration.
+Cyclic won from scratch at 6.71 s.
+
+### D51 reproduction
+
+Use fresh environments and a fresh output directory on one POSIX host.
+Both environments pin NumPy to 2.3.1. The final command verifies the
+committed data without running SciPy.
+
+```sh
+for v in 1.16.0 1.17.0; do
+  uv venv --python 3.12.16 "build/family-$v"
+  sed "s/numpy==2.2.5/numpy==2.3.1/;s/scipy==1.15.2/scipy==$v/" research/shards/large/requirements.txt > "build/family-$v.txt"
+  uv pip install --python "build/family-$v/bin/python" -r "build/family-$v.txt"
+  "build/family-$v/bin/python" -m research.shards.large.family scipy build/family-sci
+done
+python3 -m research.shards.large.family_report scipy build/family-sci
+python3 -m research.shards.large.family_report scipy | diff - research/shards/large/FAMILY_SCIPY_RESULTS.md
+```
