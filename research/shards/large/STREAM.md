@@ -52,3 +52,17 @@ global collection ordering and plugins may assume a single collection.
 The results apply to the tested manifests with plugin autoload off.
 Collection is a component of residual time. Its measurement excludes
 interpreter startup and initial plugin loading.
+
+## D81 transfer protocol
+
+Before D80 finishes, freeze D79's exploratory byte dispatch winner
+on D68's SciPy 1.16.0 → 1.17.0 signal and matrix manifests. This is
+a known workload held out of the new dispatch experiments. Use
+D68 environments, serial and phase checks, calibration charges and
+three workers. Shuffle cyclic, bytes, median hybrid, lpt_one, D71
+delta, adaptive width, stream_bytes and stream_bytes_top (same
+descending byte order, stripe just the largest file) in seven blocks
+with seed 2106. Use only file sizes for dispatch. Require four wins
+and 5% lower paired median wall versus each other cold method for
+stream_bytes. Report warm comparisons separately. No designated
+failures. Preserve the existing D66R exclusion.
