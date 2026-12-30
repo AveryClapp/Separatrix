@@ -2050,6 +2050,21 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
             render(archive())
         self.assertEqual(out.getvalue(), (HERE / "ANCHOR_MIXED.md").read_text())
 
+    def test_notice_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.notice_study import HERE, PANELS, archive, render
+
+        for project in PANELS:
+            with self.subTest(project=project):
+                data = archive(project)
+                with redirect_stdout(io.StringIO()) as out:
+                    render(data, project)
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"NOTICE_{project.upper()}.md").read_text()
+                )
+
     def test_directory_restore(self):
         import os
         import py_compile

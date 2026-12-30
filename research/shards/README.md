@@ -782,3 +782,11 @@ individual hybrid in seven wins on 51,911 pandas cases. It lost
 all four comparisons where its plan differed from simply moving
 the file first. [Full timings](large/ANCHOR_MIXED.md) include
 source collection, cache restore and hybrid calibration.
+
+## D159–161 · measure actual failure receipt
+
+[The local coordinator](large/NOTICE.md) received the first failed
+call 39.07–48.31% sooner with fixture priority than individual
+hybrid on three pandas panels. Both arms delivered live notices.
+Completion improved 9.12–14.42% with every verdict preserved.
+All three panels exercise the same dateutil transition.

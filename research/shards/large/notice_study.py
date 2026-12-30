@@ -204,11 +204,15 @@ received failed call. Lag pools all delivered notices per arm.
 | Arm | Call | Either | Remaining | Scratch call | Median lag | Max lag | Notices |
 |:--|--:|--:|--:|--:|--:|--:|""")
     print("\n".join(table))
-    wins, gain, *_ = compare(calls["median_notify"], calls["fixture_notify"])
+    wins, gain, low, high = compare(calls["median_notify"], calls["fixture_notify"])
     print(
-        f"\nFixture versus hybrid received call savings {gain:.2%} with {wins}/7 wins."
+        f"\nFixture versus hybrid received call savings {gain:.2%} with {wins}/7 wins. Paired range {low:.2%} to {high:.2%}."
     )
     passed = wins >= 4 and gain >= 0.10
+    wins, gain, low, high = compare(wall["median_notify"], wall["fixture_notify"])
+    print(
+        f"\nWith notification, fixture versus hybrid wall savings {gain:.2%} with {wins}/7 wins. Paired range {low:.2%} to {high:.2%}."
+    )
     for arm in ("median", "fixture"):
         wins, gain, *_ = compare(wall[arm], wall[arm + "_notify"])
         print(

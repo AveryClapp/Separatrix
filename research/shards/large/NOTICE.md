@@ -51,3 +51,27 @@ for project in series datetime index; do
   build/d33-env/bin/python -m research.shards.large.notice_study "$project" "build/notice-$project.json" || exit 1
 done
 ```
+
+## Results
+
+All 84 jobs matched their reference ledgers. The coordinator
+received and reconciled all 167 expected notices, including
+setup failures. Maximum observed delivery lag was 0.143 ms.
+With fixture priority the coordinator learned about the first
+failed call while a median 716–1,960 ms of work remained per
+panel. Full execution continued after every notice.
+
+| Panel | Hybrid receipt | Fixture receipt | Receipt savings | Wall savings | Fixture overhead |
+|:--|--:|--:|--:|--:|--:|
+| [Series](NOTICE_SERIES.md) | 1,242 ms | 753 ms | 39.07% | 9.32% | 0.70% |
+| [Datetime](NOTICE_DATETIME.md) | 1,280 ms | 759 ms | 40.77% | 9.12% | 0.14% |
+| [Index](NOTICE_INDEX.md) | 1,420 ms | 733 ms | 48.31% | 14.42% | 0.55% |
+
+Receipt columns give warm medians. Savings use the median of
+within-block percentage changes with both arms notifying. Fixture
+overhead compares against the same scheduler without notices.
+All three panels met the criterion. The scheduling comparison
+includes both dependency-specific ordering and live file dispatch.
+It cannot isolate the contribution of either. These panels share
+a dependency transition and some files. Repeated local runs do
+not establish generalization to other dependencies or providers.
