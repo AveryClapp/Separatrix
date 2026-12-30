@@ -8,7 +8,7 @@ from random import Random
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns as clock
 
-from . import manifest_report, residual_report, slack_report, slope
+from . import manifest_report, registry, residual_report, slack_report, slope
 from .crossing import exhaustive_step_search, improve
 from .frame import ROOT, TARGET, execute, rebuild
 from .residual import SCI_NEW, job, route, routed_trial
@@ -54,6 +54,16 @@ METHODS = [
 
 
 def study(project):
+    if project == "registry":
+        target, _, panels, report, names, _ = study("large")
+        return (
+            target,
+            2100,
+            panels,
+            report,
+            names,
+            ["median", "lpt_one", "robust", "bound"],
+        )
     if project in ("slope", "large"):
         target, _, panels, report, names = STUDIES["pandas"]
         if project == "large":
@@ -98,7 +108,7 @@ def fixed(sources):
 def references(pairs, project):
     refs = [{k: p["target"][k] for k in ("ids", "outcomes")} for p in pairs]
     union = {k: refs[0][k] + refs[1][k] for k in refs[0]}
-    if project == "large":
+    if project in ("large", "registry"):
         name = "tests/frame/indexing/test_setitem.py::TestDataFrameSetItem::test_setitem_with_ea_name"
         position = union["ids"].index(name + "[datetime64[ns, UTC]]")
         if name + "[decimal]" in union["ids"]:
@@ -120,6 +130,13 @@ def measure(base, project):
     pairs, sources = histories(project)
     load = clock() - start
     refs = references(pairs, project)
+    diagnostic = {}
+    if project == "registry":
+        files = registry.subset(panels[2], route(sources[2], "lpt_one"))
+        start = clock()
+        observed = execute(base, panels[2], collect=True, files_subset=files)
+        diagnostic = {"ids": observed, "wall_ns": clock() - start}
+        registry.check_missing(refs[2]["ids"], files, observed)
     oracles = [execute(base, panel) for panel in panels]
     if any(run[k] != ref[k] for run, ref in zip(oracles, refs) for k in ref):
         raise ValueError("Serial reference drift")
@@ -131,7 +148,19 @@ def measure(base, project):
         row = {}
         for method in order:
             start = clock()
-            if method in slope.POLICIES:
+            if method == "bound":
+                jobs = [
+                    routed_trial(
+                        base,
+                        sources[2],
+                        refs[2],
+                        "static",
+                        panel=panels[2],
+                        router=registry.bound,
+                        natural_registration=True,
+                    )
+                ]
+            elif method in slope.POLICIES:
                 jobs = [
                     slope.trial(base, pairs, sources[2], refs[2], method, panels[2])
                 ]
@@ -169,7 +198,13 @@ def measure(base, project):
             raise ValueError("Placement drift")
         rows.append(row)
         print(i, flush=True)
-    return {"packages": packages, "oracles": oracles, "load_ns": load, "rows": rows}
+    return {
+        "diagnostic": diagnostic,
+        "packages": packages,
+        "oracles": oracles,
+        "load_ns": load,
+        "rows": rows,
+    }
 
 
 if __name__ == "__main__":

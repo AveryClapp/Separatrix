@@ -7,7 +7,7 @@ from pathlib import Path
 from random import Random
 from statistics import median
 
-from . import slope
+from . import registry, slope
 from .combined import METHODS, fixed, histories, policy, references, study
 from .forward_report import HERE, audit_job, check
 from .replica_report import local_plan, lpt, planner
@@ -21,11 +21,17 @@ def archive(project):
 
 
 def verify(data, project):
-    target, seed, _, report, names, methods = study(project)
+    target, seed, panels, report, names, methods = study(project)
     pairs, sources = histories(project)
     for p, name in zip(pairs, names):
         report.verify(p, name)
     refs = references(pairs, project)
+    if project == "registry":
+        files = registry.subset(panels[2], route(sources[2], "lpt_one"))
+        diagnostic = data["diagnostic"]
+        if diagnostic["wall_ns"] <= 0:
+            raise ValueError("Invalid collection time")
+        registry.check_missing(refs[2]["ids"], files, diagnostic["ids"])
     if (
         data["packages"] != target
         or data["load_ns"] <= 0
@@ -59,6 +65,8 @@ def verify(data, project):
                 else:
                     if method == "fixed":
                         routes = fixed(sources)
+                    elif method == "bound":
+                        routes = registry.bound(source)
                     elif method in slope.POLICIES:
                         routes = slope.placement(
                             source, [p["source"]["jobs"][0] for p in pairs], method
@@ -121,6 +129,7 @@ def render(data, project):
             "pandas": "# D69 · pandas process reuse",
             "slope": "# D72 · worker overhead on arrays and windows",
             "large": "# D73R · worker overhead on extensions and containers",
+            "registry": "# D75 · pandas registration affinity",
             "delta": "# D71 · pandas incremental planning replay",
         }[project]
     )
@@ -156,15 +165,22 @@ def render(data, project):
     ]
     if project == "delta":
         comparisons = [("original", "delta"), ("lpt_one", "delta")]
-    if "robust" in methods:
+    if project in ("slope", "large"):
         comparisons = [(m, "robust") for m in methods[:-1]]
+    if project == "registry":
+        comparisons = [(m, "bound") for m in methods[:-1]]
     for a, b in comparisons:
         ratios = [r[a]["wall_ns"] / r[b]["wall_ns"] for r in rows]
         print(
             f"* {a} / {b} {median(ratios):.3f}× [{min(ratios):.3f}, {max(ratios):.3f}], {sum(x > 1 for x in ratios)}/7 wins."
         )
 
-    if "robust" in methods:
+    if project == "registry":
+        diagnostic = data["diagnostic"]
+        print(
+            f"\nCollection alone on the unprimed consumer worker took {diagnostic['wall_ns'] / 1e6:.2f} ms. Its {len(diagnostic['ids'])} items omitted only `{registry.EXTRA}`. This diagnostic is separate from timed jobs."
+        )
+    if project in ("slope", "large"):
         rate = slope.estimate([p["source"]["jobs"][0] for p in pairs])
         print(
             f"\nFitted overhead was {rate} µs per item. Changed files compare worker sets with lpt_one. Spread is median longest minus shortest process time.\n"

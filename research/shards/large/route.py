@@ -147,6 +147,7 @@ def routed_trial(
     priority=None,
     feedback=False,
     protocol=False,
+    natural_registration=False,
 ):
     start = clock()
     routes = (
@@ -178,6 +179,7 @@ def routed_trial(
                 "worker": w,
                 "method": method,
                 "routes": routes,
+                "natural_registration": natural_registration,
             },
         )
         return indices, run
