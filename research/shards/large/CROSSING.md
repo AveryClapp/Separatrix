@@ -138,3 +138,14 @@ Local search changed eight files and beat lpt_one in five blocks
 at 1.045×. Refine chose the same shared map as crossing, losing to
 local in five blocks. Checking the interior changed no routes here.
 These panels do not justify adopting the more expensive selector.
+
+## D69 · transfer process reuse to pandas
+
+Before inspecting D68 results, freeze a second application of the
+same design to [D55 arrays followed by D56 windows](SLACK.md).
+Use the same nine methods, calibration rules, checks and threshold
+with seed 2094. Use their archived 2.3.2 profiles and test on 2.3.3
+with D32R pins. This panel has more items and different startup costs.
+Both panels use previously measured suites. Neither has designated
+regressions. Mixing these suites is experimental and requires that
+every independent and combined verdict agree.
