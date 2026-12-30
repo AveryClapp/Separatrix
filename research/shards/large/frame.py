@@ -43,16 +43,18 @@ def rebuild(prior):
     return {"ids": ids, "samples": samples}
 
 
-def measure(base, source_path):
+def measure(
+    base, source_path, *, panel=PANEL, methods=METHODS, seed=2059, run_job=None
+):
     start = clock()
-    oracle = execute(base, PANEL)
+    oracle = execute(base, panel)
     elapsed = clock() - start
     ref = {"ids": oracle.pop("ids"), "outcomes": oracle.pop("outcomes")}
     print(len(ref["ids"]), elapsed / 1e9, flush=True)
     result = {**ref, "oracle": oracle, "oracle_ns": elapsed}
     if source_path is None:
         result["jobs"] = [
-            trial(base, None, ref, "bytes", PANEL, protocol=True) for _ in range(3)
+            trial(base, None, ref, "bytes", panel, protocol=True) for _ in range(3)
         ]
         return result
     start = clock()
@@ -61,18 +63,21 @@ def measure(base, source_path):
     profiles = rebuild(prior)
     one = {"ids": profiles["ids"], "samples": profiles["samples"][:1]}
     result.update(load_ns=loaded - start, rebuild_ns=clock() - loaded, rows=[])
-    rng = Random(2059)
+    rng = Random(seed)
     for i in range(7):
-        methods = METHODS.copy()
-        rng.shuffle(methods)
+        order = methods.copy()
+        rng.shuffle(order)
         row = {}
-        for m in methods:
+        for m in order:
+            if run_job is not None:
+                row[m] = run_job(base, profiles, ref, m)
+                continue
             row[m] = trial(
                 base,
                 one if m == "one" else profiles,
                 ref,
                 "point" if m == "one" else m,
-                PANEL,
+                panel,
             )
         result["rows"].append(row)
         print(i, flush=True)

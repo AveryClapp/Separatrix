@@ -113,6 +113,31 @@ FRAME_PANEL = (
         ]
     ],
 )
+LIB_PANEL = (
+    "numpy",
+    [
+        f"lib/tests/test_{name}.py"
+        for name in [
+            "array_utils",
+            "arraypad",
+            "arraysetops",
+            "arrayterator",
+            "function_base",
+            "histograms",
+            "index_tricks",
+            "mixins",
+            "nanfunctions",
+            "packbits",
+            "polynomial",
+            "recfunctions",
+            "shape_base",
+            "stride_tricks",
+            "twodim_base",
+            "type_check",
+            "ufunclike",
+        ]
+    ],
+)
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -154,7 +179,7 @@ def execute(
     feedback_start=None,
 ):
     key = f"inline-{inline['worker']}" if inline else order[0] if order else "all"
-    if project in (SERIES_PANEL, FRAME_PANEL):
+    if project in (SERIES_PANEL, FRAME_PANEL, LIB_PANEL):
         base = base / str(key)
         base.mkdir(exist_ok=True)
     report = base / f"report-{key}.json"
@@ -192,7 +217,14 @@ def execute(
         pkg,
         *[pkg / f for f in files],
     ]
-    if project in (FFT_PANEL, NDIMAGE_PANEL, GROUPBY_PANEL, SERIES_PANEL, FRAME_PANEL):
+    if project in (
+        FFT_PANEL,
+        NDIMAGE_PANEL,
+        GROUPBY_PANEL,
+        SERIES_PANEL,
+        FRAME_PANEL,
+        LIB_PANEL,
+    ):
         cmd.extend(["-p", "research.shards.large.fft_seed"])
     if protocol:
         cmd.extend(["-p", "research.shards.large.protocol"])

@@ -512,3 +512,45 @@ class PlannerTest(TestCase):
         data["rows"][0]["intact"]["routes"].clear()
         with self.assertRaisesRegex(ValueError, "Route drift"):
             audit(data)
+
+    def test_cyclic_replica_predictions(self):
+        from .large.replica import contributions, selective
+        from .large.route import local_plan, positions
+
+        ids = ["a::1", "a::2", "a::3", "a::4", "b::1", "c::1"]
+        source = {
+            "ids": ids,
+            "samples": [
+                {"us": [900, 200, 500, 300, 20, 10]},
+                {"us": [700, 600, 300, 800, 30, 40]},
+            ],
+        }
+        for f, indices in positions(ids).items():
+            for mask, (predicted, entries) in contributions(source, indices).items():
+                workers = [w for w in range(3) if mask & (1 << w)]
+                shards = local_plan(
+                    None, [ids[i] for i in indices], "static", {f: workers}
+                )
+                actual = tuple(
+                    sum(sample["us"][indices[j]] for j in shard)
+                    + (50 * len(indices) if w in workers else 0)
+                    for sample in source["samples"]
+                    for w, shard in enumerate(shards)
+                )
+                self.assertEqual(actual, predicted)
+                self.assertEqual(entries, len(workers) * len(indices))
+        self.assertGreater(len(selective(source)["a"]), 1)
+
+    def test_replica_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.replica_report import HERE, archive, audit, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "LIB.md").read_text())
+        data["target"]["rows"][0]["selective"]["routes"].clear()
+        with self.assertRaisesRegex(ValueError, "Route drift"):
+            audit(data)

@@ -48,7 +48,7 @@ def trial(base, source, ref, m, panel=PANEL, *, protocol=False):
         sizes = {}
 
         def router(_):
-            package = Path(sysconfig.get_path("platlib")) / "pandas"
+            package = Path(sysconfig.get_path("platlib")) / panel[0]
             sizes.update({f: (package / f).stat().st_size for f in panel[1]})
             return size_route(sizes, panel)
 

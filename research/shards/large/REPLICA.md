@@ -38,3 +38,42 @@ adding prior jobs and the separate oracle costs. Require at least four
 wins and at least 5% lower paired median warm wall against every control
 to recommend selective replication. This is a workload holdout within
 a previously studied library.
+
+## Reproduction
+
+Use two new isolated environments without credentials and choose an
+unused output directory. The live commands execute upstream tests.
+The profile records in the source jobs contain full pytest protocol
+times. The serial references serve only for verifying item IDs, order
+and outcomes. Timing estimates use the prior parallel jobs. Within
+each worker the harness verifies every assigned phase against its
+reference, including skips, and the parent checks exact global coverage.
+
+```sh
+for v in 2.2.5 2.3.1; do
+  uv venv --python 3.12.16 "build/lib-$v"
+  sed "s/numpy==2.2.5/numpy==$v/" research/shards/large/requirements.txt > "build/lib-$v.txt"
+  uv pip install --python "build/lib-$v/bin/python" -r "build/lib-$v.txt"
+done
+build/lib-2.2.5/bin/python -m research.shards.large.replica build/lib-local
+build/lib-2.3.1/bin/python -m research.shards.large.replica build/lib-local
+python3 -m research.shards.large.replica_report build/lib-local
+```
+
+Check the archive offline with the standard library.
+
+```sh
+python3 -m research.shards.large.replica_report | diff - research/shards/large/LIB.md
+python3 -m unittest research.shards.test_sharding
+```
+
+## Outcome
+
+[Selective placement](LIB.md) kept every file intact on this workload.
+It reached the same map as whole-file LPT. Both isolated the two
+largest files and grouped the other fifteen on the third worker.
+Selective placement beat full individual hybrid in seven pairs with
+a median paired ratio of 1.187×. The search failed its decision rule
+against LPT and protocol beam. This panel supports whole-file scheduling
+and does not exercise the benefit of splitting a file. Byte placement
+was fastest from scratch.

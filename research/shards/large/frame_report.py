@@ -18,29 +18,29 @@ def recorded():
         return json.load(f)
 
 
-def bytes_plan(job, ids):
+def bytes_plan(job, ids, project=PANEL):
     sizes = job["sizes"]
-    if set(sizes) != set(PANEL[1]) or any(
+    if set(sizes) != set(project[1]) or any(
         type(n) is not int or n <= 0 for n in sizes.values()
     ):
         raise ValueError("Invalid byte counts")
-    routes = size_route(sizes, PANEL)
+    routes = size_route(sizes, project)
     if job["routes"] != routes or not 0 < job["route_ns"] < job["publish_ns"]:
         raise ValueError("Invalid byte route")
     return local_plan(None, ids, "static", routes)
 
 
-def audit(data):
+def audit_history(data, project, old, new):
     prior, target = data["source"], data["target"]
-    for panel, versions in ((prior, SOURCE), (target, TARGET)):
-        verify_panel(panel, PANEL, versions)
+    for panel, versions in ((prior, old), (target, new)):
+        verify_panel(panel, project, versions)
         check(panel["oracle"], len(panel["ids"]))
         if panel["oracle_ns"] < panel["oracle"]["process_ns"]:
             raise ValueError("Invalid reference timing")
     source = rebuild(prior)
     for job in prior["jobs"]:
         if (
-            job["shards"] != bytes_plan(job, prior["ids"])
+            job["shards"] != bytes_plan(job, prior["ids"], project)
             or job["sizes"] != prior["jobs"][0]["sizes"]
         ):
             raise ValueError("Source assignment drift")
@@ -54,6 +54,12 @@ def audit(data):
                 raise ValueError("Uncharged source costs")
     if min(target["load_ns"], target["rebuild_ns"]) <= 0:
         raise ValueError("Missing history cost")
+    return source
+
+
+def audit(data):
+    source = audit_history(data, PANEL, SOURCE, TARGET)
+    target = data["target"]
     one = {"ids": source["ids"], "samples": source["samples"][:1]}
     routes = {
         "one": point(one),
