@@ -34,3 +34,20 @@ in received time to first failed call versus notifying hybrid,
 plus at most 2% paired median wall regression against fixture
 without notification on each panel. Require every expected
 notice before job completion. Retain misses.
+
+## Reproduction
+
+Use the D120 target wheels. Each enabled worker gets an inherited
+socket descriptor. Only the first report of each relevant phase
+is sent. The coordinator records the local monotonic time after
+decoding the datagram, then prints a provisional JSON line. The
+printed per-worker event time starts at dispatch. The report
+additionally charges loading. Raw output and tracebacks are not
+sent. The final job status still depends on the complete ledger.
+Run with an unused output path, or omit it for offline replay.
+
+```sh
+for project in series datetime index; do
+  build/d33-env/bin/python -m research.shards.large.notice_study "$project" "build/notice-$project.json" || exit 1
+done
+```

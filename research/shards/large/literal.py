@@ -28,7 +28,7 @@ def rank(files, matches):
     return sorted(files, key=lambda f: f not in matches)
 
 
-def trial(base, panel, ref, m, profiles, *, bytecode=None):
+def trial(base, panel, ref, m, profiles, *, bytecode=None, notify=False):
     if m == "median":
         return series.inline_trial(base, profiles, ref, m, panel, feedback=True)
     root = Path(sysconfig.get_path("platlib")) / panel[0]
@@ -75,6 +75,7 @@ def trial(base, panel, ref, m, profiles, *, bytecode=None):
         panel,
         feedback=True,
         bytecode=bytecode,
+        notify=notify,
         priority="dateutil",
         prior=profiles["ids"] if m == "hint" else None,
         dispatch=dispatch if m in ("literal", "fixture") else None,

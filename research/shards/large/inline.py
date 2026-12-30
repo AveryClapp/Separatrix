@@ -37,6 +37,7 @@ def inline_trial(
     panel=PANEL,
     *,
     priority=None,
+    notify=False,
     feedback=False,
     bytecode=None,
     stable_examples=False,
@@ -54,6 +55,7 @@ def inline_trial(
             reference=ref,
             bytecode=bytecode,
             stable_examples=stable_examples,
+            notify=notify,
             feedback_start=start if feedback else None,
             inline={
                 "priority": priority,

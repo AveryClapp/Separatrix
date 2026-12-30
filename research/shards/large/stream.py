@@ -153,6 +153,7 @@ def trial(
     method,
     panel,
     *,
+    notify=False,
     feedback=False,
     priority=None,
     prior=None,
@@ -214,6 +215,7 @@ def trial(
             bytecode=bytecode,
             stable_examples=stable_examples,
             protocol=protocol,
+            notify=notify,
             feedback_start=start if feedback else None,
             reference=ref if feedback else None,
             inline={

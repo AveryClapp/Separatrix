@@ -1994,6 +1994,37 @@ def test_dynamic(a): pass
             self.assertEqual(saved["arm"], "front_stock")
             self.assertNotIn("diagnostics", saved["workers"][report.name])
 
+    def test_local_notice(self):
+        import io
+        import os
+        import sys
+        from contextlib import redirect_stdout
+        from time import perf_counter_ns
+
+        from .large.notice import audit, launch
+
+        program = """
+import json,os,socket,time
+s=socket.socket(fileno=int(os.environ['D159_FD']))
+s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
+"""
+        began = perf_counter_ns()
+        with redirect_stdout(io.StringIO()) as out:
+            proc, events = launch(
+                [sys.executable, "-c", program], None, os.environ, began
+            )
+        self.assertEqual(proc.returncode, 0)
+        self.assertIn("provisional", out.getvalue())
+        run = {"reports_ns": [["case", events[0][2]]], "notices": events}
+        wall = perf_counter_ns() - began
+        audit(run, wall)
+        with self.assertRaisesRegex(ValueError, "timing drift"):
+            audit(run, events[0][3])
+        with self.assertRaisesRegex(ValueError, "Missing"):
+            audit({**run, "notices": []}, wall)
+        with self.assertRaisesRegex(ValueError, "Missing"):
+            audit({**run, "notices": events * 2}, wall)
+
     def test_directory_restore(self):
         import os
         import py_compile

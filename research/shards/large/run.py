@@ -834,6 +834,7 @@ def execute(
     collect=False,
     inline=None,
     files_subset=None,
+    notify=False,
     feedback_start=None,
     bytecode=None,
     stable_examples=False,
@@ -998,10 +999,17 @@ def execute(
         cmd.extend(["-p", "research.shards.large.stable_examples"])
     if collect:
         cmd.append("--collect-only")
+    if notify:
+        from . import notice
+
+        cmd.extend(["-p", "research.shards.large.notice_worker"])
     start = clock()
-    proc = subprocess.run(
-        cmd, cwd=base, env=env, capture_output=True, timeout=180, check=False
-    )
+    if notify:
+        proc, notices = notice.launch(cmd, base, env, feedback_start)
+    else:
+        proc = subprocess.run(
+            cmd, cwd=base, env=env, capture_output=True, timeout=180, check=False
+        )
     elapsed = clock() - start
     if proc.returncode and not (
         feedback_start is not None and proc.returncode == 1 and reference is not None
@@ -1094,6 +1102,9 @@ def execute(
             raise ValueError("Unexpected failure reports")
         result["reports_ns"] = [[n, t - feedback_start] for n, t in stamps]
         result["execution"] = [ids[i] for i in selected]
+        if notify:
+            result["notices"] = notices
+            notice.audit(result, clock() - feedback_start)
     if inline:
         result.update(shards=raw["shards"], plan_ns=raw["plan_ns"])
         if inline.get("scout"):
