@@ -104,3 +104,16 @@ order, XML evidence, scheduling, properties and verdict coverage.
 ```sh
 python3 -m unittest research.shards.test_sharding.PlannerTest.test_stopped_junit_checkpoint
 ```
+
+## D155 · pooled pandas
+
+[All 28 jobs](JUNIT_POOLED.md) matched 34,671 verdicts and XML
+records. The fused arms combined a median 33,396 passing triples
+per job. Live completion improved by 1.17% in four wins, short
+of the 2% goal. Hybrid improved by 2.08% in five wins. Including
+the required prior job reduced those gains to 0.56% and 1.09%.
+With stock reporting, live scheduling saved 15.62% against hybrid.
+
+Retain stock JUnit. The optimization missed the pooled threshold,
+mixed failed a verdict check and index feedback regressed slightly.
+No scheduling or reporter defaults changed.

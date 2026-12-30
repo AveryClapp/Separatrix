@@ -1898,6 +1898,43 @@ def test_dynamic(a): pass
                     out.getvalue(), (HERE / f"CAPTURE_{project.upper()}.md").read_text()
                 )
 
+    def test_junit_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.capture_report import HERE, archive, render
+
+        for project in ("index", "pooled"):
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(archive(project, "junit"), project, "junit")
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"JUNIT_{project.upper()}.md").read_text()
+                )
+
+    def test_stopped_junit_checkpoint(self):
+        from .large.capture_report import archive, verify
+
+        partial = archive("mixed_stopped", "junit")
+        with self.assertRaisesRegex(ValueError, "Incomplete blocks"):
+            verify(partial, "mixed", instrument="junit")
+        verify(partial, "mixed", instrument="junit", stopped=True)
+
+    def test_serial_unicode_report(self):
+        import gzip
+        import io
+        import json
+        from contextlib import redirect_stdout
+
+        from .large.unicode_study import HERE, render
+
+        rows = json.loads(gzip.decompress((HERE / "unicode.json.gz").read_bytes()))
+        with redirect_stdout(io.StringIO()) as out:
+            render(rows)
+        self.assertEqual(out.getvalue(), (HERE / "UNICODE_RESULTS.md").read_text())
+        rows[0][3] = 1
+        with self.assertRaisesRegex(ValueError, "Exit status drift"):
+            render(rows)
+
     def test_directory_restore(self):
         import os
         import py_compile

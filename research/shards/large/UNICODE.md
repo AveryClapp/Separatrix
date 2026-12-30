@@ -21,3 +21,26 @@ infrastructure errors as incomplete evidence. No timing comparison
 or independence assumption across repetitions. Failure to
 reproduce here cannot certify the full panel or distinguish
 worker order, memory layout, process state and concurrency.
+
+## Reproduction and results
+
+Use the D147 series-2.3.2 and series-2.3.3 environments.
+The archived data stores phase triples in reference order.
+The runner checks each collected and executed ID in order
+against the same mixed references used by D147.
+
+```sh
+python3 -m research.shards.large.unicode_study build/serial-unique.json
+python3 -m research.shards.large.unicode_study | diff - research/shards/large/UNICODE_RESULTS.md
+```
+
+[All 56 processes](UNICODE_RESULTS.md) agreed with the reference.
+Each release ran 14 isolated two-case jobs and 14 whole-file
+448-case jobs. Across both versions, 112 focal executions and
+12,600 executions including other cases matched. The failure
+remains unresolved. These controls lack the longer worker history,
+per-item seed hook and concurrent execution of the mixed panel.
+Do not treat an isolated pass as grounds for overriding a suite
+failure. The next useful observation is a failing worker's exact
+file prefix and phase sequence, which the earlier stops did not
+retain.

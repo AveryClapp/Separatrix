@@ -748,3 +748,19 @@ live time by 2.25% on NetworkX and 0.86% on SciPy. The three
 pandas panels rejected the experiment before measurement because
 their installed settings disable capture. Those same settings
 enable JUnit output, motivating the next experiment.
+
+## D153–155 · combine passing JUnit events
+
+[The JUnit experiment](large/JUNIT.md) preserved XML and verdict
+checks on 12,447 index and 34,671 pooled cases. Live completion
+improved 2.71% and 1.17%, respectively. Index detection regressed
+2.29%. Mixed stopped on another Unicode uniqueness disagreement
+in block five. The four completed blocks remain available only
+for verification. Keep stock reporting.
+
+## D156 · isolate the Unicode discrepancy
+
+[All 56 fresh serial processes](large/UNICODE.md) matched on
+pandas 2.3.2 and 2.3.3, including 112 executions of the focal
+variants. These small collections do not resolve the two mixed
+suite failures. Keep the full verdict gate.
