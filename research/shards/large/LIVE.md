@@ -93,3 +93,18 @@ but won only nine warm comparisons against single. Both policies
 striped only on pooled pandas. On that panel spread fell from
 341 to 64 ms relative to scout, while aggregate process time rose
 by 453 ms. The largest workload still needs less total work.
+
+## D108 · larger mixed panel
+
+Freeze a larger transfer before collecting timings. Combine pooled
+pandas and indexes in that order, then add all 26 test modules under
+tests/dtypes and tests/strings in path order. These added suites are
+new to this experiment series. Reuse the D104–107 decisions and
+criteria unchanged. Run fresh source and target serial references,
+three new byte profiles and seven new source pairs using D96's
+protocol. Use seed 2122 plus 100 on source and plus 300 on target.
+Verify previously measured cases against D96 and D98 and use the
+independent serial run as the reference for the additional suites.
+Measure writing the hybrid input here. Keep live scout as the
+control even if the candidate beats hybrid. Use pandas 2.3.2 → 2.3.3
+in the same environments as D104 and D106.
