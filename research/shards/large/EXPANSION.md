@@ -34,3 +34,13 @@ followed by expanded and budget, seven shuffled blocks with seed 2084.
 Require four wins and at least 5% lower paired median wall against
 every history-free control to favor budget. Report warm individual
 hybrid separately and compare estimated and actual shared fractions.
+
+## D59R amendment
+
+D59 aborted during source calibration. The serial reference contained
+6,629 items but tests/arrays/period/test_arrow_compat.py calls
+pytest.importorskip("pyarrow") at module scope in these environments.
+It contributed zero IDs and the file router rejected the missing
+group. Remove only that uncollected module before a fresh run on
+49 files. Retain all per-item skips and all other checks. No target
+measurements were made. Keep the model, seed and criteria fixed.
