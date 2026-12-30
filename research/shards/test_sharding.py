@@ -342,3 +342,17 @@ class PlannerTest(TestCase):
         data["rows"][0]["robust"]["routes"].clear()
         with self.assertRaisesRegex(ValueError, "Invalid route"):
             audit(data)
+
+    def test_static_route_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.static_report import HERE, audit, read, render
+
+        data = read()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "STATIC_RESULTS.md").read_text())
+        data["rows"][0]["static"]["routes"].clear()
+        with self.assertRaisesRegex(ValueError, "Invalid routing record"):
+            audit(data)

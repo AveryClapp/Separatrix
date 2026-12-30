@@ -173,3 +173,10 @@ collection entries. [Routed hybrid](large/ROUTING.md) was 1.073× faster
 in paired median warm wall against both full-collection hybrid and cyclic,
 winning all seven pairs against each. Scenario placement within the
 same route added little. Cyclic retained its advantage from scratch.
+
+## D29 · fixing the file map
+
+A [static map](large/STATIC.md) copied from D28 with round-robin
+assignment within each file [matched routed hybrid](large/STATIC_RESULTS.md).
+Both beat full cyclic collection in all seven pairs on the same panel.
+The known split accounts for the observed gain within measurement noise.

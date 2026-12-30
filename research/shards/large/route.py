@@ -22,6 +22,7 @@ from .run import NDIMAGE_PANEL, ROOT, execute, scenario
 TARGET = {"numpy": "2.3.1", "scipy": "1.16.2"}
 METHODS = ["cyclic", "median", "routed", "robust"]
 FILES = NDIMAGE_PANEL[1]
+STATIC = {FILES[0]: [0, 1], FILES[1]: [2], FILES[2]: [2]}
 
 
 def positions(ids):
@@ -63,6 +64,13 @@ def route(source):
 
 def local_plan(source, ids, method, routes):
     """Return assignments in local collection coordinates for visible files."""
+    if method == "static":
+        shards = [[], [], []]
+        for f, indices in positions(ids).items():
+            workers = routes[f]
+            for i, j in enumerate(indices):
+                shards[workers[i % len(workers)]].append(j)
+        return [sorted(s) for s in shards]
     mapped = extended_ids(source["ids"], ids)
     vectors = []
     for sample in source["samples"]:
@@ -112,10 +120,11 @@ def merge(ids, routes, results):
 
 def routed_trial(base, source, ref, method):
     start = clock()
-    routes = route(source)
+    routes = STATIC if method == "static" else route(source)
     planned = clock()
     path = base / "profiles.json"
-    path.write_text(json.dumps(source))
+    if method != "static":
+        path.write_text(json.dumps(source))
     groups = positions(ref["ids"])
     published = clock()
 
@@ -129,7 +138,7 @@ def routed_trial(base, source, ref, method):
             reference=subset,
             files_subset=files,
             inline={
-                "source": str(path),
+                "source": None if method == "static" else str(path),
                 "worker": w,
                 "method": method,
                 "routes": routes,
