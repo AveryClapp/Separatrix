@@ -8,13 +8,16 @@ from random import Random
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns as clock
 
-from . import residual_report, slack_report
+from . import manifest_report, residual_report, slack_report, slope
 from .crossing import exhaustive_step_search, improve
 from .frame import ROOT, TARGET, execute, rebuild
 from .residual import SCI_NEW, job, route, routed_trial
 from .run import (
     ARRAY_PANEL,
     COMBINED_PANEL,
+    CONTAINER_PANEL,
+    EXTENSION_PANEL,
+    LARGE_PANEL,
     MATRICES_PANEL,
     PANDAS_COMBINED_PANEL,
     SIGNAL_PANEL,
@@ -51,6 +54,18 @@ METHODS = [
 
 
 def study(project):
+    if project in ("slope", "large"):
+        target, _, panels, report, names = STUDIES["pandas"]
+        if project == "large":
+            return (
+                target,
+                2098,
+                [EXTENSION_PANEL, CONTAINER_PANEL, LARGE_PANEL],
+                manifest_report,
+                ("extension", "containers"),
+                slope.METHODS,
+            )
+        return target, 2097, panels, report, names, slope.METHODS
     if project == "delta":
         target, _, panels, report, names = STUDIES["pandas"]
         return target, 2096, panels, report, names, ["lpt_one", "original", "delta"]
@@ -105,7 +120,11 @@ def measure(base, project):
         row = {}
         for method in order:
             start = clock()
-            if method == "fixed":
+            if method in slope.POLICIES:
+                jobs = [
+                    slope.trial(base, pairs, sources[2], refs[2], method, panels[2])
+                ]
+            elif method == "fixed":
                 jobs = [
                     routed_trial(
                         base,

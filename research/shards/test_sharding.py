@@ -1590,3 +1590,37 @@ def test_dynamic(a): pass
             self.assertEqual(
                 row["original"]["jobs"][0]["routes"], row["delta"]["jobs"][0]["routes"]
             )
+
+    def test_worker_overhead_estimation(self):
+        from .large.slope import estimate
+
+        def job(rate, base=1000000, sizes=(30, 150, 350)):
+            return {
+                "runs": [
+                    {
+                        "protocol_us": [17] * n,
+                        "plan_ns": n * 3000,
+                        "process_ns": 1000 * (base + n * (20 + rate)),
+                    }
+                    for n in sizes
+                ]
+            }
+
+        self.assertEqual(estimate([job(80), job(60, 10000)]), 70)
+        self.assertEqual(estimate([job(75, sizes=(1, 2, 100))]), 50)
+        self.assertEqual(estimate([job(75, sizes=(1, 2, 101))]), 75)
+        self.assertEqual(estimate([job(-5)]), 0)
+        self.assertEqual(estimate([job(900)]), 500)
+
+    def test_worker_overhead_placement(self):
+        from .large.residual import route
+        from .large.slope import placement
+
+        source = {
+            "ids": list("abcdef"),
+            "samples": [{"us": [100, 200, 300, 400, 500, 600]}],
+            "phase_us": [50] * 6,
+        }
+        control = route(source, "local")
+        for method in ("fixed50", "fitted", "robust"):
+            self.assertEqual(placement(source, [], method), control)

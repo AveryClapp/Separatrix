@@ -7,6 +7,7 @@ from pathlib import Path
 from random import Random
 from statistics import median
 
+from . import slope
 from .combined import METHODS, fixed, histories, policy, references, study
 from .forward_report import HERE, audit_job, check
 from .replica_report import local_plan, lpt, planner
@@ -58,6 +59,10 @@ def verify(data, project):
                 else:
                     if method == "fixed":
                         routes = fixed(sources)
+                    elif method in slope.POLICIES:
+                        routes = slope.placement(
+                            source, [p["source"]["jobs"][0] for p in pairs], method
+                        )
                     elif method == "lpt":
                         routes = lpt(source)
                     else:
@@ -77,6 +82,8 @@ def verify(data, project):
                 != row["delta"]["jobs"][0]["routes"]
             ):
                 raise ValueError("Placement drift")
+            continue
+        if "split_lpt_one" not in row:
             continue
         left, right = row["split_lpt_one"]["jobs"]
         if row["fixed"]["jobs"][0]["routes"] != {**left["routes"], **right["routes"]}:
@@ -112,6 +119,8 @@ def render(data, project):
         {
             "scipy": "# D68 · SciPy process reuse",
             "pandas": "# D69 · pandas process reuse",
+            "slope": "# D72 · worker overhead on arrays and windows",
+            "large": "# D73 · worker overhead on extensions and containers",
             "delta": "# D71 · pandas incremental planning replay",
         }[project]
     )
@@ -147,11 +156,30 @@ def render(data, project):
     ]
     if project == "delta":
         comparisons = [("original", "delta"), ("lpt_one", "delta")]
+    if "robust" in methods:
+        comparisons = [(m, "robust") for m in methods[:-1]]
     for a, b in comparisons:
         ratios = [r[a]["wall_ns"] / r[b]["wall_ns"] for r in rows]
         print(
             f"* {a} / {b} {median(ratios):.3f}× [{min(ratios):.3f}, {max(ratios):.3f}], {sum(x > 1 for x in ratios)}/7 wins."
         )
+
+    if "robust" in methods:
+        rate = slope.estimate([p["source"]["jobs"][0] for p in pairs])
+        print(
+            f"\nFitted overhead was {rate} µs per item. Changed files compare worker sets with lpt_one. Spread is median longest minus shortest process time.\n"
+        )
+        print("| Method | Changed files | Spread (ms) |")
+        print("|:--|--:|--:|")
+        initial = rows[0]["lpt_one"]["jobs"][0]["routes"]
+        for m in methods[2:]:
+            jobs = [r[m]["jobs"][0] for r in rows]
+            changes = sum(w != initial[f] for f, w in jobs[0]["routes"].items())
+            spreads = []
+            for t in jobs:
+                times = [r["process_ns"] for r in t["runs"]]
+                spreads.append(max(times) - min(times))
+            print(f"| {m} | {changes} | {median(spreads) / 1e6:.2f} |")
 
 
 if __name__ == "__main__":

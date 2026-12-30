@@ -43,3 +43,20 @@ coefficients and route changes. No designated failures.
 * D73 combines D61 extension and D62 containers in that order, seed
   2098. These suites were observed separately. Their pooled target
   is new. Use the same pins, pandas 2.3.2 → 2.3.3, without tuning.
+
+## D72–73 reproduction
+
+Use [D32R's pinned target](SERIES.md). Select slope for D72 or
+large for D73. The archive contains the three fresh references and
+all timed jobs. Replay also reads the two original source histories.
+Median means individual hybrid and delta means incremental refine.
+The first use column includes loading the full archives for all
+history policies. Cyclic uses neither. Serial reference jobs are
+experimental controls. Process spread includes worker startup.
+
+```sh
+panel=slope
+build/series-2.3.3/bin/python -m research.shards.large.combined "$panel" "build/$panel.json"
+python3 -m research.shards.large.combined_report "$panel" "build/$panel.json"
+python3 -m research.shards.large.combined_report "$panel" | diff - "research/shards/large/COMBINED_$(echo "$panel" | tr a-z A-Z).md"
+```

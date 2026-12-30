@@ -515,6 +515,7 @@ MATRICES_PANEL = (
         "linalg/tests/test_special_matrices.py",
     ],
 )
+LARGE_PANEL = ("pandas", EXTENSION_PANEL[1] + CONTAINER_PANEL[1])
 PANDAS_COMBINED_PANEL = ("pandas", ARRAY_PANEL[1] + WINDOW_PANEL[1])
 COMBINED_PANEL = ("scipy", SIGNAL_PANEL[1] + MATRICES_PANEL[1])
 GEOMETRY_PANEL = (
@@ -672,6 +673,7 @@ def execute(
         MATRICES_PANEL,
         COMBINED_PANEL,
         PANDAS_COMBINED_PANEL,
+        LARGE_PANEL,
         *SKLEARN_PANELS,
     ):
         base = base / str(key)
@@ -737,6 +739,7 @@ def execute(
         MATRICES_PANEL,
         COMBINED_PANEL,
         PANDAS_COMBINED_PANEL,
+        LARGE_PANEL,
         *SKLEARN_PANELS,
     ):
         cmd.extend(["-p", "research.shards.large.fft_seed"])
