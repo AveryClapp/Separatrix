@@ -55,3 +55,17 @@ build/d33-env/bin/python -m research.shards.large.stream_failure build/stream-fa
 python3 -m research.shards.large.stream_failure build/stream-failure-local.json
 python3 -m research.shards.large.stream_failure | diff - research/shards/large/STREAM_FAILURE_RESULTS.md
 ```
+
+## D83 · measure the cost of collecting IDs alone
+
+Freeze a cost sensitivity study before measuring. Use D32R source
+pins and seven fresh single-process collect-only invocations.
+Require exactly the historical ordered IDs without any test reports.
+Include writing an ID-only JSON file in calibration and measure
+reading it back once per job. Keep D82's observed warm hint and
+bytes_first detection times fixed. Model the minimum integer reuse
+count at which median calibration plus one median read per use is
+strictly cheaper than the sum of paired median detection savings.
+Report detection and full completion separately. This models
+repeated identical workloads without invalidation. It does not
+establish a practical reuse rate or measure a new target job.
