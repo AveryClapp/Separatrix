@@ -93,3 +93,27 @@ writer lost 5.72% against all writers on live dispatch and saved
 hybrid on job one and 4.72% on job two. The warm advantage shrank
 when both policies could read compiled modules. Neither panel met
 the single-writer threshold.
+
+## D123 stopped on a changed verdict
+
+Four complete blocks ran before a live worker in the fifth block
+reported a failed call in pandas 2.3.3, at
+`tests/scalar/timestamp/methods/test_round.py::TestTimestampRound::test_round_sanity[round]`.
+That worker also reported 16,733 passes, 343 skips and 21 expected
+failures. The serial reference passed the case. The job correctly
+aborted. No partial timing result qualifies for analysis. The
+runner saved only the tail of pytest output, which omitted the
+generated value and traceback. We cannot assign this failure to
+a specific input, cache mode or scheduler. No D123 speedup is
+claimed.
+
+The item uses Hypothesis to generate nanosecond timestamps. The
+NumPy item seed does not fix those examples. An exploratory call
+of the installed test body on exact half steps near the limits
+found disagreement between its overflow expectation and actual
+rounding. D124 will check all six nontrivial granularities, both
+limits and offsets −1, 0 and +1 ns from each midpoint where
+representable. Compare pandas 2.3.2 and 2.3.3 with the same inputs,
+record the upstream property outcome and check the rounded integer
+against an independent nearest-even calculation. This is a
+diagnostic, not a reconstruction of D123's missing input.
