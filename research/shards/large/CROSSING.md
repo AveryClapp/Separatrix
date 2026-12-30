@@ -1,0 +1,46 @@
+# D66–67 · uncertainty when the first worker changes
+
+D65's indivisible bound helped on a known native build but lost to
+one-profile whole-file LPT. Freeze two unseen SciPy suites before
+timing. Keep D65 as a control. Its endpoint calculation can miss
+an interior peak. The earliest worker time is a minimum of affine
+functions and can rise then fall as the multiplier increases.
+
+For crossing evaluate D65's score at both endpoints and every pairwise
+intersection of private worker loads in the interval. Between crossings
+the earliest worker is fixed, so its load plus the maximum shared
+item duration is convex. The other bounds are convex too. Subtracting
+the affine ideal average preserves convexity. Thus this finite check
+is exact for the continuous model on each fixed route. Use integer
+interpolation for work and rational comparison of scores. This is
+a model of work before the first claim and indivisible item cost.
+It does not model every queue event.
+
+For refine add a competing whole-file route. Start at first-profile
+LPT and make at most four best-improvement steps. Consider moving
+one file to any other worker or swapping two files on different
+workers. Keep three nonempty workers. Minimize worst excess over
+the interval. On ties retain the current route then prefer moves
+over swaps in manifest and worker order. Compare the improved
+intact route with crossing and prefer intact on ties. Include
+intact alone as a control named local. Charge all planning.
+
+Use [D65's](RESIDUAL.md) timing and verdict rules, per-item seeds,
+prior protocol jobs, serial references, isolated workers and claims.
+No designated regressions. Preserve skips and abort on unexpected
+failures. Use D65 methods in order followed by crossing, local and
+refine. Charge one calibration for each new method. Compare seven
+shuffled blocks and require four wins and 5% lower paired median
+warm wall against every alternative to favor refine on each panel.
+Use SciPy 1.16.0 → 1.17.0 and NumPy 2.3.1 with D51 pins. No tuning
+between panels. Use FOLDER/tests/test_NAME.py in listed order.
+
+* D66 signal, seed 2091. signal — array_tools bsplines cont2discrete
+  dltisys fir_filter_design ltisys max_len_seq peak_finding result_type
+  savitzky_golay short_time_fft spectral splines upfirdn waveforms
+  wavelets windows.
+* D67 matrices, seed 2092. sparse — arithmetic1d array_api common1d
+  coo csc csr dok extract indexing1d matrix_io minmax1d spfuncs sputils.
+  linalg — batch blas decomp_cholesky decomp_cossin decomp_ldl decomp_lu
+  decomp_polar fblas matmul_toeplitz procrustes sketches solve_toeplitz
+  solvers special_matrices.
