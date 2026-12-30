@@ -1744,6 +1744,23 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid residue sums"):
             dispatch(profile, "single")
 
+    def test_live_archives(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.live import HERE, archive, render, verify
+
+        for project in ("index", "numerical", "pooled", "graph"):
+            data = archive(project)
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(data, project)
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"LIVE_{project.upper()}.md").read_text()
+                )
+        data["rows"][0]["robust"]["job"]["trace"].pop()
+        with self.assertRaisesRegex(ValueError, "Invalid file log"):
+            verify(data, "graph")
+
     def test_live_savings(self):
         from .large.live import compare
 

@@ -70,3 +70,26 @@ interpreter and plugin startup, collection and other work outside
 measured phases and worker planning. The paired two-job estimates
 reuse historical source jobs, as in D100–103. The independent serial
 oracle and offline replay are validation costs outside job timing.
+
+## D104–107 results
+
+All 112 target runs matched the serial references. Positive values
+mean less time for the two-model policy. Each cell is the median of
+seven paired percentages.
+
+| Panel | Warm vs hybrid | Warm vs scout | Warm vs single | Two jobs vs scout |
+|:--|--:|--:|--:|--:|
+| [pandas indexes](LIVE_INDEX.md) | 18.05% | −1.15% | −0.98% | −0.65% |
+| [SciPy numerical](LIVE_NUMERICAL.md) | 14.78% | 8.91% | −1.32% | 6.77% |
+| [pandas pooled](LIVE_POOLED.md) | 20.17% | −0.46% | 0.32% | −0.72% |
+| [NetworkX](LIVE_GRAPH.md) | 31.18% | 0.63% | −1.03% | 0.83% |
+
+All panels passed the hybrid and 2% regression screen. Only SciPy
+cleared the stronger 5% two-job threshold. There, median worker
+spread fell from 314 to 13 ms. Live claims also avoided the size
+of the D103 loss on NetworkX. These comparisons cannot attribute
+the gain to the second collection model. It changed 25 of 28 plans
+but won only nine warm comparisons against single. Both policies
+striped only on pooled pandas. On that panel spread fell from
+341 to 64 ms relative to scout, while aggregate process time rose
+by 453 ms. The largest workload still needs less total work.

@@ -570,3 +570,10 @@ scout. Scout won all four panels from scratch by median wall time.
 produced paired two-job savings of 2.42% on indexes, 3.86% on
 SciPy and 0.15% on pooled pandas versus plain scout. NetworkX
 took 3.24% longer. No panel met the 5% criterion.
+
+## D104–107 · rank files and leave claims live
+
+[Live scheduling](large/LIVE.md) cut paired median warm time by
+14.78–31.18% against individual hybrid across four panels. Only
+SciPy cleared 5% savings for two jobs against scout. A single cost
+model beat the two-model version in 19 of 28 warm comparisons.
