@@ -22,6 +22,13 @@ def pytest_collection_modifyitems(items):
         source = (
             json.loads(Path(order["source"]).read_text()) if order["source"] else None
         )
+        if "queue" in order:
+            from .dispatch import batches
+
+            data["batches"] = batches(source, data["ids"], order["method"])
+            data["queue_order"] = order
+            data["plan_ns"] = perf_counter_ns() - start
+            return
         if "routes" in order:
             from .route import local_plan
 
@@ -37,6 +44,17 @@ def pytest_collection_modifyitems(items):
         data["plan_ns"] = perf_counter_ns() - start
     if order is not None:
         items[:] = [items[i] for i in order]
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_runtestloop(session):
+    if "queue_order" in data:
+        from .queue_runner import run
+
+        if session.testsfailed or session.config.option.collectonly:
+            raise session.Interrupted("Queue requires a successful collection")
+        return run(session, data.pop("queue_order"), data)
+    return None
 
 
 def pytest_runtest_logreport(report):

@@ -38,6 +38,7 @@ def audit(
     static=None,
     split_profiles=None,
     joint_routers=None,
+    dynamic=None,
 ):
     source = audit_history(data, panel, old, new)
     target = data["target"]
@@ -79,6 +80,7 @@ def audit(
         methods,
         replay,
         inline_methods=methods,
+        dynamic=dynamic,
     )
     for row in target["rows"]:
         if (

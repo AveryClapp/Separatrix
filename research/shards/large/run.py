@@ -416,6 +416,8 @@ def execute(
         result["execution"] = [ids[i] for i in selected]
     if inline:
         result.update(shards=raw["shards"], plan_ns=raw["plan_ns"])
+        if "queue" in inline:
+            result.update({k: raw[k] for k in ("batches", "claims", "dispatch_ns")})
     if protocol:
         if [n for n, _ in raw["protocol"]] != [ids[i] for i in selected]:
             raise ValueError("Protocol order drift")

@@ -32,3 +32,37 @@ each queue with hybrid and protocol beam. Charge full history loading
 on first use, one source job for joint_one and timing queues, none
 for FIFO, cyclic or bytes. Preserve negative results. Local process
 coordination and known suites limit generalization.
+
+## Results
+
+[All 70 target jobs](QUEUE_RESULTS.md) reproduced the 2,045-item
+reference including 17 skips or expected failures. Novelty met the
+warm criterion against every control in this replay. It beat individual
+hybrid 7/7 at 1.163× and the duration queue 7/7 at 1.147×. FIFO was
+the closest competitor at 1.083× paired median speedup for novelty.
+
+The novelty queue cut median worker duration spread to 6.64 ms from
+1,706 ms on hybrid. A worker still received a median 60% of unmatched
+phase time. Starting those tests early let other workers take more of
+the remaining work. Summed worker duration rose from 15.75 s to 16.30 s.
+This local wall reduction does not establish lower compute consumption.
+
+FIFO won from scratch at 5.85 s. Novelty took 5.44 s warm and 10.48 s
+from scratch with one prior job. Workers collected the full panel. The
+446 claims cost 3.67 ms summed across processes, already included in
+wall. This known workload motivated the policy. The advisory file lock
+assumes a shared local POSIX filesystem. Claims cannot recover a crashed
+worker and incomplete jobs are rejected.
+
+## Reproduction
+
+Use [D23 environments](TRANSFER.md) and a new output path. A single
+host must run all workers. The last command checks the archived queue
+order, worker claims and measurements offline.
+
+```sh
+build/d23-old/bin/python -m research.shards.large.queue_trial build/queue-local
+build/d23-new/bin/python -m research.shards.large.queue_trial build/queue-local
+python3 -m research.shards.large.queue_report build/queue-local
+python3 -m research.shards.large.queue_report | diff - research/shards/large/QUEUE_RESULTS.md
+```

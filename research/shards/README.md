@@ -295,3 +295,10 @@ variants [lost 7/7 to individual hybrid](large/GEOMETRY_RESULTS.md).
 Under the first-profile rule, unmatched IDs accounted for 27% of
 phase time and concentrated on a single worker. Protocol beam won warm
 and cyclic won from scratch.
+
+## D48 · claim unseen tests first
+
+On the [D47 SciPy replay](large/QUEUE.md), prioritizing unmatched IDs
+in a shared queue beat [all nine controls in every block](large/QUEUE_RESULTS.md).
+It achieved 1.163× paired median speedup over individual hybrid.
+FIFO won from scratch. All workers used the same local filesystem.

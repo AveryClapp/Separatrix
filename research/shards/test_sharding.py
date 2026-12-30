@@ -874,3 +874,51 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["joint_one"]["routes"].clear()
         with self.assertRaisesRegex(ValueError, "Route drift"):
             render(data)
+
+    def test_queue_policy_and_batch_boundaries(self):
+        from .large.dispatch import batches
+
+        previous = {
+            "ids": ["a", "b", "c", "d"],
+            "samples": [{"us": [20000, 150, 250, 30000]}],
+        }
+        ids = ["a", "x", "c", "b", "y", "d"]
+        self.assertEqual(
+            batches(previous, ids, "novelty"), [[1], [4], [5], [0], [2, 3]]
+        )
+        self.assertEqual(
+            batches(previous, ids, "duration"), [[5], [0], [1], [4], [2, 3]]
+        )
+        self.assertEqual(
+            batches(None, list(range(10)), "fifo"), [list(range(8)), [8, 9]]
+        )
+
+    def test_queue_claims_and_order(self):
+        from .large.dispatch import replay
+
+        plan = [[2], [0, 1], [4], [3]]
+        runs = [
+            {"claims": c, "plan_ns": 1, "process_ns": 10, "dispatch_ns": 2}
+            for c in ([1], [0, 3], [2])
+        ]
+        self.assertEqual(replay(plan, [1, 0, 2, 1], runs), [[0, 1], [2, 3], [4]])
+        with self.assertRaisesRegex(ValueError, "ownership"):
+            replay(plan, [1, 0, 2], runs)
+        runs[1]["claims"].reverse()
+        with self.assertRaisesRegex(ValueError, "Claim drift"):
+            replay(plan, [1, 0, 2, 1], runs)
+
+    def test_scipy_queue_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.queue_report import HERE, archive, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "QUEUE_RESULTS.md").read_text())
+        trace = data["target"]["rows"][0]["novelty"]["trace"]
+        trace[0] = (trace[0] + 1) % 3
+        with self.assertRaisesRegex(ValueError, "Claim drift"):
+            render(data)
