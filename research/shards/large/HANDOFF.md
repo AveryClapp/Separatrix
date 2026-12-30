@@ -30,3 +30,27 @@ paired median regression on the second failed call. Also require
 two-job wall within 2% of both live baselines on both panels.
 Report the single writer and hybrid comparisons separately. These
 are known suites. No claim of transfer to a hosted runner.
+
+## Reproduce
+
+Use [D121–122](BYTECODE.md) environments and source observations.
+Measure at fresh output paths. As in D125, a partial checkpoint
+resumes at the first incomplete block. The reporter consumes a
+local result path or the committed archive when omitted.
+
+```sh
+for spec in 'index d33-env' 'numerical family-1.17.0'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.bytecode_study "$1" "build/handoff-$1.json" --handoff || exit 1
+  python3 -m research.shards.large.bytecode_report "$1" "build/handoff-$1.json" --handoff
+done
+python3 -m research.shards.large.bytecode_report index --handoff | diff - research/shards/large/HANDOFF_INDEX.md
+```
+
+The switch arm loads a local pytest plugin. Only worker zero has
+permission to write bytecode during startup. The plugin records the
+interpreter flag and enables writes for each process at session
+start. Session finish records the final flag and active prefix.
+The parent checks both flags and the exact prefix. Bytecode file
+counts include the experiment plugin when compiled. They cannot
+measure duplicate writes to the same destination.

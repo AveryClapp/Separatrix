@@ -892,12 +892,12 @@ def execute(
     if bytecode is not None:
         mode, prefix = bytecode
         if (
-            mode not in ("off", "one", "all")
+            mode not in ("off", "one", "all", "switch")
             or not prefix.is_absolute()
             or not prefix.is_dir()
         ):
             raise ValueError("Invalid bytecode configuration")
-        writer = mode == "all" or (mode == "one" and inline["worker"] == 0)
+        writer = mode == "all" or (mode in ("one", "switch") and inline["worker"] == 0)
         env["PYTHONPYCACHEPREFIX"] = str(prefix)
         if writer:
             del env["PYTHONDONTWRITEBYTECODE"]
@@ -972,6 +972,8 @@ def execute(
         cmd.extend(["-p", "research.shards.large.ma_setup"])
     if protocol:
         cmd.extend(["-p", "research.shards.large.protocol"])
+    if bytecode is not None and mode == "switch":
+        cmd.extend(["-p", "research.shards.large.handoff"])
     if stable_examples:
         cmd.extend(["-p", "research.shards.large.stable_examples"])
     if collect:
@@ -1028,6 +1030,11 @@ def execute(
         )
     result = {"process_ns": elapsed, "us": list(times.values())}
     if bytecode is not None:
+        if mode == "switch":
+            if raw.get("startup_writer") is not writer:
+                raise ValueError("Initial writer drift")
+            result["startup_writer"] = writer
+            writer = True
         if raw["bytecode"] != [str(prefix), writer]:
             raise ValueError("Bytecode flags drift")
         result["writer"] = writer

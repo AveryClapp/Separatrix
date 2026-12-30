@@ -7,19 +7,20 @@ from pathlib import Path
 from statistics import median
 
 from . import chain, literal, literal_report, live, stream
-from .bytecode_study import ARMS, MODES, PANELS, inputs, profiles
+from .bytecode_study import MODES, design, inputs, profiles
 from .dependency_report import first
 from .forward_report import HERE, audit_job, check
 from .learn_report import blocks
 
 
-def archive(project):
-    with gzip.open(HERE / f"bytecode_{project}.json.gz", "rt") as f:
+def archive(project, handoff=False):
+    prefix = "handoff" if handoff else "bytecode"
+    with gzip.open(HERE / f"{prefix}_{project}.json.gz", "rt") as f:
         return json.load(f)
 
 
 def validate_cache(pair, mode):
-    if len(pair) != 2 or mode not in MODES:
+    if len(pair) != 2 or mode not in (*MODES, "switch"):
         raise ValueError("Invalid cache pair")
     last = 0
     for item in pair:
@@ -35,7 +36,14 @@ def validate_cache(pair, mode):
             raise ValueError("Invalid cache footprint")
         last = count
         for i, r in enumerate(item["job"]["runs"]):
-            if r["writer"] is not (mode == "all" or (mode == "one" and i == 0)):
+            if mode == "switch":
+                if r.get("startup_writer") is not (i == 0):
+                    raise ValueError("Invalid startup writer")
+            elif "startup_writer" in r:
+                raise ValueError("Unexpected writer switch")
+            if r["writer"] is not (
+                mode in ("all", "switch") or (mode == "one" and i == 0)
+            ):
                 raise ValueError("Invalid writer")
 
 
@@ -50,7 +58,8 @@ def check_properties(ids, properties, t):
             raise ValueError("Property coverage drift")
 
 
-def verify(result, project):
+def verify(result, project, handoff=False):
+    _, seed, arms = design(project, handoff)
     panel = live.STUDIES[project][0]
     data, target = inputs(project)
     ref = chain.reference(data)
@@ -76,7 +85,7 @@ def verify(result, project):
         known = data["target"]["rows"][0]["scout"]
     features = known["features"]
     hybrid = live.planner(profiles(data, project), ids, "median")
-    for i, row in enumerate(blocks(result["rows"], 4111 + PANELS.index(project), ARMS)):
+    for i, row in enumerate(blocks(result["rows"], seed, arms)):
         if feedback:
             files = literal.rank(
                 stream.order(panel, features, "stream_bytes"), known["matches"]
@@ -151,24 +160,30 @@ def metrics(item):
     return (*t[:5], load, t[6])
 
 
-def render(result, project):
-    data = verify(result, project)
+def render(result, project, handoff=False):
+    number, _, arms = design(project, handoff)
+    data = verify(result, project, handoff)
     print(
-        f"# D{125 if project == 'mixed' else 121 + PANELS.index(project)} · {project} bytecode reuse"
+        f"# D{number} · {project} bytecode {'writer handoff' if handoff else 'reuse'}"
     )
     print(
-        f"\nAll 84 jobs reproduced {len(data['target']['ids']):,} target verdicts on three workers. Times are medians in ms. Hybrid is median. Live is {'fixture priority' if project == 'index' else 'robust dispatch'}."
+        f"\nAll {14 * len(arms)} jobs reproduced {len(data['target']['ids']):,} target verdicts on three workers. Times are medians in ms. Hybrid is median. Live is {'fixture priority' if project == 'index' else 'robust dispatch'}."
     )
-    print("""
+    note = (
+        "Switch enables all writers at session start."
+        if handoff
+        else "The off arm never writes."
+    )
+    print(f"""
 Wall includes profile read. Pair sums both jobs. Scratch adds
 prior calibration and profile writing once. Files and MiB count
-bytecode after each job. The off arm never writes.
+bytecode after each job. {note}
 
 | Arm | First | Second | Pair | Prior | Scratch | Files 1 | Files 2 | MiB 1 | MiB 2 |
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|""")
     times = {}
     rows = result["rows"]
-    for arm in ARMS:
+    for arm in arms:
         pairs = [r[arm] for r in rows]
         prior = [
             calibration(data, project, result["write_ns"], arm, i) for i in range(7)
@@ -200,6 +215,10 @@ Paired median savings for the candidate, with wins out of seven.
     contrasts = [(p + "_one", p + "_all") for p in ("median", "live")]
     contrasts += [(p + "_all", p + "_off") for p in ("median", "live")]
     contrasts += [("live_" + m, "median_" + m) for m in MODES]
+    if handoff:
+        contrasts = [("live_switch", m) for m in arms[1:]] + [
+            ("live_all", "median_all")
+        ]
     for a, b in contrasts:
         cells = []
         for x, y in zip(times[a], times[b]):
@@ -215,7 +234,7 @@ All jobs preserved 18 failed calls and two setup errors.
 | Arm | Any 1 | Any 2 | Call 1 | Call 2 | Scratch any | Scratch call |
 |:--|--:|--:|--:|--:|--:|--:|""")
         detection = {}
-        for arm in ARMS:
+        for arm in arms:
             vals = []
             for i, row in enumerate(rows):
                 cost = calibration(data, project, result["write_ns"], arm, i)
@@ -242,13 +261,28 @@ Paired time saved to first failed call. Ranges span all seven blocks.
                 wins, gain, lo, hi = live.compare(y, x)
                 cells.append(f"{gain:.2%} [{lo:.2%}, {hi:.2%}] ({wins})")
             print(f"| {a} | {b} | " + " | ".join(cells) + " |")
+    if handoff:
+        passed = all(
+            live.compare(times[m][2], times["live_switch"][2])[1] >= -0.02
+            for m in ("live_one", "live_all")
+        )
+        if project == "index":
+            a, b = detection["live_all"], detection["live_switch"]
+            wins, gain, _, _ = live.compare(a[0], b[0])
+            passed = (
+                passed
+                and wins >= 4
+                and gain >= 0.05
+                and live.compare(a[1], b[1])[1] >= -0.02
+            )
+        print(f"\nPanel criterion {'met' if passed else 'missed'}.")
     print("""
 Worker plan and process sum across workers. Phase and residual
 use the longest process. Preparation includes publication.
 
 | Arm | Job | Prepare | Plan | Phase | Residual | Process | Read |
 |:--|--:|--:|--:|--:|--:|--:|--:|""")
-    for arm in ARMS:
+    for arm in arms:
         for j in range(2):
             cols = zip(*(metrics(row[arm][j])[:-1] for row in rows))
             print(
@@ -260,9 +294,9 @@ use the longest process. Preparation includes publication.
 
 if __name__ == "__main__":
     project = sys.argv[1]
-    render(
-        archive(project)
-        if len(sys.argv) == 2
-        else json.loads(Path(sys.argv[2]).read_bytes()),
-        project,
+    handoff = sys.argv[-1] == "--handoff"
+    args = sys.argv[2:-1] if handoff else sys.argv[2:]
+    result = (
+        json.loads(Path(args[0]).read_bytes()) if args else archive(project, handoff)
     )
+    render(result, project, handoff)

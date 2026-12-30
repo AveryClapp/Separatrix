@@ -1778,6 +1778,21 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid read cost"):
             verify(data, "numerical")
 
+    def test_writer_handoff(self):
+        from .large.bytecode_report import validate_cache
+        from .large.bytecode_study import design
+
+        runs = [{"startup_writer": i == 0, "writer": True} for i in range(3)]
+        item = {"cache": [1, 42], "job": {"runs": runs}}
+        validate_cache([item, item], "switch")
+        with self.assertRaisesRegex(ValueError, "Unexpected writer switch"):
+            validate_cache([item, item], "all")
+        runs[1]["startup_writer"] = True
+        with self.assertRaisesRegex(ValueError, "Invalid startup writer"):
+            validate_cache([item, item], "switch")
+        with self.assertRaisesRegex(ValueError, "No mixed"):
+            design("mixed", True)
+
     def test_bytecode_pair(self):
         from .large.bytecode_report import validate_cache
 

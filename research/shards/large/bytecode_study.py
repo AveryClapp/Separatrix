@@ -1,4 +1,4 @@
-"""D121–123. Two consecutive jobs with an isolated bytecode prefix."""
+"""D121–127. Two consecutive jobs with an isolated bytecode prefix."""
 
 import json
 import sys
@@ -17,6 +17,15 @@ from .run import MIXED_PANEL, execute
 PANELS = ("index", "numerical", "mixed")
 MODES = ("off", "one", "all")
 ARMS = [f"{policy}_{mode}" for policy in ("median", "live") for mode in MODES]
+
+
+def design(project, handoff=False):
+    i = PANELS.index(project)
+    if handoff:
+        if project == "mixed":
+            raise ValueError("No mixed handoff study")
+        return 126 + i, 5111 + i, ["live_switch", "live_one", "live_all", "median_all"]
+    return (121, 122, 125)[i], 4111 + i, ARMS
 
 
 def inputs(project):
@@ -75,7 +84,8 @@ def job(base, panel, ref, feedback, policy, cache):
     return {"job": t, "load_ns": load, "cache": footprint(cache[1])}
 
 
-def measure(base, project, checkpoint, through):
+def measure(base, project, checkpoint, through, *, handoff=False):
+    _, seed, arms = design(project, handoff)
     panel = live.STUDIES[project][0]
     data, target = inputs(project)
     if any(version(p) != v for p, v in target.items()):
@@ -95,7 +105,7 @@ def measure(base, project, checkpoint, through):
     start = clock()
     (base / "median.json").write_bytes(encode(vectors))
     write = clock() - start
-    rng = Random(4111 + PANELS.index(project))
+    rng = Random(seed)
     result = {
         "packages": target,
         "oracle": oracle,
@@ -115,7 +125,7 @@ def measure(base, project, checkpoint, through):
     for i in range(through):
         if not feedback:
             (base / "live.json").write_bytes(encode(chain.profile(data, panel, i)))
-        order = ARMS.copy()
+        order = arms.copy()
         rng.shuffle(order)
         if i < len(rows):
             if list(rows[i]) != order:
@@ -142,8 +152,9 @@ if __name__ == "__main__":
     if path.exists():
         raise FileExistsError(path)
     checkpoint = path.with_name(path.name + ".partial")
-    through = int(sys.argv[3]) if len(sys.argv) > 3 else 7
+    handoff = sys.argv[3:] == ["--handoff"]
+    through = int(sys.argv[3]) if len(sys.argv) > 3 and not handoff else 7
     with TemporaryDirectory(dir=ROOT / "build") as temp:
-        measure(Path(temp), project, checkpoint, through)
+        measure(Path(temp), project, checkpoint, through, handoff=handoff)
     if through == 7:
         checkpoint.rename(path)
