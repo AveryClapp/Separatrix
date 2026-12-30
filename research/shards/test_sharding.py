@@ -703,3 +703,18 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["ellipsoid"]["routes"].clear()
         with self.assertRaisesRegex(ValueError, "Route drift"):
             render(data)
+
+    def test_feedback_replay_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.replay_report import HERE, archive, render, verify
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "REPLAY_RESULTS.md").read_text())
+        runs = data["rows"][0]["bytes_first"]["runs"]
+        next(r for r in runs if r["reports_ns"])["reports_ns"].pop()
+        with self.assertRaisesRegex(ValueError, "Failure identity drift"):
+            verify(data)

@@ -16,7 +16,7 @@ def archive():
         return json.load(f)
 
 
-def audit(data):
+def audit(data, *, methods=METHODS, seed=2058, static=None):
     if data["versions"] != PINS:
         raise ValueError("Dependency drift")
     source = recorded()["source"]
@@ -25,6 +25,8 @@ def audit(data):
     routes = protocol_route(protocols)
 
     def replay(profile, ids, m):
+        if static and m in static:
+            return local_plan(profile, ids, "static", static[m])
         if m.startswith("median"):
             return planner(profile, ids, "median")
         return local_plan(profile, ids, "protocol_beam", routes)
@@ -33,17 +35,17 @@ def audit(data):
         protocols,
         ids,
         data["rows"],
-        Random(2058),
-        METHODS,
+        Random(seed),
+        methods,
         replay,
-        inline_methods=METHODS,
+        inline_methods=methods,
     )
     for row in data["rows"]:
         for m, t in row.items():
-            if m.startswith("protocol") and (
-                t["routes"] != routes or not 0 < t["route_ns"] < t["publish_ns"]
-            ):
-                raise ValueError("Route drift")
+            if not m.startswith("median"):
+                expected = routes if m.startswith("protocol") else static[m]
+                if t["routes"] != expected or not 0 < t["route_ns"] < t["publish_ns"]:
+                    raise ValueError("Route drift")
             seen = []
             for shard, run in zip(t["shards"], t["runs"]):
                 nodes = [ids[i] for i in shard]

@@ -7,6 +7,7 @@ from importlib.metadata import version
 from pathlib import Path
 from random import Random
 from tempfile import TemporaryDirectory
+from time import perf_counter_ns as clock
 
 from .series import (
     PANEL,
@@ -43,21 +44,25 @@ def reference(source):
     return ref
 
 
-def measure(base):
+def measure(base, *, methods=METHODS, seed=2058, extra=None):
     if any(version(p) != v for p, v in PINS.items()):
         raise ValueError("Dependency drift")
+    start = clock()
     source = recorded()["source"]
-    ref = reference(source)
     profiles = history(source, "protocol_us")
-    rng = Random(2058)
+    load_ns = clock() - start
+    ref = reference(source)
+    rng = Random(seed)
     rows = []
     for i in range(7):
-        methods = METHODS.copy()
-        rng.shuffle(methods)
+        order = methods.copy()
+        rng.shuffle(order)
         row = {}
-        for m in methods:
+        for m in order:
             priority = "dateutil" if m.endswith("_first") else None
-            if m.startswith("median"):
+            if m not in METHODS:
+                row[m] = extra(base, profiles, ref, m, priority)
+            elif m.startswith("median"):
                 row[m] = inline_trial(
                     base,
                     profiles,
@@ -80,7 +85,10 @@ def measure(base):
                 )
         rows.append(row)
         print(i, flush=True)
-    return {"versions": PINS, "rows": rows}
+    data = {"versions": PINS, "rows": rows}
+    if extra:
+        data["load_ns"] = load_ns
+    return data
 
 
 if __name__ == "__main__":

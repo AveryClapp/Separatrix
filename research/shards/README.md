@@ -251,3 +251,10 @@ On [69 previously unused files](large/ELLIPSOID.md), single-run
 ellipsoidal uncertainty beat hybrid [7/7 at 1.221×](large/ELLIPSOID_RESULTS.md).
 Removing the uncertainty penalty won six of seven blocks against it.
 The simpler placement projects payback in five jobs versus file size.
+
+## D42 · replaying dependency failures
+
+Across [56 pandas jobs](large/REPLAY.md), file size with dependency
+priority detected the known failure in [843 ms versus 1,235 ms](large/REPLAY_RESULTS.md)
+for hybrid. Robust with priority took 855 ms. The small difference
+missed the adoption threshold. All jobs finished and preserved verdicts.
