@@ -534,3 +534,10 @@ Scout beat warm hybrid 7/7 at [1.223× on 12,447 pandas index
 cases](large/FRESH.md) and [1.082× on SciPy numerical methods](large/FRESH_SCIPY.md).
 Neither suite triggered replication. Whole-file LPT beat scout in
 all 14 warm comparisons and lost from scratch on both panels.
+
+## D94 · calibration break-even
+
+[Paired warm savings and measured load costs](large/REUSE_COST.md)
+put the modeled break-even for whole-file LPT at 56 repeated pandas
+index jobs or 81 SciPy numerical jobs when reloading on each run.
+This assumes unchanged costs, no invalidation and fresh calibration.
