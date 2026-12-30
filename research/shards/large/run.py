@@ -104,6 +104,54 @@ ARRAY_PANEL = (
         for name in names.split()
     ],
 )
+ARITHMETIC_PANEL = (
+    "pandas",
+    [
+        f"tests/{folder}/test_{name}.py"
+        for folder, names in [
+            [
+                "arithmetic",
+                "array_ops categorical datetime64 interval numeric object period timedelta64",
+            ],
+            [
+                "scalar/interval",
+                "arithmetic constructors contains formats interval overlaps",
+            ],
+            ["scalar/period", "arithmetic asfreq period"],
+            ["scalar", "na_scalar nat"],
+            ["scalar/timedelta/methods", "as_unit round"],
+            ["scalar/timedelta", "arithmetic constructors formats timedelta"],
+            [
+                "scalar/timestamp/methods",
+                "as_unit normalize replace round timestamp_method to_julian_date to_pydatetime tz_convert tz_localize",
+            ],
+            [
+                "scalar/timestamp",
+                "arithmetic comparisons constructors formats timestamp timezones",
+            ],
+        ]
+        for name in names.split()
+    ],
+)
+CONVERSION_PANEL = (
+    "pandas",
+    [
+        f"tests/{folder}/test_{name}.py"
+        for folder, names in [
+            ["dtypes", "common concat dtypes generic inference missing"],
+            [
+                "dtypes/cast",
+                "can_hold_element construct_from_scalar construct_ndarray construct_object_arr dict_compat downcast find_common_type infer_datetimelike infer_dtype maybe_box_native promote",
+            ],
+            [
+                "strings",
+                "api case_justify cat extract find_replace get_dummies split_partition string_array strings",
+            ],
+            ["tools", "to_datetime to_numeric to_time to_timedelta"],
+        ]
+        for name in names.split()
+    ],
+)
 WINDOW_PANEL = (
     "pandas",
     [
@@ -356,6 +404,8 @@ def execute(
         RESHAPE_PANEL,
         ARRAY_PANEL,
         WINDOW_PANEL,
+        CONVERSION_PANEL,
+        ARITHMETIC_PANEL,
         LIB_PANEL,
         COLD_NUMPY_PANEL,
         GEOMETRY_PANEL,
@@ -410,6 +460,8 @@ def execute(
         RESHAPE_PANEL,
         ARRAY_PANEL,
         WINDOW_PANEL,
+        CONVERSION_PANEL,
+        ARITHMETIC_PANEL,
         LIB_PANEL,
         COLD_NUMPY_PANEL,
         GEOMETRY_PANEL,

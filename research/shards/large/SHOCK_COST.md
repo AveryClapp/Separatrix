@@ -35,3 +35,14 @@ and at least 5% lower paired median wall against each history-free
 alternative to favor priced. Report warm individual hybrid and
 whole-file LPT separately. Preserve upstream skips and abort on
 unexpected results.
+
+## D58 · holdout with different routing decisions
+
+D57's three history-free queue rules chose the same file by inspection
+of static features. For a test that distinguishes them, select all 40
+test_*.py files recursively under pandas tests/arithmetic and tests/scalar
+in lexicographic path order. Freeze before measuring any of their
+timings. Selection used source features to find disagreement, so this
+is a conditional test. Single shares datetime64, slack adds timedelta64,
+and priced also shares numeric. Keep D57's code, release pair, comparisons
+and decision criterion fixed. Use seed 2083.

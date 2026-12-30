@@ -1128,3 +1128,42 @@ class PlannerTest(TestCase):
         next(iter(data["target"]["rows"][0]["single"]["features"].values()))[1] += 1
         with self.assertRaisesRegex(ValueError, "Feature drift"):
             verify(data, "window")
+
+    def test_priced_stress_matches_exhaustive_shocks(self):
+        from .large.slack import stress
+
+        weights = {"a": [30, 15, 5], "b": [12, 25, 7], "c": [4, 5, 25], "d": [3, 4, 12]}
+        routes = {"a": [0, 1, 2], "b": [0], "c": [1], "d": [2]}
+        for owners in [[0], [0, 1, 2]]:
+            routes["a"] = owners
+            scores = []
+            for c in range(3):
+                for shock in [None, *weights]:
+                    work = {
+                        f: v[c] * (3 if f == shock else 1) for f, v in weights.items()
+                    }
+                    peak = max(
+                        sum(t for f, t in work.items() if routes[f] == [w])
+                        for w in range(3)
+                    )
+                    extra = sum(v[c] for f, v in weights.items() if len(routes[f]) == 3)
+                    scores.append(max(12 * peak, 4 * sum(work.values())) + 3 * extra)
+            self.assertEqual(stress(weights, routes), max(scores))
+
+    def test_priced_can_decline_replication(self):
+        from .large.slack import route
+
+        values = {
+            "a": [3, 18, 2],
+            "b": [16, 7, 5],
+            "c": [19, 15, 19],
+            "d": [15, 10, 18],
+        }
+        panel = ("sample", list(values))
+        self.assertTrue(
+            all(len(w) == 1 for w in route(values, "priced", panel).values())
+        )
+        for n in (7, 8, 9):
+            values = {str(i): [100, 12, 1] for i in range(n)}
+            chosen = route(values, "priced", ("sample", list(values)))
+            self.assertEqual(sum(len(w) == 3 for w in chosen.values()), n - 6)

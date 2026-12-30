@@ -13,7 +13,7 @@ from .frame import SOURCE, TARGET
 from .queue_report import reconstruct as full_queue
 from .replica_report import HERE, audit, read, render_table
 from .reserve import reconstruct, replay_partial
-from .slack import METHODS, PANELS, PARTIAL, PROXIES, route
+from .slack import PANELS, PARTIAL, PROXIES, methods, route
 
 
 def archive(project):
@@ -23,6 +23,10 @@ def archive(project):
 
 def cold_replay(source, ids, job, *, routes):
     return replay_partial(None, ids, job, routes)
+
+
+def policies(project):
+    return [m for m in methods(project) if m in (*PARTIAL, "priced")]
 
 
 def verify(data, project):
@@ -38,15 +42,18 @@ def verify(data, project):
         "fifo": partial(full_queue, method="fifo"),
         "reserve_one": partial(reconstruct, method="reserve_one"),
     }
-    for m in (*PROXIES, *PARTIAL):
+    for m in (*PROXIES, *policies(project)):
         expected = (
             {f: v[:2] for f, v in values.items()} if m == "compressed" else values
         )
         if any(row[m]["features"] != expected for row in rows):
             raise ValueError("Feature drift")
-        if m in PARTIAL:
+        if m in policies(project):
             static[m] = route(expected, m, panel)
-            dynamic[m] = partial(cold_replay, routes=static[m])
+            if any(len(v) > 1 for v in static[m].values()):
+                dynamic[m] = partial(cold_replay, routes=static[m])
+            elif any("trace" in row[m] for row in rows):
+                raise ValueError("Unexpected queue")
         else:
             static[m] = proxy_route(expected, m, panel)
     audit(
@@ -55,7 +62,7 @@ def verify(data, project):
         SOURCE,
         TARGET,
         seed,
-        methods=METHODS,
+        methods=methods(project),
         static=static,
         dynamic=dynamic,
     )
@@ -65,29 +72,31 @@ def verify(data, project):
 def render(data, project):
     values = verify(data, project)
     title = {
+        "arithmetic": "D58 · pandas arithmetic and scalars",
+        "conversion": "D57 · pandas conversions and strings",
         "array": "D55 · pandas arrays",
         "window": "D56 · pandas windows and resampling",
     }[project]
     render_table(
         data,
         title,
-        methods=METHODS,
+        methods=methods(project),
         first_only=("reserve_one",),
-        unprofiled=(*PROXIES, *PARTIAL, "fifo"),
+        unprofiled=(*PROXIES, *policies(project), "fifo"),
     )
     rows = data["target"]["rows"]
     first = data["source"]["jobs"][0]["wall_ns"]
     print(
         f"\nReserve_one charges {first / 1e6:.2f} ms of calibration from scratch. Single and slack require no prior timings."
     )
-    worker_spreads(rows, METHODS)
+    worker_spreads(rows, methods(project))
     ids = data["target"]["ids"]
     print(
         "\nLargest predicted private share across all workers and proxies. Measured share uses the median largest private worker phase sum divided by all phase time within each job. Claims sum worker lock times.\n"
     )
     print("| Method | Shared files | Batches | Claims (ms) | Predicted | Measured |")
     print("|:--|:--|--:|--:|--:|--:|")
-    for m in (*PARTIAL, "reserve_one"):
+    for m in (*policies(project), "reserve_one"):
         routes = rows[0][m]["routes"]
         shared = [f for f, v in routes.items() if len(v) > 1]
         peak = max(
@@ -109,14 +118,14 @@ def render(data, project):
                 for shard, r in zip(job["shards"], job["runs"])
             ]
             shares.append(max(private) / sum(sum(r["us"]) for r in job["runs"]))
-            claims.append(sum(r["dispatch_ns"] for r in job["runs"]))
+            claims.append(sum(r["dispatch_ns"] for r in job["runs"]) if shared else 0)
         print(
-            f"| {m} | {', '.join(shared)} | {len(rows[0][m]['trace'])} | {median(claims) / 1e6:.2f} | {peak:.2%} | {median(shares):.2%} |"
+            f"| {m} | {', '.join(shared) or 'none'} | {len(rows[0][m].get('trace', []))} | {median(claims) / 1e6:.2f} | {peak:.2%} | {median(shares):.2%} |"
         )
 
 
 if __name__ == "__main__":
     project = sys.argv[1]
     if project not in PANELS:
-        raise ValueError("Expected array or window")
+        raise ValueError("Unknown panel")
     render(read(Path(sys.argv[2])) if len(sys.argv) > 2 else archive(project), project)
