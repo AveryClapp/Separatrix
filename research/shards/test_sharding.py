@@ -1728,6 +1728,23 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_rounding_limits(self):
+        import io
+        import json
+        from contextlib import redirect_stdout
+
+        from .large.rounding import HERE, nearest, render, verify
+
+        self.assertEqual([nearest(n, 2) for n in (-3, -1, 1, 3)], [-4, 0, 0, 4])
+        self.assertIsNone(nearest(-9223372036854775500, 1000))
+        runs = json.loads((HERE / "rounding.json").read_bytes())
+        with redirect_stdout(io.StringIO()) as out:
+            render(runs)
+        self.assertEqual(out.getvalue(), (HERE / "ROUNDING.md").read_text())
+        runs[0]["rows"][0][3] = 0
+        with self.assertRaisesRegex(ValueError, "integer oracle"):
+            verify(runs)
+
     def test_bytecode_reports(self):
         import io
         from contextlib import redirect_stdout

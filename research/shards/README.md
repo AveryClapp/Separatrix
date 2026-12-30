@@ -640,3 +640,12 @@ writing, the second pandas index job reached the first failed call
 in 286 ms for fixture priority versus 668 ms for hybrid. On SciPy,
 robust live saved 4.72% against hybrid on the second job. A single
 writer failed the 5% two-job criterion on both panels.
+
+## D123–124 · failed mixed transfer and boundary diagnosis
+
+The 51,911-case bytecode experiment stopped on an unexpected
+timestamp rounding verdict. [Explicit midpoint tests](large/ROUNDING.md)
+found five disagreements with the upstream test body in each of
+pandas 2.3.2 and 2.3.3. Both releases agreed with integer nearest-even
+rounding for all 30 inputs. The original generated input was lost,
+so the diagnosis cannot establish what caused that particular run.

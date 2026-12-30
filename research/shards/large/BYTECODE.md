@@ -117,3 +117,25 @@ representable. Compare pandas 2.3.2 and 2.3.3 with the same inputs,
 record the upstream property outcome and check the rounded integer
 against an independent nearest-even calculation. This is a
 diagnostic, not a reconstruction of D123's missing input.
+
+## D124 result and D125 restart
+
+[Thirty explicit values per release](ROUNDING.md) matched the
+integer nearest-even reference on both pandas versions. The upstream
+property body failed on the same five ties on both versions. It
+treats equality of the two distances as rounding upward for the
+overflow check. At a midpoint the even neighbor can instead be
+the lower one. This is a reproducible disagreement in the test
+oracle. The original D123 failing example remains unknown.
+
+D125 restarts D123 from an empty result set with the same seven
+blocks, seed and threshold. In all new target workers including
+the serial reference, inherit pandas' Hypothesis settings with
+derandomize enabled and the example database disabled. This chooses
+a deterministic stream per test function. Keep every node and every
+assertion. Do not tune the stream on failure. D124 remains a separate
+negative control so the explicit failing inputs stay visible.
+Require the serial result to match D108. Persist each completed
+block to allow interruption between blocks. Never reuse a prefix
+across pairs. Record the failing node and exception detail on a
+worker failure. No conclusion until the full experiment is checked.
