@@ -711,3 +711,9 @@ the first failed call 48.56% earlier than hybrid but 0.72% later
 than fixture priority in paired comparisons. All 35 targets kept
 18 failures and two setup errors. Restore took longer at the
 median than dispatch through failure on each live arm.
+
+## D140 · isolate the SciPy split decision
+
+[Keeping the same ranking but disabling striping](large/BOX.md#d140-result)
+saved 5.91% against the independent interval policy and reduced
+worker imbalance by 179 ms. It still trailed single by 4.02%.

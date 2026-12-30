@@ -1881,6 +1881,20 @@ def test_dynamic(a): pass
             box_budget.render()
         self.assertEqual(out.getvalue(), (HERE / "BOX_BUDGET.md").read_text())
 
+    def test_exposure_and_split_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.transfer_report import HERE, archive, render
+
+        for project, flags, name in (
+            ("index", {"rates": True}, "EXPOSURE_INDEX.md"),
+            ("numerical", {"intact": True}, "INTACT_NUMERICAL.md"),
+        ):
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(archive(project, **flags), project, **flags)
+                self.assertEqual(out.getvalue(), (HERE / name).read_text())
+
     def test_box_corners(self):
         from fractions import Fraction
 
@@ -1925,6 +1939,7 @@ def test_dynamic(a): pass
             split = max(bound(s, order[0]) for s in scenarios)
             expected = (["abcd"[i] for i in order], split < whole)
             self.assertEqual(dispatch(profile, "box"), expected)
+            self.assertEqual(dispatch(profile, "intact"), (expected[0], False))
             decisions.add(expected[1])
         self.assertEqual(decisions, {True, False})
         profile["a"][2] += 1

@@ -154,3 +154,16 @@ python3 -m research.shards.large.box_budget | diff - research/shards/large/BOX_B
 build/family-1.17.0/bin/python -m research.shards.large.transfer_cache numerical build/intact.json --intact
 python3 -m research.shards.large.transfer_report numerical build/intact.json --intact
 ```
+
+## D140 result
+
+[Fresh SciPy blocks](INTACT_NUMERICAL.md) reproduced the D137
+loss. Box trailed single by 12.42%, losing all seven comparisons.
+Keeping its ranking and suppressing the split changed all seven
+plans and saved 5.91% against box in seven wins. The longest
+worker's excess over the mean fell by a paired median 179 ms.
+Intact still trailed single by 4.02% and missed its 2% guardrail.
+This implicates striping in part of the loss while leaving a
+disadvantage from the ranking under these conditions. The two
+paired medians cannot be added to estimate a mediated effect.
+Keep single as the live baseline.
