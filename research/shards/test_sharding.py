@@ -1815,6 +1815,26 @@ def test_dynamic(a): pass
         ):
             render(data)
 
+    def test_id_cost_archive(self):
+        import gzip
+        import io
+        import json
+        from contextlib import redirect_stdout
+
+        from .large.id_cost import HERE, report, threshold
+
+        self.assertEqual(threshold(12, 4), 4)
+        self.assertEqual(threshold(12, 5), 3)
+        self.assertIsNone(threshold(12, 0))
+        with gzip.open(HERE / "id_cost.json.gz", "rt") as f:
+            data = json.load(f)
+        with redirect_stdout(io.StringIO()) as output:
+            report(data)
+        self.assertEqual(output.getvalue(), (HERE / "ID_COST.md").read_text())
+        data["ids"].pop()
+        with self.assertRaisesRegex(ValueError, "Invalid ID"):
+            report(data)
+
     def test_stream_archive(self):
         import io
         from contextlib import redirect_stdout

@@ -505,3 +505,7 @@ detected a known failure in [794 ms](large/STREAM_FAILURE_RESULTS.md).
 It beat warm hybrid 7/7 at 1.595× and dependency-first byte placement
 7/7 at 1.085×. The latter was fastest from scratch. All 56 runs
 completed all 2,848 cases and reproduced the same three failures.
+
+[D83 measured ID-only calibration](large/ID_COST.md) at 426 ms.
+With unchanged IDs and D82's paired savings, the model breaks even
+on detection after seven uses and full completion after 21.

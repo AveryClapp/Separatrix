@@ -69,3 +69,20 @@ strictly cheaper than the sum of paired median detection savings.
 Report detection and full completion separately. This models
 repeated identical workloads without invalidation. It does not
 establish a practical reuse rate or measure a new target job.
+
+[Seven source collections](ID_COST.md) each reproduced all 2,848
+IDs. Collecting and writing them cost 426 ms at the median. Under
+the fixed D82 replay, modeled first detection fell to 1.220 s
+including this charge, still slower than 863 ms for bytes_first.
+At 66.91 ms paired savings per use after reading, detection breaks
+even on use seven. Full wall needs 21 uses. These thresholds assume
+no ID refresh. A historical ID list already emitted by a passing
+job would avoid the dedicated collection cost.
+
+Use the D32R passing environment and a fresh result path. The
+second command checks both the D82 and D83 archives.
+
+```sh
+build/series-2.3.2/bin/python -m research.shards.large.id_cost build/id-cost-local.json
+python3 -m research.shards.large.id_cost | diff - research/shards/large/ID_COST.md
+```
