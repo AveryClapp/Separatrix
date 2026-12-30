@@ -91,3 +91,36 @@ won from scratch at 1.766 s versus 3.123 s for refine including
 one prior job. On refine's slowest worker the median residual
 outside measured phases and planning was 1.188 s, against 406 ms
 of phases. Process costs merit a separate experiment.
+
+## D68 · process reuse with identical file ownership
+
+D66R spent more time outside test phases than inside. Freeze a
+paired diagnostic using signal followed by matrices, subject to a
+complete D67 archive. Replay both suites sequentially with three
+fresh workers per suite, then compare one invocation of three
+workers collecting both. Keep stdout and pytest behavior, seeding
+and upstream tests unchanged. Run fresh separate and combined serial
+references and require exact ID and phase equality against each
+other and D66R and D67. Abort on drift. No failure is designated.
+
+Use the D66R and D67 source archives from 1.16.0, concatenating
+same-index profile vectors for combined methods. Measure loading
+and reconstruction, including the archive's validation rows, once
+for first use. Charge both original first jobs from scratch for
+one-profile methods and all six jobs for individual hybrid and LPT.
+Exclude separate serial controls. Use SciPy 1.17.0 as the target.
+
+Shuffle seven blocks with seed 2093. Start with split cyclic,
+split median (individual hybrid), split lpt_one, then combined cyclic,
+median, lpt_one, lpt, fixed and refine. Fixed routes files separately
+using lpt_one and unites the two maps without reassignment. Require
+identical worker ownership to split lpt_one. The fixed comparison
+isolates the effect of running fewer processes including changes in
+process-local state. Combined lpt_one allows rebalancing. Charge full
+wall including setup and validation. Compare fixed to split lpt_one
+and each combined policy to its split counterpart where available.
+Require four wins and 5% lower paired median warm wall for fixed
+versus split lpt_one to support reuse here. Compare refine to combined
+controls separately. This is a known-suite scheduling experiment with
+a fixed three-worker ceiling. It cannot establish isolation for other
+suites or speedups over six concurrently available workers.
