@@ -703,3 +703,11 @@ full restore. Paired median target savings ranged from 16.72% to
 27.12%. Neither uncertainty rule met its criterion on any panel.
 [The largest imbalance](large/BOX_BUDGET.md) left by single was
 1.04% of target time. Reducing total work is the next priority.
+
+## D139 · predicting dependency exposure
+
+[Cost-normalized dateutil exposure](large/EXPOSURE.md) reached
+the first failed call 48.56% earlier than hybrid but 0.72% later
+than fixture priority in paired comparisons. All 35 targets kept
+18 failures and two setup errors. Restore took longer at the
+median than dispatch through failure on each live arm.

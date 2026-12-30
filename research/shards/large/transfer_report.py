@@ -220,6 +220,42 @@ Live uses robust dispatch.
         print(f"| {a} | {b} | {any_change} | {start} | {split} |")
 
 
+def exposure_detail(data, rows):
+    known = data["rows"][0]["fixture"]
+    panel = live.STUDIES["index"][0]
+    ids = data["source"]["ids"]
+    fixture = literal.rank(
+        stream.order(panel, known["features"], "stream_bytes"), known["matches"]
+    )
+    failed = data["target"]["failures"]
+    plans = {"live": [fixture[:3] for _ in rows]}
+    for method in exposure.METHODS:
+        plans[method] = []
+    for row in rows:
+        profile = exposure.summary(
+            ids, learn.summary(ids, panel, row["observed"]["job"])
+        )
+        for method in exposure.METHODS:
+            order, _ = exposure.dispatch(profile, method)
+            plans[method].append(order[:3])
+    print("""
+Diagnostic only. Initial counts files by their assignment before
+claims. Changes compare the unordered initial set to fixture.
+Failed cases count all failed calls in the initial files, using
+outcomes only for evaluation. Dispatch to failure excludes restore
+and profile read. Times and case counts are medians.
+
+| Policy | Changed blocks | Failed cases | Dispatch to failure (ms) |
+|:--|--:|--:|--:|""")
+    for policy, starts in plans.items():
+        changes = sum(set(s) != set(fixture[:3]) for s in starts)
+        counts = [sum(n.split("::", 1)[0] in s for n in failed) for s in starts]
+        times = [first(r["targets"][policy + "_full"]["job"]) for r in rows]
+        print(
+            f"| {policy} | {changes} | {median(counts)} | {median(times) / 1e6:.2f} |"
+        )
+
+
 def render(result, project, cost=False, box=False, rates=False, intact=False):
     number, _, arms = design(project, cost, box, rates, intact)
     data = verify(result, project, cost, box, rates, intact)
@@ -422,6 +458,7 @@ Paired feedback savings and wins out of seven.
                         passed = passed and wins >= 4 and gain >= threshold
                 print(f"| {a} | {b} | " + " | ".join(cells) + " |")
             print(f"\nUpper criterion {'met' if passed else 'missed'}.")
+            exposure_detail(data, rows)
     print("""
 Target process detail in ms. Prepare includes publication.
 Plan and process sum workers. Phase and residual use the longest worker.

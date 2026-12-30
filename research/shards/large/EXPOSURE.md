@@ -54,3 +54,26 @@ on that worker.
 build/d33-env/bin/python -m research.shards.large.transfer_cache index build/exposure.json --exposure
 python3 -m research.shards.large.transfer_report index build/exposure.json --exposure
 ```
+
+## Result
+
+[All 35 target jobs](EXPOSURE_INDEX.md) reproduced 12,447 verdicts
+including 18 failed calls and two setup errors. Upper saved 48.56%
+to first failed call against hybrid and 13.55% to completion. It
+missed the stronger controls. Paired detection was 0.72% slower
+than fixture, 4.21% slower than count and 3.57% slower than point.
+The separate arm medians were 742 ms for upper and 746 ms for
+fixture. Pairing before taking the median reverses that small
+difference. Keep the paired criterion.
+
+Count launched the same three files as fixture in all seven
+blocks. These files contained all 18 failed calls. Both cost
+models changed that set every time, reaching files containing
+10 failed calls at the median. This measures initial exposure,
+not how many calls ran before the first failure. After excluding
+restore and profile read, median time from dispatch to first
+failed call ranged from 320 to 335 ms across the four live arms.
+Restore alone took 390–417 ms at their medians. For this change,
+further improvements to restore could matter more than small
+differences in ranking. The study does not establish transfer
+to a second dependency.
