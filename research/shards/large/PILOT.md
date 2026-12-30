@@ -108,3 +108,40 @@ panels. The barrier can idle workers when a large module takes
 a long time to collect but generates few items. The warm wall
 gap between standalone medians was 86 ms, so the longest wait
 does not directly measure the potential wall saving.
+
+## D88 result and correction
+
+The premeasurement prediction about the largest file was wrong.
+I checked which file was largest within each panel and summed the
+panel bytes, but failed to compare the two maxima. In the pooled
+manifest test_to_datetime.py was largest at 147,496 bytes and
+generated 978 cases. The 12,871-item test_datetime64.py ranked
+second at 90,255 bytes. Both rules left every file intact.
+This experiment cannot resolve which threshold to use. The
+[28 original comparisons](COMBINED_PILOT_STRESS.md) remain
+unchanged and all preserved 34,671 cases.
+
+Pilot beat warm hybrid in seven blocks at 1.041×, below the
+earlier 5% target. Its median worker spread was 3.703 s versus
+433 ms for warm adaptive, which replicated the arithmetic file
+on two workers. Adaptive finished in 8.076 s versus pilot's
+10.047 s but needed 20.101 s from scratch. The next question is
+whether observing all three initial files can identify the giant
+without adding a costly barrier on suites like D87.
+
+## Reproduction
+
+Use the [D79–81 environments](STREAM.md#reproduction). Each
+measurement needs a fresh path. The final command in the loop
+replays the committed evidence offline.
+
+```sh
+for study in pilot_giant pilot_window pilot_array pilot_scipy pilot_stress; do
+  python=build/series-2.3.3/bin/python
+  if [ "$study" = pilot_scipy ]; then python=build/family-1.17.0/bin/python; fi
+  "$python" -m research.shards.large.combined "$study" "build/$study-local.json" || exit 1
+  python3 -m research.shards.large.combined_report "$study" "build/$study-local.json" || exit 1
+  name=$(printf '%s' "$study" | tr '[:lower:]' '[:upper:]')
+  python3 -m research.shards.large.combined_report "$study" | diff - "research/shards/large/COMBINED_$name.md" || exit 1
+done
+```

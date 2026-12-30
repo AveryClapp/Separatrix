@@ -509,3 +509,13 @@ completed all 2,848 cases and reproduced the same three failures.
 [D83 measured ID-only calibration](large/ID_COST.md) at 426 ms.
 With unchanged IDs and D82's paired savings, the model breaks even
 on detection after seven uses and full completion after 21.
+
+## D84–88 · decide replication during collection
+
+[Counting the largest file's actual items](large/PILOT.md) needed
+no prior profiles. Pilot beat warm hybrid in all 21 paired blocks
+across the first three pandas panels at 1.145× to 1.229×.
+On [SciPy](large/COMBINED_PILOT_SCIPY.md) helpers waited 353 ms.
+On [34,671 pandas cases](large/COMBINED_PILOT_STRESS.md) the giant
+ranked second by bytes and went undetected. All five studies made
+the same decisions under both thresholds.
