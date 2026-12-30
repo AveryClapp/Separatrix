@@ -25,6 +25,7 @@ from .run import (
     ARRAY_PANEL,
     COMBINED_PANEL,
     CONTAINER_PANEL,
+    CONVERSION_PANEL,
     EXTENSION_PANEL,
     LARGE_PANEL,
     MATRICES_PANEL,
@@ -32,6 +33,7 @@ from .run import (
     SIGNAL_PANEL,
     STRIPE_PANEL,
     TIME_PANEL,
+    TRANSFER_PANEL,
     WINDOW_PANEL,
 )
 
@@ -65,6 +67,15 @@ METHODS = [
 
 
 def study(project):
+    if project == "transfer":
+        return (
+            STUDIES["pandas"][0],
+            2103,
+            [CONVERSION_PANEL, WINDOW_PANEL, TRANSFER_PANEL],
+            slack_report,
+            ("conversion", "window"),
+            ["cyclic", "bytes", "median", "lpt_one", "adaptive", *cold_stripe.COLD],
+        )
     if project == "cold_stripe":
         target, _, panels, report, names, _ = study("stripe")
         return target, 2102, panels, report, names, cold_stripe.METHODS
