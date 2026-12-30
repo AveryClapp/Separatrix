@@ -124,3 +124,14 @@ versus unrestricted reuse and 15.63% versus no reuse. It linked
 unrestricted reuse, robust dispatch saved 25.09% on target wall
 and 13.55% including the source job versus individual hybrid.
 The source and target had 2,207 and 2,244 cases respectively.
+
+## D131 result
+
+[The numerical panel](TRANSFER_NUMERICAL.md) grew from 1,319
+to 1,531 cases. Shared saved 9.83% against no reuse and 6.10%
+against full. It beat largest-first in six blocks but the median
+gain was only 0.62%. The same initial byte allowance left very
+different valid inventories after installation changed. Shared
+linked 9.96 MiB versus 5.36 MiB for largest-first. Holding full
+reuse constant, robust dispatch saved 15.67% against hybrid on
+the target and 8.11% including the source job.
