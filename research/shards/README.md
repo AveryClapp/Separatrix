@@ -480,3 +480,11 @@ Gains over registered file schedules stayed below 2%.
 [Two copies](large/STRIPE.md) beat individual hybrid 7/7 at 1.187×
 and a live queue 7/7 at 1.052× on [29,934 pandas cases](large/COMBINED_STRIPE.md).
 Three copies were competitive. Cyclic won from scratch.
+
+## D77–78 · cold replica placement
+
+[Single-file striping](large/COLD_STRIPE.md) won cold on arithmetic
+and time. It lost every block against every alternative on
+[22,078 conversion and window cases](large/COMBINED_TRANSFER.md).
+Warm adaptive chose one copy and beat hybrid 7/7 at 1.192×.
+One-profile LPT had a slightly lower standalone median.

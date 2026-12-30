@@ -48,3 +48,35 @@ in D77's list. Test the exploratory D77 cold winner static_single
 against every cold alternative with the same four wins and 5%
 threshold. Report comparisons against warm hybrid and adaptive.
 Preserve all target additions and skips. No designated failures.
+
+## D78 result
+
+[All 70 jobs](COMBINED_TRANSFER.md) preserved 21,908 historical
+IDs plus 170 additions, with exact target phases. Static single
+lost every block against every alternative. It striped
+tests/tools/test_to_datetime.py (571 ms of pooled serial phases)
+while leaving tests/resample/test_datetime_index.py (2,417 ms)
+on one worker. Median worker spread reached 4,295 ms. The
+two-file slack queue won cold at 6.001 s despite also keeping
+that expensive file private. The route changes private ownership
+as well as queue volume, so this does not isolate queue size.
+
+Warm adaptive chose width one and beat individual hybrid 7/7
+at 1.192×. It won only four blocks at 1.006× against one-profile
+LPT, which had the lowest standalone warm median (5.499 s).
+Both cost over 12 s from scratch. Neither cold proposal warrants
+adoption across panels.
+
+## Reproduction
+
+Use the [D76 environment](STRIPE.md) with fresh output paths.
+The final command in the loop audits the committed evidence offline.
+
+```sh
+for study in cold_stripe transfer; do
+  build/series-2.3.3/bin/python -m research.shards.large.combined "$study" "build/$study-local.json" || exit 1
+  python3 -m research.shards.large.combined_report "$study" "build/$study-local.json" || exit 1
+  name=$(printf '%s' "$study" | tr '[:lower:]' '[:upper:]')
+  python3 -m research.shards.large.combined_report "$study" | diff - "research/shards/large/COMBINED_$name.md" || exit 1
+done
+```

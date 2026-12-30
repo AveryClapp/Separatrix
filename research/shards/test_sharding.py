@@ -1728,6 +1728,22 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_transfer_stripe_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.combined import histories
+        from .large.combined_report import HERE, archive, render
+
+        data = archive("transfer")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "transfer")
+        self.assertEqual(report.getvalue(), (HERE / "COMBINED_TRANSFER.md").read_text())
+        source = set(histories("transfer")[1][2]["ids"])
+        target = set(data["oracles"][2]["ids"])
+        self.assertTrue(source < target)
+        self.assertEqual(len(target - source), 170)
+
     def test_cold_stripe_archive(self):
         import io
         from contextlib import redirect_stdout
