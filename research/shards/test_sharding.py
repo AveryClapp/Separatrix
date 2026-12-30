@@ -1771,6 +1771,21 @@ def test_dynamic(a): pass
                     (HERE / f"COMBINED_{project.upper()}.md").read_text(),
                 )
 
+    def test_fresh_archives(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.fresh_report import HERE, archive, render, verify
+
+        for project, filename in (("pandas", "FRESH.md"),):
+            data = archive(project)
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(data, project)
+                self.assertEqual(out.getvalue(), (HERE / filename).read_text())
+                data["target"]["rows"][0]["scout"]["runs"][1]["counts"][0] += 1
+                with self.assertRaisesRegex(ValueError, "Scout observation"):
+                    verify(data, project)
+
     def test_scout_publication(self):
         from tempfile import TemporaryDirectory
 

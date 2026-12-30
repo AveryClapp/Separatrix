@@ -124,3 +124,13 @@ network, threadpool, workers= or mark.xslow in source. That leaves
 banded_ode_solvers, bvp, integrate, tanhsinh, bary_rational,
 bsplines, interpolate, ndgriddata, pade, polyint, rbf and rgi.
 No designated failures. Retain upstream skips. Abort on drift.
+
+## D92 result
+
+[All 56 target jobs](FRESH.md) preserved 12,447 cases across 61
+files including 367 skips or expected failures. IDs were unchanged
+between releases. Scout kept all three initial files intact and
+beat warm hybrid in seven blocks at 1.223×. It met the criterion.
+Intact byte dispatch was fastest cold at 2.124 s versus 2.135 s
+for scout. Whole-file LPT won warm in every block against scout
+at a median of 1.995 s but cost 8.545 s from scratch.
