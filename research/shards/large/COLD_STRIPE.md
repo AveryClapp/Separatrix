@@ -24,3 +24,27 @@ all feature reads and planning. Record cold and warm walls, counts
 and process spreads. Require four wins and at least 5% lower paired
 median scratch time against every cold control for adoption.
 No designated failures.
+
+## D77 result
+
+[All 56 comparisons](COMBINED_COLD_STRIPE.md) retained every case.
+Minimax striped two files. The resulting 2.79 s median worker spread
+and 8.628 s median wall lost to cyclic in all seven blocks. Reject
+the model on this workload.
+
+Static sharing of just the top file was fastest cold at 7.376 s.
+It beat its matched live queue 7/7 at 1.010×. With the three-file
+slack route, static lost all seven to the queue. Warm adaptive
+was fastest at 7.197 s, but calibration raised scratch to 19.543 s.
+
+## D78 transfer protocol
+
+Before inspecting routes, apply the unchanged D77 policies to a new
+combination of D57 conversions followed by D56 windows. These panels
+were previously studied individually and are disjoint from D76.
+Use the same environment, reference and accounting rules with seed
+2103. Insert byte LPT after cyclic and one-profile LPT after median
+in D77's list. Test the exploratory D77 cold winner static_single
+against every cold alternative with the same four wins and 5%
+threshold. Report comparisons against warm hybrid and adaptive.
+Preserve all target additions and skips. No designated failures.

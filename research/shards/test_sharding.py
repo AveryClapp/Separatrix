@@ -1728,6 +1728,19 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_cold_stripe_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.combined_report import HERE, archive, render
+
+        data = archive("cold_stripe")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "cold_stripe")
+        self.assertEqual(
+            report.getvalue(), (HERE / "COMBINED_COLD_STRIPE.md").read_text()
+        )
+
     def test_stripe_archive(self):
         import io
         from contextlib import redirect_stdout
