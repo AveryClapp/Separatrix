@@ -128,3 +128,14 @@ cleared the 5% requirement. Keep the hybrid CLI default. NumPy's ratio
 of separate wall medians favors hybrid while its median paired ratio
 barely favors the scenario planner. Those statistics answer different
 questions. Both methods use the same parent-free, same-release profiles.
+
+## D23–D24 · transferring timing history across releases
+
+[Release transfer](large/TRANSFER.md) exposed a problem with matching
+pytest names across versions. SciPy 1.16.0 added a backend label to
+thousands of cases. In the [follow-up](large/BACKEND.md), accounting for
+that label raised timing matches from 148 to 12,408 of 12,654 items.
+[Matched hybrid](large/MATCHED.md) reduced median warm wall from 6.01 s
+to 5.39 s and won all seven pairs. Scenario scheduling tied matched
+hybrid. The gain came from reusing better timing estimates on this
+specific release pair. The experiment never used aliases to skip tests.

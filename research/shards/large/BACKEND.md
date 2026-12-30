@@ -37,3 +37,17 @@ independently collect and execute their assigned subsets. Timing includes
 the mapping operation. The serial target verdict reference is experimental
 overhead shared with D23 and excluded from job wall. No timing from the
 target is used for training.
+
+## Outcome
+
+The [results](MATCHED.md) support better timing transfer on this release
+pair. Matched hybrid won all seven pairs against exact-name hybrid.
+Once both methods had those matches, scenario won only three pairs and
+failed the switch threshold. Backend aliases are predictions of cost,
+never proof of semantic equivalence. The rule was motivated by this
+target and remains scoped to the experiment pending independent replication.
+
+```sh
+python3 -m research.shards.large.backend_report | diff - research/shards/large/MATCHED.md
+python3 -m unittest research.shards.test_sharding
+```

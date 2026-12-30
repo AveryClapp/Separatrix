@@ -202,3 +202,17 @@ class PlannerTest(TestCase):
             ["a[1]", "a[numpy-1]", "b", "c[2]", "d[other-x]", "new"],
         )
         self.assertEqual(prediction_ids(["a"], ["a[numpy]", "a"]), ["a[numpy]", "a"])
+
+    def test_backend_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.backend_report import HERE, archive, render
+
+        rows = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(rows)
+        self.assertEqual(report.getvalue(), (HERE / "MATCHED.md").read_text())
+        rows[0]["matched"]["shards"][0].pop()
+        with self.assertRaisesRegex(ValueError, "Plan drift"):
+            render(rows)
