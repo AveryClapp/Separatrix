@@ -44,18 +44,8 @@ def blocks(rows, seed, methods):
         yield row
 
 
-def verify(data, project):
-    panel, old, new, seed = STUDIES[project]
-    prior, target = data["source"], data["target"]
-    refs = previous(project) if project != "graph" else None
-    for side, versions in (("source", old), ("target", new)):
-        d = data[side]
-        verify_panel(d, panel, versions)
-        if refs and any(d[k] != refs[side][k] for k in ("ids", "outcomes")):
-            raise ValueError("Reference drift")
-        check(d["oracle"], len(d["ids"]))
-        if d["oracle_ns"] < d["oracle"]["process_ns"]:
-            raise ValueError("Uncharged reference")
+def verify_source(data, panel, seed):
+    prior = data["source"]
     source = rebuild(prior)
     first = prior["jobs"][0]
     features = {f: [s] for f, s in first["sizes"].items()}
@@ -79,6 +69,23 @@ def verify(data, project):
                     raise ValueError("Summary drift")
             elif any("protocol_us" in r for r in t["runs"]):
                 raise ValueError("Instrumented control")
+    return source
+
+
+def verify(data, project):
+    panel, old, new, seed = STUDIES[project]
+    prior, target = data["source"], data["target"]
+    refs = previous(project) if project != "graph" else None
+    for side, versions in (("source", old), ("target", new)):
+        d = data[side]
+        verify_panel(d, panel, versions)
+        if refs and any(d[k] != refs[side][k] for k in ("ids", "outcomes")):
+            raise ValueError("Reference drift")
+        check(d["oracle"], len(d["ids"]))
+        if d["oracle_ns"] < d["oracle"]["process_ns"]:
+            raise ValueError("Uncharged reference")
+    source = verify_source(data, panel, seed)
+    first = prior["jobs"][0]
     compact = data["summary"]
     routes = {
         "lpt": lpt(source),

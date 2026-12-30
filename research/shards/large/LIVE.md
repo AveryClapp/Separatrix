@@ -110,3 +110,27 @@ independent serial run as the reference for the additional suites.
 Measure writing the hybrid input here. Keep live scout as the
 control even if the candidate beats hybrid. Use pandas 2.3.2 → 2.3.3
 in the same environments as D104 and D106.
+
+Run the source and independent target reference in a new directory.
+The live command runs a second serial target check and the 28
+target jobs. The archived result also contains source profiles,
+paired telemetry and the independent references.
+
+```sh
+for v in 2.3.2 2.3.3; do
+  "build/series-$v/bin/python" -m research.shards.large.mixed build/mixed-local || exit 1
+done
+build/series-2.3.3/bin/python -m research.shards.large.live mixed build/mixed-local/live.json
+python3 -m research.shards.large.live mixed | diff - research/shards/large/LIVE_MIXED.md
+```
+
+### D108R empty modules
+
+The first 51,741-case serial source ran, then assignment stopped
+on test_numba.py before a source profile finished. The pinned
+environments lack Numba and xarray. Both releases collect zero
+items from tests/apply/test_numba.py and tests/generic/test_to_xarray.py
+due to module-level import skips. Preflight the full 157 files
+and require identical ordered IDs from the remaining 155 before
+saving either reference. Collection found 51,741 source and 51,911
+target cases. Keep the environments and every collected test.

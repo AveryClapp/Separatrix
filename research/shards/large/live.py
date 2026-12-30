@@ -1,4 +1,4 @@
-"""D104–107. Prioritize large uncertain files, then let workers pull."""
+"""D104–108. Prioritize large uncertain files, then let workers pull."""
 
 import gzip
 import json
@@ -12,15 +12,17 @@ from statistics import median
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns as clock
 
-from . import chain, learn_report, stream
+from . import chain, learn_report, mixed, stream
 from .combined_report import replay_stream, timing
 from .forward_report import HERE, audit_job, check
 from .frame import rebuild
-from .learn import ROOT, STUDIES, encode
+from .learn import ROOT, encode
+from .learn import STUDIES as PRIOR
 from .replica import run_job
 from .replica_report import planner
 from .run import execute
 
+STUDIES = {**PRIOR, "mixed": mixed.STUDY}
 METHODS = ["median", "scout", "single", "robust"]
 
 
@@ -63,20 +65,34 @@ def dispatch(profile, method):
     return files, split < intact
 
 
-def measure(base, project):
+def history(project, result):
+    if project == "mixed":
+        data = result["history"]
+        mixed.verify(data)
+        return data
+    data = learn_report.archive(project)
+    learn_report.verify(data, project)
+    return data
+
+
+def measure(base, project, folder):
     panel, _, target, seed = STUDIES[project]
     packages = {p: version(p) for p in target}
     if packages != target:
         raise ValueError("Target drift")
-    data = learn_report.archive(project)
-    learn_report.verify(data, project)
+    result = {"history": mixed.read(folder)} if project == "mixed" else {}
+    data = history(project, result)
     ref = chain.reference(data)
     oracle = execute(base, panel)
     if any(oracle[k] != v for k, v in ref.items()):
         raise ValueError("Reference drift")
     path = base / "profile.json"
     full = base / "all.json"
-    full.write_bytes(encode(rebuild(data["source"])))
+    vectors = rebuild(data["source"])
+    start = clock()
+    full.write_bytes(encode(vectors))
+    if project == "mixed":
+        result["write_ns"] = clock() - start
     rng = Random(seed + 300)
     rows = []
     for i in range(7):
@@ -106,13 +122,12 @@ def measure(base, project):
             row[m] = {"job": job, "load_ns": load}
         rows.append(row)
         print(i, flush=True)
-    return {"packages": packages, "oracle": oracle, "rows": rows}
+    return {**result, "packages": packages, "oracle": oracle, "rows": rows}
 
 
 def verify(result, project):
     panel, _, target, seed = STUDIES[project]
-    data = learn_report.archive(project)
-    learn_report.verify(data, project)
+    data = history(project, result)
     ref = chain.reference(data)
     ids = ref["ids"]
     if result["packages"] != target or any(
@@ -120,7 +135,12 @@ def verify(result, project):
     ):
         raise ValueError("Reference drift")
     check(result["oracle"], len(ids))
-    features = data["target"]["rows"][0]["scout"]["features"]
+    if project == "mixed":
+        if type(result["write_ns"]) is not int or result["write_ns"] <= 0:
+            raise ValueError("Missing write cost")
+        features = result["rows"][0]["scout"]["job"]["features"]
+    else:
+        features = data["target"]["rows"][0]["scout"]["features"]
     baseline = planner(rebuild(data["source"]), ids, "median")
     for i, row in enumerate(learn_report.blocks(result["rows"], seed + 300, METHODS)):
         compact = chain.profile(data, panel, i)
@@ -179,9 +199,10 @@ def render(result, project):
             load = record["load_ns"]
             pair = prior["telemetry"][i]
             if m == "median":
-                calibration = (
-                    sum(j["wall_ns"] for j in prior["jobs"])
-                    + data["target"]["costs"]["all"][0]
+                calibration = sum(j["wall_ns"] for j in prior["jobs"]) + (
+                    result["write_ns"]
+                    if project == "mixed"
+                    else data["target"]["costs"]["all"][0]
                 )
             elif m == "scout":
                 calibration = 0
@@ -244,7 +265,7 @@ if __name__ == "__main__":
             result = json.loads(path.read_bytes())
         else:
             with TemporaryDirectory(dir=ROOT / "build") as temp:
-                result = measure(Path(temp), project)
+                result = measure(Path(temp), project, path.parent)
             with path.open("xb") as f:
                 f.write(encode(result))
     render(result, project)
