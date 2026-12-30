@@ -73,6 +73,46 @@ SERIES_PANEL = (
         ]
     ],
 )
+FRAME_PANEL = (
+    "pandas",
+    [
+        f"tests/frame/methods/test_{name}.py"
+        for name in [
+            "align",
+            "assign",
+            "astype",
+            "clip",
+            "compare",
+            "convert_dtypes",
+            "count",
+            "cov_corr",
+            "describe",
+            "diff",
+            "drop",
+            "drop_duplicates",
+            "dropna",
+            "duplicated",
+            "fillna",
+            "interpolate",
+            "isin",
+            "join",
+            "map",
+            "nlargest",
+            "quantile",
+            "rank",
+            "reindex",
+            "rename",
+            "replace",
+            "reset_index",
+            "set_index",
+            "shift",
+            "sort_index",
+            "sort_values",
+            "transpose",
+            "value_counts",
+        ]
+    ],
+)
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -114,7 +154,7 @@ def execute(
     feedback_start=None,
 ):
     key = f"inline-{inline['worker']}" if inline else order[0] if order else "all"
-    if project == SERIES_PANEL:
+    if project in (SERIES_PANEL, FRAME_PANEL):
         base = base / str(key)
         base.mkdir(exist_ok=True)
     report = base / f"report-{key}.json"
@@ -152,7 +192,7 @@ def execute(
         pkg,
         *[pkg / f for f in files],
     ]
-    if project in (FFT_PANEL, NDIMAGE_PANEL, GROUPBY_PANEL, SERIES_PANEL):
+    if project in (FFT_PANEL, NDIMAGE_PANEL, GROUPBY_PANEL, SERIES_PANEL, FRAME_PANEL):
         cmd.extend(["-p", "research.shards.large.fft_seed"])
     if protocol:
         cmd.extend(["-p", "research.shards.large.protocol"])
@@ -205,7 +245,7 @@ def execute(
     if inline:
         result.update(shards=raw["shards"], plan_ns=raw["plan_ns"])
     if protocol:
-        if [n for n, _ in raw["protocol"]] != ids:
+        if [n for n, _ in raw["protocol"]] != [ids[i] for i in selected]:
             raise ValueError("Protocol order drift")
         result["protocol_us"] = [v for _, v in raw["protocol"]]
     if reference is None:

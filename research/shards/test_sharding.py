@@ -442,3 +442,22 @@ class PlannerTest(TestCase):
         next(r for r in runs if r["reports_ns"])["reports_ns"].clear()
         with self.assertRaisesRegex(ValueError, "Failure identity drift"):
             audit(data)
+
+    def test_frame_reassembly(self):
+        from .large.frame import rebuild
+
+        def job():
+            return {
+                "shards": [[0, 3], [2], [1]],
+                "runs": [
+                    {"us": [5, 6], "protocol_us": [10, 11]},
+                    {"us": [7], "protocol_us": [12]},
+                    {"us": [8], "protocol_us": [13]},
+                ],
+            }
+
+        prior = {"ids": list("abcd"), "jobs": [job(), job(), job()]}
+        self.assertEqual(rebuild(prior)["samples"][1]["us"], [10, 13, 12, 11])
+        prior["jobs"][0]["shards"][1] = [3]
+        with self.assertRaisesRegex(ValueError, "Invalid history"):
+            rebuild(prior)

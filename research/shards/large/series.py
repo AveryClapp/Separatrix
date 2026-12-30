@@ -26,10 +26,10 @@ from .run import SERIES_PANEL as PANEL
 METHODS = ["cyclic", "bytes", "median", "point", "protocol_beam"]
 
 
-def size_route(sizes):
+def size_route(sizes, panel=PANEL):
     loads = [0] * 3
     routes = {}
-    for f in sorted(PANEL[1], key=lambda f: -sizes[f]):
+    for f in sorted(panel[1], key=lambda f: -sizes[f]):
         w = loads.index(min(loads))
         routes[f] = [w]
         loads[w] += sizes[f]
@@ -41,18 +41,20 @@ def point(source):
     return beam({"ids": source["ids"], "samples": [{"us": costs}]}, dispatch=0)
 
 
-def trial(base, source, ref, m):
+def trial(base, source, ref, m, panel=PANEL, *, protocol=False):
     if m in ("cyclic", "median"):
-        return inline_trial(base, source, ref, m, PANEL)
+        return inline_trial(base, source, ref, m, panel)
     if m == "bytes":
         sizes = {}
 
         def router(_):
             package = Path(sysconfig.get_path("platlib")) / "pandas"
-            sizes.update({f: (package / f).stat().st_size for f in PANEL[1]})
-            return size_route(sizes)
+            sizes.update({f: (package / f).stat().st_size for f in panel[1]})
+            return size_route(sizes, panel)
 
-        result = routed_trial(base, None, ref, "static", panel=PANEL, router=router)
+        result = routed_trial(
+            base, None, ref, "static", panel=panel, router=router, protocol=protocol
+        )
         result["sizes"] = sizes
         return result
     return routed_trial(
@@ -60,7 +62,7 @@ def trial(base, source, ref, m):
         source,
         ref,
         m,
-        panel=PANEL,
+        panel=panel,
         router=point if m == "point" else protocol_route,
     )
 

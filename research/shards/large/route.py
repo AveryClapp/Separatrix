@@ -129,6 +129,7 @@ def routed_trial(
     router=None,
     priority=None,
     feedback=False,
+    protocol=False,
 ):
     start = clock()
     routes = (
@@ -150,6 +151,7 @@ def routed_trial(
             panel,
             reference=subset,
             files_subset=files,
+            protocol=protocol,
             feedback_start=start if feedback else None,
             inline={
                 "priority": priority,

@@ -32,3 +32,34 @@ Require at least 5% lower median paired warm wall and four wins versus
 each alternative to favor scenario beam. Also compare one versus three
 prior jobs and byte routing versus learned placement. No target timing
 enters any placement decision.
+
+## Reproduction
+
+Use the [D32R environments](SERIES.md) and a new output path. The
+source invocation executes an independent validation reference and
+three file-size jobs. The target invocation takes an independent
+reference and executes 42 timed jobs. Both releases use a separate
+working directory for each worker, deterministic per-item legacy NumPy
+seeds and the original upstream pytest configuration.
+
+```sh
+build/series-2.3.2/bin/python -m research.shards.large.frame build/frame-local
+build/series-2.3.3/bin/python -m research.shards.large.frame build/frame-local
+python3 -m research.shards.large.frame_report build/frame-local
+```
+
+The one-job column uses the first source timing vector only. For
+conservative first-use accounting, it pays for loading the entire
+source archive and reconstructing all three vectors as the harness
+does once. Scratch adds just its first source job. Full hybrid uses
+the three-job medians. Point estimates are computed inside the routing
+timer. Worker planning includes reading published data. Cyclic and
+byte placement never read timing profiles. All arms verify every
+selected item and phase against the corresponding ordered reference,
+including upstream skips and expected failures. No historical failure
+was designated.
+
+```sh
+python3 -m research.shards.large.frame_report | diff - research/shards/large/FRAME_RESULTS.md
+python3 -m unittest research.shards.test_sharding
+```
