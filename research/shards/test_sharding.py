@@ -1858,6 +1858,26 @@ def test_dynamic(a): pass
                 entries.append("wheel/" + str(rel))
             linked = restore(entries, {"wheel": old}, {"wheel": new}, source, dest)
             self.assertEqual(linked, entries[:2])
+            # Workers may already have published files when prefetch arrives.
+            other = root / "race"
+            target = cached(other, new / "pkg/module0.py")
+            target.parent.mkdir(parents=True)
+            target.write_bytes(b"worker output")
+            collisions = []
+            published = restore(
+                entries,
+                {"wheel": old},
+                {"wheel": new},
+                source,
+                other,
+                collisions=collisions,
+            )
+            self.assertEqual(target.read_bytes(), b"worker output")
+            self.assertEqual(collisions, entries[:1])
+            self.assertEqual(published, entries[1:2])
+            with self.assertRaises(FileExistsError):
+                restore(entries, {"wheel": old}, {"wheel": new}, source, other)
+
             for key in linked:
                 rel = key.split("/", 1)[1]
                 self.assertTrue(

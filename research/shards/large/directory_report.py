@@ -26,6 +26,9 @@ def feedback(item):
 
 def render(result, project):
     number, _, arms = design(project, False, grouped=True)
+    if project == "mixed":
+        # D144 stopped on a source failure before its first target.
+        number = 147
     data = verify(result, project, grouped=True)
     rows = result["rows"]
     index = project == "index"
@@ -38,6 +41,8 @@ def render(result, project):
         "directory restore",
         "Directory and compact matched full and bound admission respectively.",
     )
+    if project == "mixed":
+        print("\nReplication only. [D144 stopped on a source failure](DIRECTORY.md).")
     measurements = {}
     for arm in arms:
         items = [r["targets"][arm] for r in rows]

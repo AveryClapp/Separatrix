@@ -65,3 +65,20 @@ for spec in 'index d33-env' 'graph nx-3.5'; do
   python3 -m research.shards.large.prefetch_report "$1" "build/early-$1.json"
 done
 ```
+
+## D145 · dateutil replay
+
+[All 35 targets](PREFETCH_INDEX.md) kept 18 failed calls and
+two setup errors among 12,447 verdicts. Chronological prefetch
+met the overlap criterion. Compared with serial directory cutoff
+it saved 4.83% to completion and 19.48% to first failed call in
+paired medians. The first failed call arrived at a median 488 ms
+versus 596 ms. With both policies using chronological prefetch,
+fixture priority saved 60.14% to first failed call against hybrid.
+
+Lexical prefetch also saved 17.65% to first failed call against
+serial cutoff. Chronological ordering reduced median collisions
+from ten to three files but saved only 0.09% to completion
+against lexical. It missed the separate ordering requirement.
+Background validation and linking took 243 ms at the median
+against 152 ms serially. The benefit came from overlapping work.
