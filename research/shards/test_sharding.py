@@ -671,3 +671,35 @@ class PlannerTest(TestCase):
         row["apart"]["routes"] = row["pool"]["routes"]
         with self.assertRaisesRegex(ValueError, "Route drift"):
             render(data)
+
+    def test_ellipsoid_bound_and_profile_isolation(self):
+        from .large.ellipsoid import bound, schedule
+        from .large.replica import lpt
+
+        self.assertEqual(bound(900, 300**2 + 400**2), 1025)
+        self.assertEqual(bound(900, 300**2 + 400**2, stress=False), 900)
+        source = {
+            "ids": ["a::1", "a::2", "b::1", "c::1", "d::1", "e::1"],
+            "samples": [{"us": [50, 100, 200, 30, 400, 800]}],
+        }
+        self.assertEqual(schedule(source, stress=False), lpt(source))
+        expected = schedule(source)
+        source["samples"].append({})
+        self.assertEqual(schedule(source), expected)
+        source["samples"][0]["us"].pop()
+        with self.assertRaises(ValueError):
+            schedule(source)
+
+    def test_ellipsoid_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.ellipsoid_report import HERE, archive, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "ELLIPSOID_RESULTS.md").read_text())
+        data["target"]["rows"][0]["ellipsoid"]["routes"].clear()
+        with self.assertRaisesRegex(ValueError, "Route drift"):
+            render(data)

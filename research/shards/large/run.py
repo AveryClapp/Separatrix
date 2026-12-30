@@ -73,6 +73,31 @@ SERIES_PANEL = (
         ]
     ],
 )
+INDEX_PANEL = (
+    "pandas",
+    [
+        f"tests/indexes/{folder}/test_{name}.py"
+        for folder, names in (
+            (
+                "multi",
+                "analytics astype compat constructors conversion copy drop duplicates equivalence formats get_level_values get_set indexing integrity isin join lexsort missing monotonic names partial_indexing reindex reshape setops sorting take",
+            ),
+            (
+                "datetimes",
+                "arithmetic constructors date_range datetime formats freq_attr indexing iter join npfuncs ops partial_slicing reindex scalar_compat setops timezones",
+            ),
+            (
+                "period",
+                "constructors formats freq_attr indexing join monotonic partial_slicing period period_range resolution scalar_compat searchsorted setops tools",
+            ),
+            (
+                "timedeltas",
+                "arithmetic constructors delete formats freq_attr indexing join ops scalar_compat searchsorted setops timedelta timedelta_range",
+            ),
+        )
+        for name in names.split()
+    ],
+)
 FRAME_PANEL = (
     "pandas",
     [
@@ -210,7 +235,7 @@ def execute(
     feedback_start=None,
 ):
     key = f"inline-{inline['worker']}" if inline else order[0] if order else "all"
-    if project in (SERIES_PANEL, FRAME_PANEL, LIB_PANEL, *SKLEARN_PANELS):
+    if project in (SERIES_PANEL, FRAME_PANEL, INDEX_PANEL, LIB_PANEL, *SKLEARN_PANELS):
         base = base / str(key)
         base.mkdir(exist_ok=True)
     report = base / f"report-{key}.json"
@@ -256,6 +281,7 @@ def execute(
         GROUPBY_PANEL,
         SERIES_PANEL,
         FRAME_PANEL,
+        INDEX_PANEL,
         LIB_PANEL,
         *SKLEARN_PANELS,
     ):

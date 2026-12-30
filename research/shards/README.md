@@ -244,3 +244,10 @@ parallel test files saved a paired median 651 ms against moving just
 one of them away. Grouping beat individual hybrid [7/7 at 1.219×](large/POOL_RESULTS.md).
 Ungrouped scenario-aware placement had the lowest median warm wall,
 7.65 s. Cyclic won from scratch.
+
+## D41 · one-run placement across pandas indexes
+
+On [69 previously unused files](large/ELLIPSOID.md), single-run
+ellipsoidal uncertainty beat hybrid [7/7 at 1.221×](large/ELLIPSOID_RESULTS.md).
+Removing the uncertainty penalty won six of seven blocks against it.
+The simpler placement projects payback in five jobs versus file size.

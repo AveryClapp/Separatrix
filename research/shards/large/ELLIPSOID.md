@@ -38,3 +38,37 @@ for first and ellipsoid. Require four wins and 5% lower paired median
 warm wall against each control for adoption. Also compare robust against
 individual hybrid and LPT. No failure is designated for these pinned
 releases. Reject unexpected verdicts. Keep all upstream skips.
+
+## Results
+
+[All 63 target jobs](ELLIPSOID_RESULTS.md) reproduced the reference.
+The 3,140 IDs matched exactly, with 12 skips or expected failures.
+The single-observation bound beat individual hybrid in seven blocks,
+a 1.221× paired median speedup. It lost six blocks to its zero-radius
+control. Changing worker IDs for 35 of 69 files yielded no clear benefit.
+D40 robust also beat hybrid seven times but lost six blocks to LPT.
+The uncertainty terms failed to justify adoption on this panel.
+
+One prior job cost 1.77 s versus 5.30 s for three. The zero-radius rule
+took a median 1.80 s warm and would repay its calibration in five target
+runs versus bytes at constant median paired savings. Bytes won from
+scratch at 2.16 s. These projections assume reuse of the loaded profile.
+
+Hybrid collected 9,420 entries across workers. Its longest worker spent
+a median 1.52 s outside item phases and planning. The zero-radius rule
+collected 3,140 and reduced this residual to 1.01 s. This measure
+includes process startup, collection and pytest overhead. It cannot
+attribute the difference to collection alone. All results are local.
+
+## Reproduction
+
+Use [D32R's pinned environments](SERIES.md) and a fresh output path.
+The first command collects the historical jobs. The final command
+replays the archived results offline.
+
+```sh
+build/series-2.3.2/bin/python -m research.shards.large.ellipsoid build/index-local
+build/series-2.3.3/bin/python -m research.shards.large.ellipsoid build/index-local
+python3 -m research.shards.large.ellipsoid_report build/index-local
+python3 -m research.shards.large.ellipsoid_report | diff - research/shards/large/ELLIPSOID_RESULTS.md
+```

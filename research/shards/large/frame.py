@@ -84,7 +84,7 @@ def measure(
     return result
 
 
-def main(folder):
+def main(folder, *, panel=PANEL, methods=METHODS, seed=2059, run_job=None):
     packages = {p: version(p) for p in SOURCE}
     if version("python-dateutil") != "2.9.0.post0" or packages not in (SOURCE, TARGET):
         raise ValueError("Environment drift")
@@ -94,7 +94,12 @@ def main(folder):
         raise FileExistsError(path)
     with TemporaryDirectory(dir=ROOT / "build") as tmp:
         result = measure(
-            Path(tmp), None if packages == SOURCE else folder / "source.json"
+            Path(tmp),
+            None if packages == SOURCE else folder / "source.json",
+            panel=panel,
+            methods=methods,
+            seed=seed,
+            run_job=run_job,
         )
     with path.open("x") as out:
         json.dump({"packages": packages, **result}, out, separators=(",", ":"))
