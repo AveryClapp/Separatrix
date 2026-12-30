@@ -22,6 +22,30 @@ def archive(project):
         return json.load(stream)
 
 
+def replay_stream(ids, panel, method, features, t):
+    values = (
+        {f: v[:1] for f, v in features.items()}
+        if method in (*stream.BYTE_POLICIES, *pilot.RATES, *scout.RATES)
+        else features
+    )
+    if t["features"] != values or not 0 < t["route_ns"] < t["publish_ns"]:
+        raise ValueError("Stream feature or planning drift")
+    files = stream.order(panel, values, method)
+    return stream.replay(
+        ids,
+        files,
+        method in stream.STRIPED,
+        t["trace"],
+        t["runs"],
+        probe=(scout.RATES[method], sum(v[0] for v in values.values()))
+        if method in scout.RATES
+        else None,
+        rule=(pilot.RATES[method], sum(v[0] for v in values.values()))
+        if method in pilot.RATES
+        else None,
+    )
+
+
 def verify(data, project):
     target, seed, panels, report, names, methods = study(project)
     pairs, sources = histories(project)
@@ -75,30 +99,7 @@ def verify(data, project):
                 source = sources[j]
                 ids = refs[j]["ids"]
                 if method in stream.POLICIES:
-                    values = (
-                        {f: v[:1] for f, v in features.items()}
-                        if method in (*stream.BYTE_POLICIES, *pilot.RATES, *scout.RATES)
-                        else features
-                    )
-                    if (
-                        t["features"] != values
-                        or not 0 < t["route_ns"] < t["publish_ns"]
-                    ):
-                        raise ValueError("Stream feature or planning drift")
-                    files = stream.order(panels[2], values, method)
-                    expected = stream.replay(
-                        ids,
-                        files,
-                        method in stream.STRIPED,
-                        t["trace"],
-                        t["runs"],
-                        probe=(scout.RATES[method], sum(v[0] for v in values.values()))
-                        if method in scout.RATES
-                        else None,
-                        rule=(pilot.RATES[method], sum(v[0] for v in values.values()))
-                        if method in pilot.RATES
-                        else None,
-                    )
+                    expected = replay_stream(ids, panels[2], method, features, t)
                 elif method in ("cyclic", "median"):
                     expected = planner(source, ids, method)
                 else:

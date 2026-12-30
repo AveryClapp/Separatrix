@@ -73,3 +73,13 @@ Report paired wall ratios, spread, collection and planning. Require
 four wins and at least 5% lower paired median time versus hybrid
 and within 5% of both fixed byte dispatch methods. No designated
 failures. Keep this separate from the D89–91 criterion.
+
+## D90 result
+
+[All 49 SciPy jobs](COMBINED_SCOUT_SCIPY.md) preserved 4,283
+tests. No initial file crossed either threshold. Median maximum
+time spent checking for counts dropped from 360 ms for pilot to
+0.14 ms for scout. Workers took a median of one extra file before
+all three counts were available. Paired wall improved 1.028×
+against pilot, with six wins. Scout beat hybrid 7/7 at 1.135×
+and lost four blocks to intact byte dispatch at 0.998×.
