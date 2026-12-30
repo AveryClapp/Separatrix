@@ -1840,6 +1840,19 @@ def test_dynamic(a): pass
             with self.assertRaisesRegex(ValueError, "Inconsistent cache admission"):
                 audit_cache(row["entries"], row["targets"])
 
+    def test_transfer_diagnostic(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.transfer_diagnostic import initial, render
+        from .large.transfer_report import HERE
+
+        self.assertEqual(initial(("abcde", False)), initial(("bacde", False)))
+        self.assertNotEqual(initial(("abcde", True)), initial(("bacde", True)))
+        with redirect_stdout(io.StringIO()) as out:
+            render()
+        self.assertEqual(out.getvalue(), (HERE / "TRANSFER_DIAGNOSTIC.md").read_text())
+
     def test_cache_budget(self):
         from pathlib import Path
         from sys import implementation

@@ -156,3 +156,19 @@ with 68 in common in every block. Shared trailed largest-first by
 heuristic experimental. The matched full-cache comparison tests
 the whole dispatch policy, including live claims. It cannot isolate
 the benefit of the two-model uncertainty rule.
+
+## How much did uncertainty change the plan?
+
+[Replay of the 21 passing-panel profiles](TRANSFER_DIAGNOSTIC.md)
+showed the robust and single-model dispatchers chose the same
+initial files, worker order and striping decision every time.
+The remaining claim queues differed in 18 blocks. Any effect of
+the additional cost scenario on assignments here had to come
+after the initial work. The robust jobs also reduced aggregate
+worker elapsed time relative to hybrid in all 21 blocks. This
+rules out an explanation based solely on redistributing the same
+total worker time more evenly. Worker elapsed time includes waits.
+
+```sh
+python3 -m research.shards.large.transfer_diagnostic | diff - research/shards/large/TRANSFER_DIAGNOSTIC.md
+```
