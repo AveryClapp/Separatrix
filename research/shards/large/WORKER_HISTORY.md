@@ -33,3 +33,23 @@ case sequence from the plan and validate it against observed IDs.
 Report elapsed times descriptively even when verdicts disagree.
 Do not rank disagreeing arms as faster. No inference of reliability
 from absence of failures in fourteen jobs per order.
+
+## Reproduction
+
+Use the D147 pandas interpreters with unmodified installations.
+No scheduling model is trained. The old assignments are inputs,
+so reported replay times exclude loading and validating D147.
+Include reconstructing the plan, process startup, pytest and
+reading and matching IDs. The offline comparison checks archived
+phase traces against the original serial references. Each worker
+retains a phase-pattern dictionary with one index per executed
+case, plus its ordered list of case indices. Use the shard prefix
+before the reported case to recover earlier IDs. Worker numbers
+are zero-based. The runner stores each completed diagnostic job
+immediately. The reporting command rejects incomplete sets and
+exits unsuccessfully if any completed job disagrees.
+
+```sh
+python3 -m research.shards.large.worker_history build/history.jsonl
+python3 -m research.shards.large.worker_history_report build/history.jsonl
+```
