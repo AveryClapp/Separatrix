@@ -413,3 +413,17 @@ class PlannerTest(TestCase):
         rows[0]["protocol_beam"]["routes"].clear()
         with self.assertRaisesRegex(ValueError, "Invalid route"):
             audit(rows)
+
+    def test_series_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.series_report import HERE, audit, recorded, render
+
+        data = recorded()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "SERIES_RESULTS.md").read_text())
+        data["target"]["rows"][1]["bytes"]["sizes"].clear()
+        with self.assertRaisesRegex(ValueError, "File size drift"):
+            audit(data)

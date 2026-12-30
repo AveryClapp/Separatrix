@@ -69,3 +69,12 @@ The following checks use only the Python standard library.
 python3 -m research.shards.large.series_report | diff - research/shards/large/SERIES_RESULTS.md
 python3 -m unittest research.shards.test_sharding
 ```
+
+## Interpretation
+
+[Protocol beam](SERIES_RESULTS.md) beat full individual hybrid on all
+seven warm pairs with a median ratio of 1.110×. It lost six of seven
+pairs to the same search with median-only inputs and gained only 1.043×
+against the byte rule, missing the decision threshold. Byte routing
+also won cold. This supports testing file-level placement independently
+of uncertainty modeling. All 2,848 target IDs had exact timing matches.
