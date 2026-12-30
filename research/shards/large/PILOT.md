@@ -95,3 +95,16 @@ adaptive, eager and pilot with seed 2112. Require at least four
 wins and 5% lower paired median wall to favor either threshold over
 the other on this panel. Report warm and scratch comparisons, worker
 spread and collection. No failures are designated.
+
+## D87 result
+
+[All 56 SciPy jobs](COMBINED_PILOT_SCIPY.md) preserved 4,283
+cases. The largest file by bytes contained only 133 items.
+Neither policy replicated it. Pilot beat hybrid 7/7 at 1.093×
+and stayed within 5% of both fixed dispatch policies. However,
+it lost six blocks to intact byte dispatch. Median maximum helper
+wait was 353 ms, compared with less than 1 ms on all three pandas
+panels. The barrier can idle workers when a large module takes
+a long time to collect but generates few items. The warm wall
+gap between standalone medians was 86 ms, so the longest wait
+does not directly measure the potential wall saving.

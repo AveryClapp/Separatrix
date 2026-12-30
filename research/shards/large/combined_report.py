@@ -186,6 +186,7 @@ def render(data, project):
             "cold_stripe": "# D77 · cold stripes on pandas arithmetic and time",
             "pilot_giant": "# D84 · online replication on arithmetic and time",
             "pilot_window": "# D85 · online replication on conversions and windows",
+            "pilot_stress": "# D88 · threshold disagreement on arithmetic and conversions",
             "pilot_scipy": "# D87 · online replication on SciPy signal and matrices",
             "pilot_array": "# D86 · online replication on arrays and conversions",
             "flow": "# D81 · file dispatch on SciPy signal and matrices",
@@ -253,6 +254,8 @@ def render(data, project):
         comparisons = [(m, "stream_bytes") for m in methods if m != "stream_bytes"]
     if project in pilot.STUDIES:
         comparisons = [(m, "pilot") for m in methods[:-1]]
+        if project == "pilot_stress":
+            comparisons += [(m, "eager") for m in ("median", "adaptive", "pilot")]
     for a, b in comparisons:
         ratios = [r[a]["wall_ns"] / r[b]["wall_ns"] for r in rows]
         print(

@@ -34,6 +34,7 @@ from .run import (
     PANDAS_COMBINED_PANEL,
     PILOT_PANEL,
     SIGNAL_PANEL,
+    STRESS_PANEL,
     STRIPE_PANEL,
     TIME_PANEL,
     TRANSFER_PANEL,
@@ -75,6 +76,15 @@ def study(project):
         if parent:
             target, _, panels, report, names, _ = study(parent)
             return target, seed, panels, report, names, pilot.METHODS
+        if project == "pilot_stress":
+            return (
+                STUDIES["pandas"][0],
+                seed,
+                [ARITHMETIC_PANEL, CONVERSION_PANEL, STRESS_PANEL],
+                slack_report,
+                ("arithmetic", "conversion"),
+                ["median", "adaptive", "eager", "pilot"],
+            )
         return (
             STUDIES["pandas"][0],
             seed,
