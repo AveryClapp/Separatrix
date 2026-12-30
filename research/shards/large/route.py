@@ -118,9 +118,11 @@ def merge(ids, routes, results):
     return [[i for i in range(len(ids)) if agreed[i] == w] for w in range(3)]
 
 
-def routed_trial(base, source, ref, method):
+def routed_trial(base, source, ref, method, *, panel=NDIMAGE_PANEL, router=None):
     start = clock()
-    routes = STATIC if method == "static" else route(source)
+    routes = (
+        router(source) if router else STATIC if method == "static" else route(source)
+    )
     planned = clock()
     path = base / "profiles.json"
     if method != "static":
@@ -129,12 +131,12 @@ def routed_trial(base, source, ref, method):
     published = clock()
 
     def worker(w):
-        files = [f for f in FILES if w in routes[f]]
+        files = [f for f in panel[1] if w in routes[f]]
         indices = [i for f in files for i in groups[f]]
         subset = {k: [v[i] for i in indices] for k, v in ref.items()}
         run = execute(
             base,
-            NDIMAGE_PANEL,
+            panel,
             reference=subset,
             files_subset=files,
             inline={

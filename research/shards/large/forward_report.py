@@ -54,10 +54,10 @@ def audit(data):
         audit_rows(source, target["ids"], target["rows"], rng, METHODS, assign)
 
 
-def verify_pair(pair, project):
+def verify_pair(pair, project, source_versions=SOURCE, target_versions=TARGET):
     source, target = pair["source"], pair["target"]
-    verify_panel(source, project, SOURCE)
-    verify_panel(target, project, TARGET)
+    verify_panel(source, project, source_versions)
+    verify_panel(target, project, target_versions)
     samples = source["samples"]
     if len(samples) != 3 or source["calibration_ns"] < sum(
         s["process_ns"] for s in samples

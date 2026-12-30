@@ -36,3 +36,35 @@ each job. Cyclic has no calibration. Require four wins and at least 5%
 lower paired median warm wall versus all three controls to favor the
 bounded planner. This composite comparison cannot isolate the contribution
 of scenario scheduling within files.
+
+## Reproduction
+
+Use fresh output paths and a disposable host without credentials.
+These commands install pinned wheels and execute upstream code.
+The first invocation saves the prior observations. The second reads
+them and collects the new release independently in each worker.
+Target IDs and phase outcomes from a separate serial process are used
+only for verification. If any worker observes a different ordered
+collection or a different phase outcome, the run aborts.
+
+```sh
+uv venv --python 3.12.16 build/pd-old
+uv venv --python 3.12.16 build/pd-new
+req=research/shards/large/pandas-requirements.txt
+sed 's/pandas==2.3.2/pandas==2.3.3/' "$req" > build/pd-new.txt
+uv pip install --python build/pd-old/bin/python -r "$req"
+uv pip install --python build/pd-new/bin/python -r build/pd-new.txt
+build/pd-old/bin/python -m research.shards.large.groupby build/d30-local
+build/pd-new/bin/python -m research.shards.large.groupby build/d30-local
+python3 -m research.shards.large.groupby_report build/d30-local
+```
+
+The offline audit recomputes the file maps and all worker assignments
+from source observations, checks coverage, timing costs and randomized
+block order, and reconstructs the table. A separate test compares the
+untruncated search on small instances with exhaustive enumeration.
+
+```sh
+python3 -m research.shards.large.groupby_report | diff - research/shards/large/PANDAS.md
+python3 -m unittest research.shards.test_sharding
+```

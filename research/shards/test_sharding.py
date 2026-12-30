@@ -356,3 +356,32 @@ class PlannerTest(TestCase):
         data["rows"][0]["static"]["routes"].clear()
         with self.assertRaisesRegex(ValueError, "Invalid routing record"):
             audit(data)
+
+    def test_file_beam_against_exhaustive(self):
+        from itertools import product
+
+        from .large.groupby import beam
+
+        def objective(masks, samples, order):
+            loads = [[0] * len(samples) for _ in range(3)]
+            for i, mask in zip(order, masks):
+                workers = [w for w in range(3) if mask & (1 << w)]
+                for w in workers:
+                    for j, s in enumerate(samples):
+                        loads[w][j] += 6 * (s[i] + 50) // len(workers) + 300
+            return max(map(max, loads)), sum(v * v for row in loads for v in row), masks
+
+        rng = Random(2055)
+        ids = ["a", "b", "c"]
+        for _ in range(10):
+            samples = [[rng.randrange(600) for _ in ids] for _ in range(3)]
+            source = {"ids": ids, "samples": [{"us": s} for s in samples]}
+            order = sorted(range(3), key=lambda i, ss=samples: -max(s[i] for s in ss))
+            best = min(
+                objective(m, samples, order)
+                for m in product(range(1, 8), repeat=3)
+                if (m[0] | m[1] | m[2]) == 7
+            )
+            routes = beam(source, width=343)
+            masks = tuple(sum(1 << w for w in routes[ids[i]]) for i in order)
+            self.assertEqual(objective(masks, samples, order), best)

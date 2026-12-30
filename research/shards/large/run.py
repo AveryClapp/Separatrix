@@ -25,6 +25,26 @@ NDIMAGE_PANEL = (
     "scipy",
     [f"ndimage/tests/test_{n}.py" for n in ("filters", "interpolation", "morphology")],
 )
+GROUPBY_PANEL = (
+    "pandas",
+    [
+        f"tests/groupby/test_{name}.py"
+        for name in [
+            "apply",
+            "categorical",
+            "counting",
+            "cumulative",
+            "filters",
+            "groupby_dropna",
+            "grouping",
+            "indexing",
+            "missing",
+            "numeric_only",
+            "reductions",
+            "groupby_subclass",
+        ]
+    ],
+)
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -100,7 +120,7 @@ def execute(
         pkg,
         *[pkg / f for f in files],
     ]
-    if project in (FFT_PANEL, NDIMAGE_PANEL):
+    if project in (FFT_PANEL, NDIMAGE_PANEL, GROUPBY_PANEL):
         cmd.extend(["-p", "research.shards.large.fft_seed"])
     if protocol:
         cmd.extend(["-p", "research.shards.large.protocol"])
