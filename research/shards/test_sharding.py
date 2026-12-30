@@ -1762,7 +1762,7 @@ def test_dynamic(a): pass
 
         from .large.combined_report import HERE, archive, render
 
-        for project in ("stream", "giant"):
+        for project in ("stream", "giant", "flow"):
             data = archive(project)
             with redirect_stdout(io.StringIO()) as report:
                 render(data, project)

@@ -76,3 +76,32 @@ Stream_top reached 7.558 s and 352 ms spread, beating hybrid
 7/7 at 1.140×. It won cold by standalone median, but improved
 only 1.007× over static_single on paired wall. Warm adaptive
 won six blocks against it. The 5% threshold failed here too.
+
+## D81 result
+
+[All 56 SciPy jobs](COMBINED_FLOW.md) preserved 4,283 cases.
+Byte dispatch was fastest cold at 2.655 s. It beat cyclic 7/7 at
+1.133×, static byte LPT 7/7 at 1.174× and warm individual hybrid
+7/7 at 1.130×. The paired ratio against striping the largest file
+was only 1.011× with five wins. The adoption criterion failed.
+One-profile LPT won warm at 2.605 s but took 6.705 s from scratch.
+Median worker spread was 23 ms for byte dispatch and 1,047 ms
+for static byte LPT. The longest byte dispatch worker spent 965 ms
+collecting files.
+
+## Reproduction
+
+Use [D76's pandas environment](STRIPE.md) and [D51's SciPy
+environment](FAMILY.md). Use fresh paths. The last command in
+each iteration verifies committed evidence offline.
+
+```sh
+for study in stream giant flow; do
+  python=build/series-2.3.3/bin/python
+  if [ "$study" = flow ]; then python=build/family-1.17.0/bin/python; fi
+  "$python" -m research.shards.large.combined "$study" "build/$study-local.json" || exit 1
+  python3 -m research.shards.large.combined_report "$study" "build/$study-local.json" || exit 1
+  name=$(printf '%s' "$study" | tr '[:lower:]' '[:upper:]')
+  python3 -m research.shards.large.combined_report "$study" | diff - "research/shards/large/COMBINED_$name.md" || exit 1
+done
+```

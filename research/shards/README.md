@@ -488,3 +488,12 @@ and time. It lost every block against every alternative on
 [22,078 conversion and window cases](large/COMBINED_TRANSFER.md).
 Warm adaptive chose one copy and beat hybrid 7/7 at 1.192×.
 One-profile LPT had a slightly lower standalone median.
+
+## D79–81 · claim files before collection
+
+[Dynamic byte dispatch](large/STREAM.md) needed no calibration.
+It beat individual hybrid 7/7 at 1.183× on pandas conversions
+and windows and [7/7 at 1.130× on SciPy](large/COMBINED_FLOW.md).
+Leaving the giant pandas arithmetic file intact lost to hybrid.
+[Striping that file first](large/COMBINED_GIANT.md) beat hybrid
+7/7 at 1.140× but only narrowly beat static striping.
