@@ -307,3 +307,38 @@ class PlannerTest(TestCase):
         data["rebuild_ns"] = 0
         with self.assertRaisesRegex(ValueError, "Missing costs"):
             audit(data)
+
+    def test_partial_replica_agreement(self):
+        from .large.route import merge
+
+        ids = ["a::1", "a::2", "b::1"]
+        routes = {"a": [0, 1], "b": [2]}
+
+        def records():
+            return [
+                ([0, 1], {"shards": [[0], [1], []]}),
+                ([0, 1], {"shards": [[0], [1], []]}),
+                ([2], {"shards": [[], [], [0]]}),
+            ]
+
+        self.assertEqual(merge(ids, routes, records()), [[0], [1], [2]])
+        drift = records()
+        drift[1][1]["shards"] = [[1], [0], []]
+        with self.assertRaisesRegex(ValueError, "Replica disagreement"):
+            merge(ids, routes, drift)
+        with self.assertRaisesRegex(ValueError, "Missing coverage"):
+            merge(ids, routes, records()[:2])
+
+    def test_route_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.route_report import HERE, archive, audit, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "ROUTING.md").read_text())
+        data["rows"][0]["robust"]["routes"].clear()
+        with self.assertRaisesRegex(ValueError, "Invalid route"):
+            audit(data)

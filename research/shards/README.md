@@ -165,3 +165,11 @@ required 13.33 ms to load and reassemble locally. On the next patch
 release [scenario scheduling](large/HISTORY.md) won six of seven pairs
 against median hybrid, with only a 0.6% median paired speedup. Keep the
 current default. These figures assume a shared local filesystem.
+
+## D28 · routing files before collection
+
+[File routing](large/ROUTE.md) on SciPy 1.16.2 avoided 7,790 duplicate
+collection entries. [Routed hybrid](large/ROUTING.md) was 1.073× faster
+in paired median warm wall against both full-collection hybrid and cyclic,
+winning all seven pairs against each. Scenario placement within the
+same route added little. Cyclic retained its advantage from scratch.

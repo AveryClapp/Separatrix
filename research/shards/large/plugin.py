@@ -22,7 +22,14 @@ def pytest_collection_modifyitems(items):
         source = (
             json.loads(Path(order["source"]).read_text()) if order["source"] else None
         )
-        data["shards"] = planner(source, data["ids"], order["method"])
+        if "routes" in order:
+            from .route import local_plan
+
+            data["shards"] = local_plan(
+                source, data["ids"], order["method"], order["routes"]
+            )
+        else:
+            data["shards"] = planner(source, data["ids"], order["method"])
         order = data["shards"][order["worker"]]
         data["plan_ns"] = perf_counter_ns() - start
     if order is not None:

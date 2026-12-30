@@ -62,6 +62,7 @@ def execute(
     protocol=False,
     collect=False,
     inline=None,
+    files_subset=None,
 ):
     key = f"inline-{inline['worker']}" if inline else order[0] if order else "all"
     report = base / f"report-{key}.json"
@@ -81,6 +82,8 @@ def execute(
     package, files = (
         project if isinstance(project, tuple) else (project, FILES[project])
     )
+    if files_subset is not None:
+        files = files_subset
     pkg = Path(sysconfig.get_path("platlib")) / package
     cmd = [
         sys.executable,

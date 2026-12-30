@@ -33,3 +33,32 @@ costs. Compare paired medians, ranges and wins. Require four wins and
 at least 5% lower paired median warm wall versus both full controls
 to favor routed hybrid. Apply the same rule versus routed hybrid for
 scenario scheduling. This tests release transfer within a known panel.
+
+## Results and limits
+
+[Routed hybrid](ROUTING.md) cleared the warm threshold against both
+controls in all seven pairs. Routing reduced total collected items by
+50.6% while keeping the same 5,127 target items. Both reduced collection
+and changes to the test assignment can affect these times. Marginal
+energy offered essentially no gain over routed hybrid. From scratch,
+cyclic still wins because the timing history costs 4.68 seconds.
+The file map also has a simple description on this workload. Split
+the largest file in two and give both remaining files to worker three.
+This experiment cannot establish that minimax search beats that rule.
+
+## Reproduction
+
+Use a fresh output path on a disposable machine without credentials.
+The live run uses the committed D27 history, CPython 3.12.16 and upstream
+wheel tests. Installation and serial outcome verification are separate
+from job wall. The last two commands audit the archived evidence offline.
+
+```sh
+uv venv --python 3.12.16 build/d28-env
+sed 's/numpy==2.2.5/numpy==2.3.1/;s/scipy==1.15.2/scipy==1.16.2/' research/shards/large/requirements.txt > build/d28-req.txt
+uv pip install --python build/d28-env/bin/python -r build/d28-req.txt
+build/d28-env/bin/python -m research.shards.large.route build/d28-local.json
+python3 -m research.shards.large.route_report build/d28-local.json
+python3 -m research.shards.large.route_report | diff - research/shards/large/ROUTING.md
+python3 -m unittest research.shards.test_sharding
+```
