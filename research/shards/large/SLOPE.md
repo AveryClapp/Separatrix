@@ -60,3 +60,18 @@ build/series-2.3.3/bin/python -m research.shards.large.combined "$panel" "build/
 python3 -m research.shards.large.combined_report "$panel" "build/$panel.json"
 python3 -m research.shards.large.combined_report "$panel" | diff - "research/shards/large/COMBINED_$(echo "$panel" | tr a-z A-Z).md"
 ```
+
+## D72 result
+
+[All 56 jobs](COMBINED_SLOPE.md) preserved 15,853 items including
+182 skips or expected failures. The first worker profiles implied
+16 µs per item. Robust changed 52 file assignments relative to
+one-profile LPT, cutting median worker spread from 170 to 139 ms.
+
+Robust beat warm individual hybrid in six blocks at 1.172× and
+incremental refine in six at 1.012×. It lost four blocks to
+one-profile LPT and five to fitted. The criterion failed.
+One-profile LPT had the best warm median at 4.395 s versus
+4.436 s for robust. Cyclic won from scratch at 5.142 s.
+Robust needed 6.190 s of prior execution and 99 ms to load the
+archives. Reducing the worker spread did not pay for itself here.

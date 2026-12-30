@@ -447,3 +447,9 @@ On the [D71 execution replay](large/COMBINED_DELTA.md), faster
 planning translated to 1.075× paired median warm speedup over the
 original planner, winning seven blocks. One-profile LPT still won
 four blocks against the new implementation.
+
+## D72–73 · fitting worker overhead
+
+[Balancing uncertainty in collection costs](large/SLOPE.md)
+beat warm individual hybrid [6/7 at 1.172× on arrays and windows](large/COMBINED_SLOPE.md).
+One-profile whole-file LPT was still fastest warm.

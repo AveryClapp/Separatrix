@@ -1624,3 +1624,18 @@ def test_dynamic(a): pass
         control = route(source, "local")
         for method in ("fixed50", "fitted", "robust"):
             self.assertEqual(placement(source, [], method), control)
+
+    def test_worker_overhead_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.combined_report import HERE, archive, render, verify
+
+        data = archive("slope")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "slope")
+        self.assertEqual(report.getvalue(), (HERE / "COMBINED_SLOPE.md").read_text())
+        row = data["rows"][0]
+        row["robust"]["jobs"][0]["routes"] = row["lpt_one"]["jobs"][0]["routes"]
+        with self.assertRaisesRegex(ValueError, "Route drift"):
+            verify(data, "slope")
