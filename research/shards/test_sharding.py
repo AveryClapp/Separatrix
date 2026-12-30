@@ -1114,3 +1114,17 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["slack"]["trace"].pop()
         with self.assertRaisesRegex(ValueError, "Invalid ownership log"):
             verify(data, "array")
+
+    def test_cold_window_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.slack_report import HERE, archive, render, verify
+
+        data = archive("window")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "window")
+        self.assertEqual(report.getvalue(), (HERE / "SLACK_WINDOW.md").read_text())
+        next(iter(data["target"]["rows"][0]["single"]["features"].values()))[1] += 1
+        with self.assertRaisesRegex(ValueError, "Feature drift"):
+            verify(data, "window")

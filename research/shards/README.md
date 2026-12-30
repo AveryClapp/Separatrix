@@ -350,3 +350,8 @@ All 70 jobs completed the full suite.
 The [three-proxy rule](large/SLACK.md) beat individual hybrid
 [7/7 at 1.117× on pandas arrays](large/SLACK_ARRAY.md).
 Static blend beat it in all seven blocks without calibration.
+
+On [10,712 window and resampling cases](large/SLACK_WINDOW.md)
+it beat individual hybrid 7/7 at 1.059×. Sharing a single file won
+cold in six of seven comparisons with the adaptive queue. Whole-file
+LPT had the best warm median on both panels.

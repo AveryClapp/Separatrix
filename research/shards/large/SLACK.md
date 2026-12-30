@@ -84,3 +84,25 @@ with 1,161 ms median versus 1,197 ms. Slack collected 2,024 extra
 items and cut median worker wall spread, but that balance did not
 pay for replication. Warm whole-file LPT took 1,066 ms and cost
 4,758 ms from scratch. Keep slack experimental.
+
+## D56 result
+
+[Window and resampling report](SLACK_WINDOW.md) · 20 files and
+10,712 items per job. All 84 jobs preserved the serial verdicts,
+including 124 skips or expected failures. No test IDs changed between
+releases, so these panels test transfer to unseen suites with stable IDs.
+Neither contains a designated failure for feedback timing.
+
+Slack beat warm individual hybrid 7/7 at 1.059× and static blend
+7/7 at 1.180×. It took 3,640 ms including 3.64 ms of preparation.
+Whole-file LPT won warm at 3,589 ms but required 14,861 ms of
+calibration from scratch. Single won cold at 3,606 ms, beating slack
+in six blocks. The cold criterion failed again.
+
+One shared file already left the largest private worker with 24.89%
+of measured phase time. Sharing a second added 1,776 collection
+entries and reduced the median process spread by only 9.49 ms.
+The threshold overestimated the need for sharing here and underestimated
+it on arrays. The next decision to test is whether the marginal reduction
+in finish time covers extra collection, including the option to share
+nothing. These two panels are now development data for that decision.
