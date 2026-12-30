@@ -44,3 +44,25 @@ It contributed zero IDs and the file router rejected the missing
 group. Remove only that uncollected module before a fresh run on
 49 files. Retain all per-item skips and all other checks. No target
 measurements were made. Keep the model, seed and criteria fixed.
+
+## D59R result
+
+[All 105 jobs](SLACK_TIME.md) preserved 6,629 items including 16
+skips or expected failures. All IDs transferred. No failure was
+designated. Use the [D55 commands](SLACK.md#reproduction) with
+panel set to time to reproduce D59R.
+
+Budget beat warm individual hybrid in five blocks at 1.054×. It
+had the lowest cold median at 1,783 ms including 29.52 ms routing.
+The paired comparison matters here. Despite a higher standalone
+median of 1,816 ms, slack beat budget in six blocks. The paired
+slack / budget median was 0.972×. The adoption criterion failed.
+Selective replication won warm at 1,593 ms plus 7,469 ms calibration
+and 4.71 ms loading from scratch.
+
+Both cold queues shared the same three files. Estimated shared
+fraction was 26.20%, actual 61.00%. In test_offsets.py alone the
+syntax model predicted 101 items and pytest collected 2,693.
+Fixture expansion is a blind spot. A previous collection manifest
+can supply counts without requiring per-test timing profiles, but
+its acquisition cost and sensitivity to fresh files need measuring.

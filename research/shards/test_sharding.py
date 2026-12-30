@@ -1235,3 +1235,17 @@ def test_dynamic(a): pass
             self.assertTrue(
                 all(len(w) == 1 for w in placement(values, "expanded", panel).values())
             )
+
+    def test_expansion_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.slack_report import HERE, archive, render, verify
+
+        data = archive("time")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "time")
+        self.assertEqual(report.getvalue(), (HERE / "SLACK_TIME.md").read_text())
+        next(iter(data["target"]["rows"][0]["budget"]["features"].values()))[-1] += 1
+        with self.assertRaisesRegex(ValueError, "Feature drift"):
+            verify(data, "time")

@@ -367,3 +367,10 @@ On [23,305 arithmetic and scalar cases](large/SLACK_ARITHMETIC.md)
 priced lost to individual hybrid 5/7 and to slack 7/7. Slack won
 cold at 6.41 s and beat individual hybrid 6/7 at 1.041×. Protocol
 beam won warm at 6.03 s.
+
+## D59R · parameter expansion
+
+[Syntax-based scheduling](large/EXPANSION.md) beat individual hybrid
+[5/7 at 1.054×](large/SLACK_TIME.md) but lost to slack 6/7.
+The estimate missed fixture expansion and shared 61% of actual
+items against a predicted 26%.
