@@ -657,3 +657,11 @@ the serial verdicts with deterministic property generation. With
 all workers writing bytecode, robust dispatch saved 21.14% over
 two jobs versus hybrid, including 20.39% on the warm repeat.
 Restricting writes to one live worker lost every warm comparison.
+
+## D126–127 · change writers at session start
+
+[One writer during startup, then all workers](large/HANDOFF.md)
+cut cold time to first failed call by 10.28% versus live dispatch
+with all writers. Repeat detection took 0.26% longer. Two-job wall
+savings against the same control were 1.55% on pandas indexes and
+0.87% on SciPy. Both panels passed the predefined thresholds.

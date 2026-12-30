@@ -1778,6 +1778,23 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid read cost"):
             verify(data, "numerical")
 
+    def test_handoff_archives(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.bytecode_report import HERE, archive, render, verify
+
+        for project in ("index", "numerical"):
+            data = archive(project, True)
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(data, project, True)
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"HANDOFF_{project.upper()}.md").read_text()
+                )
+        data["rows"][0]["live_switch"][1]["job"]["runs"][2]["writer"] = False
+        with self.assertRaisesRegex(ValueError, "Invalid writer"):
+            verify(data, "numerical", True)
+
     def test_writer_handoff(self):
         from .large.bytecode_report import validate_cache
         from .large.bytecode_study import design

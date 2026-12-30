@@ -1,4 +1,4 @@
-"""D121–127. Two consecutive jobs with an isolated bytecode prefix."""
+"""D121–128. Two consecutive jobs with an isolated bytecode prefix."""
 
 import json
 import sys
@@ -15,16 +15,18 @@ from .learn import ROOT, encode
 from .run import MIXED_PANEL, execute
 
 PANELS = ("index", "numerical", "mixed")
+HANDOFF_PANELS = ("index", "numerical", "graph")
 MODES = ("off", "one", "all")
 ARMS = [f"{policy}_{mode}" for policy in ("median", "live") for mode in MODES]
 
 
 def design(project, handoff=False):
-    i = PANELS.index(project)
     if handoff:
         if project == "mixed":
             raise ValueError("No mixed handoff study")
+        i = HANDOFF_PANELS.index(project)
         return 126 + i, 5111 + i, ["live_switch", "live_one", "live_all", "median_all"]
+    i = PANELS.index(project)
     return (121, 122, 125)[i], 4111 + i, ARMS
 
 
@@ -33,7 +35,7 @@ def inputs(project):
         data = literal_report.archive(project, True)
         literal_report.verify(data, project, True)
         return data, dependency.PINS
-    if project not in PANELS:
+    if project not in (*PANELS, *HANDOFF_PANELS):
         raise ValueError("Unknown project")
     return live.history(
         project, live.archive(project) if project == "mixed" else {}
