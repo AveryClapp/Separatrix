@@ -40,3 +40,19 @@ wins and 5% target savings against hybrid, at most 2% regression
 against single and four wins with 2% savings against front to
 favor the extra placement logic. Report both passing and failing
 comparisons. No claim of resolving the Unicode issue.
+
+## Reproduction
+
+Use the [D147 environment and timing boundaries](DIRECTORY.md).
+Stock denotes ordinary reporting with the same validated cutoff
+cache on every arm. On a failed block the driver attempts to
+write a sibling .failure.json with the zero-based block, active
+arm and available per-worker collection, selection and phase
+records. This file is local and excluded from performance results.
+It omits logs and traceback bodies. A partial block may include
+stale files for workers that never started.
+
+```sh
+build/series-2.3.3/bin/python -m research.shards.large.transfer_cache mixed build/reservation.json --anchor
+python3 -m research.shards.large.reservation_report build/reservation.json
+```

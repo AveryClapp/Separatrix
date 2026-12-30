@@ -1935,6 +1935,65 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Exit status drift"):
             render(rows)
 
+    def test_anchor_reservation(self):
+        from .large.anchor_order import place, worker
+        from .large.stream import replay
+
+        profile = {f: [3, 150, 1, 2, 1, 1, 1] for f in "abcde"}
+        profile["a"] = [9, 450, 4500, 4500, 1000, 3000, 5000]
+        profile["e"] = [6, 300, 1000, 1000, 600, 700, 700]
+        files, striped = place(profile, list("abcde"), True, "anchor", "e")
+        self.assertTrue(striped)
+        self.assertEqual(worker(files, True, "e"), 0)
+        self.assertEqual(
+            place(profile, list("abcde"), True, "front", "e"), (list("eabcd"), False)
+        )
+        self.assertFalse(place(profile, list("abcde"), True, "anchor", "a")[1])
+        with self.assertRaisesRegex(ValueError, "not private"):
+            worker(files, True, "d")
+        ids = [f"{f}::{i}" for f in "abcde" for i in range(profile[f][0])]
+        runs = [
+            {
+                "claims": [0] if w == 2 else [],
+                "collect_ns": [2] * (2 + int(w == 2)),
+                "plan_ns": 1,
+                "process_ns": 30,
+            }
+            for w in range(3)
+        ]
+        shards = replay(ids, files, True, [2], runs, reserved="e")
+        self.assertEqual(shards[0], list(range(18, 24)) + [0, 3, 6])
+        self.assertEqual(shards[1], [1, 4, 7, 9, 10, 11])
+        self.assertEqual(shards[2], [2, 5, 8, 12, 13, 14, 15, 16, 17])
+
+    def test_failure_context(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from .large.transfer_cache import failure_context
+
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "trial.json"
+            report = Path(tmp) / "report-inline-0.json"
+            report.write_text(
+                json.dumps(
+                    {
+                        "reports": [["case", "call", "failed", False, 8]],
+                        "diagnostics": ["not retained"],
+                    }
+                )
+            )
+            with (
+                self.assertRaisesRegex(RuntimeError, "verdict"),
+                failure_context(path, tmp, 2) as state,
+            ):
+                state["arm"] = "front_stock"
+                raise RuntimeError("verdict")
+            saved = json.loads(path.with_suffix(".failure.json").read_bytes())
+            self.assertEqual(saved["arm"], "front_stock")
+            self.assertNotIn("diagnostics", saved["workers"][report.name])
+
     def test_directory_restore(self):
         import os
         import py_compile

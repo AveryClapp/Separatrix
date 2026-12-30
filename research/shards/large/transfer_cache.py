@@ -1,9 +1,10 @@
-"""D129–155. Pair each source scout with fresh released-wheel targets."""
+"""D129–158. Pair each source scout with fresh released-wheel targets."""
 
 import json
 import subprocess
 import sys
 import sysconfig
+from contextlib import contextmanager
 from importlib.metadata import version
 from pathlib import Path
 from random import Random
@@ -54,6 +55,12 @@ def design(
     if instrument:
         if cost or box or rates or intact or grouped or overlap:
             raise ValueError("Conflicting experiments")
+        if instrument == "anchor" and project == "mixed":
+            return (
+                158,
+                10158,
+                ["median_stock", "single_stock", "front_stock", "anchor_stock"],
+            )
         if instrument == "junit":
             number = 153 + ("index", "mixed", "pooled").index(project)
             variant = "fused"
@@ -183,6 +190,41 @@ def source(base, project):
     (base / "observed.json").write_bytes(learn.encode(result))
 
 
+@contextmanager
+def failure_context(path, base, block):
+    """Keep worker histories on a failed block, without logs or output bodies."""
+    state = {"block": block, "arm": "source"}
+    try:
+        yield state
+    except Exception:
+        try:
+            evidence = {}
+            for f in Path(base).rglob("report-*.json"):
+                raw = json.loads(f.read_bytes())
+                if isinstance(raw, dict) and raw.get("reports"):
+                    evidence[str(f.relative_to(base))] = {
+                        k: raw[k]
+                        for k in (
+                            "ids",
+                            "reports",
+                            "properties",
+                            "claims",
+                            "shards",
+                            "collect_ns",
+                        )
+                        if k in raw
+                    }
+            if evidence:
+                with path.with_suffix(".failure.json").open("xb") as out:
+                    out.write(learn.encode({**state, "workers": evidence}))
+        except (OSError, ValueError) as exc:
+            print(
+                f"Could not persist worker histories ({type(exc).__name__})",
+                file=sys.stderr,
+            )
+        raise
+
+
 def measure(
     base,
     project,
@@ -228,7 +270,10 @@ def measure(
     source_ref = {k: data["source"][k] for k in ("ids", "outcomes")}
     (base / "reference.json").write_bytes(learn.encode(source_ref))
     for i in range(7):
-        with TemporaryDirectory(dir=base) as tmp:
+        with (
+            TemporaryDirectory(dir=base) as tmp,
+            failure_context(path, tmp, i) as state,
+        ):
             folder = Path(tmp)
             (folder / "reference.json").hardlink_to(base / "reference.json")
             (folder / "median.json").hardlink_to(base / "median.json")
@@ -255,6 +300,7 @@ def measure(
             rng.shuffle(order)
             row = {}
             for arm in order:
+                state["arm"] = arm
                 policy, rule = arm.split("_")
                 with TemporaryDirectory(dir=folder) as tmp2:
                     prefix = Path(tmp2)
@@ -286,7 +332,7 @@ def measure(
                             prefix,
                             "xml" + rule if instrument == "junit" else rule,
                         )
-                        if instrument
+                        if instrument in ("capture", "junit")
                         else ("switch", prefix),
                     )
                     row[arm] = {**run, "linked": linked, "restore_ns": restore}
@@ -322,7 +368,9 @@ if __name__ == "__main__":
                 intact="--intact" in sys.argv,
                 grouped="--directory" in sys.argv,
                 overlap="--prefetch" in sys.argv,
-                instrument="junit"
+                instrument="anchor"
+                if "--anchor" in sys.argv
+                else "junit"
                 if "--junit" in sys.argv
                 else "capture"
                 if "--capture-study" in sys.argv

@@ -49,6 +49,10 @@ def box(profile):
 
 
 def dispatch(profile, method):
+    if method in ("front", "anchor"):
+        from .anchor_order import place
+
+        return place(profile, *dispatch(profile, "single"), method)
     if len(profile) < 4 or method not in ("single", "robust", "box", "intact"):
         raise ValueError("Invalid live model")
     for row in profile.values():

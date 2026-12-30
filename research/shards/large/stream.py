@@ -7,6 +7,7 @@ from pathlib import Path
 from time import perf_counter_ns as clock
 
 from . import pilot, scout
+from .anchor_order import worker as reserved_worker
 from .entropy import features
 from .route import positions
 from .run import execute
@@ -53,9 +54,22 @@ def prioritize(files, prior, dependency):
 
 
 def replay(
-    ids, files, shared, trace, runs, ref=None, *, priority=None, rule=None, probe=None
+    ids,
+    files,
+    shared,
+    trace,
+    runs,
+    ref=None,
+    *,
+    priority=None,
+    rule=None,
+    probe=None,
+    reserved=None,
 ):
     groups = positions(ids)
+    if reserved is not None and (rule or probe):
+        raise ValueError("Reservation conflicts with pilot")
+    early = reserved_worker(files, shared, reserved)
     if rule:
         count = len(groups[files[0]])
         shared = pilot.split(count, rule)
@@ -85,6 +99,8 @@ def replay(
             owned = [files[w]] + ([files[0]] if w and shared else [])
         else:
             owned = files[: int(shared)] + [files[int(shared) + w]]
+            if w == early:
+                owned.reverse()
         if not probe:
             owned += claimed
         if (
@@ -106,7 +122,7 @@ def replay(
                 )
                 pos = end
         elif shared:
-            start = len(groups[files[w]]) if w and rule else 0
+            start = len(groups[owned[0]]) if (w and rule) or w == early else 0
             end = start + len(groups[files[0]])
             local[start:end] = range(start + w, end, 3)
         if priority:
@@ -145,6 +161,7 @@ def trial(
     filter_cache=False,
     bytecode=None,
     stable_examples=False,
+    reserved=None,
 ):
     start = clock()
     root = Path(sysconfig.get_path("platlib")) / panel[0]
@@ -178,6 +195,7 @@ def trial(
         if method in scout.RATES
         else None
     )
+    early = reserved_worker(files, shared, reserved)
     planned = clock()
     log = base / "files.bin"
     log.write_bytes(b"")
@@ -203,6 +221,7 @@ def trial(
                 "stream": str(log),
                 "shared": shared,
                 "file_priority": priority,
+                "private_first": w == early,
                 "pilot": rule,
                 "scout": probe,
                 "filter_cache": filter_cache,
@@ -222,6 +241,7 @@ def trial(
         priority=priority,
         rule=rule,
         probe=probe,
+        reserved=reserved,
     )
     return {
         "features": values,

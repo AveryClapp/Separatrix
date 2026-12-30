@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter_ns as clock
 
 from . import chain, dependency, exposure, literal, literal_report, live, series, stream
+from .anchor_order import RESERVED
 from .frame import rebuild
 from .learn import ROOT, encode
 from .run import MIXED_PANEL, execute
@@ -90,6 +91,7 @@ def job(base, panel, ref, feedback, policy, cache, *, count_cache=True):
             ref,
             "stream_bytes",
             panel,
+            reserved=RESERVED if policy in ("anchor", "front") else None,
             dispatch=partial(
                 live.dispatch, profile, "robust" if policy == "live" else policy
             ),

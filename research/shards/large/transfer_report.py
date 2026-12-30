@@ -20,6 +20,7 @@ from . import (
     prefetch,
     stream,
 )
+from .anchor_order import RESERVED
 from .bytecode_report import check_properties, metrics
 from .combined_report import replay_stream
 from .dependency_report import first
@@ -198,6 +199,10 @@ def verify(
             plans = {"live": live.dispatch(compact, "robust")}
             if intact:
                 plans["intact"] = live.dispatch(compact, "intact")
+            if instrument == "anchor":
+                plans.update(
+                    {m: live.dispatch(compact, m) for m in ("anchor", "front")}
+                )
             if grouped or overlap or instrument:
                 plans["single"] = live.dispatch(compact, "single")
             if box or intact:
@@ -233,6 +238,7 @@ def verify(
                     t["trace"],
                     t["runs"],
                     priority="dateutil" if feedback else None,
+                    reserved=RESERVED if policy in ("anchor", "front") else None,
                 )
             else:
                 expected = hybrid

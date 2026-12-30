@@ -87,9 +87,11 @@ def pytest_runtestloop(session):
             if shared:
                 run_file(0)
     else:
-        if shared:
+        if shared and not order.get("private_first"):
             run_file(0)
         run_file(shared + worker)
+        if shared and order.get("private_first"):
+            run_file(0)
     first = 3 if rule else shared + 3
 
     def help_peers(block):
