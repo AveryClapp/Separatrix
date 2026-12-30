@@ -1639,3 +1639,22 @@ def test_dynamic(a): pass
         row["robust"]["jobs"][0]["routes"] = row["lpt_one"]["jobs"][0]["routes"]
         with self.assertRaisesRegex(ValueError, "Route drift"):
             verify(data, "slope")
+
+    def test_constrained_prefix_search(self):
+        from .large.prefix import costs, objective, placement, prefix
+
+        source = {
+            "ids": ["a::risk", "a::other", "b::case", "c::case", "d::case"],
+            "samples": [{"us": [30, 5, 100, 10, 30]}, {"us": [10, 40, 30, 90, 20]}],
+        }
+        work = costs(source, "risk")
+        routes = {"a": [0], "b": [1], "c": [2], "d": [0]}
+        self.assertEqual(objective(routes, work), (180, 220))
+        initial = placement(source)
+        self.assertEqual(prefix(source, "absent"), initial)
+        after = objective(prefix(source, "risk"), work)
+        before = objective(initial, work)
+        self.assertLessEqual(after, before)
+        self.assertLessEqual(100 * after[1], 105 * before[1])
+        with self.assertRaisesRegex(ValueError, "Missing dependency"):
+            prefix(source, "")
