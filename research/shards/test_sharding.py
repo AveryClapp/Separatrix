@@ -2040,6 +2040,16 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         with self.assertRaisesRegex(ValueError, "Incomplete history"):
             render(jobs[:-1])
 
+    def test_reservation_report(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.reservation_report import HERE, archive, render
+
+        with redirect_stdout(io.StringIO()) as out:
+            render(archive())
+        self.assertEqual(out.getvalue(), (HERE / "ANCHOR_MIXED.md").read_text())
+
     def test_directory_restore(self):
         import os
         import py_compile

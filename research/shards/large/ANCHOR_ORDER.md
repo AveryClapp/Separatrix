@@ -56,3 +56,21 @@ stale files for workers that never started.
 build/series-2.3.3/bin/python -m research.shards.large.transfer_cache mixed build/reservation.json --anchor
 python3 -m research.shards.large.reservation_report build/reservation.json
 ```
+
+## Result
+
+[All seven blocks](ANCHOR_MIXED.md) matched the serial references.
+Anchor saved 21.10% against individual hybrid on target wall and
+11.38% with the source scout included. It trailed single by 1.74%
+and front by 0.88%. Both constrained arms guaranteed the same
+444 and 445 prior cases for the two variants. The historical
+discrepancy did not recur even on the unconstrained controls.
+
+The four blocks where the plans differed all favored front.
+This exploratory subset combines striping with the private
+assignment decision. It cannot separate their effects. Anchor's
+two wins came on identical plans, where claim timing and runtime
+variation can still change wall time. Keep single as the general
+control. For this specific first-file requirement, front met the
+constraint with less scheduling logic. Neither observation
+demonstrates a fix for the earlier verdict disagreements.

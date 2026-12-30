@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from statistics import median
 
-from . import live
+from . import learn, live
 from .anchor_order import RESERVED
 from .transfer_cache import design
 from .transfer_report import HERE, process_table, timing_table, verify
@@ -31,8 +31,24 @@ def render(result):
         "mixed",
         number,
         arms,
-        "mixed reservation",
+        "reservation",
         "All arms use the directory cutoff and upstream reporting.",
+    )
+    splits = changes = wins_on_change = 0
+    for block, row in enumerate(rows):
+        profile = learn.summary(
+            data["source"]["ids"], live.STUDIES["mixed"][0], row["observed"]["job"]
+        )
+        front = live.dispatch(profile, "front")
+        anchor = live.dispatch(profile, "anchor")
+        splits += anchor[1]
+        if anchor != front:
+            changes += 1
+            wins_on_change += (
+                times["anchor_stock"][0][block] < times["front_stock"][0][block]
+            )
+    print(
+        f"\nAnchor striped the leader in {splits}/7 blocks and differed from front before live claims in {changes}/7. Exploratory count of anchor target wins over front on changed plans was {wins_on_change}."
     )
     print("""
 Number of cases before each focal test on its worker. Across

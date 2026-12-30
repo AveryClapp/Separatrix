@@ -774,3 +774,11 @@ variant on both releases. The original order had medians of
 16,574 and 12,727. [This replay](large/WORKER_HISTORY.md)
 uses previously successful assignments and leaves the cause
 of both live disagreements open.
+
+## D158 · reserve a historically unstable file
+
+[Minimax placement](large/ANCHOR_ORDER.md) saved 21.10% over
+individual hybrid in seven wins on 51,911 pandas cases. It lost
+all four comparisons where its plan differed from simply moving
+the file first. [Full timings](large/ANCHOR_MIXED.md) include
+source collection, cache restore and hybrid calibration.
