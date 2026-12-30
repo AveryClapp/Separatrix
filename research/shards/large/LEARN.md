@@ -89,3 +89,19 @@ criterion. The observed recording difference ranged from −187
 to +231 ms. The negative median cannot establish an instrumentation
 speedup because changing execution costs can change live claims.
 Scout alone won from scratch at 2.604 s versus 5.150 s for learned.
+
+## D98 result
+
+[All 42 target jobs](LEARN_POOLED.md) preserved 34,671 cases
+including the 170 additions. The 5,522-byte summary loaded in
+0.059 ms. Recording added 72 ms at the paired median. Learned
+won all seven warm comparisons against hybrid (1.241×),
+whole-file LPT (1.206×) and D76 adaptive (1.087×). Fixed beat
+learned in six blocks at a small margin. Scout remained fastest
+from scratch at 8.231 s compared with 16.408 s for learned.
+
+D96–98 met the warm screening criterion. These runs do not show
+a consistent benefit from using measured collection as a second
+endpoint. Both new policies used the same first recorded source
+job for every target repetition. [D100–103](CHAIN.md) test the
+effect of varying that observation.
