@@ -1840,6 +1840,56 @@ def test_dynamic(a): pass
             with self.assertRaisesRegex(ValueError, "Inconsistent cache admission"):
                 audit_cache(row["entries"], row["targets"])
 
+    def test_box_corners(self):
+        from fractions import Fraction
+
+        from .large.live import dispatch
+
+        # Enumerate all independent endpoint combinations on four files.
+        rng = Random(135)
+        decisions = set()
+        for _ in range(20):
+            profile = {}
+            corners = []
+            for f in "abcd":
+                n = rng.randrange(1, 15)
+                c = rng.randrange(5000)
+                parts = [rng.randrange(2000) for _ in range(3)]
+                total = sum(parts)
+                a = rng.randrange(total + 1)
+                profile[f] = [n, c, a, total - a, *parts]
+                peak = max(2 * max(a, total - a), 3 * max(parts))
+                corners.append(
+                    [
+                        (t + setup, setup, max(parts) + t - total + setup)
+                        for t in (total, peak)
+                        for setup in (50 * n, min(c, 500 * n))
+                    ]
+                )
+            scenarios = list(product(*corners))
+
+            def bound(scenario, split=None):
+                total = sum(c[0] for c in scenario)
+                if split is None:
+                    return [Fraction(c[0], total) for c in scenario]
+                work = total + 2 * scenario[split][1]
+                longest = max(
+                    c[2] if i == split else c[0] for i, c in enumerate(scenario)
+                )
+                return max(Fraction(work, 3 * total), Fraction(longest, total))
+
+            scores = [max(column) for column in zip(*(bound(s) for s in scenarios))]
+            order = sorted(range(4), key=scores.__getitem__, reverse=True)
+            whole = max(Fraction(1, 3), max(scores))
+            split = max(bound(s, order[0]) for s in scenarios)
+            expected = (["abcd"[i] for i in order], split < whole)
+            self.assertEqual(dispatch(profile, "box"), expected)
+            decisions.add(expected[1])
+        self.assertEqual(decisions, {True, False})
+        profile["a"][2] += 1
+        with self.assertRaisesRegex(ValueError, "Invalid residue"):
+            dispatch(profile, "box")
+
     def test_transfer_diagnostic(self):
         import io
         from contextlib import redirect_stdout

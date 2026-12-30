@@ -66,3 +66,22 @@ least four wins and 2% target savings against each live control,
 on every panel to promote box. Assess robust versus single at the
 same 2% threshold separately. Do not attribute a hybrid win alone
 to uncertainty.
+
+## Reproduction
+
+Follow the [transfer environment and timing protocol](TRANSFER_CACHE.md).
+Use a new output path for each measurement. Omit the JSON path
+from the report command for offline replay. Median uses three
+stored source profiles and pays their separate calibration cost
+in scratch totals. The other arms reuse the required source job.
+
+```sh
+for spec in 'mixed series-2.3.3' 'graph nx-3.5' 'numerical family-1.17.0' 'pooled series-2.3.3'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.transfer_cache "$1" "build/box-$1.json" --box || exit 1
+  python3 -m research.shards.large.transfer_report "$1" "build/box-$1.json" --box
+done
+```
+
+The unit test independently enumerates 256 corners for each of
+20 small profiles and checks the exact order and split decision.

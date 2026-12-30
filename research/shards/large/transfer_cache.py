@@ -1,4 +1,4 @@
-"""D129–134. Pair each source scout with fresh released-wheel targets."""
+"""D129–138. Pair each source scout with fresh released-wheel targets."""
 
 import json
 import subprocess
@@ -20,6 +20,7 @@ ENVS = {
     "graph": "nx-3.4.2",
     "numerical": "family-1.16.0",
     "mixed": "series-2.3.2",
+    "pooled": "series-2.3.2",
 }
 ARMS = ["median_full", "live_none", "live_full", "live_large", "live_shared"]
 
@@ -27,7 +28,17 @@ ARMS = ["median_full", "live_none", "live_full", "live_large", "live_shared"]
 COST_ARMS = [*ARMS[:-1], "live_bound", "live_threaded", "live_bounded"]
 
 
-def design(project, cost):
+BOX_ARMS = ["median_full", "live_full", "single_full", "box_full"]
+
+
+def design(project, cost, box=False):
+    if box:
+        if cost:
+            raise ValueError("Conflicting experiments")
+        offset = ("mixed", "graph", "numerical", "pooled").index(project)
+        return 135 + offset, 8111 + offset, BOX_ARMS
+    if project == "pooled":
+        raise ValueError("Pooled requires the box experiment")
     if cost:
         offset = ("graph", "numerical").index(project)
         return 133 + offset, 7112 + offset, COST_ARMS
@@ -85,8 +96,8 @@ def source(base, project):
     (base / "observed.json").write_bytes(learn.encode(result))
 
 
-def measure(base, project, path, *, cost=False):
-    _, seed, arms = design(project, cost)
+def measure(base, project, path, *, cost=False, box=False):
+    _, seed, arms = design(project, cost, box)
     panel = live.STUDIES[project][0]
     data, expected = study.inputs(project)
     require(expected)
@@ -172,4 +183,10 @@ if __name__ == "__main__":
         if path.exists() or path.with_name(path.name + ".partial").exists():
             raise FileExistsError(path)
         with TemporaryDirectory(dir=ROOT / "build") as tmp:
-            measure(Path(tmp), name, path, cost=sys.argv[-1] == "--cost")
+            measure(
+                Path(tmp),
+                name,
+                path,
+                cost="--cost" in sys.argv,
+                box="--box" in sys.argv,
+            )

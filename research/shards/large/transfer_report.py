@@ -17,8 +17,10 @@ from .learn_report import blocks
 from .transfer_cache import OLD, design
 
 
-def archive(project, cost=False):
+def archive(project, cost=False, box=False):
     prefix = "import_cost" if cost else "transfer_cache"
+    if box:
+        prefix = "box"
     with gzip.open(HERE / f"{prefix}_{project}.json.gz", "rt") as f:
         return json.load(f)
 
@@ -73,8 +75,8 @@ def audit_cache(entries, row):
                 raise ValueError("Writer drift")
 
 
-def verify(result, project, cost=False):
-    _, seed, arms = design(project, cost)
+def verify(result, project, cost=False, box=False):
+    _, seed, arms = design(project, cost, box)
     if cost and int(max(fit(archive("index")["rows"]))) != import_cache.CUTOFF:
         raise ValueError("D129 cutoff drift")
     data, target = study.inputs(project)
@@ -128,11 +130,14 @@ def verify(result, project, cost=False):
             )
             shared = False
         else:
-            files, shared = live.dispatch(compact, "robust")
+            plans = {"live": live.dispatch(compact, "robust")}
+            if box:
+                plans.update({m: live.dispatch(compact, m) for m in ("box", "single")})
         for arm, item in row.items():
             t = item["job"]
             load = item["load_ns"]
-            is_live = arm.startswith("live")
+            policy = arm.split("_")[0]
+            is_live = policy != "median"
             if (
                 type(load) is not int
                 or load < 0
@@ -140,6 +145,8 @@ def verify(result, project, cost=False):
             ):
                 raise ValueError("Read cost drift")
             if is_live:
+                if not feedback:
+                    files, shared = plans[policy]
                 if (
                     t["features"] != known["features"]
                     or not 0 < t["route_ns"] < t["publish_ns"]
@@ -173,13 +180,41 @@ def verify(result, project, cost=False):
     return data
 
 
-def render(result, project, cost=False):
-    number, _, arms = design(project, cost)
-    data = verify(result, project, cost)
+def plan_changes(data, rows, panel):
+    def initial(plan):
+        order, split = plan
+        return order[: 3 + split], split
+
+    plans = []
+    for row in rows:
+        compact = learn.summary(data["source"]["ids"], panel, row["observed"]["job"])
+        plans.append(
+            {m: live.dispatch(compact, m) for m in ("box", "robust", "single")}
+        )
+    print("""
+Changes out of seven blocks. Initial includes worker order and
+striping. Plan includes subsequent queue order before claims.
+Live uses robust dispatch.
+
+| Candidate | Control | Plan | Initial | Split |
+|:--|:--|--:|--:|--:|""")
+    for a, b in (("box", "single"), ("box", "robust"), ("robust", "single")):
+        pairs = [(p[a], p[b]) for p in plans]
+        any_change = sum(x != y for x, y in pairs)
+        start = sum(initial(x) != initial(y) for x, y in pairs)
+        split = sum(x[1] != y[1] for x, y in pairs)
+        print(f"| {a} | {b} | {any_change} | {start} | {split} |")
+
+
+def render(result, project, cost=False, box=False):
+    number, _, arms = design(project, cost, box)
+    data = verify(result, project, cost, box)
     rows = result["rows"]
     prior = [r["observed"]["record_ns"] + r["observed"]["catalog_ns"] for r in rows]
     inventories = [r["entries"] for r in rows]
-    if cost:
+    if box:
+        note = "All schedulers restore the same eligible files."
+    elif cost:
         note = f"Minimum admitted size for threshold arms {import_cache.CUTOFF + 1:,} bytes."
     else:
         changed = sum(
@@ -192,7 +227,8 @@ def render(result, project, cost=False):
         if project == "index"
         else sum(t["wall_ns"] for t in data["source"]["jobs"])
     ) + result["write_ns"]
-    print(f"# D{number} · {project} cache transfer")
+    title = "independent uncertainty" if box else "cache transfer"
+    print(f"# D{number} · {project} {title}")
     print(
         f"\nSeven scouts matched {len(data['source']['ids']):,} source verdicts and {7 * len(arms)} target jobs matched {len(data['target']['ids']):,} verdicts."
     )
@@ -238,7 +274,13 @@ Paired median savings and wins out of seven.
 
 | Candidate | Control | Target | Pair |
 |:--|:--|--:|--:|""")
-    if cost:
+    if box:
+        pairs = [("box_full", m) for m in arms[:-1]] + [
+            ("live_full", "single_full"),
+            ("single_full", "median_full"),
+            ("live_full", "median_full"),
+        ]
+    elif cost:
         pairs = [("live_bound", m) for m in arms[:4]] + [
             ("live_threaded", "live_full"),
             ("live_bounded", "live_threaded"),
@@ -246,21 +288,31 @@ Paired median savings and wins out of seven.
         ]
     else:
         pairs = [("live_shared", m) for m in arms[:-1]]
-    for a, b in pairs + [
-        ("live_full", "live_none"),
-        ("live_full", "median_full"),
-    ]:
+    if not box:
+        pairs += [
+            ("live_full", "live_none"),
+            ("live_full", "median_full"),
+        ]
+    for a, b in pairs:
         cells = []
         for candidate, control in zip(times[a], times[b]):
             wins, gain, _, _ = live.compare(control, candidate)
             cells.append(f"{gain:.2%} ({wins})")
         print(f"| {a} | {b} | " + " | ".join(cells) + " |")
 
-    def meets(candidate, control):
+    def meets(candidate, control, threshold=0.05):
         wins, gain, _, _ = live.compare(times[control][0], times[candidate][0])
-        return wins >= 4 and gain >= 0.05
+        return wins >= 4 and gain >= threshold
 
-    if cost:
+    if box:
+        passed = meets("box_full", "median_full") and all(
+            meets("box_full", arm, 0.02) for arm in ("single_full", "live_full")
+        )
+        robust = meets("live_full", "single_full", 0.02)
+        print(f"\nBox criterion {'met' if passed else 'missed'}.")
+        print(f"\nRobust versus single criterion {'met' if robust else 'missed'}.")
+        plan_changes(data, rows, live.STUDIES[project][0])
+    elif cost:
         passed = (
             meets("live_bound", "live_full")
             and live.compare(times["live_large"][0], times["live_bound"][0])[1] >= -0.02
@@ -316,9 +368,11 @@ Plan and process sum workers. Phase and residual use the longest worker.
 if __name__ == "__main__":
     project = sys.argv[1]
     cost = sys.argv[-1] == "--cost"
-    args = sys.argv[2:-1] if cost else sys.argv[2:]
+    box = sys.argv[-1] == "--box"
+    args = sys.argv[2:-1] if cost or box else sys.argv[2:]
     render(
-        json.loads(Path(args[0]).read_bytes()) if args else archive(project, cost),
+        json.loads(Path(args[0]).read_bytes()) if args else archive(project, cost, box),
         project,
         cost,
+        box,
     )

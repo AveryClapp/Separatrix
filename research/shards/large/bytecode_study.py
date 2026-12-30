@@ -35,7 +35,7 @@ def inputs(project):
         data = literal_report.archive(project, True)
         literal_report.verify(data, project, True)
         return data, dependency.PINS
-    if project not in (*PANELS, *HANDOFF_PANELS):
+    if project not in (*PANELS, *HANDOFF_PANELS, "pooled"):
         raise ValueError("Unknown project")
     return live.history(
         project, live.archive(project) if project == "mixed" else {}
@@ -55,7 +55,7 @@ def footprint(prefix):
 
 def job(base, panel, ref, feedback, policy, cache):
     start = clock()
-    path = base / (policy + ".json")
+    path = base / ("median.json" if policy == "median" else "live.json")
     profile = (
         json.loads(path.read_bytes()) if policy == "median" or not feedback else None
     )
@@ -79,7 +79,9 @@ def job(base, panel, ref, feedback, policy, cache):
             ref,
             "stream_bytes",
             panel,
-            dispatch=partial(live.dispatch, profile, "robust"),
+            dispatch=partial(
+                live.dispatch, profile, "robust" if policy == "live" else policy
+            ),
             bytecode=cache,
             stable_examples=panel == MIXED_PANEL,
         )

@@ -26,21 +26,46 @@ STUDIES = {**PRIOR, "mixed": mixed.STUDY}
 METHODS = ["median", "scout", "single", "robust"]
 
 
+def box(profile):
+    """Maximize each work share over independent file intervals (D135)."""
+    low, high, setup = {}, {}, {}
+    for f, row in profile.items():
+        n, c = row[:2]
+        small, large = sorted((50 * n, min(c, 500 * n)))
+        low[f] = sum(row[2:4]) + small
+        high[f] = max(2 * max(row[2:4]), 3 * max(row[4:])) + large
+        setup[f] = large
+    base = sum(low.values())
+    shares = {f: Fraction(high[f], base - low[f] + high[f]) for f in profile}
+    files = sorted(profile, key=shares.get, reverse=True)
+    leader = files[0]
+    others = base - low[leader]
+    residues = profile[leader][4:]
+    total = sum(residues)
+    largest = high[leader] - total + max(residues)
+    average = (1 + Fraction(2 * setup[leader], others + total + setup[leader])) / 3
+    split = max(shares[files[1]], Fraction(largest, others + high[leader]), average)
+    return files, split < max(Fraction(1, 3), shares[leader])
+
+
 def dispatch(profile, method):
-    if len(profile) < 4 or method not in ("single", "robust"):
+    if len(profile) < 4 or method not in ("single", "robust", "box"):
         raise ValueError("Invalid live model")
+    for row in profile.values():
+        if (
+            len(row) != 7
+            or any(type(v) is not int or v < 0 for v in row)
+            or row[0] == 0
+            or sum(row[2:4]) != sum(row[4:])
+        ):
+            raise ValueError("Invalid residue sums")
+    if method == "box":
+        return box(profile)
     scenarios = []
     for observed in range(1 + int(method == "robust")):
         setup = {}
         costs = {}
         for f, row in profile.items():
-            if (
-                len(row) != 7
-                or any(type(v) is not int or v < 0 for v in row)
-                or row[0] == 0
-                or sum(row[2:4]) != sum(row[4:])
-            ):
-                raise ValueError("Invalid residue sums")
             n, c = row[:2]
             setup[f] = min(c, 500 * n) if observed else 50 * n
             costs[f] = sum(row[2:4]) + setup[f]
