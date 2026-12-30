@@ -37,3 +37,14 @@ Protocol timing covers pytest work between entering and leaving the
 item hook. That includes reporting, fixture orchestration and plugin
 work outside the phase timers. Its attribution to an individual item
 can depend on ordering and neighboring items.
+
+## Interpretation
+
+[Protocol beam](PROTOCOL_RESULTS.md) won all seven warm pairs against
+each control. Its paired median speedup was 1.186× against the original
+beam, 1.037× against full protocol hybrid and 1.029× against cyclic.
+The two strongest comparisons missed the 5% decision threshold. Cyclic
+also remained the clear cold winner. The protocol model left categorical
+tests on one worker and moved its other files elsewhere. The observed
+gain includes both changed placement and timing inputs. The repeats
+share an already observed target, and no default was changed.

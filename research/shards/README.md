@@ -180,3 +180,13 @@ A [static map](large/STATIC.md) copied from D28 with round-robin
 assignment within each file [matched routed hybrid](large/STATIC_RESULTS.md).
 Both beat full cyclic collection in all seven pairs on the same panel.
 The known split accounts for the observed gain within measurement noise.
+
+## D30–D31 · pandas groupby transfer
+
+The [bounded file planner](large/GROUPBY.md) lost every initial pair
+on 11,084 pandas items. Inspection showed substantial pytest overhead
+outside phase timers on skipped or expected-failure cases. Using
+[whole protocol observations](large/PROTOCOL_COST.md) on the same
+target reversed the loss. It won seven of seven warm pairs versus
+individual hybrid with a 1.037× paired median speedup. The 5% criterion
+was missed. Calibration cost 23.36 s and cyclic remained fastest cold.

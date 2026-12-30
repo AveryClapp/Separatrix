@@ -399,3 +399,17 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["beam"]["routes"].clear()
         with self.assertRaisesRegex(ValueError, "Invalid route"):
             audit(data)
+
+    def test_overhead_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.overhead_report import HERE, archive, audit, render
+
+        rows = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(rows)
+        self.assertEqual(report.getvalue(), (HERE / "PROTOCOL_RESULTS.md").read_text())
+        rows[0]["protocol_beam"]["routes"].clear()
+        with self.assertRaisesRegex(ValueError, "Invalid route"):
+            audit(rows)
