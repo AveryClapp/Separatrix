@@ -43,3 +43,29 @@ python-dateutil 2.9.0.post0 and its dependency six 1.17.0. Retain all
 tests and assertions. Isolate the working directory of every process
 since the wheel's pytest configuration writes a relative XML report.
 All other settings and decision criteria remain frozen.
+
+## Reproduction
+
+Use disposable environments without credentials. The commands below
+reproduce the amended benchmark with both versions of pandas. Upstream
+pytest configuration, skips and XML output remain enabled. Each worker
+gets its own directory. Installation and the serial verification run
+are separate from the reported job wall.
+
+```sh
+for v in 2.3.2 2.3.3; do
+  uv venv --python 3.12.16 "build/series-$v"
+  sed "s/pandas==2.3.2/pandas==$v/;s/python-dateutil==4.0.0/python-dateutil==2.9.0.post0/" research/shards/large/pandas-requirements.txt > "build/series-$v.txt"
+  uv pip install --python "build/series-$v/bin/python" -r "build/series-$v.txt" six==1.17.0
+done
+build/series-2.3.2/bin/python -m research.shards.large.series build/series-local
+build/series-2.3.3/bin/python -m research.shards.large.series build/series-local
+python3 -m research.shards.large.series_report build/series-local
+```
+
+The following checks use only the Python standard library.
+
+```sh
+python3 -m research.shards.large.series_report | diff - research/shards/large/SERIES_RESULTS.md
+python3 -m unittest research.shards.test_sharding
+```

@@ -71,7 +71,7 @@ def local_plan(source, ids, method, routes):
             for i, j in enumerate(indices):
                 shards[workers[i % len(workers)]].append(j)
         return [sorted(s) for s in shards]
-    dispatch = 0 if method == "protocol_beam" else 50
+    dispatch = 0 if method in ("protocol_beam", "point") else 50
     mapped = extended_ids(source["ids"], ids)
     vectors = []
     for sample in source["samples"]:

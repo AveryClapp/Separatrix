@@ -63,7 +63,10 @@ def table(rows, groups, cost, routes, methods):
             else 3 * n
         )
         values = [
-            [r[m].get("route_ns", 0), *metrics(r[m], 0 if m == "cyclic" else cost)[1:]]
+            [
+                r[m].get("route_ns", 0),
+                *metrics(r[m], 0 if m in ("cyclic", "bytes") else cost)[1:],
+            ]
             for r in rows
         ]
         print(

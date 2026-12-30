@@ -45,6 +45,34 @@ GROUPBY_PANEL = (
         ]
     ],
 )
+SERIES_PANEL = (
+    "pandas",
+    [
+        f"tests/series/methods/test_{name}.py"
+        for name in [
+            "align",
+            "astype",
+            "clip",
+            "compare",
+            "convert_dtypes",
+            "describe",
+            "diff",
+            "drop",
+            "dropna",
+            "fillna",
+            "interpolate",
+            "isin",
+            "map",
+            "nlargest",
+            "quantile",
+            "rank",
+            "reindex",
+            "replace",
+            "sort_index",
+            "sort_values",
+        ]
+    ],
+)
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -85,6 +113,9 @@ def execute(
     files_subset=None,
 ):
     key = f"inline-{inline['worker']}" if inline else order[0] if order else "all"
+    if project == SERIES_PANEL:
+        base = base / str(key)
+        base.mkdir(exist_ok=True)
     report = base / f"report-{key}.json"
     report.write_text(json.dumps(inline if inline else order))
     env = dict(
@@ -120,7 +151,7 @@ def execute(
         pkg,
         *[pkg / f for f in files],
     ]
-    if project in (FFT_PANEL, NDIMAGE_PANEL, GROUPBY_PANEL):
+    if project in (FFT_PANEL, NDIMAGE_PANEL, GROUPBY_PANEL, SERIES_PANEL):
         cmd.extend(["-p", "research.shards.large.fft_seed"])
     if protocol:
         cmd.extend(["-p", "research.shards.large.protocol"])
