@@ -749,6 +749,8 @@ def execute(
         *SKLEARN_PANELS,
     ):
         cmd.extend(["-p", "research.shards.large.fft_seed"])
+    if inline and "stream" in inline:
+        cmd.extend(["-p", "research.shards.large.stream_runner"])
     if project == LARGE_PANEL and inline and not inline.get("natural_registration"):
         cmd.extend(["-p", "research.shards.large.decimal_setup"])
     if project == COLD_NUMPY_PANEL and inline:
@@ -810,6 +812,8 @@ def execute(
         result["execution"] = [ids[i] for i in selected]
     if inline:
         result.update(shards=raw["shards"], plan_ns=raw["plan_ns"])
+        if "stream" in inline:
+            result.update(claims=raw["claims"], collect_ns=raw["collect_ns"])
         if "queue" in inline:
             result.update({k: raw[k] for k in ("batches", "claims", "dispatch_ns")})
     if protocol:

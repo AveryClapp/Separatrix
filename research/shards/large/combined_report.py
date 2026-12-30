@@ -7,7 +7,7 @@ from pathlib import Path
 from random import Random
 from statistics import median
 
-from . import cold_stripe, registry, slope, stripe
+from . import cold_stripe, registry, slope, stream, stripe
 from .combined import METHODS, fixed, histories, policy, references, study
 from .forward_report import HERE, audit_job, check
 from .replica_report import local_plan, lpt, planner
@@ -45,7 +45,7 @@ def verify(data, project):
         if any(run[k] != ref[k] for k in ref):
             raise ValueError("Serial reference drift")
         check(run, len(ref["ids"]))
-    if project in ("cold_stripe", "transfer"):
+    if project in ("cold_stripe", "transfer", "stream", "giant"):
         features = {
             f: v
             for p in pairs
@@ -68,7 +68,22 @@ def verify(data, project):
             for j, t in zip(parts, jobs):
                 source = sources[j]
                 ids = refs[j]["ids"]
-                if method in ("cyclic", "median"):
+                if method in stream.POLICIES:
+                    values = (
+                        {f: v[:1] for f, v in features.items()}
+                        if method == "stream_bytes"
+                        else features
+                    )
+                    if (
+                        t["features"] != values
+                        or not 0 < t["route_ns"] < t["publish_ns"]
+                    ):
+                        raise ValueError("Stream feature or planning drift")
+                    files = stream.order(panels[2], values, method)
+                    expected = stream.replay(
+                        ids, files, method == "stream_top", t["trace"], t["runs"]
+                    )
+                elif method in ("cyclic", "median"):
                     expected = planner(source, ids, method)
                 else:
                     if method == "bytes":
@@ -156,6 +171,8 @@ def render(data, project):
             "registry": "# D75 · pandas registration affinity",
             "transfer": "# D78 · pandas conversions and windows",
             "cold_stripe": "# D77 · cold stripes on pandas arithmetic and time",
+            "stream": "# D79 · file dispatch on conversions and windows",
+            "giant": "# D80 · file dispatch on arithmetic and time",
             "stripe": "# D76 · pandas arithmetic and time",
             "delta": "# D71 · pandas incremental planning replay",
         }[project]
@@ -174,7 +191,7 @@ def render(data, project):
         method = m.removeprefix("split_")
         cost = (
             0
-            if method in ("cyclic", "bytes", *cold_stripe.COLD)
+            if method in ("cyclic", "bytes", *cold_stripe.COLD, *stream.POLICIES)
             else full
             if method in ("median", "lpt")
             else first
@@ -209,6 +226,11 @@ def render(data, project):
     if project == "transfer":
         comparisons = [(m, "static_single") for m in methods if m != "static_single"]
         comparisons += [(m, "adaptive") for m in ("median", "lpt_one")]
+    if project in ("stream", "giant"):
+        comparisons = [(m, "stream_top") for m in methods[:-1]]
+        comparisons += [
+            (m, "stream") for m in ("median", "lpt_one", "slack", "stream_bytes")
+        ]
     for a, b in comparisons:
         ratios = [r[a]["wall_ns"] / r[b]["wall_ns"] for r in rows]
         print(
@@ -220,7 +242,21 @@ def render(data, project):
         print(
             f"\nCollection alone on the unprimed consumer worker took {diagnostic['wall_ns'] / 1e6:.2f} ms. Its {len(diagnostic['ids'])} items omitted only `{registry.EXTRA}`. This diagnostic is separate from timed jobs."
         )
-    if project in ("stripe", "cold_stripe", "transfer"):
+    if project in ("stream", "giant"):
+        print(
+            "\nCollection times sum all file collections on the longest-running worker, included in residual.\n"
+        )
+        print("| Method | File collections | Collection (ms) |")
+        print("|:--|--:|--:|")
+        for m in stream.POLICIES:
+            workers = [r[m]["jobs"][0]["runs"] for r in rows]
+            totals = [
+                sum(max(group, key=lambda t: t["process_ns"])["collect_ns"])
+                for group in workers
+            ]
+            count = sum(len(w["collect_ns"]) for w in workers[0])
+            print(f"| {m} | {count} | {median(totals) / 1e6:.2f} |")
+    if project in ("stripe", "cold_stripe", "transfer", "stream", "giant"):
         rate = slope.estimate([p["source"]["jobs"][0] for p in pairs])
         print(
             f"\nFitted overhead was {rate} µs per item. Counts include replicas. Spread is median longest minus shortest process time.\n"
@@ -236,6 +272,12 @@ def render(data, project):
                 if routes
                 else [3] * len(ids)
             )
+            if m in stream.POLICIES:
+                files = stream.order(study(project)[2][2], jobs[0]["features"], m)
+                copies = [
+                    3 if m == "stream_top" and n.split("::", 1)[0] == files[0] else 1
+                    for n in ids
+                ]
             spreads = []
             for t in jobs:
                 times = [r["process_ns"] for r in t["runs"]]

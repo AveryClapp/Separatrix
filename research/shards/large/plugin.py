@@ -13,6 +13,8 @@ data = {"ids": [], "reports": []}
 
 @pytest.hookimpl(trylast=True)
 def pytest_collection_modifyitems(items):
+    if data.get("stream"):
+        return
     data["ids"] = [t.nodeid for t in items]
     order = json.loads(path.read_text())
     if isinstance(order, dict):

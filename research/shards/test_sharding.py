@@ -1728,6 +1728,34 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_stream_file_claims(self):
+        from .large.stream import order, replay
+
+        files = list("abcde")
+        ids = ["a::0", "a::1", "a::2", "a::3", "b::0", "c::0", "d::0", "e::0"]
+        values = {f: [1, 1, 1] for f in files}
+        self.assertEqual(order(("x", files), values, "stream"), files)
+        values["c"][2] = 3
+        self.assertEqual(order(("x", files), values, "stream_top")[0], "c")
+        runs = [
+            {
+                "claims": [0] if w == 1 else [],
+                "collect_ns": [3] * (2 + (w == 1)),
+                "plan_ns": 1,
+                "process_ns": 15,
+            }
+            for w in range(3)
+        ]
+        self.assertEqual(
+            replay(ids, files, True, [1], runs), [[0, 3, 4], [1, 5, 7], [2, 6]]
+        )
+        for trace in ([], [0], [1, 1], [3], [True]):
+            with self.assertRaises(ValueError):
+                replay(ids, files, True, trace, runs)
+        runs[1]["collect_ns"][0] = 15
+        with self.assertRaisesRegex(ValueError, "File claim"):
+            replay(ids, files, True, [1], runs)
+
     def test_transfer_stripe_archive(self):
         import io
         from contextlib import redirect_stdout

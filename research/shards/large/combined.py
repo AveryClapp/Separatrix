@@ -15,6 +15,7 @@ from . import (
     residual_report,
     slack_report,
     slope,
+    stream,
     stripe,
 )
 from .crossing import exhaustive_step_search, improve
@@ -67,6 +68,18 @@ METHODS = [
 
 
 def study(project):
+    if project in ("stream", "giant"):
+        target, _, panels, report, names, _ = study(
+            "transfer" if project == "stream" else "stripe"
+        )
+        return (
+            target,
+            2104 if project == "stream" else 2105,
+            panels,
+            report,
+            names,
+            stream.METHODS,
+        )
     if project == "transfer":
         return (
             STUDIES["pandas"][0],
@@ -182,7 +195,9 @@ def measure(base, project):
         row = {}
         for method in order:
             start = clock()
-            if method in cold_stripe.COLD:
+            if method in stream.POLICIES:
+                jobs = [stream.trial(base, refs[2], method, panels[2])]
+            elif method in cold_stripe.COLD:
                 jobs = [cold_stripe.job(base, refs[2], method, panels[2])]
             elif method in stripe.WIDTHS:
                 jobs = [
