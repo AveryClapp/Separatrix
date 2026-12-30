@@ -47,3 +47,21 @@ blocks at 1.145× and intact byte dispatch at 1.266×. Its ratio
 to unconditional striping was 1.004× with five wins. Adaptive
 width won warm in every block but needed 12.14 s of calibration.
 Pilot had the lowest standalone scratch median at 7.619 s.
+
+## D85 result
+
+[All 56 jobs](COMBINED_PILOT_WINDOW.md) preserved 22,078 cases.
+Neither rule replicated the 978-item file. Pilot beat warm hybrid
+in seven blocks at 1.185× and remained within 2% of both fixed
+dispatch variants on paired median wall. Intact byte dispatch was
+fastest cold at 5.384 s, followed by eager at 5.391 s and pilot at
+5.407 s. One-profile LPT was fastest warm at 5.315 s.
+
+## D87 transfer protocol
+
+Before reading D86 results, freeze a cross-project replay of the
+same eight methods and thresholds on [D81's SciPy panel](STREAM.md)
+with the D81 environments and references, seed 2111. This tests
+whether one rule can transfer to a suite with a different overhead
+profile. The SciPy manifests were already studied. Keep this result
+separate from the original three-panel criterion.
