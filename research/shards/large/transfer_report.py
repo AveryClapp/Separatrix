@@ -7,7 +7,16 @@ from pathlib import Path
 from statistics import median
 
 from . import bytecode_study as study
-from . import exposure, import_cache, learn, literal, literal_report, live, stream
+from . import (
+    exposure,
+    import_cache,
+    learn,
+    literal,
+    literal_report,
+    live,
+    prefetch,
+    stream,
+)
 from .bytecode_report import check_properties, metrics
 from .combined_report import replay_stream
 from .dependency_report import first
@@ -33,7 +42,7 @@ def volume(entries, names):
     return sum(entries[n][0] for n in names)
 
 
-def audit_cache(entries, row):
+def audit_cache(entries, row, prior=None):
     if not entries or list(entries) != sorted(entries):
         raise ValueError("Invalid manifest")
     for name, values in entries.items():
@@ -53,12 +62,18 @@ def audit_cache(entries, row):
         raise ValueError("Invalid full reuse")
     for arm, item in row.items():
         rule = arm.split("_")[1]
-        selection = import_cache.choose(entries, rule)
+        if rule in ("early", "lexical"):
+            selection = prefetch.select(entries, rule, prior)
+            prefetch.audit(item, selection, eligible)
+        else:
+            selection = import_cache.choose(entries, rule)
         if rule in ("large", "shared") and 2 * volume(entries, selection) > volume(
             entries, entries
         ):
             raise ValueError("Over budget")
-        if item["linked"] != [n for n in selection if n in eligible]:
+        if rule not in ("early", "lexical") and item["linked"] != [
+            n for n in selection if n in eligible
+        ]:
             raise ValueError("Inconsistent cache admission")
         files, size = item["cache"]
         if (
@@ -81,10 +96,17 @@ def audit_cache(entries, row):
 
 
 def verify(
-    result, project, cost=False, box=False, rates=False, intact=False, grouped=False
+    result,
+    project,
+    cost=False,
+    box=False,
+    rates=False,
+    intact=False,
+    grouped=False,
+    overlap=False,
 ):
-    _, seed, arms = design(project, cost, box, rates, intact, grouped)
-    if (cost or grouped) and int(
+    _, seed, arms = design(project, cost, box, rates, intact, grouped, overlap)
+    if (cost or grouped or overlap) and int(
         max(fit(archive("index")["rows"]))
     ) != import_cache.CUTOFF:
         raise ValueError("D129 cutoff drift")
@@ -117,7 +139,7 @@ def verify(
     source_features = rows[0]["observed"]["job"]["features"]
     targets = [r["targets"] for r in rows]
     for i, row in enumerate(blocks(targets, seed, arms)):
-        audit_cache(rows[i]["entries"], row)
+        audit_cache(rows[i]["entries"], row, rows[i]["observed"].get("order"))
         observed = rows[i]["observed"]
         job = observed["job"]
         if (
@@ -147,7 +169,7 @@ def verify(
             plans = {"live": live.dispatch(compact, "robust")}
             if intact:
                 plans["intact"] = live.dispatch(compact, "intact")
-            if grouped:
+            if grouped or overlap:
                 plans["single"] = live.dispatch(compact, "single")
             if box or intact:
                 plans.update({m: live.dispatch(compact, m) for m in ("box", "single")})

@@ -1,4 +1,4 @@
-"""D129–144. Pair each source scout with fresh released-wheel targets."""
+"""D129–146. Pair each source scout with fresh released-wheel targets."""
 
 import json
 import subprocess
@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter_ns as clock
 
 from . import bytecode_study as study
-from . import chain, exposure, import_cache, learn, live, stream
+from . import chain, exposure, import_cache, learn, live, prefetch, stream
 from .datetime_reference import OLD
 from .run import ROOT, execute
 
@@ -31,7 +31,22 @@ COST_ARMS = [*ARMS[:-1], "live_bound", "live_threaded", "live_bounded"]
 BOX_ARMS = ["median_full", "live_full", "single_full", "box_full"]
 
 
-def design(project, cost, box=False, rates=False, intact=False, grouped=False):
+def design(
+    project, cost, box=False, rates=False, intact=False, grouped=False, overlap=False
+):
+    if overlap:
+        if cost or box or rates or intact or grouped:
+            raise ValueError("Conflicting experiments")
+        i = ("index", "graph").index(project)
+        policy = "live" if project == "index" else "single"
+        return (
+            145 + i,
+            9115 + i,
+            [
+                "median_early",
+                *(policy + "_" + r for r in ("full", "compact", "lexical", "early")),
+            ],
+        )
     if grouped:
         if cost or box or rates or intact:
             raise ValueError("Conflicting experiments")
@@ -107,6 +122,9 @@ def source(base, project):
     site = Path(sysconfig.get_path("platlib"))
     entries = import_cache.catalog(prefix, site, job)
     (base / "manifest.json").write_bytes(learn.encode(entries))
+    if "--prefetch" in sys.argv:
+        order = prefetch.order(entries, prefix, site)
+        (base / "order.json").write_bytes(learn.encode(order))
     cataloged = clock()
     if sys.argv[-1] == "--serial":
         oracle = execute(base, panel, reference=ref, stable_examples=stable)
@@ -120,6 +138,8 @@ def source(base, project):
         "oracle": oracle,
         "packages": expected,
     }
+    if "--prefetch" in sys.argv:
+        result["order"] = order
     (base / "observed.json").write_bytes(learn.encode(result))
 
 
@@ -133,8 +153,9 @@ def measure(
     rates=False,
     intact=False,
     grouped=False,
+    overlap=False,
 ):
-    _, seed, arms = design(project, cost, box, rates, intact, grouped)
+    _, seed, arms = design(project, cost, box, rates, intact, grouped, overlap)
     panel = live.STUDIES[project][0]
     data, expected = study.inputs(project)
     require(expected)
@@ -177,6 +198,8 @@ def measure(
                 folder,
                 "--source",
             ]
+            if overlap:
+                cmd.append("--prefetch")
             if rates:
                 cmd.append("--exposure")
             if i == 0:
@@ -192,6 +215,11 @@ def measure(
                 policy, rule = arm.split("_")
                 with TemporaryDirectory(dir=folder) as tmp2:
                     prefix = Path(tmp2)
+                    if rule in ("early", "lexical"):
+                        row[arm] = prefetch.trial(
+                            folder, panel, ref, feedback, policy, rule, prefix, old_site
+                        )
+                        continue
                     start = clock()
                     linked = []
                     if rule != "none":
@@ -231,4 +259,5 @@ if __name__ == "__main__":
                 rates="--exposure" in sys.argv,
                 intact="--intact" in sys.argv,
                 grouped="--directory" in sys.argv,
+                overlap="--prefetch" in sys.argv,
             )

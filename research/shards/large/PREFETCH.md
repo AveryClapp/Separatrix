@@ -49,3 +49,19 @@ Require four wins and 2% median target savings against serial
 cutoff on both panels, plus four wins and 5% earlier first failed
 call on index. Require four wins and 2% target savings separately
 against lexical to credit ordering. Retain every miss.
+
+## Reproduction
+
+Follow [D141](DIRECTORY.md) with local immutable wheels. Relative
+order is retained in place of absolute filesystem timestamps.
+An offline audit can check order coverage and which files were
+eligible, linked or collided. Repeating timestamp observation and
+checking source bytes requires the actual installations.
+
+```sh
+for spec in 'index d33-env' 'graph nx-3.5'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.transfer_cache "$1" "build/early-$1.json" --prefetch || exit 1
+  python3 -m research.shards.large.prefetch_report "$1" "build/early-$1.json"
+done
+```

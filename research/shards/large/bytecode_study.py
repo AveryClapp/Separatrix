@@ -53,7 +53,7 @@ def footprint(prefix):
     return [len(files), sum(p.stat().st_size for p in files)]
 
 
-def job(base, panel, ref, feedback, policy, cache):
+def job(base, panel, ref, feedback, policy, cache, *, count_cache=True):
     start = clock()
     path = base / ("median.json" if policy == "median" else "live.json")
     profile = (
@@ -96,7 +96,11 @@ def job(base, panel, ref, feedback, policy, cache):
             bytecode=cache,
             stable_examples=panel == MIXED_PANEL,
         )
-    return {"job": t, "load_ns": load, "cache": footprint(cache[1])}
+    return {
+        "job": t,
+        "load_ns": load,
+        "cache": footprint(cache[1]) if count_cache else None,
+    }
 
 
 def measure(base, project, checkpoint, through, *, handoff=False):

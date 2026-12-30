@@ -1778,6 +1778,38 @@ def test_dynamic(a): pass
             self.assertEqual(choose(entries, rule), ["b.py"])
         self.assertEqual(choose(entries, "threaded"), ["a.py", "b.py"])
 
+    def test_prefetch_order_and_accounting(self):
+        from .large.prefetch import audit, select
+
+        entries = {"b": [15000, 7, 7], "a": [17000, 7, 7], "c": [600, 7, 7]}
+        self.assertEqual(select(entries, "lexical", None), ["a", "b"])
+        self.assertEqual(select(entries, "early", ["b", "c", "a"]), ["b", "a"])
+        with self.assertRaisesRegex(ValueError, "Invalid import order"):
+            select(entries, "early", ["b", "a", "a"])
+        item = {
+            "linked": ["a"],
+            "collisions": ["b"],
+            "cache": [2, 32000],
+            "elapsed_ns": 123,
+            "launch_ns": 6,
+            "restore_ns": 10,
+            "background_ns": 72,
+            "load_ns": 3,
+            "job": {"wall_ns": 110},
+        }
+        audit(item, ["b", "a"], set(entries))
+        for changes in (
+            {"linked": []},
+            {"collisions": ["a"]},
+            {"collisions": ["b", "b"]},
+            {"collisions": ["c"]},
+        ):
+            with self.assertRaisesRegex(ValueError, "admission drift"):
+                audit({**item, **changes}, ["b", "a"], set(entries))
+        for changes in ({"launch_ns": 11}, {"background_ns": 124}, {"elapsed_ns": 122}):
+            with self.assertRaisesRegex(ValueError, "timing drift"):
+                audit({**item, **changes}, ["b", "a"], set(entries))
+
     def test_directory_restore(self):
         import os
         import py_compile

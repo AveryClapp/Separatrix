@@ -58,7 +58,7 @@ def eligible(cache, before, after, name, compiled):
         raise
 
 
-def restore(selected, old, new, source, dest):
+def restore(selected, old, new, source, dest, *, collisions=None):
     groups = {}
     for name in selected:
         label, relative = name.split("/", 1)
@@ -87,12 +87,20 @@ def restore(selected, old, new, source, dest):
                     path = dest / after.relative_to("/")
                     path.mkdir(exist_ok=True, parents=True)
                     target = directory(stack, path)
-                os.link(
-                    compiled,
-                    compiled,
-                    src_dir_fd=cache,
-                    dst_dir_fd=target,
-                    follow_symlinks=False,
-                )
+                try:
+                    os.link(
+                        compiled,
+                        compiled,
+                        src_dir_fd=cache,
+                        dst_dir_fd=target,
+                        follow_symlinks=False,
+                    )
+                except FileExistsError:
+                    if collisions is None or not stat.S_ISREG(
+                        os.stat(compiled, dir_fd=target, follow_symlinks=False).st_mode
+                    ):
+                        raise
+                    collisions.append(name)
+                    continue
                 linked.add(name)
     return [name for name in selected if name in linked]

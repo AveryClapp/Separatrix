@@ -106,3 +106,29 @@ Target completion regressed 1.16%. With the cutoff, 6.06% lower
 restore cost accompanied a 2.06% regression. Both variants missed.
 All 49 targets matched 1,531 verdicts. Single-model dispatch beat
 hybrid in seven blocks by 13.28% with matched directory full.
+
+## D144 · stopped before the first target job
+
+The target serial reference matched. The first source scout on
+pandas 2.3.2 then failed a call in
+`tests/base/test_unique.py::test_unique_bad_unicode[series]`.
+The NumPy array returned by unique had shape (2,) where the
+test expected (1,). The test constructs a Series with two copies
+of a lone surrogate. The upstream test carries a single_cpu mark.
+It is a fixed example outside the D125 Hypothesis policy. The
+source worker was running its normal sequence of claimed files.
+
+The fail-closed worker check stopped measurement before any
+target restore. No complete block or schedule comparison exists
+for this attempt. The failure cannot be attributed to either
+target restore path. Its cause and frequency are unresolved.
+
+## D147 · replication fixed after the D144 stop
+
+Run exactly one fresh invocation of the mixed protocol with
+the original seed, environments and checks. No case exclusions,
+automatic retries or changed expectations. Keep both attempts
+visible even if the failure does not recur. Any complete blocks
+from this replication are conditional on passing the source and
+target checks. They cannot establish general verdict reliability.
+If any verdict drifts again, stop and retain the new diagnostic.
