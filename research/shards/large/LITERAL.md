@@ -52,3 +52,29 @@ phase before timing, then require the same in every scheduled job.
 Record and check both failure types with their timestamps. Report
 time to first failed call as before and first error of either type
 separately. Do not omit cases that fail during setup.
+
+## Reproduction
+
+Use [D32R](SERIES.md) for the source and [D33](DATEUTIL.md) for the
+target. Start with fresh output paths. The D115 target deliberately
+raises on the first unexpected setup error. The extended command
+below records D116 after validating both serial runs. Omit the path
+to the reporter for offline replay.
+
+```sh
+PY=build/d33-env/bin/python
+"$PY" -m research.shards.large.literal series build/literal-series.json
+python3 -m research.shards.large.literal_report series build/literal-series.json
+build/series-2.3.2/bin/python -m research.shards.large.datetime_reference build/literal-dates
+"$PY" -m research.shards.large.datetime_reference build/literal-dates --extended
+"$PY" -m research.shards.large.literal datetime build/literal-dates/live.json
+python3 -m research.shards.large.literal_report datetime build/literal-dates/live.json
+python3 -m research.shards.large.literal_report datetime | diff - research/shards/large/LITERAL_DATETIME.md
+```
+
+The oracle has access to target verdicts solely for checking each
+execution. The reporter replays the ordered file matches saved
+during measurement. Rechecking those bytes requires the same wheel.
+Scratch charges three passing serial runs and loading for the two
+historical methods. This favors a history-free policy when a project
+already has usable IDs. The warm comparison omits those costs.

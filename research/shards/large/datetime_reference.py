@@ -19,23 +19,34 @@ from .run import ROOT, execute
 OLD = {**PINS, "python-dateutil": "2.9.0.post0"}
 
 
-def changed(source, outcomes):
+def changed(source, outcomes, *, extended=False):
     if len(source["ids"]) != len(outcomes) or len(source["outcomes"]) != len(outcomes):
         raise ValueError("Missing verdicts")
     failures = []
+    errors = []
     for node, old, new in zip(source["ids"], source["outcomes"], outcomes):
         if old == new:
             continue
+        if extended:
+            if old != [
+                [phase, "passed", False] for phase in ("setup", "call", "teardown")
+            ]:
+                raise ValueError("Unexpected source phases")
+            if new == [["setup", "failed", False], ["teardown", "passed", False]]:
+                errors.append(node)
+                continue
         if ["call", "passed", False] not in old or new != [
             ["call", "failed", False] if p == ["call", "passed", False] else p
             for p in old
         ]:
             raise ValueError(f"Unexpected verdict drift for {node}")
         failures.append(node)
-    return failures
+    if extended and (len(failures), len(errors)) != (133, 44):
+        raise ValueError("Failure count drift")
+    return failures, errors
 
 
-def discover(base, source):
+def discover(base, source, extended):
     report = base / "oracle.json"
     report.write_text("null")
     pkg = Path(sysconfig.get_path("platlib")) / PANEL[0]
@@ -45,6 +56,7 @@ def discover(base, source):
         PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
         PYTHONDONTWRITEBYTECODE="1",
         PYTHONHASHSEED="0",
+        PYTEST_ADDOPTS="",
         D22_REPORT=str(report),
         OPENBLAS_NUM_THREADS="1",
         OMP_NUM_THREADS="1",
@@ -79,16 +91,18 @@ def discover(base, source):
     if raw["ids"] != source["ids"] or list(phases) != source["ids"]:
         raise ValueError("Serial ID drift")
     ref = {"ids": source["ids"], "outcomes": list(phases.values())}
-    failures = changed(source, ref["outcomes"])
+    failures, errors = changed(source, ref["outcomes"], extended=extended)
+    if [n for n, _ in raw.get("setup_failures", [])] != errors:
+        raise ValueError("Serial setup drift")
     if [n for n, _ in raw.get("failures", [])] != failures or proc.returncode != int(
         bool(failures)
     ):
         raise ValueError("Serial failure drift")
     repeat = execute(base, PANEL, reference=ref, feedback_start=clock())
-    return {**ref, "repeat": repeat, "failures": failures}
+    return {**ref, "repeat": repeat, "failures": failures, "errors": errors}
 
 
-def main(folder):
+def main(folder, extended):
     pins = {p: version(p) for p in PINS}
     if pins not in (OLD, PINS):
         raise ValueError("Package drift")
@@ -101,7 +115,9 @@ def main(folder):
         result = (
             calibrate(base, PANEL)
             if pins == OLD
-            else discover(base, json.loads((folder / "source.json").read_bytes()))
+            else discover(
+                base, json.loads((folder / "source.json").read_bytes()), extended
+            )
         )
     print(len(result["ids"]), len(result.get("failures", [])))
     with path.open("xb") as f:
@@ -109,4 +125,4 @@ def main(folder):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), sys.argv[2:] == ["--extended"])

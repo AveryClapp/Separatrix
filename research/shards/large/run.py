@@ -1016,7 +1016,20 @@ def execute(
             if ["call", "failed", False] in reference["outcomes"][i]
         ]
         stamps = raw.get("failures", [])
-        if proc.returncode != int(bool(failed)) or [n for n, _ in stamps] != failed:
+        setup = [
+            ids[i]
+            for i in selected
+            if ["setup", "failed", False] in reference["outcomes"][i]
+        ]
+        errors = raw.get("setup_failures", [])
+        if [n for n, _ in errors] != setup:
+            raise ValueError("Unexpected setup reports")
+        if errors:
+            result["setup_ns"] = [[n, t - feedback_start] for n, t in errors]
+        if (
+            proc.returncode != int(bool(failed or setup))
+            or [n for n, _ in stamps] != failed
+        ):
             raise ValueError("Unexpected failure reports")
         result["reports_ns"] = [[n, t - feedback_start] for n, t in stamps]
         result["execution"] = [ids[i] for i in selected]

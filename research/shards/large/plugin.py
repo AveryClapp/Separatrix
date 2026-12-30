@@ -72,6 +72,8 @@ def pytest_runtestloop(session):
 def pytest_runtest_logreport(report):
     if report.failed and report.when == "call":
         data.setdefault("failures", []).append([report.nodeid, perf_counter_ns()])
+    if report.failed and report.when == "setup":
+        data.setdefault("setup_failures", []).append([report.nodeid, perf_counter_ns()])
     data["reports"].append(
         [
             report.nodeid,
