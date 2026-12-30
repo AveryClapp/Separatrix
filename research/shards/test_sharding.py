@@ -1167,3 +1167,19 @@ class PlannerTest(TestCase):
             values = {str(i): [100, 12, 1] for i in range(n)}
             chosen = route(values, "priced", ("sample", list(values)))
             self.assertEqual(sum(len(w) == 3 for w in chosen.values()), n - 6)
+
+    def test_priced_conversion_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.slack_report import HERE, archive, render, verify
+
+        data = archive("conversion")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "conversion")
+        self.assertEqual(report.getvalue(), (HERE / "SLACK_CONVERSION.md").read_text())
+        row = data["target"]["rows"][0]
+        self.assertEqual(row["priced"]["routes"], row["single"]["routes"])
+        row["priced"]["route_ns"] = row["priced"]["publish_ns"]
+        with self.assertRaisesRegex(ValueError, "Route drift"):
+            verify(data, "conversion")

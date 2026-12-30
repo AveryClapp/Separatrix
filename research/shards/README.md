@@ -355,3 +355,10 @@ On [10,712 window and resampling cases](large/SLACK_WINDOW.md)
 it beat individual hybrid 7/7 at 1.059×. Sharing a single file won
 cold in six of seven comparisons with the adaptive queue. Whole-file
 LPT had the best warm median on both panels.
+
+## D57–58 · pricing duplicate collection
+
+[Single-file stress scenarios](large/SHOCK_COST.md) beat warm
+individual hybrid [7/7 at 1.162× on conversions](large/SLACK_CONVERSION.md).
+The three cold queue policies chose identical routes. Whole-file LPT
+won warm, while bytes was within 1% of priced on paired median time.
