@@ -563,3 +563,10 @@ SciPy and NetworkX. Paired median ratios ranged from 1.114× to
 1.332× by panel. On held-out NetworkX the learned schedule lost
 all seven comparisons with both fixed collection cost and live
 scout. Scout won all four panels from scratch by median wall time.
+
+## D100–103 · vary the prior job
+
+[Seven different source observations per panel](large/CHAIN.md)
+produced paired two-job savings of 2.42% on indexes, 3.86% on
+SciPy and 0.15% on pooled pandas versus plain scout. NetworkX
+took 3.24% longer. No panel met the 5% criterion.

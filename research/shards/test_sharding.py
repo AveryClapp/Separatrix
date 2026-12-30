@@ -1741,6 +1741,32 @@ def test_dynamic(a): pass
         self.assertEqual(totals(rows, source, "scout"), ([100], [30], [130]))
         self.assertEqual(totals(rows, source, "learned"), ([105], [22], [127]))
 
+    def test_chain_screen(self):
+        from .large.chain import screen
+
+        control = [100] * 4 + [1000] * 3
+        self.assertEqual(screen(control, [95] * 4 + [1100] * 3), (0.05, True))
+        self.assertEqual(screen(control, [96] * 4 + [800] * 3), (0.04, False))
+        with self.assertRaisesRegex(ValueError, "Incomplete pairs"):
+            screen(control, [1])
+
+    def test_chain_archives(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.chain import HERE, archive, render, verify
+
+        for project in ("index", "numerical", "pooled", "graph"):
+            data = archive(project)
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(data, project)
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"CHAIN_{project.upper()}.md").read_text()
+                )
+        data["rows"][0]["fixed"]["load_ns"] = 0
+        with self.assertRaisesRegex(ValueError, "Profile load drift"):
+            verify(data, "graph")
+
     def test_learn_archives(self):
         import io
         from contextlib import redirect_stdout

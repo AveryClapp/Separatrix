@@ -107,6 +107,14 @@ def totals(rows, source, method):
     return prior, target, [a + b for a, b in zip(prior, target)]
 
 
+def screen(control, candidate):
+    if len(control) != 7 or len(candidate) != 7:
+        raise ValueError("Incomplete pairs")
+    pairs = list(zip(control, candidate))
+    savings = median((a - b) / a for a, b in pairs)
+    return savings, sum(b < a for a, b in pairs) >= 4 and savings >= 0.05
+
+
 def render(result, project):
     source = verify(result, project)
     rows = result["rows"]
@@ -152,6 +160,12 @@ def render(result, project):
             print(
                 f"* {a} / {b} {label} {median(ratios):.3f}× [{min(ratios):.3f}, {max(ratios):.3f}], {sum(r > 1 for r in ratios)}/7 wins, {gain / 1e6:.2f} ms saved."
             )
+
+    savings, passed = screen(times["scout"][1], times["learned"][1])
+    change = "less" if savings >= 0 else "more"
+    print(
+        f"\nLearned took {abs(savings):.2%} {change} time at the paired median across two jobs relative to scout. Panel criterion {'met' if passed else 'missed'}."
+    )
 
 
 def archive(project):
