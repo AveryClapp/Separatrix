@@ -73,6 +73,35 @@ SERIES_PANEL = (
         ]
     ],
 )
+RESHAPE_PANEL = (
+    "pandas",
+    [
+        f"tests/{folder}/test_{name}.py"
+        for folder, names in (
+            (
+                "indexing",
+                "at categorical chaining_and_caching check_indexer datetime floats iat iloc indexers indexing loc na_indexing partial scalar",
+            ),
+            (
+                "indexing/multiindex",
+                "chaining_and_caching datetime getitem iloc loc multiindex partial setitem slice sorted",
+            ),
+            (
+                "reshape",
+                "crosstab cut from_dummies get_dummies melt pivot pivot_multilevel qcut union_categoricals util",
+            ),
+            (
+                "reshape/concat",
+                "append append_common categorical concat dataframe datetimes empty index invalid series sort",
+            ),
+            (
+                "reshape/merge",
+                "join merge merge_asof merge_cross merge_index_as_string merge_ordered multi",
+            ),
+        )
+        for name in names.split()
+    ],
+)
 INDEX_PANEL = (
     "pandas",
     [
@@ -235,7 +264,14 @@ def execute(
     feedback_start=None,
 ):
     key = f"inline-{inline['worker']}" if inline else order[0] if order else "all"
-    if project in (SERIES_PANEL, FRAME_PANEL, INDEX_PANEL, LIB_PANEL, *SKLEARN_PANELS):
+    if project in (
+        SERIES_PANEL,
+        FRAME_PANEL,
+        INDEX_PANEL,
+        RESHAPE_PANEL,
+        LIB_PANEL,
+        *SKLEARN_PANELS,
+    ):
         base = base / str(key)
         base.mkdir(exist_ok=True)
     report = base / f"report-{key}.json"
@@ -282,6 +318,7 @@ def execute(
         SERIES_PANEL,
         FRAME_PANEL,
         INDEX_PANEL,
+        RESHAPE_PANEL,
         LIB_PANEL,
         *SKLEARN_PANELS,
     ):

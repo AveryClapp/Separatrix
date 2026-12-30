@@ -718,3 +718,35 @@ class PlannerTest(TestCase):
         next(r for r in runs if r["reports_ns"])["reports_ns"].pop()
         with self.assertRaisesRegex(ValueError, "Failure identity drift"):
             verify(data)
+
+    def test_cold_proxy_invariance(self):
+        from .large.entropy import COLD, features, route
+
+        raw = b"@pytest.mark.parametrize('a',[1,2])\ndef test_one(a): pass\n"
+        self.assertEqual(features(raw)[-1], 3)
+        self.assertEqual(features(raw, compressed_only=True), features(raw)[:2])
+        panel = ("fixture", list("abcde"))
+        values = {f: [i, 6 - i, i * i] for i, f in enumerate(panel[1], 1)}
+        scaled = {
+            f: [v[0] * 20, v[1], v[2] * 100] for f, v in reversed(list(values.items()))
+        }
+        for method in COLD:
+            width = 2 if method == "compressed" else 3
+            expected = route({f: v[:width] for f, v in values.items()}, method, panel)
+            self.assertEqual(
+                route({f: v[:width] for f, v in scaled.items()}, method, panel),
+                expected,
+            )
+            self.assertEqual({ws[0] for ws in expected.values()}, {0, 1, 2})
+        with self.assertRaises(ValueError):
+            route({**values, "b": [1, 2, 0]}, "minimax", panel)
+
+    def test_minimax_uses_manifest_order_for_equal_files(self):
+        from .large.entropy import route
+
+        panel = ("fixture", list("abcde"))
+        values = {f: [400, 100, 5] for f in "edcba"}
+        self.assertEqual(
+            route(values, "minimax", panel),
+            {"a": [0], "b": [1], "c": [2], "d": [0], "e": [1]},
+        )

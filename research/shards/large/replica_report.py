@@ -35,6 +35,7 @@ def audit(
     *,
     methods=METHODS,
     routers=None,
+    static=None,
 ):
     source = audit_history(data, panel, old, new)
     target = data["target"]
@@ -45,6 +46,8 @@ def audit(
     }
     if routers:
         routes.update({m: route(source) for m, route in routers.items()})
+    if static:
+        routes.update(static)
     byte_target = target["rows"][0]["bytes"]
 
     def replay(profile, ids, m):
@@ -82,7 +85,7 @@ def render(data):
     render_table(data, "D36 · NumPy lib transfer")
 
 
-def render_table(data, title, *, methods=METHODS, first_only=()):
+def render_table(data, title, *, methods=METHODS, first_only=(), unprofiled=()):
     prior, target = data["source"], data["target"]
     rows = target["rows"]
     groups = positions(target["ids"])
@@ -110,7 +113,7 @@ def render_table(data, title, *, methods=METHODS, first_only=()):
             if "routes" in t
             else len(target["ids"]) * 3
         )
-        cold = 0 if m in ("bytes", "cyclic") else cost
+        cold = 0 if m in ("bytes", "cyclic", *unprofiled) else cost
         calibration = prior["jobs"][0]["wall_ns"] if m in first_only else history
         values = [
             [
