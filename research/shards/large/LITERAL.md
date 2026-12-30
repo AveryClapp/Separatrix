@@ -33,3 +33,22 @@ against bytes_first and local, with no more than 5% median wall
 regression against either on both panels. Compare to hint on warm
 and cold time separately. No early stop. The same version change
 is shared across both panels, so this tests suite transfer only.
+
+## D115 rejection and D116 extension
+
+D115 stopped before scheduling. The 3,260 source tests calibrated
+successfully, but the target produced setup errors in addition to
+failed calls. A diagnostic repeat counted 44 passed tests changing
+to failed setup with no call and successful teardown, and 133 to
+failed call with successful setup and teardown. This violates the
+frozen call-only rule. Retain D115 as a failed transfer.
+
+D116 is a separate follow-up on the same 26 files. It has already
+seen the counts and a setup error ID. Keep the D115 rule, seed,
+methods, full coverage, source profiles and thresholds. Accept
+only those exact two phase transitions with the observed counts.
+Require two independent target executions to match every ID and
+phase before timing, then require the same in every scheduled job.
+Record and check both failure types with their timestamps. Report
+time to first failed call as before and first error of either type
+separately. Do not omit cases that fail during setup.

@@ -1,0 +1,112 @@
+"""D115. Discover only changed call failures on the new datetime panel."""
+
+import json
+import os
+import subprocess
+import sys
+import sysconfig
+from importlib.metadata import version
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from time import perf_counter_ns as clock
+
+from .dependency import PINS
+from .forward import calibrate
+from .learn import encode
+from .run import DATETIME_PANEL as PANEL
+from .run import ROOT, execute
+
+OLD = {**PINS, "python-dateutil": "2.9.0.post0"}
+
+
+def changed(source, outcomes):
+    if len(source["ids"]) != len(outcomes) or len(source["outcomes"]) != len(outcomes):
+        raise ValueError("Missing verdicts")
+    failures = []
+    for node, old, new in zip(source["ids"], source["outcomes"], outcomes):
+        if old == new:
+            continue
+        if ["call", "passed", False] not in old or new != [
+            ["call", "failed", False] if p == ["call", "passed", False] else p
+            for p in old
+        ]:
+            raise ValueError(f"Unexpected verdict drift for {node}")
+        failures.append(node)
+    return failures
+
+
+def discover(base, source):
+    report = base / "oracle.json"
+    report.write_text("null")
+    pkg = Path(sysconfig.get_path("platlib")) / PANEL[0]
+    env = dict(
+        os.environ,
+        PYTHONPATH=str(ROOT),
+        PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
+        PYTHONDONTWRITEBYTECODE="1",
+        PYTHONHASHSEED="0",
+        D22_REPORT=str(report),
+        OPENBLAS_NUM_THREADS="1",
+        OMP_NUM_THREADS="1",
+        VECLIB_MAXIMUM_THREADS="1",
+    )
+    cmd = [
+        sys.executable,
+        "-m",
+        "pytest",
+        "-q",
+        "--tb=short",
+        "--disable-warnings",
+        "-p",
+        "no:cacheprovider",
+        "-p",
+        "research.shards.large.plugin",
+        "-p",
+        "research.shards.large.fft_seed",
+        "--rootdir",
+        pkg,
+        *[pkg / f for f in PANEL[1]],
+    ]
+    proc = subprocess.run(
+        cmd, check=False, cwd=base, env=env, capture_output=True, timeout=180
+    )
+    if proc.returncode not in (0, 1):
+        raise RuntimeError(proc.stdout[-600:], proc.stderr[-300:])
+    raw = json.loads(report.read_bytes())
+    phases = {}
+    for n, p, outcome, xfail, _ in raw["reports"]:
+        phases.setdefault(n, []).append([p, outcome, xfail])
+    if raw["ids"] != source["ids"] or list(phases) != source["ids"]:
+        raise ValueError("Serial ID drift")
+    ref = {"ids": source["ids"], "outcomes": list(phases.values())}
+    failures = changed(source, ref["outcomes"])
+    if [n for n, _ in raw.get("failures", [])] != failures or proc.returncode != int(
+        bool(failures)
+    ):
+        raise ValueError("Serial failure drift")
+    repeat = execute(base, PANEL, reference=ref, feedback_start=clock())
+    return {**ref, "repeat": repeat, "failures": failures}
+
+
+def main(folder):
+    pins = {p: version(p) for p in PINS}
+    if pins not in (OLD, PINS):
+        raise ValueError("Package drift")
+    folder.mkdir(exist_ok=True)
+    path = folder / ("source.json" if pins == OLD else "target.json")
+    if path.exists():
+        raise FileExistsError(path)
+    with TemporaryDirectory(dir=ROOT / "build") as tmp:
+        base = Path(tmp)
+        result = (
+            calibrate(base, PANEL)
+            if pins == OLD
+            else discover(base, json.loads((folder / "source.json").read_bytes()))
+        )
+    print(len(result["ids"]), len(result.get("failures", [])))
+    with path.open("xb") as f:
+        f.write(encode({"packages": pins, **result}))
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))

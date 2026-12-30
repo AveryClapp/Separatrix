@@ -45,6 +45,37 @@ GROUPBY_PANEL = (
         ]
     ],
 )
+DATETIME_PANEL = (
+    "pandas",
+    [
+        "tests/arrays/datetimes/test_constructors.py",
+        "tests/arrays/datetimes/test_cumulative.py",
+        "tests/arrays/datetimes/test_reductions.py",
+        "tests/indexes/datetimes/test_arithmetic.py",
+        "tests/indexes/datetimes/test_constructors.py",
+        "tests/indexes/datetimes/test_date_range.py",
+        "tests/indexes/datetimes/test_datetime.py",
+        "tests/indexes/datetimes/test_formats.py",
+        "tests/indexes/datetimes/test_freq_attr.py",
+        "tests/indexes/datetimes/test_indexing.py",
+        "tests/indexes/datetimes/test_iter.py",
+        "tests/indexes/datetimes/test_join.py",
+        "tests/indexes/datetimes/test_npfuncs.py",
+        "tests/indexes/datetimes/test_ops.py",
+        "tests/indexes/datetimes/test_partial_slicing.py",
+        "tests/indexes/datetimes/test_pickle.py",
+        "tests/indexes/datetimes/test_reindex.py",
+        "tests/indexes/datetimes/test_scalar_compat.py",
+        "tests/indexes/datetimes/test_setops.py",
+        "tests/indexes/datetimes/test_timezones.py",
+        "tests/scalar/timestamp/test_arithmetic.py",
+        "tests/scalar/timestamp/test_comparisons.py",
+        "tests/scalar/timestamp/test_constructors.py",
+        "tests/scalar/timestamp/test_formats.py",
+        "tests/scalar/timestamp/test_timestamp.py",
+        "tests/scalar/timestamp/test_timezones.py",
+    ],
+)
 SERIES_PANEL = (
     "pandas",
     [
@@ -808,6 +839,7 @@ def execute(
     key = f"inline-{inline['worker']}" if inline else order[0] if order else "all"
     if project in (
         SERIES_PANEL,
+        DATETIME_PANEL,
         FRAME_PANEL,
         INDEX_PANEL,
         RESHAPE_PANEL,
@@ -883,6 +915,7 @@ def execute(
         NDIMAGE_PANEL,
         GROUPBY_PANEL,
         SERIES_PANEL,
+        DATETIME_PANEL,
         FRAME_PANEL,
         INDEX_PANEL,
         RESHAPE_PANEL,
