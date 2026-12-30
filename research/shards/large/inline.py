@@ -1,4 +1,4 @@
-"""D25. Plan from each live worker's own collection and cross-check assignments."""
+"""D25R. Plan from each live worker's own collection and cross-check assignments."""
 
 import json
 import sys
@@ -11,8 +11,8 @@ from time import perf_counter_ns as clock
 
 from .backend import planner
 from .forward import ROOT, SOURCE, TARGET, calibrate, execute, trial
+from .run import FFT_PANEL as PANEL
 
-PANEL = ("scipy", ["fft/tests/test_basic.py", "fft/tests/test_real_transforms.py"])
 METHODS = ["standalone", "hybrid", "matched", "scenario"]
 
 

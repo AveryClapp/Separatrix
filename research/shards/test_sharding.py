@@ -230,3 +230,17 @@ class PlannerTest(TestCase):
             agree(drift, 3)
         with self.assertRaises(ValueError):
             agree(reports(), 4)
+
+    def test_inline_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.inline_report import HERE, audit, read, render
+
+        data = read()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "FFT.md").read_text())
+        data["target"]["rows"][0]["matched"]["runs"][1]["plan_ns"] = 0
+        with self.assertRaisesRegex(ValueError, "Invalid inline timing"):
+            audit(data)

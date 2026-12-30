@@ -20,6 +20,7 @@ FILES = {
     "numpy": ["_core/tests/test_multiarray.py", "_core/tests/test_numeric.py"],
     "scipy": ["signal/tests/test_filter_design.py", "signal/tests/test_signaltools.py"],
 }
+FFT_PANEL = ("scipy", ["fft/tests/test_basic.py", "fft/tests/test_real_transforms.py"])
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -92,10 +93,7 @@ def execute(
         pkg,
         *[pkg / f for f in files],
     ]
-    if isinstance(project, tuple) and project[1] == [
-        "fft/tests/test_basic.py",
-        "fft/tests/test_real_transforms.py",
-    ]:
+    if project == FFT_PANEL:
         cmd.extend(["-p", "research.shards.large.fft_seed"])
     if protocol:
         cmd.extend(["-p", "research.shards.large.protocol"])

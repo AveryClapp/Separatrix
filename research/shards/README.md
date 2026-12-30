@@ -139,3 +139,12 @@ that label raised timing matches from 148 to 12,408 of 12,654 items.
 to 5.39 s and won all seven pairs. Scenario scheduling tied matched
 hybrid. The gain came from reusing better timing estimates on this
 specific release pair. The experiment never used aliases to skip tests.
+
+## D25R · planning during collection
+
+On [SciPy FFT](large/INLINE.md), computing the same assignment inside
+each pytest worker removed a redundant serial collection and gave a
+[1.313× paired warm speedup](large/FFT.md) in seven local pairs.
+The first unseeded experiment was rejected after a numerical failure.
+The repeat fixed NumPy's legacy random stream per test ID. The
+uncertainty-aware policy did not beat matched hybrid on this panel.

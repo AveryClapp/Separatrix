@@ -60,3 +60,25 @@ Keep assertions, tests and tolerances unchanged. Repeat from fresh
 calibration, use the same block seed and abort again on any failure.
 The extra setup is timed. A pass applies only to this controlled input
 stream and does not establish general order independence.
+
+## D25R interpretation
+
+[Controlled results](FFT.md) favor moving planning into the worker.
+With identical matched hybrid assignments, warm wall dropped from
+2.096 s to 1.598 s. Separate collection cost about 509 ms. The median
+paired speedup was 1.313× and all seven pairs favored inline placement.
+Cold wall still exceeded the single serial verification run because three
+calibration runs cost 8.01 s. The serial reference was measured once.
+
+The D24 backend rule did not recover any extra timing history. Here
+the NumPy parameter moved from last to first. Removing a prefix cannot
+reconstruct a trailing parameter. Only 29 of 3,227 names matched, so
+this is a weak test of the value of uncertainty-aware timing. Scenario
+won two pairs against matched hybrid and failed the switch criterion.
+
+Offline verification uses the standard library.
+
+```sh
+python3 -m research.shards.large.inline_report | diff - research/shards/large/FFT.md
+python3 -m unittest research.shards.test_sharding
+```

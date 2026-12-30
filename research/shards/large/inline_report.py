@@ -1,4 +1,4 @@
-"""Verify decentralized worker plans and compute D25 paired wall times."""
+"""Verify decentralized worker plans and compute D25R paired wall times."""
 
 import gzip
 import json
@@ -64,9 +64,9 @@ def render(data):
     skipped = sum(
         any(x[1] == "skipped" for x in phases) for phases in target["outcomes"]
     )
-    print("# D25 · SciPy FFT worker placement")
+    print("# D25R · SciPy FFT worker placement")
     print(
-        f"\n{len(ids)} target items with {skipped} skipped or expected failures. Exact timing matches {len(prior.intersection(ids))}, including backend fallback {len(prior.intersection(mapped))}."
+        f"\n{len(ids)} target items with {skipped} skipped or expected failures. Timing matches totaled {len(prior.intersection(ids))} before and {len(prior.intersection(mapped))} after backend fallback."
     )
     print(
         f"\nSource calibration {cold / 1e6:.1f} ms. Serial verification reference {target['oracle_ns'] / 1e6:.1f} ms."
