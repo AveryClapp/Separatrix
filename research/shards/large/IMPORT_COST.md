@@ -57,3 +57,19 @@ for spec in 'graph nx-3.5' 'numerical family-1.17.0'; do
   python3 -m research.shards.large.transfer_report "$1" "build/cost-$1.json" --cost
 done
 ```
+
+## D133 result
+
+[NetworkX](IMPORT_COST_GRAPH.md) met the serial threshold criterion.
+It restored 492 of 1,214 eligible files (23.82 of 27.05 MiB),
+reducing median restore time from 730 to 283 ms. Paired target
+savings were 10.70% against full in seven wins and 4.01% against
+largest-first in six wins. Largest-first used only 14.27 MiB.
+Including the source job reduced the savings against full to 4.95%.
+
+Threaded full won six times but saved just 3.95%, missing its
+criterion. Applying the cutoff with three threads saved 7.15%
+against threaded full and 3.06% against the serial threshold.
+Under identical serial full reuse, robust placement beat hybrid
+in seven blocks by a median 26.23%. All 49 target runs preserved
+2,244 verdicts.
