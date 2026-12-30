@@ -156,3 +156,24 @@ class PlannerTest(TestCase):
         data["projects"]["numpy"]["rows"][0]["scenario"]["shards"][0].pop()
         with self.assertRaisesRegex(ValueError, "Assignment drift"):
             audit(data)
+
+    def test_release_mapping(self):
+        from .large.forward import METHODS, assign
+
+        source = {
+            "ids": ["a", "b", "gone", "c"],
+            "samples": [
+                {
+                    "us": [9, 40, 12, 8],
+                    "protocol_us": [10, 41, 13, 9],
+                    "process_ns": 90000,
+                }
+                for _ in range(3)
+            ],
+        }
+        target = ["b", "new", "a", "c"]
+        for method in METHODS:
+            self.assertEqual(assign(source, target, method), [[0], [1], [2, 3]])
+        source["samples"][0]["protocol_us"][0] = 100
+        self.assertEqual(assign(source, target, "hybrid"), [[0], [1], [2, 3]])
+        self.assertEqual(assign(source, target, "protocol")[0][0], 2)

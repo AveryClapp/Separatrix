@@ -48,7 +48,9 @@ def plan(samples, method):
     return schedule(tasks, {"suite": setup}, 3, "hybrid")["shards"]
 
 
-def execute(base, project, order=None, reference=None):
+def execute(
+    base, project, order=None, reference=None, *, protocol=False, collect=False
+):
     report = base / f"report-{order[0] if order else 'all'}.json"
     report.write_text(json.dumps(order))
     env = dict(
@@ -79,6 +81,10 @@ def execute(base, project, order=None, reference=None):
         pkg,
         *[pkg / f for f in FILES[project]],
     ]
+    if protocol:
+        cmd.extend(["-p", "research.shards.large.protocol"])
+    if collect:
+        cmd.append("--collect-only")
     start = clock()
     proc = subprocess.run(
         cmd, cwd=base, env=env, capture_output=True, timeout=180, check=False
@@ -90,6 +96,10 @@ def execute(base, project, order=None, reference=None):
     ids = raw["ids"]
     if not ids or len(set(ids)) != len(ids) or (reference and ids != reference["ids"]):
         raise ValueError("Collection drift")
+    if collect:
+        if raw["reports"]:
+            raise ValueError("Execution during collection")
+        return ids
     selected = list(range(len(ids))) if order is None else order
     phases = {}
     times = {}
@@ -102,6 +112,10 @@ def execute(base, project, order=None, reference=None):
     if reference and outcomes != [reference["outcomes"][i] for i in selected]:
         raise ValueError("Verdict drift")
     result = {"process_ns": elapsed, "us": list(times.values())}
+    if protocol:
+        if [n for n, _ in raw["protocol"]] != ids:
+            raise ValueError("Protocol order drift")
+        result["protocol_us"] = [v for _, v in raw["protocol"]]
     if reference is None:
         result.update(ids=ids, outcomes=outcomes)
     return result
