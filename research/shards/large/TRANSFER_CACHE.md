@@ -103,3 +103,14 @@ distributed. Rechecking the source bytes requires a fresh run.
 The timestamp header check intentionally rejects identical sources
 whose installation times differ. Successful linking does not
 establish that Python loaded every file.
+
+## D129 result
+
+[All 35 index targets](TRANSFER_INDEX.md) preserved 18 failed
+calls and two setup errors each. Shared met the criterion,
+saving 10.78% against no reuse while trailing full by 0.63%.
+The two half-budget selectors picked identical files in all
+seven blocks, so the experiment provides no evidence of a benefit
+from counting shared imports here. Shared admitted 79 files
+(8.55 MiB) versus 733 (17.02 MiB) for full. The first failed call
+arrived in 737 ms versus 777 ms for full and 1,045 ms for no reuse.
