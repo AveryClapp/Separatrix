@@ -167,6 +167,25 @@ FRAME_PANEL = (
         ]
     ],
 )
+COLD_NUMPY_PANEL = (
+    "numpy",
+    [
+        f"{folder}/tests/test_{name}.py"
+        for folder, names in (
+            (
+                "ma",
+                "arrayobject core deprecations extras mrecords old_ma regression subclassing",
+            ),
+            (
+                "polynomial",
+                "chebyshev classes hermite hermite_e laguerre legendre polynomial polyutils printing symbol",
+            ),
+            ("fft", "helper pocketfft"),
+            ("linalg", "deprecations linalg regression"),
+        )
+        for name in names.split()
+    ],
+)
 LIB_PANEL = (
     "numpy",
     [
@@ -270,6 +289,7 @@ def execute(
         INDEX_PANEL,
         RESHAPE_PANEL,
         LIB_PANEL,
+        COLD_NUMPY_PANEL,
         *SKLEARN_PANELS,
     ):
         base = base / str(key)
@@ -320,9 +340,12 @@ def execute(
         INDEX_PANEL,
         RESHAPE_PANEL,
         LIB_PANEL,
+        COLD_NUMPY_PANEL,
         *SKLEARN_PANELS,
     ):
         cmd.extend(["-p", "research.shards.large.fft_seed"])
+    if project == COLD_NUMPY_PANEL and inline:
+        cmd.extend(["-p", "research.shards.large.ma_setup"])
     if protocol:
         cmd.extend(["-p", "research.shards.large.protocol"])
     if collect:
