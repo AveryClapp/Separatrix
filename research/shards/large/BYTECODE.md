@@ -41,3 +41,35 @@ versus all across two jobs on every panel for a single writer
 recommendation. Report each scheduler separately. Compare all to
 off and the live candidate against hybrid at the same cache state.
 Keep negative results. Do not pool independent programs.
+
+## Reproduction and accounting
+
+Use [D120](FIXTURE.md) and [D105/D108](LIVE.md) environments.
+Each measurement requires a new output path. Reporters use the
+committed observations if the path is omitted.
+
+```sh
+for spec in 'index d33-env' 'numerical family-1.17.0' 'mixed series-2.3.3'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.bytecode_study "$1" "build/bytecode-$1.json" || exit 1
+  python3 -m research.shards.large.bytecode_report "$1" "build/bytecode-$1.json"
+done
+python3 -m research.shards.large.bytecode_report index | diff - research/shards/large/BYTECODE_INDEX.md
+```
+
+The worker reports its actual prefix and write flag at pytest
+session finish. The parent checks both before retaining the write
+flag in the archive. Prefixes apply to standard library, dependency,
+test and harness modules. Counting files after job one may warm
+filesystem metadata. Counts describe files present, not the number
+of write attempts. Prefix creation, enumeration and removal are
+experimental controls outside measured job wall.
+
+The scratch column adds the original measured source jobs under
+their original environments. No bytecode transfers from source to
+target. Hybrid uses three protocol profiles and pays a new vector
+write. Robust uses the compact summary already written by the
+required recorded scout. Fixture priority uses no history.
+The first and second columns isolate target execution, including
+the profile read when needed. The independent serial oracle and
+offline reconstruction are validation costs outside job wall.

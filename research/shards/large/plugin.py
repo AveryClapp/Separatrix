@@ -2,6 +2,7 @@
 
 import json
 import os
+import sys
 from pathlib import Path
 from time import perf_counter_ns
 
@@ -86,4 +87,6 @@ def pytest_runtest_logreport(report):
 
 
 def pytest_sessionfinish():
+    if sys.pycache_prefix:
+        data["bytecode"] = [sys.pycache_prefix, not sys.dont_write_bytecode]
     path.write_text(json.dumps(data))

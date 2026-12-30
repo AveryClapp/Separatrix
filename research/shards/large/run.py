@@ -835,6 +835,7 @@ def execute(
     inline=None,
     files_subset=None,
     feedback_start=None,
+    bytecode=None,
 ):
     key = f"inline-{inline['worker']}" if inline else order[0] if order else "all"
     if project in (
@@ -887,6 +888,18 @@ def execute(
         OMP_NUM_THREADS="1",
         VECLIB_MAXIMUM_THREADS="1",
     )
+    if bytecode is not None:
+        mode, prefix = bytecode
+        if (
+            mode not in ("off", "one", "all")
+            or not prefix.is_absolute()
+            or not prefix.is_dir()
+        ):
+            raise ValueError("Invalid bytecode configuration")
+        writer = mode == "all" or (mode == "one" and inline["worker"] == 0)
+        env["PYTHONPYCACHEPREFIX"] = str(prefix)
+        if writer:
+            del env["PYTHONDONTWRITEBYTECODE"]
     package, files = (
         project if isinstance(project, tuple) else (project, FILES[project])
     )
@@ -1007,6 +1020,10 @@ def execute(
             f"Verdict drift for {ids[i]}: expected {reference['outcomes'][i]}, got {actual}"
         )
     result = {"process_ns": elapsed, "us": list(times.values())}
+    if bytecode is not None:
+        if raw["bytecode"] != [str(prefix), writer]:
+            raise ValueError("Bytecode flags drift")
+        result["writer"] = writer
     if "filter_counts" in raw:
         result["filter_counts"] = raw["filter_counts"]
     if feedback_start is not None:

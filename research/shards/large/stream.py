@@ -143,6 +143,7 @@ def trial(
     protocol=False,
     dispatch=None,
     filter_cache=False,
+    bytecode=None,
 ):
     start = clock()
     root = Path(sysconfig.get_path("platlib")) / panel[0]
@@ -191,6 +192,7 @@ def trial(
             base,
             panel,
             files_subset=files,
+            bytecode=bytecode,
             protocol=protocol,
             feedback_start=start if feedback else None,
             reference=ref if feedback else None,

@@ -30,7 +30,15 @@ def agree(runs, n):
 
 
 def inline_trial(
-    base, source, ref, method, panel=PANEL, *, priority=None, feedback=False
+    base,
+    source,
+    ref,
+    method,
+    panel=PANEL,
+    *,
+    priority=None,
+    feedback=False,
+    bytecode=None,
 ):
     start = clock()
     path = base / "profiles.json"
@@ -43,6 +51,7 @@ def inline_trial(
             base,
             panel,
             reference=ref,
+            bytecode=bytecode,
             feedback_start=start if feedback else None,
             inline={
                 "priority": priority,

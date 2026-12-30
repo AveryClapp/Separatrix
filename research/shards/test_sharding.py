@@ -1728,6 +1728,37 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_bytecode_pair(self):
+        from .large.bytecode_report import validate_cache
+
+        def item(files):
+            runs = [{"writer": i == 0} for i in range(3)]
+            return {"cache": [files, files * 100], "job": {"runs": runs}}
+
+        validate_cache([item(1), item(2)], "one")
+        with self.assertRaisesRegex(ValueError, "footprint"):
+            validate_cache([item(2), item(1)], "one")
+        with self.assertRaisesRegex(ValueError, "footprint"):
+            validate_cache([item(1), item(1)], "off")
+        with self.assertRaisesRegex(ValueError, "writer"):
+            validate_cache([item(1), item(1)], "all")
+        with self.assertRaisesRegex(ValueError, "pair"):
+            validate_cache([item(1)], "one")
+
+    def test_bytecode_accounting(self):
+        from .large.bytecode_report import calibration
+
+        source = {
+            "calibration_ns": 100,
+            "jobs": [{"wall_ns": 30}] * 3,
+            "telemetry": [{"record": {"wall_ns": 45}}],
+        }
+        data = {"source": source}
+        self.assertEqual(calibration(data, "index", 2, "live_one", 0), 0)
+        self.assertEqual(calibration(data, "index", 2, "median_off", 0), 102)
+        self.assertEqual(calibration(data, "mixed", 2, "median_all", 0), 92)
+        self.assertEqual(calibration(data, "mixed", 2, "live_all", 0), 45)
+
     def test_fixture_dependency_closure(self):
         from .large.fixture_signal import fixtures, pattern
 
