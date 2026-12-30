@@ -14,3 +14,26 @@ paired warm wall ratios, ranges and wins. Require four wins and
 at least 5% lower median paired wall over each control to favor
 protocol beam. This repeats a known target after inspecting a loss.
 It is not independent evidence of generalization.
+
+## Reproduction
+
+Use the [D30](GROUPBY.md) target environment. The first two commands
+replay live jobs and report the new observations. The other commands
+verify the archived results offline. Use an unused output path.
+
+```sh
+build/pd-new/bin/python -m research.shards.large.overhead build/d31-local.json
+python3 -m research.shards.large.overhead_report build/d31-local.json
+python3 -m research.shards.large.overhead_report | diff - research/shards/large/PROTOCOL_RESULTS.md
+python3 -m unittest research.shards.test_sharding
+```
+
+The median arm applies hybrid placement to full protocol durations.
+Beam uses D30 phase sums plus a constant dispatch charge. Protocol beam
+uses observed source protocol durations for both file routes and
+within-file scenario placement. All worker item and residual columns
+still use reported target phases so they remain comparable across arms.
+Protocol timing covers pytest work between entering and leaving the
+item hook. That includes reporting, fixture orchestration and plugin
+work outside the phase timers. Its attribution to an individual item
+can depend on ordering and neighboring items.

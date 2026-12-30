@@ -47,6 +47,44 @@ def audit(data):
     return routes
 
 
+def table(rows, groups, cost, routes, methods):
+    n = sum(map(len, groups.values()))
+    print(
+        "\nMedians in ms. Collected counts include replicas. Preparation includes routing. Worker planning sums concurrent calls. Items and residual refer to the longest process."
+    )
+    print(
+        "\n| Policy | Collected | Route | Prepare | Plan sum | Items | Residual | Warm | Cold |"
+    )
+    print("|:--|--:|--:|--:|--:|--:|--:|--:|--:|")
+    for m in methods:
+        collected = (
+            sum(len(g) * len(routes[m][f]) for f, g in groups.items())
+            if m in routes
+            else 3 * n
+        )
+        values = [
+            [r[m].get("route_ns", 0), *metrics(r[m], 0 if m == "cyclic" else cost)[1:]]
+            for r in rows
+        ]
+        print(
+            "|",
+            m,
+            "|",
+            collected,
+            "|",
+            " | ".join(f"{median(c) / 1e6:.2f}" for c in zip(*values)),
+            "|",
+        )
+    print(
+        f"\nPaired warm wall ratios with observed ranges and wins for {methods[-1]}.\n"
+    )
+    for m in methods[:-1]:
+        ratios = [r[m]["wall_ns"] / r[methods[-1]]["wall_ns"] for r in rows]
+        print(
+            f"* {m} / {methods[-1]} {median(ratios):.3f}× [{min(ratios):.3f}, {max(ratios):.3f}], {sum(x > 1 for x in ratios)}/7 wins."
+        )
+
+
 def render(data):
     routes = audit(data)
     source, target = data["source"], data["target"]
@@ -62,38 +100,7 @@ def render(data):
     print(
         f"\nThree source profiles cost {cost / 1e6:.1f} ms. Serial target verification took {target['oracle_ns'] / 1e6:.1f} ms."
     )
-    print(
-        "\nMedians in ms. Collected counts include replicas. Preparation includes routing. Worker planning sums concurrent calls. Items and residual refer to the longest process."
-    )
-    print(
-        "\n| Policy | Collected | Route | Prepare | Plan sum | Items | Residual | Warm | Cold |"
-    )
-    print("|:--|--:|--:|--:|--:|--:|--:|--:|--:|")
-    for m in METHODS:
-        collected = (
-            sum(len(g) * len(routes[m][f]) for f, g in groups.items())
-            if m in routes
-            else 3 * len(ids)
-        )
-        values = [
-            [r[m].get("route_ns", 0), *metrics(r[m], 0 if m == "cyclic" else cost)[1:]]
-            for r in rows
-        ]
-        print(
-            "|",
-            m,
-            "|",
-            collected,
-            "|",
-            " | ".join(f"{median(c) / 1e6:.2f}" for c in zip(*values)),
-            "|",
-        )
-    print("\nPaired warm wall ratios with observed ranges and wins for beam.\n")
-    for m in METHODS[:-1]:
-        ratios = [r[m]["wall_ns"] / r["beam"]["wall_ns"] for r in rows]
-        print(
-            f"* {m} / beam {median(ratios):.3f}× [{min(ratios):.3f}, {max(ratios):.3f}], {sum(x > 1 for x in ratios)}/7 wins."
-        )
+    table(rows, groups, cost, routes, METHODS)
     print("\n| File | Items | Whole workers | Beam workers |")
     print("|:--|--:|:--|:--|")
     for f, g in groups.items():

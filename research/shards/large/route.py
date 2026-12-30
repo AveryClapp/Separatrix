@@ -71,17 +71,18 @@ def local_plan(source, ids, method, routes):
             for i, j in enumerate(indices):
                 shards[workers[i % len(workers)]].append(j)
         return [sorted(s) for s in shards]
+    dispatch = 0 if method == "protocol_beam" else 50
     mapped = extended_ids(source["ids"], ids)
     vectors = []
     for sample in source["samples"]:
         lookup = dict(zip(source["ids"], sample["us"]))
         default = round(median(sample["us"]))
-        vectors.append([lookup.get(n, default) + 50 for n in mapped])
+        vectors.append([lookup.get(n, default) + dispatch for n in mapped])
     shards = [[], [], []]
     for f, indices in positions(ids).items():
         workers = routes[f]
         times = [[v[i] for i in indices] for v in vectors]
-        if method == "robust":
+        if method in ("robust", "protocol_beam"):
             parts = scenario(times, len(workers))
         else:
             tasks = [("file", median(x)) for x in zip(*times)]

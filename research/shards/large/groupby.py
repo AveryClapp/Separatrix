@@ -20,12 +20,14 @@ SOURCE = {"pandas": "2.3.2", "numpy": "2.3.1"}
 TARGET = {"pandas": "2.3.3", "numpy": "2.3.1"}
 
 
-def files(source):
+def files(source, dispatch=50):
     """Return observed dispatch-adjusted costs and collection charges by file."""
     groups = positions(source["ids"])
     return {
         f: (
-            tuple(sum(s["us"][i] + 50 for i in indices) for s in source["samples"]),
+            tuple(
+                sum(s["us"][i] + dispatch for i in indices) for s in source["samples"]
+            ),
             50 * len(indices),
         )
         for f, indices in groups.items()
@@ -43,9 +45,9 @@ def whole(source):
     return routes
 
 
-def beam(source, width=32):
+def beam(source, width=32, *, dispatch=50):
     """Keep bounded, permutation-distinct states under the D28 cost model."""
-    costs = files(source)
+    costs = files(source, dispatch)
     if not costs or width < 1:
         raise ValueError("Missing files or search width")
     order = sorted(costs, key=lambda f: -max(costs[f][0]))
