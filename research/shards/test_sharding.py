@@ -1728,6 +1728,23 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_learn_archives(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.learn_report import HERE, archive, render, verify
+
+        for project in ("index",):
+            data = archive(project)
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(data, project)
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"LEARN_{project.upper()}.md").read_text()
+                )
+                next(iter(data["summary"].values()))[1] += 1
+                with self.assertRaisesRegex(ValueError, "Summary drift"):
+                    verify(data, project)
+
     def test_residue_sums_match_item_placement(self):
         from random import Random
 

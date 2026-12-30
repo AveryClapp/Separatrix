@@ -41,3 +41,27 @@ Favor learned for further testing if at least four wins and 5%
 lower paired median wall against hybrid and within 5% of warm LPT
 and adaptive per panel. Compare to fixed to isolate the effect of
 the second endpoint. No failures are designated.
+
+## Accounting and limits
+
+For byte-profile controls, read a dedicated JSON input containing
+the vectors used by the scheduler. The single-profile input also
+includes the first byte job for D76's rate estimate. Charge writing
+these inputs from scratch and reading them on first use. Rebuilding
+baseline vectors from the audit archive precedes timing these writes,
+giving the controls a small advantage. In contrast the recorded job
+includes reconstructing its per-file summary from the live results.
+The same local disk and filesystem cache serve all policies. Only
+the summary goes to the new planner. Validation uses separate full
+records. Treat a profile as specific to its manifest and worker count.
+Identical residue sums do not imply stable test order across releases.
+
+## D96 result
+
+[All 42 target runs](LEARN_INDEX.md) preserved 12,447 index cases.
+The first recorded scout produced a 4,701-byte file. Recording added
+16 ms at the paired median. Learned beat hybrid in seven blocks
+at 1.293× and scout in seven at 1.056×. It met the warm criterion
+but lost every block to three-profile LPT. The collection endpoint
+changed six assignments and lost five blocks to fixed. From scratch
+scout won at 2.118 s versus 4.026 s for learned.
