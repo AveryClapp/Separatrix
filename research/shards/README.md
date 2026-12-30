@@ -374,3 +374,10 @@ beam won warm at 6.03 s.
 [5/7 at 1.054×](large/SLACK_TIME.md) but lost to slack 6/7.
 The estimate missed fixture expansion and shared 61% of actual
 items against a predicted 26%.
+
+## D60 · collection and dependency feedback
+
+[Routing files naming the changed dependency](large/FOCUS.md)
+reached the first known failure in [927 ms](large/FOCUS_RESULTS.md)
+versus 1,312 ms for individual hybrid. Byte placement with dependency
+priority took 901 ms and completed the suite faster.

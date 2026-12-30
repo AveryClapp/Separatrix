@@ -1249,3 +1249,32 @@ def test_dynamic(a): pass
         next(iter(data["target"]["rows"][0]["budget"]["features"].values()))[-1] += 1
         with self.assertRaisesRegex(ValueError, "Feature drift"):
             verify(data, "time")
+
+    def test_dependency_collection_budget(self):
+        from .large.focus import focus, size_route
+
+        names = list("abcdefghijkl")
+        sizes = {f: 1 for f in names}
+        panel = ("sample", names)
+        routes = focus(sizes, ["l"], panel)
+        self.assertEqual(routes["l"], [0])
+        self.assertEqual(sum(w == [0] for w in routes.values()), 2)
+        for matches in ([], names[:5], names[:-1]):
+            self.assertEqual(focus(sizes, matches, panel), size_route(sizes, panel))
+        for invalid in (["missing"], ["a", "a"], ["b", "a"]):
+            with self.assertRaisesRegex(ValueError, "Invalid focus inputs"):
+                focus(sizes, invalid, panel)
+
+    def test_dependency_collection_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.focus_report import HERE, archive, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "FOCUS_RESULTS.md").read_text())
+        data["rows"][0]["focus_first"]["matches"].clear()
+        with self.assertRaisesRegex(ValueError, "Focus feature drift"):
+            render(data)

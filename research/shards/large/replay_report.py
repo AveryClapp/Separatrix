@@ -15,7 +15,7 @@ def archive():
         return json.load(f)
 
 
-def verify(data, *, methods=METHODS, seed=2067, dynamic=None):
+def verify(data, *, methods=METHODS, seed=2067, dynamic=None, extra_routes=None):
     if data["load_ns"] <= 0 or len(data["rows"]) != 7:
         raise ValueError("Missing history cost or blocks")
     sizes = data["rows"][0]["bytes"]["sizes"]
@@ -34,6 +34,8 @@ def verify(data, *, methods=METHODS, seed=2067, dynamic=None):
         "bytes": cold,
         "bytes_first": cold,
     }
+    if extra_routes:
+        routes.update(extra_routes)
     return audit(data, methods=methods, seed=seed, static=routes, dynamic=dynamic)
 
 
@@ -45,8 +47,12 @@ def render(
     dynamic=None,
     title="D42 · time to first failure on pandas Series",
     comparisons=None,
+    extra_routes=None,
+    unprofiled=(),
 ):
-    source = verify(data, methods=methods, seed=seed, dynamic=dynamic)
+    source = verify(
+        data, methods=methods, seed=seed, dynamic=dynamic, extra_routes=extra_routes
+    )
     rows = data["rows"]
     load = data["load_ns"]
     calibration = source["calibration_ns"]
@@ -62,7 +68,7 @@ def render(
     )
     print("|:--|--:|--:|--:|--:|--:|--:|--:|")
     for m in methods:
-        cost = 0 if m.startswith("bytes") else load + calibration
+        cost = 0 if m.startswith("bytes") or m in unprofiled else load + calibration
         values = []
         for row in rows:
             t = row[m]
