@@ -497,3 +497,11 @@ and windows and [7/7 at 1.130× on SciPy](large/COMBINED_FLOW.md).
 Leaving the giant pandas arithmetic file intact lost to hybrid.
 [Striping that file first](large/COMBINED_GIANT.md) beat hybrid
 7/7 at 1.140× but only narrowly beat static striping.
+
+## D82 · first failure before full collection
+
+[Prioritizing files whose historical IDs mention dateutil](large/STREAM_FAILURE.md)
+detected a known failure in [794 ms](large/STREAM_FAILURE_RESULTS.md).
+It beat warm hybrid 7/7 at 1.595× and dependency-first byte placement
+7/7 at 1.085×. The latter was fastest from scratch. All 56 runs
+completed all 2,848 cases and reproduced the same three failures.

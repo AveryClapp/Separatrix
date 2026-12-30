@@ -21,3 +21,37 @@ prefix_first, dispatch, local and hint over seven blocks with seed
 2107. Require four wins and 5% lower paired median warm detection
 against every control and at most 5% higher paired median complete
 wall versus bytes_first to favor hint. Include cold costs.
+
+## Result
+
+[All 56 jobs](STREAM_FAILURE_RESULTS.md) finished all 2,848 tests
+and reproduced all three failures. Hint reached the first failed
+call in 794 ms versus 1,265 ms for individual hybrid, 863 ms for
+bytes_first and 859 ms for prefix_first. It won seven blocks against
+each control, with paired median ratios of 1.595×, 1.085× and
+1.086× respectively. Its paired median full wall relative to
+bytes_first was 0.986×. The warm criterion passed on this replay.
+
+In all seven blocks hint, bytes_first and prefix_first reported the
+same US/Pacific describe case first. Local and dispatch both reached
+the timezone fillna failure first in all blocks. Prioritizing matching
+IDs only after choosing a file left local detection at 914 ms.
+The result depends on a known dependency change and matching IDs
+in the affected file. All runs share the same three known failures.
+
+Bytes_first remained fastest from scratch at 863 ms. With the full
+profile cost charged, hint took 10.634 s. Existing IDs sufficed for
+the hint. An ID-only collection would have a different calibration
+cost, which this experiment did not measure.
+
+## Reproduction
+
+Use [D33's environment](DATEUTIL.md). The first call measures at
+a fresh path. Repeating with an existing path verifies and prints
+the local result. The final command verifies the committed archive.
+
+```sh
+build/d33-env/bin/python -m research.shards.large.stream_failure build/stream-failure-local.json
+python3 -m research.shards.large.stream_failure build/stream-failure-local.json
+python3 -m research.shards.large.stream_failure | diff - research/shards/large/STREAM_FAILURE_RESULTS.md
+```

@@ -1794,6 +1794,27 @@ def test_dynamic(a): pass
                 priority="hit",
             )
 
+    def test_stream_failure_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.stream_failure import HERE, archive, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(
+            report.getvalue(), (HERE / "STREAM_FAILURE_RESULTS.md").read_text()
+        )
+        runs = data["rows"][0]["hint"]["runs"]
+        failing = next(r for r in runs if r["reports_ns"])
+        failing["reports_ns"][0][0] = "wrong"
+        with (
+            redirect_stdout(io.StringIO()),
+            self.assertRaisesRegex(ValueError, "Failure identity"),
+        ):
+            render(data)
+
     def test_stream_archive(self):
         import io
         from contextlib import redirect_stdout
