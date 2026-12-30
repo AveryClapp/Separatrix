@@ -42,3 +42,21 @@ build/d23-old/bin/python -m research.shards.large.inline build/d25-local
 build/d23-new/bin/python -m research.shards.large.inline build/d25-local
 python3 -m research.shards.large.inline_report build/d25-local
 ```
+
+## D25 aborted and D25R amendment
+
+The unseeded run completed six blocks before an inline worker failed
+TestFFT.test_dtypes_real[numpy-float32] at test_basic.py line 329.
+One of 30 elements differed by 1.14054956e-07 with relative error
+0.10426141 at zero absolute tolerance. The target oracle had passed.
+The harness rejected the run. Its incomplete panel was never serialized
+and contributes no measurements. The upstream test draws from NumPy's
+global random stream, so worker assignment can change its input.
+
+Before repeating, freeze D25R to reset the legacy NumPy random stream
+at setup of each item with the unsigned CRC32 of its UTF-8 pytest ID.
+Apply this to both releases and every arm, including the serial oracle.
+Keep assertions, tests and tolerances unchanged. Repeat from fresh
+calibration, use the same block seed and abort again on any failure.
+The extra setup is timed. A pass applies only to this controlled input
+stream and does not establish general order independence.

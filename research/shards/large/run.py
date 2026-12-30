@@ -92,6 +92,11 @@ def execute(
         pkg,
         *[pkg / f for f in files],
     ]
+    if isinstance(project, tuple) and project[1] == [
+        "fft/tests/test_basic.py",
+        "fft/tests/test_real_transforms.py",
+    ]:
+        cmd.extend(["-p", "research.shards.large.fft_seed"])
     if protocol:
         cmd.extend(["-p", "research.shards.large.protocol"])
     if collect:
