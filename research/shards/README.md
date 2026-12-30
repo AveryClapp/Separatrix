@@ -577,3 +577,10 @@ took 3.24% longer. No panel met the 5% criterion.
 14.78–31.18% against individual hybrid across four panels. Only
 SciPy cleared 5% savings for two jobs against scout. A single cost
 model beat the two-model version in 19 of 28 warm comparisons.
+
+## D108 · mixed pandas transfer
+
+[51,911 cases in 155 modules](large/LIVE_MIXED.md) included 4,793
+cases from five new suites. Robust live placement saved 24.10%
+against warm individual hybrid and 0.68% over two jobs against
+plain scout. All 28 parallel runs matched the serial reference.

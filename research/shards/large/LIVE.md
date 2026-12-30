@@ -134,3 +134,17 @@ due to module-level import skips. Preflight the full 157 files
 and require identical ordered IDs from the remaining 155 before
 saving either reference. Collection found 51,741 source and 51,911
 target cases. Keep the environments and every collected test.
+
+### D108R result
+
+[All 28 target jobs](LIVE_MIXED.md) preserved 51,911 verdicts,
+including 4,793 cases from the additional suites. Robust beat
+individual hybrid in all seven blocks with 24.10% paired median
+savings. Worker spread fell from 1.923 s to 0.100 s. Summed process
+time also fell from 42.14 s to 34.70 s.
+
+Against single, the paired median saving was only 0.04%. The
+two-job gain over scout was 0.68% with five wins. A single job
+from scratch still favors scout at 11.90 s versus 23.48 s including
+the recorded source job. The live strategy passed the screening
+criterion and missed the stronger rollout threshold.
