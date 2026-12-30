@@ -614,3 +614,11 @@ timezone cases on Series. On a second datetime panel, 42 jobs
 each reproduced 133 failed calls and 44 setup errors. Literal
 beat hybrid to first failed call by 40.61% at the paired median
 but essentially tied live dispatch with local node priority.
+
+## D117–119 · include fixture dependencies
+
+[Reading fixture definitions](large/FIXTURE.md) put all three
+Series failures into the initial file assignments. The first
+failure arrived 13.46% earlier than with literal matching. On
+datetime, both approaches started with files containing the same
+number of affected cases and fixture analysis lost 0.75%.

@@ -42,3 +42,32 @@ PY=build/d33-env/bin/python
 python3 -m research.shards.large.literal_report series build/fixture-series.json --fixtures
 python3 -m research.shards.large.literal_report datetime --fixtures | diff - research/shards/large/FIXTURE_DATETIME.md
 ```
+
+## Results
+
+On [Series](FIXTURE_SERIES.md), the graph identified six fixture
+names. The rule matched three files including both affected files.
+It reached a failed call in 745 ms and beat literal and bytes_first
+in seven of seven blocks with paired median savings of 13.46% and
+7.92%. Warm hint won five of seven comparisons with fixture.
+
+On [datetime](FIXTURE_DATETIME.md), first failed call took 768 ms,
+7.66% faster than bytes_first and 0.75% slower than literal by
+paired median. Fixture lost all seven blocks to literal and missed
+the joint threshold. All 70 jobs across the two panels reproduced
+their full references.
+
+### D119 · why did the panels differ?
+
+[Post hoc coverage](FIXTURE_COVERAGE.md) shows Series went from
+one to all three affected IDs in the first three files. On datetime
+the fixture rule found all 14 affected files versus 11 by literal.
+Both rules put 40 of 177 affected IDs in the first three files.
+Better coverage does not ensure earlier feedback. This diagnosis
+uses known labels after scheduling. The following command also
+checks file lengths, fixture names and both match lists against the
+installed target wheel. Omit --wheel to replay saved lists offline.
+
+```sh
+build/d33-env/bin/python -m research.shards.large.fixture_report --wheel | diff - research/shards/large/FIXTURE_COVERAGE.md
+```

@@ -1777,6 +1777,27 @@ alias = indirect
         with self.assertRaisesRegex(ValueError, "Failure identity"):
             events(run, ["a", "b"], {"b"}, {"a"}, 5, 12)
 
+    def test_fixture_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large import fixture_report
+        from .large.literal_report import HERE, archive, render, verify
+
+        for project in ("series", "datetime"):
+            data = archive(project, True)
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(data, project, True)
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"FIXTURE_{project.upper()}.md").read_text()
+                )
+        data["rows"][1]["fixture"]["fixtures"].pop()
+        with self.assertRaisesRegex(ValueError, "Fixture drift"):
+            verify(data, "datetime", True)
+        with redirect_stdout(io.StringIO()) as out:
+            fixture_report.render()
+            self.assertEqual(out.getvalue(), (HERE / "FIXTURE_COVERAGE.md").read_text())
+
     def test_literal_archives(self):
         import io
         from contextlib import redirect_stdout
