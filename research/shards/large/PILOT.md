@@ -65,3 +65,33 @@ with the D81 environments and references, seed 2111. This tests
 whether one rule can transfer to a suite with a different overhead
 profile. The SciPy manifests were already studied. Keep this result
 separate from the original three-panel criterion.
+
+## D86 result
+
+[All 56 jobs](COMBINED_PILOT_ARRAY.md) preserved 16,507 cases.
+The first file again contained 978 items and neither policy
+replicated it. Pilot beat warm hybrid 7/7 at 1.229×. Both fixed
+dispatch variants were within 2% of pilot on paired wall.
+Warm adaptive and one-profile LPT beat pilot in all blocks.
+
+The original three-panel criterion passed. On D84, pilot was
+faster than both fixed alternatives on paired median wall. On
+D85 and D86 its largest paired slowdown against either was about
+1%. All three panels produced identical decisions for eager and
+pilot. They do not distinguish the value of the thresholds.
+
+## D88 · separate the thresholds
+
+After inspecting archived file sizes, select arithmetic followed
+by conversions to separate the rules. The known 12,871-item file
+remains largest by bytes. With 1,268,515 total bytes the conservative
+rule should leave it intact and eager should replicate it. This is
+a deliberately selected stress case. It changes the rest of the
+workload, so it cannot isolate the effect of adding irrelevant bytes.
+
+Use D84 pins, checks, costs and three workers. Before measuring
+the new combination freeze seven blocks shuffling median hybrid,
+adaptive, eager and pilot with seed 2112. Require at least four
+wins and 5% lower paired median wall to favor either threshold over
+the other on this panel. Report warm and scratch comparisons, worker
+spread and collection. No failures are designated.

@@ -45,13 +45,13 @@ def verify(data, project):
         if any(run[k] != ref[k] for k in ref):
             raise ValueError("Serial reference drift")
         check(run, len(ref["ids"]))
-    if project in ("cold_stripe", "transfer", "stream", "giant", *pilot.STUDIES):
+    if project in ("cold_stripe", "transfer", "stream", "giant"):
         features = {
             f: v
             for p in pairs
             for f, v in p["target"]["rows"][0]["blend"]["features"].items()
         }
-    if project == "flow":
+    if project in ("flow", *pilot.STUDIES):
         features = {
             f: [size]
             for p in pairs
@@ -186,6 +186,7 @@ def render(data, project):
             "cold_stripe": "# D77 · cold stripes on pandas arithmetic and time",
             "pilot_giant": "# D84 · online replication on arithmetic and time",
             "pilot_window": "# D85 · online replication on conversions and windows",
+            "pilot_scipy": "# D87 · online replication on SciPy signal and matrices",
             "pilot_array": "# D86 · online replication on arrays and conversions",
             "flow": "# D81 · file dispatch on SciPy signal and matrices",
             "stream": "# D79 · file dispatch on conversions and windows",

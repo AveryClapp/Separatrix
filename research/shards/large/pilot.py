@@ -8,6 +8,7 @@ STUDIES = {
     "pilot_giant": ("stripe", 2108),
     "pilot_window": ("transfer", 2109),
     "pilot_array": (None, 2110),
+    "pilot_scipy": ("flow", 2111),
 }
 METHODS = [
     "cyclic",

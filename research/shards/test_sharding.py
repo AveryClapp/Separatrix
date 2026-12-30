@@ -1767,7 +1767,7 @@ def test_dynamic(a): pass
 
         from .large.combined_report import HERE, archive, render
 
-        for project in ("pilot_giant", "pilot_window"):
+        for project in ("pilot_giant", "pilot_window", "pilot_array"):
             with (
                 self.subTest(project=project),
                 redirect_stdout(io.StringIO()) as output,
