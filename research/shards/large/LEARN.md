@@ -78,3 +78,14 @@ the corresponding NetworkX version. Use the same D96 design,
 thresholds, upstream selection, seed policy and checks with seed
 2121. Retain slow-test skips and verify exact serial verdicts on
 each release. No designated failures. Report this separately.
+
+## D97 result
+
+[All 42 target jobs](LEARN_NUMERICAL.md) matched 1,531 target
+outcomes after 1,319 source cases. The 938-byte summary changed
+three file assignments under the collection model. Learned beat
+hybrid 7/7 at 1.114× and fixed 5/7 at 1.043×. It met the warm
+criterion. The observed recording difference ranged from −187
+to +231 ms. The negative median cannot establish an instrumentation
+speedup because changing execution costs can change live claims.
+Scout alone won from scratch at 2.604 s versus 5.150 s for learned.
