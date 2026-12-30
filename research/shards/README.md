@@ -631,3 +631,12 @@ was 48.24% faster than warm individual hybrid and 7.33% faster
 than literal ranking. Historical ID priority was 0.68% faster
 when warm. Every job reproduced 18 failed calls and two setup
 errors. This extends suite coverage for one dateutil change.
+
+## D121–122 · control for Python bytecode reuse
+
+[Matched cold and warm runs](large/BYTECODE.md) kept the same
+scheduler comparisons under three cache policies. With all workers
+writing, the second pandas index job reached the first failed call
+in 286 ms for fixture priority versus 668 ms for hybrid. On SciPy,
+robust live saved 4.72% against hybrid on the second job. A single
+writer failed the 5% two-job criterion on both panels.

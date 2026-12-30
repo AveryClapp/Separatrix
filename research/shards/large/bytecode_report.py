@@ -169,7 +169,9 @@ bytecode after each job. The off arm never writes.
             )
             + " | "
             + " | ".join(
-                f"{median(pair[j]['cache'][k] for pair in pairs) / (1 if k == 0 else 2**20):.2f}"
+                f"{median(pair[j]['cache'][0] for pair in pairs)}"
+                if k == 0
+                else f"{median(pair[j]['cache'][1] for pair in pairs) / 2**20:.2f}"
                 for k in range(2)
                 for j in range(2)
             )
@@ -197,6 +199,7 @@ All jobs preserved 18 failed calls and two setup errors.
 
 | Arm | Any 1 | Any 2 | Call 1 | Call 2 | Scratch any | Scratch call |
 |:--|--:|--:|--:|--:|--:|--:|""")
+        detection = {}
         for arm in ARMS:
             vals = []
             for i, row in enumerate(rows):
@@ -207,11 +210,23 @@ All jobs preserved 18 failed calls and two setup errors.
                     for t in row[arm]
                 ]
                 vals.append([*v, cost + v[0], cost + v[2]])
+            detection[arm] = list(zip(*vals))[2:4]
             print(
                 f"| {arm} | "
                 + " | ".join(f"{median(c) / 1e6:.2f}" for c in zip(*vals))
                 + " |"
             )
+        print("""
+Paired time saved to first failed call. Ranges span all seven blocks.
+
+| Candidate | Control | First | Second |
+|:--|:--|--:|--:|""")
+        for a, b in contrasts:
+            cells = []
+            for x, y in zip(detection[a], detection[b]):
+                wins, gain, lo, hi = live.compare(y, x)
+                cells.append(f"{gain:.2%} [{lo:.2%}, {hi:.2%}] ({wins})")
+            print(f"| {a} | {b} | " + " | ".join(cells) + " |")
     print("""
 Worker plan and process sum across workers. Phase and residual
 use the longest process. Preparation includes publication.

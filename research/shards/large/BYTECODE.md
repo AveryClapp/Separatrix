@@ -73,3 +73,23 @@ required recorded scout. Fixture priority uses no history.
 The first and second columns isolate target execution, including
 the profile read when needed. The independent serial oracle and
 offline reconstruction are validation costs outside job wall.
+
+## D121–122 results
+
+[All 84 pandas index jobs](BYTECODE_INDEX.md) reproduced 18 failed
+calls and two setup errors. With all workers writing, live scheduling
+saved 37.63% on first attempted detection and 57.02% on the repeat
+relative to hybrid, measured to the first failed call. In the second
+job this was 286 ms versus 668 ms. Both schedulers benefited from
+reuse. Against its own off control, live lost 15.04% on first
+detection and saved 71.70% on repeat detection. A single writer
+recovered some first-job time but saved only 0.70% on two-job wall
+versus all writers. The hybrid saving was 1.84%.
+
+[All 84 SciPy jobs](BYTECODE_NUMERICAL.md) preserved 1,531 verdicts.
+All writers saved 12.65% over two live jobs versus off. A single
+writer lost 5.72% against all writers on live dispatch and saved
+2.56% on hybrid. With all writers, robust live saved 15.19% versus
+hybrid on job one and 4.72% on job two. The warm advantage shrank
+when both policies could read compiled modules. Neither panel met
+the single-writer threshold.

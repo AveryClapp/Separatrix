@@ -1728,6 +1728,24 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Invalid cold"):
             route({}, "minimax_stripes", panel)
 
+    def test_bytecode_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.bytecode_report import HERE, archive, render, verify
+
+        for project in ("index", "numerical"):
+            data = archive(project)
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(data, project)
+                self.assertEqual(
+                    out.getvalue(),
+                    (HERE / f"BYTECODE_{project.upper()}.md").read_text(),
+                )
+        data["rows"][0]["live_all"][1]["load_ns"] = 0
+        with self.assertRaisesRegex(ValueError, "Invalid read cost"):
+            verify(data, "numerical")
+
     def test_bytecode_pair(self):
         from .large.bytecode_report import validate_cache
 
