@@ -12,7 +12,7 @@ from .frame import rebuild
 from .manifest_report import protocol_breakdown
 from .replica_report import HERE, audit, read, render_table
 from .reserve import first, reconstruct, replay_partial
-from .residual import PANELS, SCENARIOS, methods, route
+from .residual import PANELS, SCENARIOS, SEARCH, methods, route
 
 
 def archive(project):
@@ -25,7 +25,9 @@ def replay(source, ids, job, *, routes):
 
 
 def planners(project):
-    return [m for m in methods(project) if m in SCENARIOS or m == "indivisible"]
+    return [
+        m for m in methods(project) if m in SCENARIOS or m in ("indivisible", *SEARCH)
+    ]
 
 
 def verify(data, project):
@@ -55,10 +57,12 @@ def render(data, project):
     title = {
         "groupby": "D63 · pandas groupby",
         "core": "D64R · NumPy core",
+        "signal": "D66 · SciPy signal processing",
+        "matrices": "D67 · SciPy sparse and dense matrices",
         "compile": "D65 · indivisible NumPy fixture replay",
     }[project]
     single = ("reserve_one", *planners(project))
-    count = "six" if project == "compile" else "five"
+    count = {5: "five", 6: "six", 9: "nine"}[len(single)]
     render_table(data, title, methods=methods(project), first_only=single)
     source = data["source"]
     rows = data["target"]["rows"]
@@ -86,6 +90,24 @@ def render(data, project):
             f"| {m} | {', '.join(shared) or 'none'} | {claims / 1e6:.2f} | {changes} |"
         )
 
+    if "refine" in single:
+        print(
+            "\nFile assignment differences and paired wall ratios. Wins refer to the second method.\n"
+        )
+        for left, right in [
+            ("indivisible", "crossing"),
+            ("lpt_one", "local"),
+            ("crossing", "refine"),
+            ("local", "refine"),
+        ]:
+            changes = sum(
+                rows[0][left]["routes"][f] != w
+                for f, w in rows[0][right]["routes"].items()
+            )
+            ratios = [row[left]["wall_ns"] / row[right]["wall_ns"] for row in rows]
+            print(
+                f"* {left} / {right} — {changes} changed files, {median(ratios):.3f}×, {sum(x > 1 for x in ratios)}/7 wins."
+            )
     if project in ("core", "compile"):
         item = data["target"]["ids"].index(
             "_core/tests/test_array_interface.py::test_cstruct"

@@ -462,6 +462,60 @@ FRAME_PANEL = (
         ]
     ],
 )
+SIGNAL_PANEL = (
+    "scipy",
+    [
+        "signal/tests/test_array_tools.py",
+        "signal/tests/test_bsplines.py",
+        "signal/tests/test_cont2discrete.py",
+        "signal/tests/test_dltisys.py",
+        "signal/tests/test_fir_filter_design.py",
+        "signal/tests/test_ltisys.py",
+        "signal/tests/test_max_len_seq.py",
+        "signal/tests/test_peak_finding.py",
+        "signal/tests/test_result_type.py",
+        "signal/tests/test_savitzky_golay.py",
+        "signal/tests/test_short_time_fft.py",
+        "signal/tests/test_spectral.py",
+        "signal/tests/test_splines.py",
+        "signal/tests/test_upfirdn.py",
+        "signal/tests/test_waveforms.py",
+        "signal/tests/test_wavelets.py",
+        "signal/tests/test_windows.py",
+    ],
+)
+MATRICES_PANEL = (
+    "scipy",
+    [
+        "sparse/tests/test_arithmetic1d.py",
+        "sparse/tests/test_array_api.py",
+        "sparse/tests/test_common1d.py",
+        "sparse/tests/test_coo.py",
+        "sparse/tests/test_csc.py",
+        "sparse/tests/test_csr.py",
+        "sparse/tests/test_dok.py",
+        "sparse/tests/test_extract.py",
+        "sparse/tests/test_indexing1d.py",
+        "sparse/tests/test_matrix_io.py",
+        "sparse/tests/test_minmax1d.py",
+        "sparse/tests/test_spfuncs.py",
+        "sparse/tests/test_sputils.py",
+        "linalg/tests/test_batch.py",
+        "linalg/tests/test_blas.py",
+        "linalg/tests/test_decomp_cholesky.py",
+        "linalg/tests/test_decomp_cossin.py",
+        "linalg/tests/test_decomp_ldl.py",
+        "linalg/tests/test_decomp_lu.py",
+        "linalg/tests/test_decomp_polar.py",
+        "linalg/tests/test_fblas.py",
+        "linalg/tests/test_matmul_toeplitz.py",
+        "linalg/tests/test_procrustes.py",
+        "linalg/tests/test_sketches.py",
+        "linalg/tests/test_solve_toeplitz.py",
+        "linalg/tests/test_solvers.py",
+        "linalg/tests/test_special_matrices.py",
+    ],
+)
 GEOMETRY_PANEL = (
     "scipy",
     [
@@ -613,6 +667,8 @@ def execute(
         LIB_PANEL,
         COLD_NUMPY_PANEL,
         GEOMETRY_PANEL,
+        SIGNAL_PANEL,
+        MATRICES_PANEL,
         *SKLEARN_PANELS,
     ):
         base = base / str(key)
@@ -674,6 +730,8 @@ def execute(
         LIB_PANEL,
         COLD_NUMPY_PANEL,
         GEOMETRY_PANEL,
+        SIGNAL_PANEL,
+        MATRICES_PANEL,
         *SKLEARN_PANELS,
     ):
         cmd.extend(["-p", "research.shards.large.fft_seed"])

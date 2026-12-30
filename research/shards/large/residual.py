@@ -1,19 +1,25 @@
-"""D63–65. Minimize excess wall time under variable protocol overhead."""
+"""D63–67. Minimize excess wall time under variable protocol overhead."""
 
 import sys
 from pathlib import Path
 from time import perf_counter_ns as clock
 
+from .crossing import continuous, improve
 from .frame import SOURCE, TARGET
 from .replica import METHODS as CONTROLS
 from .reserve import job as baseline
 from .reserve import partial_trial, positions, routed_trial
-from .run import AGGREGATE_PANEL, CORE_PANEL
+from .run import AGGREGATE_PANEL, CORE_PANEL, MATRICES_PANEL, SIGNAL_PANEL
 from .series import size_route
 from .sklearn_transfer import main
 
 NP = {"numpy": "2.3.1", "scipy": "1.15.2"}
+SCI = {**NP, "scipy": "1.16.0"}
+SCI_NEW = {**NP, "scipy": "1.17.0"}
+SEARCH = ("crossing", "local", "refine")
 PANELS = {
+    "signal": (SIGNAL_PANEL, SCI, SCI_NEW, 2091),
+    "matrices": (MATRICES_PANEL, SCI, SCI_NEW, 2092),
     "groupby": (
         AGGREGATE_PANEL,
         {**SOURCE, "python-dateutil": "2.9.0.post0"},
@@ -28,6 +34,8 @@ METHODS = [*CONTROLS, "reserve_one", *SCENARIOS]
 
 
 def methods(project):
+    if project in ("signal", "matrices"):
+        return [*METHODS, "indivisible", *SEARCH]
     return METHODS + (["indivisible"] if project == "compile" else [])
 
 
@@ -65,8 +73,11 @@ def route(source, method):
         raise ValueError("Invalid phase profile")
     setup = {f: 100 * len(g) for f, g in groups.items()}
     costs = {}
+    items = {} if method in SEARCH else None
     peaks = {} if method == "indivisible" else None
-    scenarios = SCENARIOS["interval" if peaks is not None else method]
+    scenarios = SCENARIOS[
+        "interval" if peaks is not None or items is not None else method
+    ]
     weights = {}
     for f, g in groups.items():
         p = sum(phase[i] for i in g)
@@ -77,6 +88,14 @@ def route(source, method):
                 max(2 * phase[i] + k * max(0, protocol[i] - phase[i]) for i in g)
                 for k in scenarios
             )
+        if items is not None:
+            items[f] = [
+                (
+                    2 * phase[i] + max(0, protocol[i] - phase[i]),
+                    2 * phase[i] + 3 * max(0, protocol[i] - phase[i]),
+                )
+                for i in g
+            ]
         weights[f] = setup[f] + 2 * (p + (0 if method == "phase" else r))
 
     def candidate(shared):
@@ -85,6 +104,17 @@ def route(source, method):
             routes[shared] = [0, 1, 2]
         return routes
 
+    if items is not None:
+
+        def score(r):
+            return continuous(r, costs, setup, items)
+
+        if method != "crossing":
+            intact = improve(candidate(None), costs, setup)
+            if method == "local":
+                return intact
+        best = min(map(candidate, [None, *groups]), key=score)
+        return best if method == "crossing" else min(intact, best, key=score)
     if method == "lpt_one":
         return candidate(None)
     return min(
@@ -94,7 +124,7 @@ def route(source, method):
 
 
 def job(base, source, ref, method, panel):
-    if method not in SCENARIOS and method != "indivisible":
+    if method not in SCENARIOS and method not in ("indivisible", *SEARCH):
         profiles = {"ids": source["ids"], "samples": source["samples"]}
         return baseline(base, profiles, ref, method, panel)
     start = clock()

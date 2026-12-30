@@ -1453,3 +1453,26 @@ def test_dynamic(a): pass
         row["indivisible"]["trace"].append(0)
         with self.assertRaisesRegex(ValueError, "Invalid ownership log"):
             verify(data, "compile")
+
+    def test_continuous_peak_between_endpoints(self):
+        from .large.crossing import continuous
+        from .large.residual import excess
+
+        routes = {"a": [0], "b": [1], "c": [2], "d": [0, 1, 2]}
+        costs = {"a": (100, 300), "b": (200, 200), "c": (220, 300), "d": (500, 500)}
+        setup = dict.fromkeys(routes, 0)
+        self.assertEqual(excess(routes, costs, setup, costs), 800)
+        self.assertEqual(continuous(routes, costs, setup, {"d": [costs["d"]]}), 940)
+
+    def test_intact_search_keeps_workers_and_ties(self):
+        from .large.crossing import continuous, improve, neighbors
+
+        routes = {"a": [0], "b": [1], "c": [2], "d": [0]}
+        costs = {"a": (100, 100), "b": (50, 50), "c": (50, 50), "d": (50, 50)}
+        setup = dict.fromkeys(routes, 0)
+        for candidate in neighbors(routes):
+            self.assertEqual({v[0] for v in candidate.values()}, {0, 1, 2})
+        best = improve(routes, costs, setup)
+        self.assertEqual(best, {**routes, "d": [1]})
+        self.assertEqual(continuous(best, costs, setup, None), 50)
+        self.assertEqual(improve(best, costs, setup), best)

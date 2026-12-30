@@ -44,3 +44,21 @@ between panels. Use FOLDER/tests/test_NAME.py in listed order.
   linalg — batch blas decomp_cholesky decomp_cossin decomp_ldl decomp_lu
   decomp_polar fblas matmul_toeplitz procrustes sketches solve_toeplitz
   solvers special_matrices.
+
+## Reproduction
+
+Use the [D51 environments](FAMILY.md#d51-reproduction) on one POSIX
+host. Set panel to signal or matrices and use fresh output paths.
+The final command reconstructs every placement and claim from the
+archived evidence. Median denotes individual hybrid. Full history
+loading is included on first use even for one-profile policies.
+Separate serial references validate execution.
+
+```sh
+panel=signal
+for v in 1.16.0 1.17.0; do
+  build/family-$v/bin/python -m research.shards.large.residual "$panel" "build/crossing-$panel" || exit 1
+done
+python3 -m research.shards.large.residual_report "$panel" "build/crossing-$panel"
+python3 -m research.shards.large.residual_report "$panel" | diff - "research/shards/large/RESIDUAL_$(echo "$panel" | tr a-z A-Z).md"
+```
