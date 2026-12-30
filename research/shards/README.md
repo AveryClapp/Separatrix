@@ -467,3 +467,10 @@ The rerun kept that case and all original verdicts.
 in [874 ms versus 1,293 ms for hybrid](large/PREFIX_RESULTS.md).
 Its paired gain over dependency-first bytes was only 1.010×.
 All 70 jobs reproduced the three failures and finished the suite.
+
+## D75 · keep a registration dependency together
+
+[Collection without the registration](large/REGISTRY.md) lost exactly
+one pandas case. Keeping both files on one worker preserved all
+32,839 cases and [beat individual hybrid 7/7 at 1.185×](large/COMBINED_REGISTRY.md).
+Gains over registered file schedules stayed below 2%.

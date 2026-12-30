@@ -1659,6 +1659,34 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "Missing dependency"):
             prefix(source, "")
 
+    def test_registry_constraint(self):
+        from .large.registry import CONSUMER, EXTRA, PROVIDER, bound, check_missing
+
+        ids = [
+            PROVIDER + "::test_registration",
+            "a::test_a",
+            "b::test_b",
+            CONSUMER + "::test_base",
+        ]
+        routes = bound({"ids": ids, "samples": [{"us": [1, 2, 3, 4]}]})
+        self.assertEqual(routes[PROVIDER], routes[CONSUMER])
+        self.assertEqual({w for (w,) in routes.values()}, {0, 1, 2})
+        check_missing(ids + [EXTRA], [CONSUMER], ids[-1:])
+        for observed in ([], ids[-1:] + [EXTRA], ids[-2:]):
+            with self.assertRaisesRegex(ValueError, "Unexpected registration"):
+                check_missing(ids + [EXTRA], [CONSUMER], observed)
+
+    def test_registry_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.combined_report import HERE, archive, render
+
+        data = archive("registry")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "registry")
+        self.assertEqual(report.getvalue(), (HERE / "COMBINED_REGISTRY.md").read_text())
+
     def test_large_pooled_archive(self):
         import io
         from contextlib import redirect_stdout
