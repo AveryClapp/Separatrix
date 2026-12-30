@@ -60,7 +60,7 @@ def excess(routes, costs, setup, peaks=None):
     return worst
 
 
-def route(source, method):
+def route(source, method, *, search=improve):
     groups = positions(source["ids"])
     phase = source["phase_us"]
     protocol = source["samples"][0]["us"]
@@ -110,7 +110,7 @@ def route(source, method):
             return continuous(r, costs, setup, items)
 
         if method != "crossing":
-            intact = improve(candidate(None), costs, setup)
+            intact = search(candidate(None), costs, setup)
             if method == "local":
                 return intact
         best = min(map(candidate, [None, *groups]), key=score)

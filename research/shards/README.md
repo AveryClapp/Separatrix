@@ -436,3 +436,9 @@ On [15,853 pandas cases](large/COMBINED_PANDAS.md) fixed ownership
 won 6/7 at 1.082× with wide variation. Combined one-profile LPT was
 fastest warm. Refine beat combined hybrid 7/7 and lost every block
 to combined one-profile LPT.
+
+## D70 · incremental planning
+
+[Updating only affected loads](large/DELTA.md) retained identical
+routes on six panels. Full planning ran [12.877× faster on 82 pandas
+files](large/DELTA_RESULTS.md). This ratio covers scheduling alone.

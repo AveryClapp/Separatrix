@@ -1542,3 +1542,36 @@ def test_dynamic(a): pass
         data["oracles"][2]["outcomes"].pop()
         with self.assertRaisesRegex(ValueError, "Serial reference drift"):
             verify(data, "pandas")
+
+    def test_delta_search_matches_full_rescoring(self):
+        from random import Random
+
+        from .large.crossing import exhaustive_step_search, improve
+
+        rng = Random(2095)
+        for n in range(4, 17):
+            for _ in range(10):
+                costs = {i: (rng.randrange(12), rng.randrange(12)) for i in range(n)}
+                setup = {i: rng.randrange(3) for i in costs}
+                routes = {
+                    i: [i if i < 3 else rng.randrange(3)] for i in reversed(costs)
+                }
+                self.assertEqual(
+                    improve(routes, costs, setup),
+                    exhaustive_step_search(routes, costs, setup),
+                )
+
+    def test_delta_archive(self):
+        import io
+        import json
+        from contextlib import redirect_stdout
+
+        from .large.delta import HERE, render
+
+        data = json.loads((HERE / "delta.json").read_text())
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "DELTA_RESULTS.md").read_text())
+        data["signal"]["rows"][0]["delta"] = 0
+        with self.assertRaisesRegex(ValueError, "Timing block drift"):
+            render(data)

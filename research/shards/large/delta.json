@@ -1,0 +1,1064 @@
+{
+  "signal": {
+    "routes": {
+      "signal/tests/test_short_time_fft.py": [
+        0
+      ],
+      "signal/tests/test_upfirdn.py": [
+        1
+      ],
+      "signal/tests/test_spectral.py": [
+        2
+      ],
+      "signal/tests/test_fir_filter_design.py": [
+        2
+      ],
+      "signal/tests/test_ltisys.py": [
+        1
+      ],
+      "signal/tests/test_peak_finding.py": [
+        0
+      ],
+      "signal/tests/test_windows.py": [
+        2
+      ],
+      "signal/tests/test_splines.py": [
+        1
+      ],
+      "signal/tests/test_dltisys.py": [
+        2
+      ],
+      "signal/tests/test_savitzky_golay.py": [
+        0
+      ],
+      "signal/tests/test_waveforms.py": [
+        2
+      ],
+      "signal/tests/test_max_len_seq.py": [
+        1
+      ],
+      "signal/tests/test_array_tools.py": [
+        0
+      ],
+      "signal/tests/test_result_type.py": [
+        1
+      ],
+      "signal/tests/test_wavelets.py": [
+        2
+      ],
+      "signal/tests/test_cont2discrete.py": [
+        0,
+        1,
+        2
+      ]
+    },
+    "rows": [
+      {
+        "original": 1222000,
+        "delta": 784042
+      },
+      {
+        "original": 1249625,
+        "delta": 767875
+      },
+      {
+        "delta": 773750,
+        "original": 1201167
+      },
+      {
+        "delta": 778375,
+        "original": 1192667
+      },
+      {
+        "delta": 775208,
+        "original": 1188292
+      },
+      {
+        "original": 1188833,
+        "delta": 774916
+      },
+      {
+        "original": 1209458,
+        "delta": 761000
+      },
+      {
+        "original": 1199792,
+        "delta": 779292
+      },
+      {
+        "original": 1190458,
+        "delta": 782584
+      },
+      {
+        "original": 1194750,
+        "delta": 1011375
+      },
+      {
+        "original": 1285875,
+        "delta": 775834
+      }
+    ]
+  },
+  "matrices": {
+    "routes": {
+      "linalg/tests/test_batch.py": [
+        0
+      ],
+      "linalg/tests/test_solvers.py": [
+        1
+      ],
+      "linalg/tests/test_decomp_cossin.py": [
+        2
+      ],
+      "sparse/tests/test_coo.py": [
+        2
+      ],
+      "sparse/tests/test_array_api.py": [
+        1
+      ],
+      "linalg/tests/test_sketches.py": [
+        1
+      ],
+      "linalg/tests/test_special_matrices.py": [
+        2
+      ],
+      "linalg/tests/test_blas.py": [
+        1
+      ],
+      "linalg/tests/test_fblas.py": [
+        2
+      ],
+      "sparse/tests/test_common1d.py": [
+        1
+      ],
+      "linalg/tests/test_decomp_lu.py": [
+        2
+      ],
+      "sparse/tests/test_indexing1d.py": [
+        0
+      ],
+      "sparse/tests/test_arithmetic1d.py": [
+        2
+      ],
+      "linalg/tests/test_decomp_cholesky.py": [
+        1
+      ],
+      "sparse/tests/test_sputils.py": [
+        0
+      ],
+      "sparse/tests/test_matrix_io.py": [
+        0
+      ],
+      "sparse/tests/test_dok.py": [
+        1
+      ],
+      "linalg/tests/test_decomp_polar.py": [
+        2
+      ],
+      "linalg/tests/test_decomp_ldl.py": [
+        0
+      ],
+      "sparse/tests/test_extract.py": [
+        1
+      ],
+      "linalg/tests/test_solve_toeplitz.py": [
+        2
+      ],
+      "sparse/tests/test_minmax1d.py": [
+        0
+      ],
+      "sparse/tests/test_spfuncs.py": [
+        1
+      ],
+      "sparse/tests/test_csr.py": [
+        2
+      ],
+      "linalg/tests/test_procrustes.py": [
+        0
+      ],
+      "linalg/tests/test_matmul_toeplitz.py": [
+        1
+      ],
+      "sparse/tests/test_csc.py": [
+        0,
+        1,
+        2
+      ]
+    },
+    "rows": [
+      {
+        "original": 9001042,
+        "delta": 2411292
+      },
+      {
+        "delta": 2258708,
+        "original": 9068459
+      },
+      {
+        "original": 9108500,
+        "delta": 2263542
+      },
+      {
+        "original": 9093125,
+        "delta": 2250750
+      },
+      {
+        "delta": 2264500,
+        "original": 9089167
+      },
+      {
+        "delta": 2270417,
+        "original": 9021625
+      },
+      {
+        "delta": 2241667,
+        "original": 9017000
+      },
+      {
+        "original": 9046625,
+        "delta": 2275250
+      },
+      {
+        "original": 9068209,
+        "delta": 2262792
+      },
+      {
+        "original": 9067875,
+        "delta": 2248125
+      },
+      {
+        "delta": 2265459,
+        "original": 9058125
+      }
+    ]
+  },
+  "scipy": {
+    "routes": {
+      "linalg/tests/test_batch.py": [
+        0
+      ],
+      "signal/tests/test_short_time_fft.py": [
+        1
+      ],
+      "linalg/tests/test_solvers.py": [
+        2
+      ],
+      "linalg/tests/test_decomp_cossin.py": [
+        2
+      ],
+      "signal/tests/test_upfirdn.py": [
+        1
+      ],
+      "signal/tests/test_spectral.py": [
+        1
+      ],
+      "sparse/tests/test_coo.py": [
+        2
+      ],
+      "signal/tests/test_fir_filter_design.py": [
+        0
+      ],
+      "sparse/tests/test_array_api.py": [
+        0
+      ],
+      "sparse/tests/test_csc.py": [
+        1
+      ],
+      "signal/tests/test_ltisys.py": [
+        2
+      ],
+      "linalg/tests/test_special_matrices.py": [
+        2
+      ],
+      "linalg/tests/test_blas.py": [
+        0
+      ],
+      "linalg/tests/test_fblas.py": [
+        1
+      ],
+      "signal/tests/test_peak_finding.py": [
+        2
+      ],
+      "sparse/tests/test_common1d.py": [
+        0
+      ],
+      "signal/tests/test_windows.py": [
+        1
+      ],
+      "linalg/tests/test_decomp_lu.py": [
+        1
+      ],
+      "sparse/tests/test_indexing1d.py": [
+        2
+      ],
+      "sparse/tests/test_arithmetic1d.py": [
+        0
+      ],
+      "signal/tests/test_splines.py": [
+        2
+      ],
+      "linalg/tests/test_decomp_cholesky.py": [
+        0
+      ],
+      "sparse/tests/test_sputils.py": [
+        1
+      ],
+      "sparse/tests/test_matrix_io.py": [
+        1
+      ],
+      "sparse/tests/test_dok.py": [
+        0
+      ],
+      "linalg/tests/test_decomp_polar.py": [
+        2
+      ],
+      "linalg/tests/test_decomp_ldl.py": [
+        1
+      ],
+      "sparse/tests/test_extract.py": [
+        0
+      ],
+      "signal/tests/test_cont2discrete.py": [
+        2
+      ],
+      "signal/tests/test_dltisys.py": [
+        1
+      ],
+      "signal/tests/test_savitzky_golay.py": [
+        0
+      ],
+      "linalg/tests/test_solve_toeplitz.py": [
+        2
+      ],
+      "sparse/tests/test_minmax1d.py": [
+        1
+      ],
+      "signal/tests/test_waveforms.py": [
+        0
+      ],
+      "sparse/tests/test_spfuncs.py": [
+        2
+      ],
+      "sparse/tests/test_csr.py": [
+        1
+      ],
+      "linalg/tests/test_procrustes.py": [
+        0
+      ],
+      "signal/tests/test_max_len_seq.py": [
+        2
+      ],
+      "linalg/tests/test_matmul_toeplitz.py": [
+        2
+      ],
+      "signal/tests/test_array_tools.py": [
+        1
+      ],
+      "signal/tests/test_result_type.py": [
+        0
+      ],
+      "signal/tests/test_wavelets.py": [
+        2
+      ],
+      "linalg/tests/test_sketches.py": [
+        0,
+        1,
+        2
+      ]
+    },
+    "rows": [
+      {
+        "original": 28743250,
+        "delta": 3867250
+      },
+      {
+        "delta": 4398000,
+        "original": 30730791
+      },
+      {
+        "original": 28439209,
+        "delta": 3764000
+      },
+      {
+        "original": 28547459,
+        "delta": 3756917
+      },
+      {
+        "original": 28202042,
+        "delta": 3682791
+      },
+      {
+        "original": 30087500,
+        "delta": 3764791
+      },
+      {
+        "original": 28095042,
+        "delta": 3835958
+      },
+      {
+        "original": 28286042,
+        "delta": 3748875
+      },
+      {
+        "delta": 3725292,
+        "original": 28197083
+      },
+      {
+        "delta": 3739416,
+        "original": 28196792
+      },
+      {
+        "original": 28241250,
+        "delta": 3741166
+      }
+    ]
+  },
+  "array": {
+    "routes": {
+      "tests/arrays/masked/test_arithmetic.py": [
+        0
+      ],
+      "tests/arrays/sparse/test_arithmetics.py": [
+        1
+      ],
+      "tests/arrays/integer/test_comparison.py": [
+        2
+      ],
+      "tests/arrays/integer/test_arithmetic.py": [
+        2
+      ],
+      "tests/arrays/categorical/test_indexing.py": [
+        2
+      ],
+      "tests/arrays/integer/test_dtypes.py": [
+        1
+      ],
+      "tests/arrays/integer/test_function.py": [
+        2
+      ],
+      "tests/arrays/categorical/test_analytics.py": [
+        1
+      ],
+      "tests/arrays/categorical/test_constructors.py": [
+        0
+      ],
+      "tests/arrays/interval/test_overlaps.py": [
+        2
+      ],
+      "tests/arrays/floating/test_comparison.py": [
+        1
+      ],
+      "tests/arrays/masked/test_indexing.py": [
+        0
+      ],
+      "tests/arrays/interval/test_interval.py": [
+        2
+      ],
+      "tests/arrays/sparse/test_libsparse.py": [
+        1
+      ],
+      "tests/arrays/sparse/test_array.py": [
+        0
+      ],
+      "tests/arrays/categorical/test_api.py": [
+        1
+      ],
+      "tests/arrays/sparse/test_indexing.py": [
+        2
+      ],
+      "tests/arrays/floating/test_arithmetic.py": [
+        0
+      ],
+      "tests/arrays/boolean/test_logical.py": [
+        2
+      ],
+      "tests/arrays/categorical/test_dtypes.py": [
+        1
+      ],
+      "tests/arrays/integer/test_reduction.py": [
+        0
+      ],
+      "tests/arrays/sparse/test_reductions.py": [
+        0
+      ],
+      "tests/arrays/boolean/test_comparison.py": [
+        2
+      ],
+      "tests/arrays/integer/test_construction.py": [
+        1
+      ],
+      "tests/arrays/categorical/test_operators.py": [
+        0
+      ],
+      "tests/arrays/floating/test_function.py": [
+        2
+      ],
+      "tests/arrays/categorical/test_replace.py": [
+        1
+      ],
+      "tests/arrays/categorical/test_repr.py": [
+        1
+      ],
+      "tests/arrays/sparse/test_accessor.py": [
+        2
+      ],
+      "tests/arrays/categorical/test_map.py": [
+        0
+      ],
+      "tests/arrays/sparse/test_dtype.py": [
+        1
+      ],
+      "tests/arrays/boolean/test_construction.py": [
+        0
+      ],
+      "tests/arrays/sparse/test_constructors.py": [
+        2
+      ],
+      "tests/arrays/categorical/test_missing.py": [
+        2
+      ],
+      "tests/arrays/integer/test_repr.py": [
+        0
+      ],
+      "tests/arrays/categorical/test_astype.py": [
+        1
+      ],
+      "tests/arrays/boolean/test_arithmetic.py": [
+        1
+      ],
+      "tests/arrays/boolean/test_reduction.py": [
+        0
+      ],
+      "tests/arrays/floating/test_to_numpy.py": [
+        2
+      ],
+      "tests/arrays/floating/test_construction.py": [
+        2
+      ],
+      "tests/arrays/sparse/test_astype.py": [
+        0
+      ],
+      "tests/arrays/categorical/test_take.py": [
+        1
+      ],
+      "tests/arrays/boolean/test_function.py": [
+        0
+      ],
+      "tests/arrays/masked/test_function.py": [
+        1
+      ],
+      "tests/arrays/sparse/test_unary.py": [
+        2
+      ],
+      "tests/arrays/categorical/test_algos.py": [
+        1
+      ],
+      "tests/arrays/sparse/test_combine_concat.py": [
+        0
+      ],
+      "tests/arrays/floating/test_repr.py": [
+        2
+      ],
+      "tests/arrays/boolean/test_astype.py": [
+        2
+      ],
+      "tests/arrays/floating/test_astype.py": [
+        1
+      ],
+      "tests/arrays/categorical/test_sorting.py": [
+        0
+      ],
+      "tests/arrays/interval/test_astype.py": [
+        0
+      ],
+      "tests/arrays/floating/test_concat.py": [
+        1
+      ],
+      "tests/arrays/categorical/test_subclass.py": [
+        2
+      ],
+      "tests/arrays/boolean/test_repr.py": [
+        0
+      ],
+      "tests/arrays/boolean/test_ops.py": [
+        1
+      ],
+      "tests/arrays/categorical/test_warnings.py": [
+        2
+      ],
+      "tests/arrays/boolean/test_indexing.py": [
+        0
+      ],
+      "tests/arrays/integer/test_indexing.py": [
+        1
+      ],
+      "tests/arrays/interval/test_formats.py": [
+        2
+      ],
+      "tests/arrays/floating/test_contains.py": [
+        2
+      ],
+      "tests/arrays/integer/test_concat.py": [
+        0,
+        1,
+        2
+      ]
+    },
+    "rows": [
+      {
+        "delta": 5686833,
+        "original": 75554875
+      },
+      {
+        "delta": 5780750,
+        "original": 75778791
+      },
+      {
+        "delta": 5725666,
+        "original": 75811958
+      },
+      {
+        "delta": 5719334,
+        "original": 77381500
+      },
+      {
+        "original": 75675958,
+        "delta": 5763125
+      },
+      {
+        "delta": 5727958,
+        "original": 75783000
+      },
+      {
+        "original": 75623875,
+        "delta": 5733416
+      },
+      {
+        "original": 76064250,
+        "delta": 5717042
+      },
+      {
+        "delta": 5737292,
+        "original": 76042958
+      },
+      {
+        "delta": 5715084,
+        "original": 75739333
+      },
+      {
+        "delta": 5685042,
+        "original": 75620792
+      }
+    ]
+  },
+  "window": {
+    "routes": {
+      "tests/window/test_dtypes.py": [
+        0
+      ],
+      "tests/resample/test_base.py": [
+        1
+      ],
+      "tests/resample/test_period_index.py": [
+        2
+      ],
+      "tests/window/test_rolling.py": [
+        2
+      ],
+      "tests/window/test_pairwise.py": [
+        1
+      ],
+      "tests/window/test_api.py": [
+        0
+      ],
+      "tests/window/test_rolling_functions.py": [
+        0
+      ],
+      "tests/window/test_expanding.py": [
+        2
+      ],
+      "tests/resample/test_resample_api.py": [
+        1
+      ],
+      "tests/window/test_base_indexer.py": [
+        1
+      ],
+      "tests/window/test_rolling_quantile.py": [
+        2
+      ],
+      "tests/window/test_apply.py": [
+        0
+      ],
+      "tests/window/test_ewm.py": [
+        1
+      ],
+      "tests/window/test_groupby.py": [
+        2
+      ],
+      "tests/resample/test_resampler_grouper.py": [
+        0
+      ],
+      "tests/window/test_timeseries_window.py": [
+        1
+      ],
+      "tests/resample/test_time_grouper.py": [
+        0
+      ],
+      "tests/resample/test_timedelta.py": [
+        2
+      ],
+      "tests/window/test_cython_aggregations.py": [
+        2
+      ],
+      "tests/resample/test_datetime_index.py": [
+        0,
+        1,
+        2
+      ]
+    },
+    "rows": [
+      {
+        "original": 6760125,
+        "delta": 6060833
+      },
+      {
+        "original": 6656458,
+        "delta": 6077667
+      },
+      {
+        "delta": 6033125,
+        "original": 6702041
+      },
+      {
+        "delta": 6009458,
+        "original": 6671541
+      },
+      {
+        "delta": 5984250,
+        "original": 6690416
+      },
+      {
+        "original": 6667917,
+        "delta": 6031250
+      },
+      {
+        "delta": 5987166,
+        "original": 6747750
+      },
+      {
+        "delta": 6035125,
+        "original": 6699792
+      },
+      {
+        "original": 6714500,
+        "delta": 6023500
+      },
+      {
+        "delta": 5998750,
+        "original": 6701334
+      },
+      {
+        "original": 6730625,
+        "delta": 6049750
+      }
+    ]
+  },
+  "pandas": {
+    "routes": {
+      "tests/resample/test_datetime_index.py": [
+        0
+      ],
+      "tests/window/test_dtypes.py": [
+        1
+      ],
+      "tests/resample/test_base.py": [
+        2
+      ],
+      "tests/resample/test_period_index.py": [
+        2
+      ],
+      "tests/window/test_rolling.py": [
+        1
+      ],
+      "tests/arrays/masked/test_arithmetic.py": [
+        1
+      ],
+      "tests/window/test_api.py": [
+        2
+      ],
+      "tests/arrays/sparse/test_arithmetics.py": [
+        1
+      ],
+      "tests/window/test_rolling_functions.py": [
+        2
+      ],
+      "tests/window/test_expanding.py": [
+        1
+      ],
+      "tests/resample/test_resample_api.py": [
+        2
+      ],
+      "tests/arrays/integer/test_comparison.py": [
+        1
+      ],
+      "tests/window/test_base_indexer.py": [
+        2
+      ],
+      "tests/window/test_rolling_quantile.py": [
+        2
+      ],
+      "tests/window/test_apply.py": [
+        1
+      ],
+      "tests/window/test_ewm.py": [
+        2
+      ],
+      "tests/arrays/integer/test_arithmetic.py": [
+        1
+      ],
+      "tests/window/test_groupby.py": [
+        0
+      ],
+      "tests/resample/test_resampler_grouper.py": [
+        1
+      ],
+      "tests/arrays/categorical/test_indexing.py": [
+        2
+      ],
+      "tests/window/test_timeseries_window.py": [
+        0
+      ],
+      "tests/resample/test_time_grouper.py": [
+        2
+      ],
+      "tests/arrays/integer/test_dtypes.py": [
+        0
+      ],
+      "tests/arrays/integer/test_function.py": [
+        1
+      ],
+      "tests/arrays/categorical/test_analytics.py": [
+        2
+      ],
+      "tests/arrays/categorical/test_constructors.py": [
+        0
+      ],
+      "tests/arrays/interval/test_overlaps.py": [
+        1
+      ],
+      "tests/arrays/floating/test_comparison.py": [
+        2
+      ],
+      "tests/arrays/masked/test_indexing.py": [
+        0
+      ],
+      "tests/arrays/interval/test_interval.py": [
+        1
+      ],
+      "tests/arrays/sparse/test_libsparse.py": [
+        2
+      ],
+      "tests/arrays/sparse/test_array.py": [
+        1
+      ],
+      "tests/arrays/categorical/test_api.py": [
+        0
+      ],
+      "tests/arrays/sparse/test_indexing.py": [
+        2
+      ],
+      "tests/arrays/floating/test_arithmetic.py": [
+        0
+      ],
+      "tests/arrays/boolean/test_logical.py": [
+        1
+      ],
+      "tests/arrays/categorical/test_dtypes.py": [
+        2
+      ],
+      "tests/arrays/integer/test_reduction.py": [
+        0
+      ],
+      "tests/arrays/sparse/test_reductions.py": [
+        1
+      ],
+      "tests/resample/test_timedelta.py": [
+        0
+      ],
+      "tests/arrays/boolean/test_comparison.py": [
+        1
+      ],
+      "tests/arrays/integer/test_construction.py": [
+        2
+      ],
+      "tests/window/test_cython_aggregations.py": [
+        0
+      ],
+      "tests/arrays/categorical/test_operators.py": [
+        2
+      ],
+      "tests/arrays/floating/test_function.py": [
+        1
+      ],
+      "tests/arrays/categorical/test_replace.py": [
+        1
+      ],
+      "tests/arrays/categorical/test_repr.py": [
+        2
+      ],
+      "tests/arrays/sparse/test_accessor.py": [
+        0
+      ],
+      "tests/arrays/categorical/test_map.py": [
+        2
+      ],
+      "tests/arrays/sparse/test_dtype.py": [
+        0
+      ],
+      "tests/arrays/boolean/test_construction.py": [
+        1
+      ],
+      "tests/arrays/sparse/test_constructors.py": [
+        2
+      ],
+      "tests/arrays/categorical/test_missing.py": [
+        0
+      ],
+      "tests/arrays/integer/test_repr.py": [
+        1
+      ],
+      "tests/arrays/categorical/test_astype.py": [
+        1
+      ],
+      "tests/arrays/boolean/test_arithmetic.py": [
+        0
+      ],
+      "tests/arrays/integer/test_concat.py": [
+        2
+      ],
+      "tests/arrays/boolean/test_reduction.py": [
+        1
+      ],
+      "tests/arrays/floating/test_to_numpy.py": [
+        0
+      ],
+      "tests/arrays/floating/test_construction.py": [
+        2
+      ],
+      "tests/arrays/sparse/test_astype.py": [
+        0
+      ],
+      "tests/arrays/categorical/test_take.py": [
+        1
+      ],
+      "tests/arrays/boolean/test_function.py": [
+        2
+      ],
+      "tests/arrays/masked/test_function.py": [
+        1
+      ],
+      "tests/arrays/sparse/test_unary.py": [
+        0
+      ],
+      "tests/arrays/categorical/test_algos.py": [
+        2
+      ],
+      "tests/arrays/sparse/test_combine_concat.py": [
+        0
+      ],
+      "tests/arrays/floating/test_repr.py": [
+        2
+      ],
+      "tests/arrays/boolean/test_astype.py": [
+        1
+      ],
+      "tests/arrays/floating/test_astype.py": [
+        1
+      ],
+      "tests/arrays/categorical/test_sorting.py": [
+        2
+      ],
+      "tests/arrays/interval/test_astype.py": [
+        0
+      ],
+      "tests/arrays/floating/test_concat.py": [
+        0
+      ],
+      "tests/arrays/categorical/test_subclass.py": [
+        1
+      ],
+      "tests/arrays/boolean/test_repr.py": [
+        2
+      ],
+      "tests/arrays/boolean/test_ops.py": [
+        1
+      ],
+      "tests/arrays/categorical/test_warnings.py": [
+        2
+      ],
+      "tests/arrays/boolean/test_indexing.py": [
+        0
+      ],
+      "tests/arrays/integer/test_indexing.py": [
+        0
+      ],
+      "tests/arrays/interval/test_formats.py": [
+        2
+      ],
+      "tests/arrays/floating/test_contains.py": [
+        1
+      ],
+      "tests/window/test_pairwise.py": [
+        0,
+        1,
+        2
+      ]
+    },
+    "rows": [
+      {
+        "original": 175273084,
+        "delta": 13548583
+      },
+      {
+        "original": 174414834,
+        "delta": 13568834
+      },
+      {
+        "delta": 13528584,
+        "original": 173682459
+      },
+      {
+        "original": 175351083,
+        "delta": 13529125
+      },
+      {
+        "original": 173699791,
+        "delta": 13529000
+      },
+      {
+        "original": 174094500,
+        "delta": 13519583
+      },
+      {
+        "original": 175560208,
+        "delta": 13503167
+      },
+      {
+        "delta": 13532708,
+        "original": 174474875
+      },
+      {
+        "original": 174278959,
+        "delta": 14744209
+      },
+      {
+        "delta": 13465459,
+        "original": 173259333
+      },
+      {
+        "delta": 13471709,
+        "original": 174922875
+      }
+    ]
+  }
+}

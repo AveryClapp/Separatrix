@@ -20,3 +20,34 @@ ranges and wins. Favor the new implementation if the maps agree,
 it wins six blocks and reduces paired median planning time at least
 20% on each union. Time planner calls on this host with histories
 already loaded. No execution or end-to-end speedup is measured.
+
+## Results
+
+[Both implementations](DELTA_RESULTS.md) chose identical routes on
+all six inputs. Delta won 66 of 66 planning comparisons. The paired
+median speedup was 7.549× on 43 SciPy files and 12.877× on 82 pandas
+files. Pandas median planning fell from 174.415 ms to 13.529 ms.
+On 20 window files with 10,712 items the improvement was only 1.113×.
+The union criterion passed. Use delta in refine and local. These
+are research policies and do not change the production CLI.
+
+Use CPython 3.12.16 from the D32R environment and a new timing path.
+The second command checks the published archive with both planners.
+
+```sh
+build/series-2.3.3/bin/python -m research.shards.large.delta build/delta-local.json
+python3 -m research.shards.large.delta | diff - research/shards/large/DELTA_RESULTS.md
+```
+
+## D71 · wall time replay
+
+Freeze before timing. Use D69's known pandas union, same independent
+reference and phase checks, fixed three workers, same historical inputs
+and calibration charges. Run combined one-profile whole-file LPT,
+original refine and delta refine, shuffled in that order for seven
+blocks with seed 2096. Verify identical refine file routes. Keep queue
+execution live so claims may differ. Charge placement and verification.
+Compare full wall, preparation and process costs. Require four wins
+and 2% lower paired median warm wall against original to claim a
+measurable end-to-end gain here. Compare with LPT separately and
+retain losses. This is a diagnostic on known data.

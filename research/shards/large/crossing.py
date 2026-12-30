@@ -53,7 +53,7 @@ def neighbors(routes):
             yield {**routes, a: routes[b], b: routes[a]}
 
 
-def improve(routes, costs, setup):
+def exhaustive_step_search(routes, costs, setup):
     """Best strictly improving move or swap, in manifest order."""
     current = {f: routes[f] for f in costs}
 
@@ -65,4 +65,56 @@ def improve(routes, costs, setup):
         if best is current:
             break
         current = best
+    return current
+
+
+def shifted(excesses, src, dst, x, y):
+    """Transfer excess (x,y) from src to dst, keeping the third load."""
+    a, b = excesses[src]
+    c, d = excesses[dst]
+    e, f = excesses[3 - src - dst]
+    return max(a - x, b - y, c + x, d + y, e, f)
+
+
+def improve(routes, costs, setup):
+    """Score the same neighborhood using constant work per move or swap."""
+    current = {f: routes[f] for f in costs}
+    weights = {
+        f: (3 * (a + setup[f]), 3 * (b + setup[f])) for f, (a, b) in costs.items()
+    }
+    total = [sum(v[k] + setup[f] for f, v in costs.items()) for k in range(2)]
+    for _ in range(4):
+        loads = loads_for(current, costs, setup)
+        excesses = [(3 * a - total[0], 3 * b - total[1]) for a, b in loads]
+        best = max(map(max, excesses))
+        change = None
+        counts = [0, 0, 0]
+        for (w,) in current.values():
+            counts[w] += 1
+        for f, (src,) in current.items():
+            if counts[src] < 2:
+                continue
+            for dst in range(3):
+                if src == dst:
+                    continue
+                score = shifted(excesses, src, dst, *weights[f])
+                if score < best:
+                    best = score
+                    change = (f, None, src, dst)
+        for f, g in combinations(current, 2):
+            src, dst = current[f][0], current[g][0]
+            if src == dst:
+                continue
+            a, b = weights[f]
+            c, d = weights[g]
+            score = shifted(excesses, src, dst, a - c, b - d)
+            if score < best:
+                best = score
+                change = (f, g, src, dst)
+        if change is None:
+            break
+        f, g, src, dst = change
+        current[f] = [dst]
+        if g is not None:
+            current[g] = [src]
     return current
