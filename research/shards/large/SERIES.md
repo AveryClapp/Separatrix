@@ -31,3 +31,15 @@ wall against every control to favor protocol beam. The point control
 tests whether keeping separate scenarios improves on median estimates
 with the same search. No failures are designated. Reject unexpected
 outcomes and retain upstream skips.
+
+## D32 aborted and D32R amendment
+
+The initial 2.3.2 calibration aborted on three timezone failures with
+python-dateutil 4.0.0. Two test_describe_with_tz cases for US/Pacific
+and Asia/Singapore and test_fillna_datetime64_with_timezone_tzinfo
+failed. No timing from that run enters the benchmark. Before collecting
+any target timing, repeat the whole panel in fresh environments with
+python-dateutil 2.9.0.post0 and its dependency six 1.17.0. Retain all
+tests and assertions. Isolate the working directory of every process
+since the wheel's pytest configuration writes a relative XML report.
+All other settings and decision criteria remain frozen.
