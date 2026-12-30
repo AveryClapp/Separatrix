@@ -85,3 +85,14 @@ failed call and 16.22% to completion against individual hybrid.
 All 305 admitted cutoff files in the first block were already
 present on all three source workers at session start. Startup
 presence alone cannot order these transfers.
+
+## D142 · NetworkX
+
+[All 49 targets](DIRECTORY_GRAPH.md) matched 2,244 verdicts.
+Full directory restore saved 14.85% on restore and 6.68% on
+target time versus standard full. With the D133 cutoff the
+savings were 6.24% and 2.88%. Both missed the restore goal.
+Comparing identical full directory reuse, single-model live
+dispatch saved 27.26% against hybrid, or 14.47% including the
+prior job. Cutoff and directory restore together saved 20.20%
+against empty caches on single-model dispatch.
