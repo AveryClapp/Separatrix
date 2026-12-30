@@ -19,7 +19,9 @@ def pytest_collection_modifyitems(items):
         start = perf_counter_ns()
         from .backend import planner
 
-        source = json.loads(Path(order["source"]).read_text())
+        source = (
+            json.loads(Path(order["source"]).read_text()) if order["source"] else None
+        )
         data["shards"] = planner(source, data["ids"], order["method"])
         order = data["shards"][order["worker"]]
         data["plan_ns"] = perf_counter_ns() - start

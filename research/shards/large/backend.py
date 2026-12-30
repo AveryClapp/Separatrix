@@ -34,7 +34,31 @@ def prediction_ids(prior, ids):
     ]
 
 
+def extended_ids(prior, ids):
+    """Reserve exact and D24 matches before trying backend label rotation."""
+    prior = set(prior)
+    mapped = prediction_ids(prior, ids)
+    unused = set(prior).difference(mapped)
+    candidates = {}
+    for i, node in enumerate(ids):
+        prefix, sep, params = node.partition("[numpy-")
+        if sep and params.endswith("]") and mapped[i] == node and node not in prior:
+            candidate = prefix + "[" + params[:-1] + "-numpy]"
+            if candidate in unused:
+                candidates[i] = candidate
+    counts = Counter(candidates.values())
+    for i, candidate in candidates.items():
+        if counts[candidate] == 1:
+            mapped[i] = candidate
+    return mapped
+
+
 def planner(source, ids, method):
+    if method == "cyclic":
+        return [list(range(w, len(ids), 3)) for w in range(3)]
+    if method in ("extended", "energy"):
+        mapped = extended_ids(source["ids"], ids)
+        return assign(source, mapped, "protocol" if method == "energy" else "hybrid")
     if method == "hybrid":
         return assign(source, ids, "hybrid")
     mapped = prediction_ids(source["ids"], ids)

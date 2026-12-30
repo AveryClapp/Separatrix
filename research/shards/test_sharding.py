@@ -244,3 +244,24 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["matched"]["runs"][1]["plan_ns"] = 0
         with self.assertRaisesRegex(ValueError, "Invalid inline timing"):
             audit(data)
+
+    def test_extended_backend_lookup(self):
+        from .large.backend import extended_ids, planner
+
+        prior = ["a[1-numpy]", "b[1]", "b[1-numpy]", "c[1-numpy]"]
+        ids = ["a[numpy-1]", "b[numpy-1]", "c[numpy-1]", "c[1-numpy]", "d"]
+        self.assertEqual(
+            extended_ids(prior, ids),
+            ["a[1-numpy]", "b[1]", "c[numpy-1]", "c[1-numpy]", "d"],
+        )
+        self.assertEqual(planner(None, ids, "cyclic"), [[0, 3], [1, 4], [2]])
+
+    def test_calibration_payback(self):
+        from .large.ndimage_report import amortization
+
+        rows = [
+            {"cyclic": {"wall_ns": 100}, "candidate": {"wall_ns": t}}
+            for t in (90, 80, 99)
+        ]
+        self.assertEqual(amortization(rows, "candidate", 101), "11")
+        self.assertEqual(amortization(rows, "cyclic", 101), "none")

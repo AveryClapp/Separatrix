@@ -28,3 +28,28 @@ against matched hybrid and profiled scheduling against cyclic assignment.
 Estimate amortization by dividing calibration by median paired wall savings
 over cyclic and rounding up. No finite estimate for nonpositive savings.
 This assumes unchanged warm costs and reusable profiles.
+
+## Reproduction
+
+Use the two environments from [D23](TRANSFER.md) on a disposable host
+without credentials. Run from the repository root with a fresh output
+directory. The first command saves profiles, the second runs the
+independent serial verification reference and 28 measured jobs.
+Each worker runs its assigned items in collection order. The parent
+checks all assignments agree and verifies exact coverage and phase
+outcomes against the reference. Historical aliases never control
+test identity, inclusion or verdicts.
+
+```sh
+build/d23-old/bin/python -m research.shards.large.inline build/d26-local --ndimage
+build/d23-new/bin/python -m research.shards.large.inline build/d26-local --ndimage
+python3 -m research.shards.large.ndimage_report build/d26-local
+```
+
+Hybrid uses the median of phase sums. Energy uses all three timing
+vectors including protocol overhead. Matched denotes D24 hybrid, and
+extended denotes hybrid with the additional timing lookup. Cyclic sends
+item i to worker i modulo three. Cold figures exclude installation and
+the experimental verification reference. As in D25R, each worker runs
+a fresh pytest process, including collection, and verifies its plan
+through the parent. The shared timing file is local.
