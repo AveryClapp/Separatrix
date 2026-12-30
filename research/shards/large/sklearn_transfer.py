@@ -20,7 +20,7 @@ SOURCE = {
 TARGET = {**SOURCE, "scikit-learn": "1.7.2"}
 
 
-def main(folder):
+def main(folder, *, panel=PANEL, methods=METHODS, seed=2063, job=run_job):
     packages = {p: version(p) for p in SOURCE}
     if packages not in (SOURCE, TARGET):
         raise ValueError("Environment drift")
@@ -32,10 +32,10 @@ def main(folder):
         data = measure(
             Path(tmp),
             None if packages == SOURCE else folder / "source.json",
-            panel=PANEL,
-            methods=METHODS,
-            seed=2063,
-            run_job=partial(run_job, panel=PANEL),
+            panel=panel,
+            methods=methods,
+            seed=seed,
+            run_job=partial(job, panel=panel),
         )
     with path.open("x") as f:
         json.dump({"packages": packages, **data}, f, separators=(",", ":"))

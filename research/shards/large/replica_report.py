@@ -26,7 +26,16 @@ def archive():
         return json.load(f)
 
 
-def audit(data, panel=PANEL, old=SOURCE, new=TARGET, seed=2061):
+def audit(
+    data,
+    panel=PANEL,
+    old=SOURCE,
+    new=TARGET,
+    seed=2061,
+    *,
+    methods=METHODS,
+    routers=None,
+):
     source = audit_history(data, panel, old, new)
     target = data["target"]
     routes = {
@@ -34,6 +43,8 @@ def audit(data, panel=PANEL, old=SOURCE, new=TARGET, seed=2061):
         "lpt": lpt(source),
         "selective": selective(source),
     }
+    if routers:
+        routes.update({m: route(source) for m, route in routers.items()})
     byte_target = target["rows"][0]["bytes"]
 
     def replay(profile, ids, m):
@@ -50,9 +61,9 @@ def audit(data, panel=PANEL, old=SOURCE, new=TARGET, seed=2061):
         target["ids"],
         target["rows"],
         Random(seed),
-        METHODS,
+        methods,
         replay,
-        inline_methods=METHODS,
+        inline_methods=methods,
     )
     for row in target["rows"]:
         if (
@@ -71,7 +82,7 @@ def render(data):
     render_table(data, "D36 · NumPy lib transfer")
 
 
-def render_table(data, title):
+def render_table(data, title, *, methods=METHODS, first_only=()):
     prior, target = data["source"], data["target"]
     rows = target["rows"]
     groups = positions(target["ids"])
@@ -92,7 +103,7 @@ def render_table(data, title):
         "\n| Method | Collected | Route | Prepare | Plan sum | Items | Residual | Warm | First use | Scratch |"
     )
     print("|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|")
-    for m in METHODS:
+    for m in methods:
         t = rows[0][m]
         n = (
             sum(len(g) * len(t["routes"][f]) for f, g in groups.items())
@@ -100,11 +111,12 @@ def render_table(data, title):
             else len(target["ids"]) * 3
         )
         cold = 0 if m in ("bytes", "cyclic") else cost
+        calibration = prior["jobs"][0]["wall_ns"] if m in first_only else history
         values = [
             [
                 r[m].get("route_ns", 0),
                 *metrics(r[m], cold)[1:],
-                r[m]["wall_ns"] + cold + (history if cold else 0),
+                r[m]["wall_ns"] + cold + (calibration if cold else 0),
             ]
             for r in rows
         ]
@@ -117,11 +129,13 @@ def render_table(data, title):
             " | ".join(f"{median(c) / 1e6:.2f}" for c in zip(*values)),
             "|",
         )
-    print("\nPaired warm ratios, ranges and wins for selective replication.\n")
-    for m in METHODS[:-1]:
-        ratios = [r[m]["wall_ns"] / r["selective"]["wall_ns"] for r in rows]
+    candidate = methods[-1]
+    label = "selective replication" if candidate == "selective" else candidate
+    print(f"\nPaired warm ratios, ranges and wins for {label}.\n")
+    for m in methods[:-1]:
+        ratios = [r[m]["wall_ns"] / r[candidate]["wall_ns"] for r in rows]
         print(
-            f"* {m} / selective {median(ratios):.3f}× [{min(ratios):.3f}, {max(ratios):.3f}], {sum(x > 1 for x in ratios)}/7 wins."
+            f"* {m} / {candidate} {median(ratios):.3f}× [{min(ratios):.3f}, {max(ratios):.3f}], {sum(x > 1 for x in ratios)}/{len(rows)} wins."
         )
 
 

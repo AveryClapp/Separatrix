@@ -582,3 +582,32 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["median"]["runs"][0]["us"].pop()
         with self.assertRaises(ValueError):
             render(data)
+
+    def test_one_slow_item_bound(self):
+        from .large.replica import contributions, peak_costs, worst_load
+
+        times = [400, 3, 250, 120, 300]
+        indices = [0, 1, 2, 3, 4]
+        source = {"samples": [{"us": times}]}
+        peaks = peak_costs(times, indices)
+        for mask, (loads, _) in contributions(source, indices).items():
+            workers = [w for w in range(3) if mask & (1 << w)]
+            cases = []
+            for delayed in indices:
+                actual = [50 * len(indices) if w in workers else 0 for w in range(3)]
+                for i, t in enumerate(times):
+                    actual[workers[i % len(workers)]] += t * (2 if i == delayed else 1)
+                cases.append(max(actual))
+            self.assertEqual(worst_load(loads, peaks[mask]), max(cases))
+
+    def test_one_profile_isolation(self):
+        from .large.shock import ROUTERS
+
+        first = {"us": [600, 900, 220, 123, 1850, 411]}
+        source = {
+            "ids": [f"{i // 2}.py::test_{i}" for i in range(6)],
+            "samples": [first],
+        }
+        for router in ROUTERS.values():
+            expected = router(source)
+            self.assertEqual(router({**source, "samples": [first, {}, {}]}), expected)

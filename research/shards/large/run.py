@@ -152,6 +152,21 @@ SKLEARN_PANEL = (
         for name in names.split()
     ],
 )
+SHOCK_PANEL = (
+    "sklearn",
+    [
+        f"{folder}/tests/test_{name}.py"
+        for folder, names in (
+            (
+                "feature_selection",
+                "base chi2 feature_select from_model mutual_info rfe sequential variance_threshold",
+            ),
+            ("impute", "base common impute knn"),
+            ("compose", "column_transformer target"),
+        )
+        for name in names.split()
+    ],
+)
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -193,7 +208,7 @@ def execute(
     feedback_start=None,
 ):
     key = f"inline-{inline['worker']}" if inline else order[0] if order else "all"
-    if project in (SERIES_PANEL, FRAME_PANEL, LIB_PANEL, SKLEARN_PANEL):
+    if project in (SERIES_PANEL, FRAME_PANEL, LIB_PANEL, SKLEARN_PANEL, SHOCK_PANEL):
         base = base / str(key)
         base.mkdir(exist_ok=True)
     report = base / f"report-{key}.json"
@@ -213,7 +228,7 @@ def execute(
     package, files = (
         project if isinstance(project, tuple) else (project, FILES[project])
     )
-    if project == SKLEARN_PANEL:
+    if project in (SKLEARN_PANEL, SHOCK_PANEL):
         env["SKLEARN_TESTS_GLOBAL_RANDOM_SEED"] = "42"
     if files_subset is not None:
         files = files_subset
@@ -241,6 +256,7 @@ def execute(
         FRAME_PANEL,
         LIB_PANEL,
         SKLEARN_PANEL,
+        SHOCK_PANEL,
     ):
         cmd.extend(["-p", "research.shards.large.fft_seed"])
     if protocol:

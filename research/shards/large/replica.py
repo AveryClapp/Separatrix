@@ -35,7 +35,23 @@ def contributions(source, indices):
     return choices
 
 
-def selective(source):
+def peak_costs(times, indices):
+    """Maximum assigned duration on each worker for every cyclic split."""
+    peaks = {}
+    for mask in range(1, 8):
+        workers = [w for w in range(3) if mask & (1 << w)]
+        peak = [0] * 3
+        for j, w in enumerate(workers):
+            peak[w] = max((times[i] for i in indices[j :: len(workers)]), default=0)
+        peaks[mask] = tuple(peak)
+    return peaks
+
+
+def worst_load(loads, peaks):
+    return max(t + p for t, p in zip(loads, peaks))
+
+
+def selective(source, *, stress=False):
     """Improve the maximum scenario load, then reduce duplicate collection."""
     groups = positions(source["ids"])
     if len(groups) < 3 or not source["samples"]:
@@ -43,19 +59,31 @@ def selective(source):
     initial = lpt(source)
     masks = [1 << initial[f][0] for f in groups]
     choices = [contributions(source, g) for g in groups.values()]
+    if stress:
+        if len(source["samples"]) != 1:
+            raise ValueError("Stress model expects one observation")
+        peaks = [peak_costs(source["samples"][0]["us"], g) for g in groups.values()]
     for _ in range(2 * len(groups)):
         current = [c[m] for c, m in zip(choices, masks)]
         totals = tuple(map(sum, zip(*(v for v, n in current))))
         entries = sum(n for _, n in current)
         best = (max(totals), entries)
+        if stress:
+            active = [p[m] for p, m in zip(peaks, masks)]
+            best = (worst_load(totals, tuple(map(max, zip(*active)))), entries)
         move = None
         for i, ((old, n), options) in enumerate(zip(current, choices)):
             remaining = [x - y for x, y in zip(totals, old)]
+            if stress:
+                others = tuple(map(max, zip(*(active[:i] + active[i + 1 :]))))
             for mask, (new, count) in options.items():
                 loads = [x + y for x, y in zip(remaining, new)]
                 if min(loads) == 0:
                     continue
-                score = (max(loads), entries - n + count)
+                limit = max(loads)
+                if stress:
+                    limit = worst_load(loads, map(max, others, peaks[i][mask]))
+                score = (limit, entries - n + count)
                 if score < best:
                     best = score
                     move = i, mask
