@@ -1784,7 +1784,7 @@ def test_dynamic(a): pass
 
         from .large.bytecode_report import HERE, archive, render, verify
 
-        for project in ("index", "numerical"):
+        for project in ("index", "graph", "numerical"):
             data = archive(project, True)
             with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
                 render(data, project, True)

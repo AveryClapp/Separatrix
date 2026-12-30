@@ -77,3 +77,25 @@ and profiles. This is a known panel, new to the bytecode studies.
 Use D127's exact design and threshold with seed 5113. Require
 two-job wall within 2% of both live controls. Report matched
 hybrid and the two live comparisons separately.
+
+## D128 result
+
+[All 56 graph jobs](HANDOFF_GRAPH.md) preserved 2,244 verdicts.
+Switch saved 3.12% over two jobs against live all and 9.84% against
+live one. Both comparisons had seven wins. Against live all, most
+of the gain occurred on the first job (4.34%) and almost none on
+the second (0.03%). Against live one, the repeat saved 20.09%.
+The first job left a median of 1,409 bytecode files under switch
+and 1,067 under one. Process timings alone cannot establish which
+files accounted for the difference.
+
+Two-job savings against hybrid all reached 31.28%. Live all alone
+saved 29.03% versus hybrid all. The direct 3.12% comparison above
+isolates the incremental effect of switching. All three panels met
+the criterion on this host. The same local prefix served both jobs
+in a pair, without remote download or cross-revision invalidation.
+
+```sh
+build/nx-3.5/bin/python -m research.shards.large.bytecode_study graph build/handoff-graph.json --handoff
+python3 -m research.shards.large.bytecode_report graph --handoff | diff - research/shards/large/HANDOFF_GRAPH.md
+```

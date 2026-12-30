@@ -665,3 +665,11 @@ cut cold time to first failed call by 10.28% versus live dispatch
 with all writers. Repeat detection took 0.26% longer. Two-job wall
 savings against the same control were 1.55% on pandas indexes and
 0.87% on SciPy. Both panels passed the predefined thresholds.
+
+## D128 · NetworkX bytecode transfer
+
+[Switching writers on 2,244 graph cases](large/HANDOFF_GRAPH.md)
+saved 3.12% versus writing on all workers and 9.84% versus a
+single writer over two live jobs. Combined with robust placement,
+it saved 31.28% against hybrid with all writers. These are local
+same-release job pairs.
