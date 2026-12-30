@@ -138,6 +138,20 @@ LIB_PANEL = (
         ]
     ],
 )
+SKLEARN_PANEL = (
+    "sklearn",
+    [
+        f"{folder}/tests/test_{name}.py"
+        for folder, names in (
+            (
+                "preprocessing",
+                "common data discretization encoders function_transformer label polynomial target_encoder",
+            ),
+            ("metrics", "classification ranking regression"),
+        )
+        for name in names.split()
+    ],
+)
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -179,7 +193,7 @@ def execute(
     feedback_start=None,
 ):
     key = f"inline-{inline['worker']}" if inline else order[0] if order else "all"
-    if project in (SERIES_PANEL, FRAME_PANEL, LIB_PANEL):
+    if project in (SERIES_PANEL, FRAME_PANEL, LIB_PANEL, SKLEARN_PANEL):
         base = base / str(key)
         base.mkdir(exist_ok=True)
     report = base / f"report-{key}.json"
@@ -199,6 +213,8 @@ def execute(
     package, files = (
         project if isinstance(project, tuple) else (project, FILES[project])
     )
+    if project == SKLEARN_PANEL:
+        env["SKLEARN_TESTS_GLOBAL_RANDOM_SEED"] = "42"
     if files_subset is not None:
         files = files_subset
     pkg = Path(sysconfig.get_path("platlib")) / package
@@ -224,6 +240,7 @@ def execute(
         SERIES_PANEL,
         FRAME_PANEL,
         LIB_PANEL,
+        SKLEARN_PANEL,
     ):
         cmd.extend(["-p", "research.shards.large.fft_seed"])
     if protocol:

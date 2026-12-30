@@ -27,3 +27,29 @@ warm ratios, ranges, wins, first use and scratch time. Require four wins
 and 5% lower median paired warm wall over every alternative to favor
 selective replication. Compare protocol beam against median hybrid and
 LPT as secondary endpoints. No changes after observing target outcomes.
+
+## Reproduction
+
+Run these commands from the root on an isolated host without credentials.
+They install pinned wheels and execute upstream code. Use fresh paths
+for the environments and output directory. The two serial references
+are used to check coverage and verdicts only. The first invocation
+records three byte-sharded source jobs. The second uses those timings
+to place work on the new release. Each worker is a fresh process.
+Any internal parallelism in upstream tests remains part of its cost.
+
+```sh
+for v in 1.7.1 1.7.2; do
+  uv venv --python 3.12.16 "build/sk-$v"
+  uv pip install --python "build/sk-$v/bin/python" -r research/shards/large/requirements.txt "scikit-learn==$v" joblib==1.5.2 threadpoolctl==3.6.0
+done
+build/sk-1.7.1/bin/python -m research.shards.large.sklearn_transfer build/sk-local
+build/sk-1.7.2/bin/python -m research.shards.large.sklearn_transfer build/sk-local
+python3 -m research.shards.large.sklearn_report build/sk-local
+```
+
+First use adds loading and reconstructing the prior timing vectors.
+Scratch also charges the three historical jobs to timing-based methods.
+Neither charge applies to byte or cyclic placement. Warm wall includes
+all per-job costs from planning through completion and validation.
+The local measurement excludes installation and serial reference runs.

@@ -26,8 +26,8 @@ def archive():
         return json.load(f)
 
 
-def audit(data):
-    source = audit_history(data, PANEL, SOURCE, TARGET)
+def audit(data, panel=PANEL, old=SOURCE, new=TARGET, seed=2061):
+    source = audit_history(data, panel, old, new)
     target = data["target"]
     routes = {
         "protocol_beam": protocol_route(source),
@@ -38,7 +38,7 @@ def audit(data):
 
     def replay(profile, ids, m):
         if m == "bytes":
-            return bytes_plan(byte_target, ids, PANEL)
+            return bytes_plan(byte_target, ids, panel)
         if m in routes:
             return local_plan(
                 profile, ids, m if m == "protocol_beam" else "static", routes[m]
@@ -49,7 +49,7 @@ def audit(data):
         source,
         target["ids"],
         target["rows"],
-        Random(2061),
+        Random(seed),
         METHODS,
         replay,
         inline_methods=METHODS,
@@ -57,7 +57,7 @@ def audit(data):
     for row in target["rows"]:
         if (
             row["bytes"]["sizes"] != byte_target["sizes"]
-            or bytes_plan(row["bytes"], target["ids"], PANEL) != row["bytes"]["shards"]
+            or bytes_plan(row["bytes"], target["ids"], panel) != row["bytes"]["shards"]
         ):
             raise ValueError("Byte assignment drift")
         for m, expected in routes.items():
@@ -68,13 +68,17 @@ def audit(data):
 
 def render(data):
     audit(data)
+    render_table(data, "D36 · NumPy lib transfer")
+
+
+def render_table(data, title):
     prior, target = data["source"], data["target"]
     rows = target["rows"]
     groups = positions(target["ids"])
     cost = target["load_ns"] + target["rebuild_ns"]
     history = sum(t["wall_ns"] for t in prior["jobs"])
     skips = sum(any(p[1] == "skipped" for p in phases) for phases in target["outcomes"])
-    print("# D36 · NumPy lib transfer")
+    print("#", title)
     print(
         f"\n{len(target['ids'])} target items including {skips} skips or expected failures. {len(set(prior['ids']).intersection(target['ids']))} exact matches."
     )
