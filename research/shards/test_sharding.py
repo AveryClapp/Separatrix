@@ -625,3 +625,34 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["shock"]["shards"][0].pop()
         with self.assertRaisesRegex(ValueError, "Plan drift"):
             render(data)
+
+    def test_pool_affinity_intervention(self):
+        from .large.pool import placement
+
+        source = {
+            "ids": [f"{f}::case" for f in "abcde"],
+            "samples": [
+                {"us": [500, 100, 600, 500, 20]},
+                {"us": [100, 500, 250, 520, 30]},
+            ],
+        }
+        affinity = ("a", "b")
+        together = placement(source, affinity=affinity)
+        apart = placement(source, affinity=affinity, apart=True)
+        self.assertEqual(together["a"], together["b"])
+        self.assertEqual([f for f in together if together[f] != apart[f]], ["a"])
+        self.assertEqual(set(w[0] for w in together.values()), {0, 1, 2})
+        with self.assertRaises(ValueError):
+            placement(source, affinity=("a", "z"))
+        with self.assertRaises(ValueError):
+            placement(source, affinity=("a", "a"))
+
+    def test_robust_file_assignment_preserves_scenario_alignment(self):
+        from .large.pool import placement
+
+        source = {
+            "ids": [f"{f}::case" for f in "abcd"],
+            "samples": [{"us": [1000, 900, 800, 10]}, {"us": [10, 900, 800, 750]}],
+        }
+        # d's expensive scenario coincides with a's cheap one.
+        self.assertEqual(placement(source), {"a": [0], "b": [1], "c": [2], "d": [0]})

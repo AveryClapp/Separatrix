@@ -20,18 +20,27 @@ SOURCE = {
 TARGET = {**SOURCE, "scikit-learn": "1.7.2"}
 
 
-def main(folder, *, panel=PANEL, methods=METHODS, seed=2063, job=run_job):
-    packages = {p: version(p) for p in SOURCE}
-    if packages not in (SOURCE, TARGET):
+def main(
+    folder,
+    *,
+    panel=PANEL,
+    methods=METHODS,
+    seed=2063,
+    job=run_job,
+    old=SOURCE,
+    new=TARGET,
+):
+    packages = {p: version(p) for p in old}
+    if packages not in (old, new):
         raise ValueError("Environment drift")
     folder.mkdir(exist_ok=True)
-    path = folder / ("source.json" if packages == SOURCE else "target.json")
+    path = folder / ("source.json" if packages == old else "target.json")
     if path.exists():
         raise FileExistsError(path)
     with TemporaryDirectory(dir=ROOT / "build") as tmp:
         data = measure(
             Path(tmp),
-            None if packages == SOURCE else folder / "source.json",
+            None if packages == old else folder / "source.json",
             panel=panel,
             methods=methods,
             seed=seed,

@@ -167,6 +167,8 @@ SHOCK_PANEL = (
         for name in names.split()
     ],
 )
+POOL_PANEL = ("sklearn", SHOCK_PANEL[1] + SKLEARN_PANEL[1])
+SKLEARN_PANELS = (SKLEARN_PANEL, SHOCK_PANEL, POOL_PANEL)
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -208,7 +210,7 @@ def execute(
     feedback_start=None,
 ):
     key = f"inline-{inline['worker']}" if inline else order[0] if order else "all"
-    if project in (SERIES_PANEL, FRAME_PANEL, LIB_PANEL, SKLEARN_PANEL, SHOCK_PANEL):
+    if project in (SERIES_PANEL, FRAME_PANEL, LIB_PANEL, *SKLEARN_PANELS):
         base = base / str(key)
         base.mkdir(exist_ok=True)
     report = base / f"report-{key}.json"
@@ -228,7 +230,7 @@ def execute(
     package, files = (
         project if isinstance(project, tuple) else (project, FILES[project])
     )
-    if project in (SKLEARN_PANEL, SHOCK_PANEL):
+    if project in SKLEARN_PANELS:
         env["SKLEARN_TESTS_GLOBAL_RANDOM_SEED"] = "42"
     if files_subset is not None:
         files = files_subset
@@ -255,8 +257,7 @@ def execute(
         SERIES_PANEL,
         FRAME_PANEL,
         LIB_PANEL,
-        SKLEARN_PANEL,
-        SHOCK_PANEL,
+        *SKLEARN_PANELS,
     ):
         cmd.extend(["-p", "research.shards.large.fft_seed"])
     if protocol:
