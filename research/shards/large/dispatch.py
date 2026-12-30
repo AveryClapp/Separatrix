@@ -68,3 +68,15 @@ def replay(plan, trace, runs):
             raise ValueError("Claim drift")
         shards[w] = [i for j in claims for i in plan[j]]
     return shards
+
+
+def partition(source, ids, shared):
+    """Return private tests and globally consistent queue in local coordinates."""
+    private = []
+    indices = []
+    for i, n in enumerate(ids):
+        (indices if n.split("::", 1)[0] == shared else private).append(i)
+    if not indices:
+        raise ValueError("Missing shared file")
+    plan = batches(source, [ids[i] for i in indices], "novelty")
+    return private, [[indices[i] for i in batch] for batch in plan]

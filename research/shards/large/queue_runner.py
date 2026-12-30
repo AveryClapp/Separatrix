@@ -21,6 +21,20 @@ def run(session, order, data):
     plan = data["batches"]
     shards = [[], [], []]
     data.update(shards=shards, claims=[], dispatch_ns=0)
+
+    def run_batch(batch):
+        shards[worker].extend(batch)
+        for k, i in enumerate(batch):
+            item = session.items[i]
+            following = session.items[batch[k + 1]] if k + 1 < len(batch) else None
+            item.ihook.pytest_runtest_protocol(item=item, nextitem=following)
+            if session.shouldfail:
+                raise session.Failed(session.shouldfail)
+            if session.shouldstop:
+                raise session.Interrupted(session.shouldstop)
+
+    if "private" in data:
+        run_batch(data.pop("private"))
     with open(order["queue"], "ab", buffering=0) as log:
         while True:
             start = clock()
@@ -30,13 +44,5 @@ def run(session, order, data):
                 break
             data["claims"].append(j)
             batch = plan[j]
-            shards[worker].extend(batch)
-            for k, i in enumerate(batch):
-                item = session.items[i]
-                following = session.items[batch[k + 1]] if k + 1 < len(batch) else None
-                item.ihook.pytest_runtest_protocol(item=item, nextitem=following)
-                if session.shouldfail:
-                    raise session.Failed(session.shouldfail)
-                if session.shouldstop:
-                    raise session.Interrupted(session.shouldstop)
+            run_batch(batch)
     return True

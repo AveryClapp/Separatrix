@@ -992,3 +992,57 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["family"]["runs"][0]["claims"].pop()
         with self.assertRaisesRegex(ValueError, "Claim drift"):
             render(data, scipy=True)
+
+    def test_shared_file_uses_divisible_work(self):
+        from .large.reserve import routing, shared_file
+
+        source = {
+            "ids": ["a::x", "a::y", "b::x", "b::y", "c::x", "d::x"],
+            "samples": [
+                {"us": [5000, 600, 900, 400, 7000, 200]},
+                {"us": [9000, 1, 900, 400, 3000, 200]},
+            ],
+        }
+        self.assertEqual(shared_file(routing(source, "reserve_one")), "a")
+        self.assertEqual(shared_file(routing(source, "reserve")), "b")
+
+    def test_partial_queue_local_coordinates(self):
+        from .large.dispatch import partition
+        from .large.reserve import reconstruct, reserve
+
+        ids = ["a::x", "b::x", "b::y", "c::x", "d::x"]
+        source = {"ids": ids, "samples": [{"us": [200, 60000, 40000, 300, 100]}]}
+        routes = reserve(source)
+        self.assertEqual(routes, {"a": [1], "b": [0, 1, 2], "c": [0], "d": [2]})
+        target = ["a::x", "b::x", "b::new", "b::y", "c::x", "d::x"]
+        self.assertEqual(partition(source, target, "b"), ([0, 4, 5], [[2], [1], [3]]))
+        self.assertEqual(partition(source, target[1:5], "b"), ([3], [[1], [0], [2]]))
+        job = {
+            "routes": routes,
+            "route_ns": 1,
+            "publish_ns": 2,
+            "trace": [2, 1, 2],
+            "runs": [
+                {"claims": c, "dispatch_ns": 2, "process_ns": 10, "plan_ns": 1}
+                for c in ([], [1], [0, 2])
+            ],
+        }
+        self.assertEqual(
+            reconstruct(source, target, job, method="reserve"), [[4], [0, 1], [5, 2, 3]]
+        )
+        with self.assertRaisesRegex(ValueError, "Missing shared file"):
+            partition(source, ["a::x"], "b")
+
+    def test_reserve_scipy_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.reserve_report import HERE, archive, render
+
+        data = archive("scipy")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "scipy")
+        self.assertEqual(report.getvalue(), (HERE / "RESERVE_SCIPY.md").read_text())
+        data["target"]["rows"][0]["reserve"]["routes"].clear()
+        with self.assertRaisesRegex(ValueError, "Reserve route drift"):
+            render(data, "scipy")

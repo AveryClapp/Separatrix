@@ -23,9 +23,14 @@ def pytest_collection_modifyitems(items):
             json.loads(Path(order["source"]).read_text()) if order["source"] else None
         )
         if "queue" in order:
-            from .dispatch import batches
+            from .dispatch import batches, partition
 
-            data["batches"] = batches(source, data["ids"], order["method"])
+            if "shared" in order:
+                data["private"], data["batches"] = partition(
+                    source, data["ids"], order["shared"]
+                )
+            else:
+                data["batches"] = batches(source, data["ids"], order["method"])
             data["queue_order"] = order
             data["plan_ns"] = perf_counter_ns() - start
             return

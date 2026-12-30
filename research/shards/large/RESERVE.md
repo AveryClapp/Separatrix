@@ -38,3 +38,32 @@ policies with individual hybrid and novelty.
   import. Use 2.3.2 → 2.3.3 with SciPy 1.15.2 fixed and D22's other
   pins, seed 2078. The target release is new. Keep all parameters
   fixed after D52.
+
+## D52 results
+
+[All 77 SciPy jobs](RESERVE_SCIPY.md) matched the independent 2,221-item
+reference, including 17 skips or expected failures. Both policies
+shared test_distance.py. This cut collection from 6,663 entries in
+the full queue to 3,137. The three-profile policy beat individual hybrid
+7/7 at 1.095× and the full novelty queue 7/7 at 1.101×. With identical
+file placement it beat static cyclic assignment 7/7 at 1.037×. The
+median worker duration spread fell from 795 ms with static assignment
+to 32 ms with claims. The latter cost 0.65 ms summed across workers.
+
+Reserve had the lowest median warm time at 5.21 s. Paired comparisons
+tell a more cautious story. It beat whole-file LPT in only three blocks
+and its one-profile variant in two. The adoption criterion failed.
+One job of history cost 7.29 s and three cost 21.92 s. Cyclic won from
+scratch at 6.66 s. This panel was known before the experiment.
+
+### D52 reproduction
+
+Use the [D51 environments](FAMILY.md) and a fresh result path on one
+POSIX host. The final command replays recorded ownership offline.
+
+```sh
+build/family-1.16.0/bin/python -m research.shards.large.reserve scipy build/reserve-sci
+build/family-1.17.0/bin/python -m research.shards.large.reserve scipy build/reserve-sci
+python3 -m research.shards.large.reserve_report scipy build/reserve-sci
+python3 -m research.shards.large.reserve_report scipy | diff - research/shards/large/RESERVE_SCIPY.md
+```

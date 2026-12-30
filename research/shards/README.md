@@ -324,3 +324,9 @@ On [SciPy 1.17.0](large/FAMILY_SCIPY_RESULTS.md), grouping unmatched
 cases won three of seven blocks against hybrid. Whole-file LPT won
 warm at 5.22 s versus 5.86 s for the family queue, despite a median
 worker duration spread of just 9 ms for the queue. Cyclic won cold.
+
+## D52 · share one file across workers
+
+The [partial queue](large/RESERVE.md) cut SciPy collection from 6,663
+to 3,137 entries and [beat individual hybrid 7/7 at 1.095×](large/RESERVE_SCIPY.md).
+It won only three blocks against whole-file LPT. Cyclic won cold.
