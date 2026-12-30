@@ -67,3 +67,40 @@ build/family-1.17.0/bin/python -m research.shards.large.reserve scipy build/rese
 python3 -m research.shards.large.reserve_report scipy build/reserve-sci
 python3 -m research.shards.large.reserve_report scipy | diff - research/shards/large/RESERVE_SCIPY.md
 ```
+
+## D53 results
+
+[All 77 NumPy jobs](RESERVE_NUMPY.md) preserved 5,583 items on the
+held-out release, including six skips or expected failures and 30 new
+IDs. Sharing only test_linalg.py cut collection from 16,749 to 6,523
+entries. Reserve beat individual hybrid 7/7 at 1.067× and the full
+novelty queue 7/7 at 1.132×. The identical file route with static
+assignment lost all seven blocks to reserve, a paired median 1.095×
+speedup for dynamic assignment. The median worker duration spread
+fell from 1.18 s to 79 ms.
+
+Reserve had the lowest median warm wall at 3.43 s, but its paired
+advantage over joint_one and reserve_one was just 1.003× each.
+It missed the adoption rule. Reserve_one beat hybrid 7/7 at 1.083×
+with 5.08 s of calibration versus 14.93 s for three observations.
+Cyclic won from scratch at 4.10 s. The two panels support a benefit
+from sharing a file dynamically compared with the same fixed map.
+They give little reason to collect three profiles specifically for
+this policy. Both use three local workers and a shared POSIX lock.
+No assertion about hosted performance follows from these timings.
+
+### D53 reproduction
+
+Use a fresh directory. The D44R masked-records import runs on each
+parallel worker. The last command verifies the archive offline.
+
+```sh
+for v in 2.3.2 2.3.3; do
+  uv venv --python 3.12.16 "build/reserve-$v"
+  sed "s/numpy==2.2.5/numpy==$v/" research/shards/large/requirements.txt > "build/reserve-$v.txt"
+  uv pip install --python "build/reserve-$v/bin/python" -r "build/reserve-$v.txt"
+  "build/reserve-$v/bin/python" -m research.shards.large.reserve numpy build/reserve-np
+done
+python3 -m research.shards.large.reserve_report numpy build/reserve-np
+python3 -m research.shards.large.reserve_report numpy | diff - research/shards/large/RESERVE_NUMPY.md
+```

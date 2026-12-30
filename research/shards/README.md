@@ -330,3 +330,10 @@ worker duration spread of just 9 ms for the queue. Cyclic won cold.
 The [partial queue](large/RESERVE.md) cut SciPy collection from 6,663
 to 3,137 entries and [beat individual hybrid 7/7 at 1.095×](large/RESERVE_SCIPY.md).
 It won only three blocks against whole-file LPT. Cyclic won cold.
+
+## D53 · NumPy partial queue transfer
+
+The [same partial queue](large/RESERVE.md) beat individual hybrid
+[7/7 at 1.067×](large/RESERVE_NUMPY.md) and the equivalent static
+map at 1.095×. A single profile performed similarly and cut calibration
+from 14.93 s to 5.08 s. Cyclic won from scratch.

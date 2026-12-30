@@ -1046,3 +1046,17 @@ class PlannerTest(TestCase):
         data["target"]["rows"][0]["reserve"]["routes"].clear()
         with self.assertRaisesRegex(ValueError, "Reserve route drift"):
             render(data, "scipy")
+
+    def test_reserve_numpy_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.reserve_report import HERE, archive, render
+
+        data = archive("numpy")
+        with redirect_stdout(io.StringIO()) as report:
+            render(data, "numpy")
+        self.assertEqual(report.getvalue(), (HERE / "RESERVE_NUMPY.md").read_text())
+        data["target"]["rows"][0]["reserve_one"]["trace"].pop()
+        with self.assertRaisesRegex(ValueError, "Invalid ownership log"):
+            render(data, "numpy")
