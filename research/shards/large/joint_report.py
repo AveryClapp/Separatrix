@@ -17,22 +17,31 @@ def archive():
         return json.load(f)
 
 
-def render(data):
+def render(
+    data,
+    *,
+    panel=PANEL,
+    old=SOURCE,
+    new=TARGET,
+    seed=2071,
+    methods=METHODS,
+    title="D46 · NumPy 2.3.1 → 2.3.2 joint assignment",
+):
     audit(
         data,
-        PANEL,
-        SOURCE,
-        TARGET,
-        2071,
-        methods=METHODS,
+        panel,
+        old,
+        new,
+        seed,
+        methods=methods,
         routers={"robust": placement, "anchor": anchor},
         split_profiles={"anchor": lambda s: s},
         joint_routers=ROUTERS,
     )
     render_table(
         data,
-        "D46 · NumPy 2.3.1 → 2.3.2 joint assignment",
-        methods=METHODS,
+        title,
+        methods=methods,
         first_only=("joint_one",),
     )
     calibration = data["source"]["jobs"][0]["wall_ns"]
@@ -46,7 +55,7 @@ def render(data):
         print(
             f"* {m} {median(ratios):.3f}× [{min(ratios):.3f}, {max(ratios):.3f}], {sum(x > 1 for x in ratios)}/{len(rows)} wins."
         )
-    worker_spreads(rows, METHODS)
+    worker_spreads(rows, methods)
     print("\nItem counts in worker order and files assigned to multiple workers.\n")
     for m in ("anchor", *ROUTERS):
         job = rows[0][m]

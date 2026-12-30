@@ -860,3 +860,17 @@ class PlannerTest(TestCase):
         row["joint"]["shards"] = row["joint_one"]["shards"]
         with self.assertRaisesRegex(ValueError, "Plan drift"):
             render(data)
+
+    def test_geometry_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.geometry_report import HERE, archive, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "GEOMETRY_RESULTS.md").read_text())
+        data["target"]["rows"][0]["joint_one"]["routes"].clear()
+        with self.assertRaisesRegex(ValueError, "Route drift"):
+            render(data)

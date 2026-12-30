@@ -287,3 +287,11 @@ On a [new release of the D45 NumPy panel](large/JOINT.md), scheduling
 the dominant file's tests alongside intact files beat individual hybrid
 [7/7 at 1.045×](large/JOINT_RESULTS.md) using one prior job. Three
 scenarios won 6/7 at 1.031×. File size won from scratch.
+
+## D47 · SciPy transfer
+
+On [19 unseen SciPy files](large/GEOMETRY.md), all three joint
+variants [lost 7/7 to individual hybrid](large/GEOMETRY_RESULTS.md).
+Under the first-profile rule, unmatched IDs accounted for 27% of
+phase time and concentrated on a single worker. Protocol beam won warm
+and cyclic won from scratch.

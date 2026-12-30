@@ -167,6 +167,24 @@ FRAME_PANEL = (
         ]
     ],
 )
+GEOMETRY_PANEL = (
+    "scipy",
+    [
+        f"{folder}/tests/test_{name}.py"
+        for folder, names in (
+            ("cluster", "disjoint_set hierarchy vq"),
+            (
+                "spatial",
+                "_procrustes distance hausdorff kdtree slerp spherical_voronoi",
+            ),
+            (
+                "interpolate",
+                "bary_rational bsplines fitpack fitpack2 interpnd interpolate ndgriddata pade polyint rbf",
+            ),
+        )
+        for name in names.split()
+    ],
+)
 COLD_NUMPY_PANEL = (
     "numpy",
     [
@@ -290,6 +308,7 @@ def execute(
         RESHAPE_PANEL,
         LIB_PANEL,
         COLD_NUMPY_PANEL,
+        GEOMETRY_PANEL,
         *SKLEARN_PANELS,
     ):
         base = base / str(key)
@@ -341,6 +360,7 @@ def execute(
         RESHAPE_PANEL,
         LIB_PANEL,
         COLD_NUMPY_PANEL,
+        GEOMETRY_PANEL,
         *SKLEARN_PANELS,
     ):
         cmd.extend(["-p", "research.shards.large.fft_seed"])
