@@ -37,3 +37,13 @@ spread, collection, decisions and waiting. Favor pilot only if
 within 5% of both fixed byte dispatch variants on paired median
 wall on every panel and at least 5% faster than warm hybrid with
 four wins on each. Keep negative results.
+
+## D84 result
+
+[All 56 jobs](COMBINED_PILOT_GIANT.md) preserved 29,934 tests.
+Both policies replicated the 12,871-item file. Median maximum
+helper wait was 0.22 ms. Pilot beat warm hybrid in all seven
+blocks at 1.145× and intact byte dispatch at 1.266×. Its ratio
+to unconditional striping was 1.004× with five wins. Adaptive
+width won warm in every block but needed 12.14 s of calibration.
+Pilot had the lowest standalone scratch median at 7.619 s.

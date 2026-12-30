@@ -1761,6 +1761,23 @@ def test_dynamic(a): pass
         with self.assertRaisesRegex(ValueError, "observation"):
             replay(ids, files, False, [1], runs, rule=(32, 384))
 
+    def test_pilot_archives(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.combined_report import HERE, archive, render
+
+        for project in ("pilot_giant",):
+            with (
+                self.subTest(project=project),
+                redirect_stdout(io.StringIO()) as output,
+            ):
+                render(archive(project), project)
+                self.assertEqual(
+                    output.getvalue(),
+                    (HERE / f"COMBINED_{project.upper()}.md").read_text(),
+                )
+
     def test_stream_file_claims(self):
         from .large.stream import order, replay
 
