@@ -31,3 +31,44 @@ first source job for those methods from scratch and all three for other
 history methods. No calibration for bytes or cyclic. Keep the serial
 references separate. Keep upstream skips and abort on unexpected results.
 No historical failure is designated here.
+
+## Observations
+
+[All 56 target jobs](SHOCK_RESULTS.md) passed the verdict and coverage
+checks. Of 952 target IDs, 11 were new and 941 matched the source.
+Two source IDs disappeared. This is a local three-worker benchmark of
+14 files, with 168 skips or expected failures on the target.
+
+Shock beat individual median hybrid in every block with a median
+paired speedup of 1.126×. It missed the adoption threshold. The
+paired gain over single was only 1.017× and protocol beam beat shock
+in five blocks. Beam had the lowest median warm wall at 5.44 s.
+One historical job cut calibration from 18.48 s to 6.13 s. Single
+and three-job selective differed by only 5 ms in median warm wall.
+Cyclic won from scratch at 6.32 s. At constant paired median savings,
+single would repay its cost in eight runs versus cyclic, shock in
+nine and beam in 21. These projections assume unchanged history and
+worker conditions. Small estimated savings make the counts unstable.
+
+One exploratory observation suggests a better cost model. The RFE
+parallelism test took 55–60 ms under cyclic and beam, versus 993–1086 ms
+under the other six schedules. Only those first two schedules ran a
+mutual information parallelism test earlier on the same worker.
+Reusing a joblib process pool could explain this difference. A controlled
+placement experiment should separate reuse from contention and check
+total worker wall, since starting a pool can shift cost to an earlier
+item. The one-item stress model assumes fixed costs elsewhere.
+
+## Reproduction
+
+Use the isolated wheel environments in [D38](SKLEARN.md) and a fresh
+output directory. The second command reads the first run's history.
+Omit the report argument to audit the committed archive.
+
+```sh
+build/sk-1.7.1/bin/python -m research.shards.large.shock build/d39-local
+build/sk-1.7.2/bin/python -m research.shards.large.shock build/d39-local
+python3 -m research.shards.large.shock_report build/d39-local
+python3 -m research.shards.large.shock_report | diff - research/shards/large/SHOCK_RESULTS.md
+python3 -m unittest research.shards.test_sharding
+```

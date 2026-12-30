@@ -227,3 +227,12 @@ selective placement chose the same map as whole-file LPT. Its
 [median paired warm speedup](large/SKLEARN_RESULTS.md) over full
 individual hybrid was 1.313×. Whole-file LPT took a median 3.56 s,
 versus 4.65 s for individual hybrid. File size won from scratch.
+
+## D39 · one-observation scheduling
+
+On [14 more scikit-learn files](large/SHOCK.md), budgeting for one
+item doubling in duration beat individual hybrid in [seven of seven
+blocks](large/SHOCK_RESULTS.md) at 1.126× paired median speedup.
+The slowdown budget failed the adoption threshold against simpler
+one-run placement. Calibration fell from 18.48 to 6.13 seconds with
+one observation. Protocol beam won warm and cyclic won from scratch.

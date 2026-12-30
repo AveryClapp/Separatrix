@@ -61,17 +61,20 @@ def render(data):
     print(
         f"\nSingle and shock each charge {first / 1e6:.2f} ms of calibration from scratch."
     )
-    print(
-        "\nProjected target runs to repay calibration and loading versus bytes, assuming constant median paired savings and reuse of the loaded profile.\n"
-    )
-    for m in METHODS[2:]:
-        gain = median(row["bytes"]["wall_ns"] - row[m]["wall_ns"] for row in rows)
-        calibration = (
-            first if m in ROUTERS else sum(t["wall_ns"] for t in data["source"]["jobs"])
+    for baseline in ("cyclic", "bytes"):
+        print(
+            f"\nProjected target runs to repay calibration and loading versus {baseline}, assuming constant median paired savings and reuse of the loaded profile.\n"
         )
-        cost = calibration + target["load_ns"] + target["rebuild_ns"]
-        count = int(cost // gain + 1) if gain > 0 else "never"
-        print(f"* {m} — {count} ({gain / 1e6:.2f} ms saved per run)")
+        for m in METHODS[2:]:
+            gain = median(row[baseline]["wall_ns"] - row[m]["wall_ns"] for row in rows)
+            calibration = (
+                first
+                if m in ROUTERS
+                else sum(t["wall_ns"] for t in data["source"]["jobs"])
+            )
+            cost = calibration + target["load_ns"] + target["rebuild_ns"]
+            count = int(cost // gain + 1) if gain > 0 else "never"
+            print(f"* {m} — {count} ({gain / 1e6:.2f} ms saved per run)")
     print("\n| File | LPT | Selective | Single | Shock |")
     print("|:--|:--|:--|:--|:--|")
     for f in PANEL[1]:

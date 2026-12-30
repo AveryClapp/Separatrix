@@ -611,3 +611,17 @@ class PlannerTest(TestCase):
         for router in ROUTERS.values():
             expected = router(source)
             self.assertEqual(router({**source, "samples": [first, {}, {}]}), expected)
+
+    def test_shock_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.shock_report import HERE, archive, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "SHOCK_RESULTS.md").read_text())
+        data["target"]["rows"][0]["shock"]["shards"][0].pop()
+        with self.assertRaisesRegex(ValueError, "Plan drift"):
+            render(data)
