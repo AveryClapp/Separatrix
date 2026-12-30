@@ -1810,6 +1810,20 @@ def test_dynamic(a): pass
             with self.assertRaisesRegex(ValueError, "timing drift"):
                 audit({**item, **changes}, ["b", "a"], set(entries))
 
+    def test_prefetch_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.prefetch_report import HERE, archive, render
+
+        for project in ("index", "graph"):
+            with self.subTest(project=project), redirect_stdout(io.StringIO()) as out:
+                render(archive(project), project)
+                self.assertEqual(
+                    out.getvalue(),
+                    (HERE / f"PREFETCH_{project.upper()}.md").read_text(),
+                )
+
     def test_directory_restore(self):
         import os
         import py_compile

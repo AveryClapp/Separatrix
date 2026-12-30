@@ -717,3 +717,18 @@ median than dispatch through failure on each live arm.
 [Keeping the same ranking but disabling striping](large/BOX.md#d140-result)
 saved 5.91% against the independent interval policy and reduced
 worker imbalance by 179 ms. It still trailed single by 4.02%.
+
+## D141–144 · group bytecode by directory
+
+[Directory-relative restore](large/DIRECTORY.md) missed the 20%
+restore target on indexes, NetworkX and SciPy. The mixed pandas
+source scout failed an upstream Unicode uniqueness assertion
+before any target ran. The failed attempt remains documented.
+
+## D145–146 · overlap restore and startup
+
+[Background restore](large/PREFETCH.md) cut target time by 4.83%
+on the dateutil replay and 11.78% on NetworkX versus serial cutoff.
+Median time to first failed call fell from 596 ms to 488 ms.
+Ordering transfers by source timestamps reduced collisions but
+saved less than 0.3% against lexical order on either panel.

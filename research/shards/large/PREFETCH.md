@@ -82,3 +82,21 @@ from ten to three files but saved only 0.09% to completion
 against lexical. It missed the separate ordering requirement.
 Background validation and linking took 243 ms at the median
 against 152 ms serially. The benefit came from overlapping work.
+
+## D146 · NetworkX
+
+[All 35 targets](PREFETCH_GRAPH.md) matched 2,244 verdicts.
+Chronological prefetch saved 11.78% against serial cutoff on
+target wall and 5.03% including the source job. Lexical saved
+10.96% and 4.75%. Ordering improved target time by only 0.29%
+despite reducing median collisions from six to three. With the
+same chronological prefetch policy, single-model dispatch saved
+32.70% against individual hybrid, or 16.63% over both jobs.
+
+Both panels met the overlap requirement. Neither cleared the
+ordering requirement. Carry lexical prefetch forward as a simpler
+control. The prior job paid for timestamp collection in every
+arm. Eliminating this expense for lexical needs a new measurement.
+These local results include an extra thread during startup. They
+do not establish the same effect under tight CPU quotas, over
+a network or on other filesystems.
