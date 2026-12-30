@@ -201,3 +201,13 @@ A [controlled version replay](large/DATEUTIL.md) reproduced all three
 in every job. With original test order, the first failed call appeared
 at a median 864 ms under protocol beam versus 1,211 ms under hybrid.
 This is a known dependency compatibility case.
+
+## D34–D35 · transfer from previous parallel jobs
+
+On [32 pandas DataFrame files](large/FRAME.md), full protocol observations
+from three file-sharded jobs yielded an 8.1% median paired speedup for
+scenario beam over individual hybrid. Using only the first observation
+was competitive. In a [repeat comparing intact files](large/INTACT.md),
+the simple rule of placing the longest historical file first achieved
+the lowest warm median, 2.37 s. The byte-size rule won from scratch.
+No default changed.

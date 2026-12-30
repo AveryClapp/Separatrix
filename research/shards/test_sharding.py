@@ -475,3 +475,40 @@ class PlannerTest(TestCase):
         data["source"]["jobs"][0]["runs"][0]["protocol_us"].pop()
         with self.assertRaisesRegex(ValueError, "Incomplete protocol"):
             audit(data)
+
+    def test_intact_search(self):
+        from itertools import product
+
+        from .large.groupby import beam
+
+        ids = list("abcdef")
+        samples = [[9, 9, 7, 5, 3, 2], [8, 7, 2, 5, 1, 6], [6, 8, 4, 9, 1, 8]]
+        source = {"ids": ids, "samples": [{"us": s} for s in samples]}
+        routes = beam(source, width=1000, dispatch=0, intact=True)
+        self.assertTrue(all(len(v) == 1 for v in routes.values()))
+
+        def peak(owners):
+            return max(
+                sum(s[i] + 50 for i, w in enumerate(owners) if w == j)
+                for s in samples
+                for j in range(3)
+            )
+
+        expected = min(
+            peak(p) for p in product(range(3), repeat=len(ids)) if len(set(p)) == 3
+        )
+        self.assertEqual(peak([routes[f][0] for f in ids]), expected)
+
+    def test_intact_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.intact_report import HERE, archive, audit, render
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as report:
+            render(data)
+        self.assertEqual(report.getvalue(), (HERE / "INTACT_RESULTS.md").read_text())
+        data["rows"][0]["intact"]["routes"].clear()
+        with self.assertRaisesRegex(ValueError, "Route drift"):
+            audit(data)

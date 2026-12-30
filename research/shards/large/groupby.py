@@ -34,8 +34,8 @@ def files(source, dispatch=50):
     }
 
 
-def whole(source):
-    costs = {f: median(x) + setup for f, (x, setup) in files(source).items()}
+def whole(source, *, dispatch=50):
+    costs = {f: median(x) + setup for f, (x, setup) in files(source, dispatch).items()}
     loads = [0] * 3
     routes = {}
     for f in sorted(costs, key=lambda f: -costs[f]):
@@ -45,7 +45,7 @@ def whole(source):
     return routes
 
 
-def beam(source, width=32, *, dispatch=50):
+def beam(source, width=32, *, dispatch=50, intact=False):
     """Keep bounded, permutation-distinct states under the D28 cost model."""
     costs = files(source, dispatch)
     if not costs or width < 1:
@@ -56,7 +56,7 @@ def beam(source, width=32, *, dispatch=50):
     for f in order:
         times, setup = costs[f]
         moves = []
-        for mask in range(1, 8):
+        for mask in (1, 2, 4) if intact else range(1, 8):
             active = [i for i in range(3) if mask & (1 << i)]
             delta = tuple(6 * t // len(active) + 6 * setup for t in times)
             moves.append((mask, active, delta))
