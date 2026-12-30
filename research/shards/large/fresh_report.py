@@ -10,7 +10,7 @@ from statistics import median
 from .combined_report import replay_stream, timing
 from .forward_report import audit_job
 from .frame import SOURCE, TARGET
-from .fresh import METHODS, PANEL, SEED
+from .fresh import METHODS, NUMERICAL_PANEL, PANEL, SCI, SCI_NEW, SEED
 from .replica_report import (
     HERE,
     audit_history,
@@ -22,13 +22,20 @@ from .replica_report import (
 )
 
 
-def archive():
-    with gzip.open(HERE / "fresh.json.gz", "rt") as f:
+def archive(project="pandas"):
+    name = "fresh_scipy.json.gz" if project == "scipy" else "fresh.json.gz"
+    with gzip.open(HERE / name, "rt") as f:
         return json.load(f)
 
 
-def verify(data):
-    source = audit_history(data, PANEL, SOURCE, TARGET)
+def verify(data, project="pandas"):
+    if project == "scipy":
+        panel, old, new, seed = NUMERICAL_PANEL, SCI, SCI_NEW, 2117
+    elif project == "pandas":
+        panel, old, new, seed = PANEL, SOURCE, TARGET, SEED
+    else:
+        raise ValueError("Unknown study")
+    source = audit_history(data, panel, old, new)
     target = data["target"]
     rows = target["rows"]
     ids = target["ids"]
@@ -36,7 +43,7 @@ def verify(data):
         raise ValueError("Invalid block count")
     sizes = rows[0]["bytes"]["sizes"]
     features = {f: [size] for f, size in sizes.items()}
-    rng = Random(SEED)
+    rng = Random(seed)
     routes = lpt(source)
     for row in rows:
         order = METHODS.copy()
@@ -49,18 +56,19 @@ def verify(data):
             elif method == "bytes":
                 if t["sizes"] != sizes:
                     raise ValueError("Byte size drift")
-                expected = bytes_plan(t, ids, PANEL)
+                expected = bytes_plan(t, ids, panel)
             elif method == "lpt":
                 if t["routes"] != routes or not 0 < t["route_ns"] < t["publish_ns"]:
                     raise ValueError("Route drift")
                 expected = local_plan(source, ids, "static", routes)
             else:
-                expected = replay_stream(ids, PANEL, method, features, t)
+                expected = replay_stream(ids, panel, method, features, t)
             audit_job(t, ids, expected, inline=True)
 
 
-def render(data):
-    verify(data)
+def render(data, project="pandas"):
+    verify(data, project)
+    panel = NUMERICAL_PANEL if project == "scipy" else PANEL
     prior, target = data["source"], data["target"]
     rows = target["rows"]
     load = target["load_ns"] + target["rebuild_ns"]
@@ -68,9 +76,13 @@ def render(data):
     added = len(set(target["ids"]) - set(prior["ids"]))
     removed = len(set(prior["ids"]) - set(target["ids"]))
     skips = sum(any(p[1] == "skipped" for p in phases) for phases in target["outcomes"])
-    print("# D92 · fresh pandas index transfer")
     print(
-        f"\n{len(PANEL[1])} files, {len(target['ids'])} target cases including {skips} skips or expected failures. {added} added IDs and {removed} removed. All {len(rows) * len(METHODS)} jobs preserved target verdicts."
+        "# D93 · SciPy integration and interpolation"
+        if project == "scipy"
+        else "# D92 · fresh pandas index transfer"
+    )
+    print(
+        f"\n{len(panel[1])} files, {len(target['ids'])} target cases including {skips} skips or expected failures. {added} added IDs and {removed} removed. All {len(rows) * len(METHODS)} jobs preserved target verdicts."
     )
     print(
         f"\nThree prior jobs cost {cost / 1e6:.2f} ms. Loading and reconstruction took {load / 1e6:.2f} ms. Source and target serial controls took {prior['oracle_ns'] / 1e6:.2f} and {target['oracle_ns'] / 1e6:.2f} ms."
@@ -115,4 +127,6 @@ def render(data):
 
 
 if __name__ == "__main__":
-    render(read(Path(sys.argv[1])) if len(sys.argv) > 1 else archive())
+    args = sys.argv[1:]
+    project = args.pop(0) if args and args[0] == "scipy" else "pandas"
+    render(read(Path(args[0])) if args else archive(project), project)

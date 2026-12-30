@@ -6,7 +6,10 @@ from pathlib import Path
 from . import stream
 from .frame import main
 from .replica import run_job
+from .residual import SCI, SCI_NEW
 from .run import FRESH_PANEL as PANEL
+from .run import NUMERICAL_PANEL
+from .sklearn_transfer import main as transfer
 
 SEED = 2116
 METHODS = [
@@ -21,11 +24,24 @@ METHODS = [
 ]
 
 
-def job(base, source, ref, method):
+def job(base, source, ref, method, *, panel=PANEL):
     if method in stream.POLICIES:
-        return stream.trial(base, ref, method, PANEL)
-    return run_job(base, source, ref, method, PANEL)
+        return stream.trial(base, ref, method, panel)
+    return run_job(base, source, ref, method, panel)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), panel=PANEL, methods=METHODS, seed=SEED, run_job=job)
+    if sys.argv[2:] == ["scipy"]:
+        transfer(
+            Path(sys.argv[1]),
+            panel=NUMERICAL_PANEL,
+            methods=METHODS,
+            seed=2117,
+            job=job,
+            old=SCI,
+            new=SCI_NEW,
+        )
+    elif len(sys.argv) == 2:
+        main(Path(sys.argv[1]), panel=PANEL, methods=METHODS, seed=SEED, run_job=job)
+    else:
+        raise ValueError("Expected output directory and optional scipy")

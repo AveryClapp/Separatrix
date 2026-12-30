@@ -515,6 +515,23 @@ MATRICES_PANEL = (
         "linalg/tests/test_special_matrices.py",
     ],
 )
+NUMERICAL_PANEL = (
+    "scipy",
+    [
+        "integrate/tests/test_banded_ode_solvers.py",
+        "integrate/tests/test_bvp.py",
+        "integrate/tests/test_integrate.py",
+        "integrate/tests/test_tanhsinh.py",
+        "interpolate/tests/test_bary_rational.py",
+        "interpolate/tests/test_bsplines.py",
+        "interpolate/tests/test_interpolate.py",
+        "interpolate/tests/test_ndgriddata.py",
+        "interpolate/tests/test_pade.py",
+        "interpolate/tests/test_polyint.py",
+        "interpolate/tests/test_rbf.py",
+        "interpolate/tests/test_rgi.py",
+    ],
+)
 FRESH_PANEL = (
     "pandas",
     [
@@ -751,6 +768,7 @@ def execute(
         STRESS_PANEL,
         SCOUT_PANEL,
         FRESH_PANEL,
+        NUMERICAL_PANEL,
         *SKLEARN_PANELS,
     ):
         base = base / str(key)
@@ -823,6 +841,7 @@ def execute(
         STRESS_PANEL,
         SCOUT_PANEL,
         FRESH_PANEL,
+        NUMERICAL_PANEL,
         *SKLEARN_PANELS,
     ):
         cmd.extend(["-p", "research.shards.large.fft_seed"])
