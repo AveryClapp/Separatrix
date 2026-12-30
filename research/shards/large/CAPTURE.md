@@ -1,0 +1,55 @@
+# D148–152 · avoid redundant empty capture operations
+
+D135–138 put a 1.04% ceiling on savings from balancing alone
+at fixed worker time. D147 measured over five seconds on the
+longest mixed worker outside test phases. Check whether empty
+output capture contributes enough work to matter. Freeze before
+timing.
+
+## Intervention
+
+On pinned pytest 8.3.5 and CPython 3.12.16, global descriptor
+capture reads stdout and stderr after setup, call and teardown.
+The text implementation seeks to zero, reads, seeks again and
+truncates even on silence. Keep descriptor capture active.
+In the experimental arm, seek to zero as usual to reset the text
+stream and flush writes. If the underlying regular file has size
+zero, return the empty string immediately. Otherwise use the
+original implementation. Leave binary capture, stdin, fixture
+capture objects and all other hooks unchanged. Patch only the
+two global instances during the worker session. Restore the
+methods at cleanup. Assume no unsynchronized background writers
+across phase boundaries. This private API experiment is limited
+to the pinned runner.
+
+For m capture snapshots with empty fraction p, average extra
+cost g per guard and avoided work s per empty snapshot, the
+expected worker saving is m(ps − g). The sign can change across
+filesystems and output mixtures. Measure the actual fraction and
+wall directly. Do not count worker time as serial wall.
+
+## Design
+
+Use the D141 serial directory cutoff on every target, avoiding
+a simultaneous change to the D145 overlap policy. Seven fresh
+shuffled blocks on index, mixed pandas, NetworkX, pooled pandas
+and SciPy with seeds 10148–10152. Keep the source scout unchanged
+and charge catalog, profile write, restore, load and planning.
+Cross standard versus guarded capture with individual hybrid
+and single-model dispatch (fixture priority on index). Use the
+D129 release environments and D147 mixed settings. Retain all
+serial, protocol, claim, property, coverage, phase, order and
+event checks. Compare nonempty captured section identities on
+each target. No captured payloads are archived. Test text and
+native writes, invalid UTF-8, empty reads and fixture isolation
+separately. Stop a panel on drift and preserve the failure.
+Make only one attempt per panel, given D144.
+
+Report median target and pair times, separate prior calibration,
+worker plans, phase and residual costs, and time to first failed
+call, first setup error and either for the historical regression.
+Require four wins and 2% paired median target savings on both
+mixed and pooled live jobs, at most 2% regression on every other
+live panel and at most 5% regression to first failed call. Report
+hybrid effects separately. Pooled overlaps mixed. These are
+repetitions on known release pairs.
