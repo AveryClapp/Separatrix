@@ -216,3 +216,17 @@ class PlannerTest(TestCase):
         rows[0]["matched"]["shards"][0].pop()
         with self.assertRaisesRegex(ValueError, "Plan drift"):
             render(rows)
+
+    def test_inline_agreement(self):
+        from .large.inline import agree
+
+        def reports():
+            return [{"shards": [[0], [1], [2]]} for _ in range(3)]
+
+        self.assertEqual(agree(reports(), 3), [[0], [1], [2]])
+        drift = reports()
+        drift[1]["shards"].reverse()
+        with self.assertRaises(ValueError):
+            agree(drift, 3)
+        with self.assertRaises(ValueError):
+            agree(reports(), 4)

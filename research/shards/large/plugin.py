@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+from time import perf_counter_ns
 
 import pytest
 
@@ -14,6 +15,14 @@ data = {"ids": [], "reports": []}
 def pytest_collection_modifyitems(items):
     data["ids"] = [t.nodeid for t in items]
     order = json.loads(path.read_text())
+    if isinstance(order, dict):
+        start = perf_counter_ns()
+        from .backend import planner
+
+        source = json.loads(Path(order["source"]).read_text())
+        data["shards"] = planner(source, data["ids"], order["method"])
+        order = data["shards"][order["worker"]]
+        data["plan_ns"] = perf_counter_ns() - start
     if order is not None:
         items[:] = [items[i] for i in order]
 

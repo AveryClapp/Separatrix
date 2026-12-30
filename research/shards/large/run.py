@@ -49,10 +49,18 @@ def plan(samples, method):
 
 
 def execute(
-    base, project, order=None, reference=None, *, protocol=False, collect=False
+    base,
+    project,
+    order=None,
+    reference=None,
+    *,
+    protocol=False,
+    collect=False,
+    inline=None,
 ):
-    report = base / f"report-{order[0] if order else 'all'}.json"
-    report.write_text(json.dumps(order))
+    key = f"inline-{inline['worker']}" if inline else order[0] if order else "all"
+    report = base / f"report-{key}.json"
+    report.write_text(json.dumps(inline if inline else order))
     env = dict(
         os.environ,
         PYTHONPATH=str(ROOT),
@@ -65,7 +73,10 @@ def execute(
         OMP_NUM_THREADS="1",
         VECLIB_MAXIMUM_THREADS="1",
     )
-    pkg = Path(sysconfig.get_path("platlib")) / project
+    package, files = (
+        project if isinstance(project, tuple) else (project, FILES[project])
+    )
+    pkg = Path(sysconfig.get_path("platlib")) / package
     cmd = [
         sys.executable,
         "-m",
@@ -79,7 +90,7 @@ def execute(
         "research.shards.large.plugin",
         "--rootdir",
         pkg,
-        *[pkg / f for f in FILES[project]],
+        *[pkg / f for f in files],
     ]
     if protocol:
         cmd.extend(["-p", "research.shards.large.protocol"])
@@ -100,6 +111,8 @@ def execute(
         if raw["reports"]:
             raise ValueError("Execution during collection")
         return ids
+    if inline:
+        order = raw["shards"][inline["worker"]]
     selected = list(range(len(ids))) if order is None else order
     phases = {}
     times = {}
@@ -112,6 +125,8 @@ def execute(
     if reference and outcomes != [reference["outcomes"][i] for i in selected]:
         raise ValueError("Verdict drift")
     result = {"process_ns": elapsed, "us": list(times.values())}
+    if inline:
+        result.update(shards=raw["shards"], plan_ns=raw["plan_ns"])
     if protocol:
         if [n for n, _ in raw["protocol"]] != ids:
             raise ValueError("Protocol order drift")

@@ -32,7 +32,8 @@ def verify_panel(d, project, versions):
         or len(d["outcomes"]) != len(ids)
     ):
         raise ValueError("Invalid panel")
-    if {n.split("::")[0] for n in ids} != set(FILES[project]):
+    files = project[1] if isinstance(project, tuple) else FILES[project]
+    if {n.split("::")[0] for n in ids} != set(files):
         raise ValueError("File drift")
     for phases in d["outcomes"]:
         if [p[0] for p in phases] not in (
@@ -49,31 +50,33 @@ def audit(data):
         raise ValueError("Missing project")
     rng = Random(2048)
     for project, pair in data.items():
-        source, target = pair["source"], pair["target"]
-        verify_panel(source, project, SOURCE)
-        verify_panel(target, project, TARGET)
-        samples = source["samples"]
-        if len(samples) != 3 or source["calibration_ns"] < sum(
-            s["process_ns"] for s in samples
-        ):
-            raise ValueError("Invalid calibration")
-        for s in samples:
-            check(s, len(source["ids"]))
-            if len(s["protocol_us"]) != len(s["us"]) or any(
-                a + 2 < b for a, b in zip(s["protocol_us"], s["us"])
-            ):
-                raise ValueError("Invalid protocol timings")
-        ids = target["ids"]
-        check(target["oracle"], len(ids))
-        if (
-            target["oracle_ns"] < target["oracle"]["process_ns"]
-            or len(target["rows"]) != 7
-        ):
-            raise ValueError("Incomplete target measurements")
-        audit_rows(source, ids, target["rows"], rng, METHODS, assign)
+        source, target = verify_pair(pair, project)
+        audit_rows(source, target["ids"], target["rows"], rng, METHODS, assign)
 
 
-def audit_rows(source, ids, rows, rng, methods, planner):
+def verify_pair(pair, project):
+    source, target = pair["source"], pair["target"]
+    verify_panel(source, project, SOURCE)
+    verify_panel(target, project, TARGET)
+    samples = source["samples"]
+    if len(samples) != 3 or source["calibration_ns"] < sum(
+        s["process_ns"] for s in samples
+    ):
+        raise ValueError("Invalid calibration")
+    for s in samples:
+        check(s, len(source["ids"]))
+        if len(s["protocol_us"]) != len(s["us"]) or any(
+            a + 2 < b for a, b in zip(s["protocol_us"], s["us"])
+        ):
+            raise ValueError("Invalid protocol timings")
+    ids = target["ids"]
+    check(target["oracle"], len(ids))
+    if target["oracle_ns"] < target["oracle"]["process_ns"] or len(target["rows"]) != 7:
+        raise ValueError("Incomplete target measurements")
+    return source, target
+
+
+def audit_rows(source, ids, rows, rng, methods, planner, *, inline_methods=()):
     if len(rows) != 7:
         raise ValueError("Missing blocks")
     plans = {m: planner(source, ids, m) for m in methods}
@@ -87,11 +90,21 @@ def audit_rows(source, ids, rows, rng, methods, planner):
                 i for s in t["shards"] for i in s
             ) != list(range(len(ids))):
                 raise ValueError("Plan drift")
-            if len(t["runs"]) != 3 or min(t["plan_ns"], t["collect_ns"]) <= 0:
+            if m in inline_methods:
+                overhead = t["publish_ns"]
+                if overhead <= 0 or any(
+                    not 0 < r["plan_ns"] < r["process_ns"] for r in t["runs"]
+                ):
+                    raise ValueError("Invalid inline timing")
+            else:
+                overhead = t["collect_ns"] + t["plan_ns"]
+                if min(t["plan_ns"], t["collect_ns"]) <= 0:
+                    raise ValueError("Missing stage")
+            if len(t["runs"]) != 3:
                 raise ValueError("Missing stage")
             for shard, run in zip(t["shards"], t["runs"]):
                 check(run, len(shard))
-                if t["wall_ns"] < t["collect_ns"] + t["plan_ns"] + run["process_ns"]:
+                if t["wall_ns"] < overhead + run["process_ns"]:
                     raise ValueError("Uncharged stage")
 
 

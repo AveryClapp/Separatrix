@@ -22,3 +22,23 @@ architecture isolate the D24 timing aliases and the scenario policy.
 Require at least four wins and 5% lower paired median warm wall to
 favor a change. Report ranges, cold wall and phase costs. Scope any
 recommendation to this panel.
+
+## Implementation and reproduction
+
+Use the source and target environments from [D23](TRANSFER.md) and a
+fresh output directory. The source command saves timings. The target
+command runs an independent serial verification reference and 28 measured
+jobs. Installation and the verification reference are excluded from job
+wall. Per-job costs include input preparation, subprocess launch, report
+I/O and validation. Inline jobs publish profile data to a local file,
+which each of three processes reads in the pytest collection hook.
+The parent checks all three full assignments for agreement, then checks
+that the union covers each index once. Per-worker reports must match
+the assigned items and expected phases in original order. This is a
+local shared-filesystem experiment. Remote artifact transfer is unmeasured.
+
+```sh
+build/d23-old/bin/python -m research.shards.large.inline build/d25-local
+build/d23-new/bin/python -m research.shards.large.inline build/d25-local
+python3 -m research.shards.large.inline_report build/d25-local
+```
