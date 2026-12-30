@@ -80,3 +80,27 @@ tolerance. Medians were 593 ms with fusion and 580 ms with stock.
 Fixture priority with stock reporting reached that event 54.99%
 earlier than individual hybrid with stock reporting. Faster
 completion does not imply faster feedback.
+
+## D154 · stopped on the fifth mixed block
+
+The first four complete blocks each matched 51,741 source and
+51,911 target verdicts. During the fifth block a target worker
+failed the call to
+`tests/base/test_unique.py::test_unique_bad_unicode[index]`
+on pandas 2.3.3. Unique returned two copies of the lone surrogate
+instead of one. The traceback shows live dispatch. The two live
+arms in this block used stock and fused XML. The exception did
+not retain the active arm, so attribution to one would be unsafe.
+
+D144 had the same unexpected cardinality on the Series variant
+in the 2.3.2 source scout, without XML fusion. The recurrence
+crosses releases and object types. D147's completed repeat did
+not resolve it. No retry, case exclusion or four-block speed
+estimate is used. The overall promotion criterion cannot pass.
+The partial archive retains all four complete blocks. Normal
+reporting rejects it. The checkpoint test checks their seeded
+order, XML evidence, scheduling, properties and verdict coverage.
+
+```sh
+python3 -m unittest research.shards.test_sharding.PlannerTest.test_stopped_junit_checkpoint
+```

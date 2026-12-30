@@ -4,6 +4,7 @@ import gzip
 import json
 import sys
 from pathlib import Path
+from random import Random
 from statistics import median
 
 from . import bytecode_study as study
@@ -107,6 +108,8 @@ def verify(
     grouped=False,
     overlap=False,
     instrument=None,
+    *,
+    stopped=False,
 ):
     _, seed, arms = design(
         project, cost, box, rates, intact, grouped, overlap, instrument
@@ -143,7 +146,19 @@ def verify(
     check(baseline, len(prior))
     source_features = rows[0]["observed"]["job"]["features"]
     targets = [r["targets"] for r in rows]
-    for i, row in enumerate(blocks(targets, seed, arms)):
+    if stopped:
+        if instrument != "junit" or project != "mixed" or len(targets) != 4:
+            raise ValueError("Unexpected D154 checkpoint")
+        rng = Random(seed)
+        for target_row in targets:
+            expected_order = arms.copy()
+            rng.shuffle(expected_order)
+            if list(target_row) != expected_order:
+                raise ValueError("Stopped block drift")
+        checked = targets
+    else:
+        checked = blocks(targets, seed, arms)
+    for i, row in enumerate(checked):
         audit_cache(
             rows[i]["entries"],
             row,
