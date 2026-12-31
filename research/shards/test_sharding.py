@@ -2151,6 +2151,20 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         with self.assertRaises(ValueError):
             select(entries, "quorum", prior[:-1])
 
+    def test_quorum_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.quorum_report import HERE, archive, render
+
+        for project in ("index",):
+            with self.subTest(project=project):
+                with redirect_stdout(io.StringIO()) as out:
+                    render(archive(project), project)
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"QUORUM_{project.upper()}.md").read_text()
+                )
+
     def test_directory_restore(self):
         import os
         import py_compile

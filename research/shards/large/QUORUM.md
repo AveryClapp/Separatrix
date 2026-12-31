@@ -43,3 +43,45 @@ full completion, without stopping on the first failure. Include
 profile read and launch in feedback and the entire join in wall.
 Report calibration, source telemetry, planning, worker, phase
 and cache costs. These are new trials on known panels.
+
+## Reproduction
+
+Use the [D129 releases and cache restrictions](TRANSFER_CACHE.md)
+and [D145 collision audit](PREFETCH.md). Keep both installations
+immutable and generate caches inside the experiment. Use a new
+output directory on each run. Omit the file argument from the
+second command in the loop to audit checked-in archives.
+
+```sh
+mkdir build/quorum || exit 1
+for spec in 'index d33-env' 'graph nx-3.5' 'numerical family-1.17.0' 'pooled series-2.3.3'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.transfer_cache "$1" "build/quorum/$1.json" --quorum || exit 1
+  python3 -m research.shards.large.quorum_report "$1" "build/quorum/$1.json" || exit 1
+done
+```
+
+Every source starts with a new empty bytecode prefix. Every
+target uses a fresh prefix and can only reuse eligible files
+from its source block. Warm target wall includes transfer and
+verification. Pair includes generating that source cache. Scratch
+adds three historical profiles and serialization to hybrid. There
+is no network transfer or external CI notification in these trials.
+The coordinator receives provisional events on the local machine.
+
+## D168 · pandas Index regression
+
+[All 42 target jobs](QUORUM_INDEX.md) reproduced the known
+failures and setup errors. With matched quorum admission, fixture
+priority saved 58.71% to first received failed call and 15.12% to
+completion against hybrid. Median receipt was 450 ms versus
+1,121 ms. The benefit of changing admission alone was small.
+Versus early the savings were 1.11% to receipt and 1.27% to
+completion. Against half, receipt slowed 0.45%. Quorum typically
+removed just one file from half. The criterion missed.
+
+Of 114 median extras offered with fixture priority, 63 already
+had a destination when publication was attempted. Offering all
+extras produced a median 402 collisions and only 26 extra links.
+The sequence of validation relative to worker imports could be
+more important than extending the queue.
