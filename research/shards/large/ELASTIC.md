@@ -45,3 +45,42 @@ on disagreement. No designated failures here. Require four wins
 and 5% paired median target savings against hybrid, four wins
 and 2% against both live controls per panel. Show decisions and
 keep misses even on identical plans.
+
+## Reproduction
+
+Use [D129's environments](TRANSFER_CACHE.md) and D147's identical
+directory cutoff in each target arm. Each source runs one scout.
+Time loading on each target and include the three prior profiles
+and write in hybrid scratch costs. Target times include restore,
+routing, publication, processes and ledger checks. Pair adds the
+source job with telemetry. No provider queue delay is modeled.
+
+```sh
+for spec in 'pooled series-2.3.3' 'mixed series-2.3.3' 'graph nx-3.5' 'numerical family-1.17.0'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.transfer_cache "$1" "build/elastic-$1.json" --elastic || exit 1
+  python3 -m research.shards.large.elastic_report "$1" "build/elastic-$1.json" || exit 1
+done
+```
+
+Omit the final path in the report command for archived replay.
+The offline audit reconstructs initial placement from each scout,
+checks the observed claim sequence and case membership, and
+counts extra collections against the selected width. Phase time
+includes setup and teardown. Collection and elapsed worker time
+can include concurrent activity and waiting.
+
+## D162 · pooled pandas
+
+[Two stripes won five of seven paired comparisons](ELASTIC_POOLED.md)
+against each live control. Savings reached 18.21% against hybrid
+and 2.69% against single. The 1.16% against release missed the
+2% threshold. Median summed collection fell by 128 ms against
+release while the longest worker's excess over the mean rose by
+21 ms. These are differences of medians, not causal estimates.
+
+An exploratory replay collapsed every setup scenario to 50 µs
+per case, keeping the new width options. It also chose two in
+every block. The observed gains provide no evidence for the
+extra setup scenarios on this panel. Include this offline
+diagnostic on all remaining panels.

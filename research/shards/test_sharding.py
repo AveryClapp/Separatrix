@@ -2091,6 +2091,20 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         with self.assertRaisesRegex(ValueError, "Invalid stripe width"):
             replay(ids, files, 4, [], runs)
 
+    def test_elastic_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.elastic_report import HERE, archive, render
+
+        for project in ("pooled",):
+            with self.subTest(project=project):
+                with redirect_stdout(io.StringIO()) as out:
+                    render(archive(project), project)
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"ELASTIC_{project.upper()}.md").read_text()
+                )
+
     def test_directory_restore(self):
         import os
         import py_compile
