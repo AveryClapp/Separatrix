@@ -870,3 +870,14 @@ fixed grouping on eight files. The combined 33-file run preserved
 4,069 verdicts and saved 8.63% over individual hybrid. Ordinary
 live bytes beat stealing in all seven combined runs. Its paired
 median savings against hybrid were 12.43% without calibration.
+
+## D187–193 · hedge historical timings with current file size
+
+[Prefix shortfall](large/FRONTIER.md) beat individual hybrid
+in every warm block on the combined scikit-learn, NetworkX,
+SciPy integration and interpolation, and scikit-learn fanout
+panels. It lost by 5.08% on pooled pandas and 22.27% on a new
+SciPy optimization holdout. A single expensive file dominated
+both losses. For the pandas Index regression, fixture priority
+with live bytes reached the first failed call at 745 ms against
+1,499 ms for hybrid. Adding history did not improve that median.

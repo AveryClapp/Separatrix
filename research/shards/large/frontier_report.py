@@ -125,7 +125,7 @@ def render(data, project):
     queues, prior, fresh, ids, warnings = verify(data, project)
     print(f"# D{number(project)} · {project} prefix shortfall")
     print(
-        f"\nAll 28 jobs matched {len(ids):,} verdicts across {len(queues['live'])} files with {len(fresh):,} new IDs. Prior calibration and writing cost {prior / 1e6:.2f} ms."
+        f"\nAll 28 jobs matched {len(ids):,} verdicts across {len(queues['live'])} files with {len(fresh):,} new {'ID' if len(fresh) == 1 else 'IDs'}. Prior calibration and writing cost {prior / 1e6:.2f} ms."
     )
     print(
         f"\nClock differences over one second retained in all comparisons — {warnings or 'none'}."

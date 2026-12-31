@@ -177,3 +177,19 @@ queues put the same three fixture-related files first. Live
 bytes reached the event at 745 ms without calibration. The
 comparison supports fixture priority here and provides little
 evidence for adding history to it.
+
+## D193 · optimization holdout result
+
+[All 28 jobs](FRONTIER_OPTIMIZE.md) matched 1,301 verdicts on
+the 19 new files. No exclusions. Both hypotheses missed. Hybrid
+finished in a median 5.73 s. Frontier trailed it by 22.27% paired
+and peak by 19.52%. Each won once. Peak saved 2.09% against
+live bytes warm but paid 33.38 s in calibration. In all 21
+live jobs the longest worker ended on test_least_squares.py,
+already first in both history queues. D190 and this new suite
+show the same limitation of indivisible file scheduling.
+
+The four warm wins by panel against hybrid in D187–191 should
+be read alongside the two losses on pooled pandas and SciPy
+optimization. Whole-file scheduling can lose on both large
+and small suites. Case count alone cannot select a policy.

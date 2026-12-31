@@ -2442,7 +2442,7 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
 
         from .large.frontier_report import HERE, PANELS, archive, render, verify
 
-        for project in PANELS:
+        for project in (*PANELS, "optimize"):
             with self.subTest(project=project):
                 data = archive(project)
                 with redirect_stdout(io.StringIO()) as out:
