@@ -77,7 +77,14 @@ def pytest_runtestloop(session):
             if session.shouldstop:
                 raise session.Interrupted(session.shouldstop)
 
-    if width:
+    bundle = order.get("bundle")
+    if bundle:
+        if worker == 0:
+            for i in range(bundle):
+                run_file(i)
+        else:
+            run_file(bundle + worker - 1)
+    elif width:
         run_file(max(0, worker - width + 1))
     elif rule:
         run_file(worker)
@@ -99,6 +106,8 @@ def pytest_runtestloop(session):
         if shared and order.get("private_first"):
             run_file(0)
     first = 4 - width if width else 3 if rule else shared + 3
+    if bundle:
+        first = bundle + 2
 
     def help_peers(block):
         start = clock()

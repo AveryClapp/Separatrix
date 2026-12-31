@@ -2282,6 +2282,24 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         with self.assertRaisesRegex(ValueError, "Route drift"):
             verify(data)
 
+    def test_stream_bundle(self):
+        from .large.stream import replay
+
+        files = list("abcdef")
+        ids = [f + "::test" for f in files]
+        runs = [
+            {"plan_ns": 1, "process_ns": 20, "collect_ns": [1] * n, "claims": claims}
+            for n, claims in [(3, [1]), (1, []), (2, [0])]
+        ]
+        self.assertEqual(
+            replay(ids, files, False, [2, 0], runs, bundle=2), [[0, 1, 5], [2], [3, 4]]
+        )
+        for invalid in (0, 5, True, -1):
+            with self.assertRaisesRegex(ValueError, "bundle"):
+                replay(ids, files, False, [2, 0], runs, bundle=invalid)
+        with self.assertRaisesRegex(ValueError, "bundle"):
+            replay(ids, files, True, [2, 0], runs, bundle=2)
+
     def test_directory_restore(self):
         import os
         import py_compile

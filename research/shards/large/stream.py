@@ -74,6 +74,7 @@ def replay(
     rule=None,
     probe=None,
     reserved=None,
+    bundle=None,
 ):
     groups = positions(ids)
     if reserved is not None and (rule or probe):
@@ -91,6 +92,10 @@ def replay(
             ):
                 raise ValueError("Pilot observation drift")
     width, offset = layout(shared)
+    if bundle is not None:
+        if shared is not False or rule or probe or reserved or priority:
+            raise ValueError("Incompatible file bundle")
+        offset = bundle_offset(bundle, files)
     if width and (rule or probe or reserved or priority):
         raise ValueError("Incompatible width plan")
     if rule:
@@ -108,6 +113,8 @@ def replay(
         claimed = [files[offset + i] for i in claims]
         if probe:
             owned, replicas = scout.ownership(files, groups, probe, run, w, claimed)
+        elif bundle is not None:
+            owned = files[:bundle] if w == 0 else [files[bundle + w - 1]]
         elif width:
             owned = [files[max(0, w - width + 1)]]
         elif rule:
@@ -166,6 +173,12 @@ def replay(
     return shards
 
 
+def bundle_offset(count, files):
+    if type(count) is not int or not 1 <= count <= len(files) - 2:
+        raise ValueError("Invalid file bundle")
+    return count + 2
+
+
 def trial(
     base,
     ref,
@@ -178,6 +191,7 @@ def trial(
     prior=None,
     protocol=False,
     dispatch=None,
+    bundle_dispatch=None,
     filter_cache=False,
     bytecode=None,
     stable_examples=False,
@@ -191,7 +205,16 @@ def trial(
         else features((root / f).read_bytes())
         for f in panel[1]
     }
-    if dispatch is None:
+    bundle = None
+    if bundle_dispatch is not None:
+        if dispatch or method != "stream_bytes" or prior or priority or reserved:
+            raise ValueError("Incompatible file bundle")
+        files, bundle = bundle_dispatch(values)
+        if sorted(files) != sorted(panel[1]):
+            raise ValueError("File bundle drift")
+        bundle_offset(bundle, files)
+        shared = False
+    elif dispatch is None:
         files = order(panel, values, method)
         shared = method in STRIPED
     else:
@@ -242,6 +265,7 @@ def trial(
                 "shared": shared if type(shared) is bool else False,
                 "width": layout(shared)[0],
                 "file_priority": priority,
+                "bundle": bundle,
                 "private_first": w == early,
                 "pilot": rule,
                 "scout": probe,
@@ -263,6 +287,7 @@ def trial(
         rule=rule,
         probe=probe,
         reserved=reserved,
+        bundle=bundle,
     )
     return {
         "features": values,
