@@ -1,4 +1,4 @@
-"""D183–185. Preserve setup affinity until another worker needs the file."""
+"""D183–186. Preserve setup affinity until another worker needs the file."""
 
 import json
 import sys
@@ -10,15 +10,57 @@ from time import perf_counter_ns as clock
 from time import time_ns
 
 from . import fanout, frame, pool_queue, series, stream
+from .forward_report import audit_job, check, verify_panel
+from .frame_report import bytes_plan
 from .learn import encode
-from .run import ROOT, execute
+from .run import ROOT, UNION_PANEL, execute
 from .transfer_cache import require
 
-PANELS = ("fanout", "latest", "prior")
+PANELS = ("fanout", "latest", "prior", "union")
 ARMS = ["median", "bytes", "live", "fixed", "steal", "spread"]
 
 
-def inputs(project):
+def combined():
+    _, a, x, pins = inputs("latest")
+    _, b, y, other = inputs("fanout")
+    if pins != other or any(a["packages"][k] != v for k, v in b["packages"].items()):
+        raise ValueError("Incompatible environments")
+    return (
+        {k: a[k] + b[k] for k in ("ids", "outcomes")},
+        {k: x[k] + y[k] for k in ("ids", "outcomes")},
+        b["packages"],
+        pins,
+    )
+
+
+def calibrate(base):
+    expected, _, pins, _ = combined()
+    require(pins)
+    raw = frame.measure(base, None, panel=UNION_PANEL)
+    raw["packages"] = pins
+    if any(raw[k] != v for k, v in expected.items()):
+        raise ValueError("Combined serial drift")
+    return raw
+
+
+def inputs(project, source=None):
+    if project == "union":
+        expected, ref, old, pins = combined()
+        if not source or any(source[k] != v for k, v in expected.items()):
+            raise ValueError("Combined reference drift")
+        verify_panel(source, UNION_PANEL, old)
+        ids = source["ids"]
+        check(source["oracle"], len(ids))
+        if source["oracle_ns"] < source["oracle"]["process_ns"]:
+            raise ValueError("Missing reference cost")
+        frame.rebuild(source)
+        for job in source["jobs"]:
+            if job["sizes"] != source["jobs"][0]["sizes"]:
+                raise ValueError("Combined byte drift")
+            audit_job(job, ids, bytes_plan(job, ids, UNION_PANEL), inline=True)
+        return UNION_PANEL, source, ref, pins
+    if source is not None:
+        raise ValueError("Unexpected source")
     if project == "fanout":
         data = fanout.archive()
         fanout.verify(data)
@@ -66,8 +108,8 @@ def trial(base, panel, ref, arm, profile):
     return job
 
 
-def measure(base, project):
-    panel, raw, ref, pins = inputs(project)
+def measure(base, project, source=None):
+    panel, raw, ref, pins = inputs(project, source)
     require(pins)
     start = clock()
     oracle = execute(base, panel, reference=ref)
@@ -100,6 +142,7 @@ def measure(base, project):
             }
         rows.append(row)
     return {
+        **({"source": source} if source is not None else {}),
         "packages": pins,
         "oracle": oracle,
         "oracle_ns": elapsed,
@@ -113,4 +156,13 @@ if __name__ == "__main__":
         TemporaryDirectory(dir=ROOT / "build") as tmp,
         Path(sys.argv[2]).open("xb") as f,
     ):
-        f.write(encode(measure(Path(tmp), sys.argv[1])))
+        if sys.argv[1] == "calibrate":
+            result = calibrate(Path(tmp))
+        else:
+            source = (
+                json.loads(Path(sys.argv[3]).read_bytes())
+                if sys.argv[1] == "union"
+                else None
+            )
+            result = measure(Path(tmp), sys.argv[1], source)
+        f.write(encode(result))

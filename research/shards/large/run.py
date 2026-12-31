@@ -812,7 +812,8 @@ FANOUT_PANEL = (
         "covariance/tests/test_covariance.py",
     ],
 )
-SKLEARN_PANELS = (SKLEARN_PANEL, SHOCK_PANEL, POOL_PANEL, FANOUT_PANEL)
+UNION_PANEL = ("sklearn", POOL_PANEL[1] + FANOUT_PANEL[1])
+SKLEARN_PANELS = (SKLEARN_PANEL, SHOCK_PANEL, POOL_PANEL, FANOUT_PANEL, UNION_PANEL)
 ROOT = Path(__file__).resolve().parents[3]
 
 

@@ -21,7 +21,7 @@ def archive(project):
 
 
 def verify(data, project):
-    panel, raw, ref, pins = inputs(project)
+    panel, raw, ref, pins = inputs(project, data.get("source"))
     ids = ref["ids"]
     check(data["oracle"], len(ids))
     if (
