@@ -194,6 +194,11 @@ def render(data):
             f"| syntax | {control} | {gain:.2%} ({wins}) | {low:.2%} to {high:.2%} | {sg:.2%} ({sw}) |"
         )
         passed &= wins >= 4 and gain >= (0.02 if control == "cold" else 0.05)
+    for a, b in (("live", "median"), ("cold", "live")):
+        wins, gain, low, high = compare(times[b][0], times[a][0])
+        print(
+            f"\nExploratory {a} versus {b} paired warm savings {gain:.2%} in {wins}/7 wins, range {low:.2%} to {high:.2%}."
+        )
     print(f"\nCriterion {'met' if passed else 'missed'}.")
 
 

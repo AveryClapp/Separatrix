@@ -848,3 +848,10 @@ preserved all 112 target jobs. The three-profile queue saved
 11.36% and 18.85% against hybrid but missed stronger controls.
 Zero-profile grouping beat static byte routing in 14 of 14
 paired comparisons, saving 7.80% and 17.07%.
+
+## D181 · new parallel test files
+
+[On eight new scikit-learn files](large/FANOUT.md), syntax-aware
+grouping lost to hybrid by 34.14%. Three files concentrated 4.55 s
+of phase work on one worker. Ungrouped live bytes beat hybrid in
+all seven comparisons with a paired median saving of 15.31%.

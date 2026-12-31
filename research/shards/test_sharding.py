@@ -2336,6 +2336,21 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         self.assertEqual((files[:k], k), (PANEL[1][:2], 2))
         self.assertEqual(files[k:], PANEL[1][2:][::-1])
 
+    def test_fanout_report(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.fanout import HERE, archive, render, verify
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as out:
+            render(data)
+        self.assertEqual(out.getvalue(), (HERE / "FANOUT_RESULTS.md").read_text())
+        counts = data["target"]["rows"][-1]["syntax"]["job"]["counts"]
+        counts[next(iter(counts))] += 1
+        with self.assertRaisesRegex(ValueError, "Signal drift"):
+            verify(data)
+
     def test_directory_restore(self):
         import os
         import py_compile
