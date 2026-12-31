@@ -54,7 +54,7 @@ def footprint(prefix):
     return [len(files), sum(p.stat().st_size for p in files)]
 
 
-def job(base, panel, ref, feedback, policy, cache, *, count_cache=True):
+def job(base, panel, ref, feedback, policy, cache, *, count_cache=True, notify=False):
     start = clock()
     path = base / ("median.json" if policy == "median" else "live.json")
     profile = (
@@ -69,6 +69,7 @@ def job(base, panel, ref, feedback, policy, cache, *, count_cache=True):
             "median",
             panel,
             feedback=feedback,
+            notify=notify,
             bytecode=cache,
             stable_examples=panel == MIXED_PANEL,
         )
@@ -84,7 +85,9 @@ def job(base, panel, ref, feedback, policy, cache, *, count_cache=True):
             dispatch=partial(exposure.dispatch, profile, policy),
         )
     elif feedback:
-        t = literal.trial(base, panel, ref, "fixture", None, bytecode=cache)
+        t = literal.trial(
+            base, panel, ref, "fixture", None, bytecode=cache, notify=notify
+        )
     else:
         t = stream.trial(
             base,

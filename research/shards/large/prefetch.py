@@ -20,21 +20,37 @@ def order(entries, prefix, site):
     return sorted(entries, key=timestamp)
 
 
+TAILS = ("half", "quorum", "all")
+BACKGROUND = ("early", "lexical", *TAILS)
+
+
 def select(entries, rule, prior):
     selected = import_cache.choose(entries, "compact")
     if rule == "lexical":
         return selected
-    if rule != "early" or sorted(prior) != sorted(entries):
+    if rule not in ("early", *TAILS) or sorted(prior) != sorted(entries):
         raise ValueError("Invalid import order")
     admitted = set(selected)
-    return [name for name in prior if name in admitted]
+    core = [name for name in prior if name in admitted]
+    if rule == "early":
+        return core
+    for name in prior:
+        if name in admitted:
+            continue
+        size, _, mask = entries[name]
+        factor = 2 if rule == "half" else max(0, import_cache.POPCOUNT[mask] - 1)
+        if rule == "all" or size * factor > import_cache.CUTOFF:
+            core.append(name)
+    return core
 
 
-def trial(folder, panel, ref, feedback, policy, rule, prefix, old_site):
+def trial(
+    folder, panel, ref, feedback, policy, rule, prefix, old_site, *, notify=False
+):
     start = clock()
     entries = json.loads((folder / "manifest.json").read_bytes())
     prior = (
-        json.loads((folder / "order.json").read_bytes()) if rule == "early" else None
+        json.loads((folder / "order.json").read_bytes()) if rule != "lexical" else None
     )
     selected = select(entries, rule, prior)
     collisions = []
@@ -43,16 +59,31 @@ def trial(folder, panel, ref, feedback, policy, rule, prefix, old_site):
 
     def fill():
         begin = clock()
-        linked = directory.restore(
-            selected, old, new, folder / "cache", prefix, collisions=collisions
-        )
+        batches = [selected]
+        if rule in TAILS:
+            n = len(import_cache.choose(entries, "compact"))
+            batches = [selected[:n], selected[n:]]
+        linked = []
+        for batch in batches:
+            linked.extend(
+                directory.restore(
+                    batch, old, new, folder / "cache", prefix, collisions=collisions
+                )
+            )
         return linked, clock() - begin
 
     with ThreadPoolExecutor(max_workers=1) as pool:
         future = pool.submit(fill)
         launch = clock() - start
         run = study.job(
-            folder, panel, ref, feedback, policy, ("switch", prefix), count_cache=False
+            folder,
+            panel,
+            ref,
+            feedback,
+            policy,
+            ("switch", prefix),
+            count_cache=False,
+            notify=notify,
         )
         linked, duration = future.result()
     elapsed = clock() - start

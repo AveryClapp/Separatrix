@@ -2134,6 +2134,23 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         with self.assertRaisesRegex(ValueError, "Missing profile read"):
             verify(data)
 
+    def test_quorum_tail(self):
+        from .large.prefetch import select
+
+        entries = {
+            "a": [7087, 0, 7],
+            "b": [14173, 7, 3],
+            "c": [14174, 0, 0],
+            "d": [7086, 7, 7],
+        }
+        prior = list(entries)
+        self.assertEqual(select(entries, "early", prior), ["c"])
+        self.assertEqual(select(entries, "half", prior), ["c", "a", "b"])
+        self.assertEqual(select(entries, "quorum", prior), ["c", "a"])
+        self.assertEqual(select(entries, "all", prior), ["c", "a", "b", "d"])
+        with self.assertRaises(ValueError):
+            select(entries, "quorum", prior[:-1])
+
     def test_directory_restore(self):
         import os
         import py_compile

@@ -66,7 +66,7 @@ def audit_cache(entries, row, prior=None, *, capture=False):
         raise ValueError("Invalid full reuse")
     for arm, item in row.items():
         rule = "compact" if capture else arm.split("_")[1]
-        if rule in ("early", "lexical"):
+        if rule in prefetch.BACKGROUND:
             selection = prefetch.select(entries, rule, prior)
             prefetch.audit(item, selection, eligible)
         else:
@@ -75,7 +75,7 @@ def audit_cache(entries, row, prior=None, *, capture=False):
             entries, entries
         ):
             raise ValueError("Over budget")
-        if rule not in ("early", "lexical") and item["linked"] != [
+        if rule not in prefetch.BACKGROUND and item["linked"] != [
             n for n in selection if n in eligible
         ]:
             raise ValueError("Inconsistent cache admission")
@@ -164,7 +164,7 @@ def verify(
             rows[i]["entries"],
             row,
             rows[i]["observed"].get("order"),
-            capture=bool(instrument),
+            capture=bool(instrument) and instrument != "quorum",
         )
         if instrument == "junit":
             junit_check.audit(row, data["target"]["outcomes"])
@@ -199,7 +199,7 @@ def verify(
             plans = {"live": live.dispatch(compact, "robust")}
             if intact:
                 plans["intact"] = live.dispatch(compact, "intact")
-            if instrument == "elastic":
+            if instrument in ("elastic", "quorum"):
                 plans.update(
                     {m: live.dispatch(compact, m) for m in ("release", "elastic")}
                 )
@@ -251,6 +251,10 @@ def verify(
                 check_properties(ids, oracle["properties"], t)
             if feedback:
                 for shard, run in zip(t["shards"], t["runs"]):
+                    if instrument == "quorum":
+                        from .notice import audit
+
+                        audit(run, t["wall_ns"])
                     literal_report.events(
                         run,
                         [ids[j] for j in shard],

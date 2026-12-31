@@ -55,6 +55,16 @@ def design(
     if instrument:
         if cost or box or rates or intact or grouped or overlap:
             raise ValueError("Conflicting experiments")
+        if instrument == "quorum":
+            number = 168 + ("index", "graph", "numerical", "pooled").index(project)
+            policy = "live" if project == "index" else "elastic"
+            arms = [
+                "median_quorum",
+                *(policy + "_" + r for r in ("full", "early", *prefetch.TAILS)),
+            ]
+            if project != "index":
+                arms.append("single_quorum")
+            return number, 10000 + number, arms
         if instrument == "elastic":
             number = 162 + ("pooled", "mixed", "graph", "numerical").index(project)
             return (
@@ -293,7 +303,7 @@ def measure(
                 folder,
                 "--source",
             ]
-            if overlap:
+            if overlap or instrument == "quorum":
                 cmd.append("--prefetch")
             if rates:
                 cmd.append("--exposure")
@@ -311,9 +321,17 @@ def measure(
                 policy, rule = arm.split("_")
                 with TemporaryDirectory(dir=folder) as tmp2:
                     prefix = Path(tmp2)
-                    if rule in ("early", "lexical"):
+                    if rule in prefetch.BACKGROUND:
                         row[arm] = prefetch.trial(
-                            folder, panel, ref, feedback, policy, rule, prefix, old_site
+                            folder,
+                            panel,
+                            ref,
+                            feedback,
+                            policy,
+                            rule,
+                            prefix,
+                            old_site,
+                            notify=feedback and instrument == "quorum",
                         )
                         continue
                     start = clock()
@@ -322,7 +340,9 @@ def measure(
                         manifest = json.loads((folder / "manifest.json").read_bytes())
                         linked = import_cache.restore(
                             manifest,
-                            "compact" if instrument else rule,
+                            "compact"
+                            if instrument and instrument != "quorum"
+                            else rule,
                             old_site,
                             folder / "cache",
                             prefix,
@@ -341,6 +361,7 @@ def measure(
                         )
                         if instrument in ("capture", "junit")
                         else ("switch", prefix),
+                        notify=feedback and instrument == "quorum",
                     )
                     row[arm] = {**run, "linked": linked, "restore_ns": restore}
             if instrument == "junit":
@@ -375,7 +396,9 @@ if __name__ == "__main__":
                 intact="--intact" in sys.argv,
                 grouped="--directory" in sys.argv,
                 overlap="--prefetch" in sys.argv,
-                instrument="elastic"
+                instrument="quorum"
+                if "--quorum" in sys.argv
+                else "elastic"
                 if "--elastic" in sys.argv
                 else "anchor"
                 if "--anchor" in sys.argv
