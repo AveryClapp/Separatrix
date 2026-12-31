@@ -41,7 +41,7 @@ for offline replay of the included archive.
 
 ```sh
 build/series-2.3.3/bin/python -m research.shards.large.peak_width build/d194.json
-python3 -m research.shards.large.peak_width_report build/d194.json
+python3 -m research.shards.large.peak_width_report pooled build/d194.json
 ```
 
 The online plan uses exact fractions and evaluates each source
@@ -49,3 +49,20 @@ profile separately. The audit reconstructs peak dispatch order,
 the chosen width and every worker's item list from the claim log.
 The unit test includes an alternating heavy and light profile
 that makes the two-way split much worse than an even division.
+
+## D195 · transfer after the D193 miss
+
+Freeze before inspecting D194 results. Run the same four arms
+and thresholds on the [D193 optimization suite](FRONTIER.md),
+seed 10195, using its prior profiles and target ledger unchanged.
+No tuning against the new files. This is a follow-up to an
+observed imbalance on a known target. The D193 holdout loss
+remains part of the record. Use the D193 target environment.
+
+```sh
+build/family-1.17.0/bin/python -m research.shards.large.peak_width build/d195.json optimize
+python3 -m research.shards.large.peak_width_report optimize build/d195.json
+```
+
+Omit the JSON path for archive replay. For D194 pass pooled as
+the first report argument if supplying a JSON path.
