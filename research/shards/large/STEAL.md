@@ -116,3 +116,14 @@ Charge the fresh combined calibration to hybrid scratch. Keep
 all source and target jobs, including the clock checks on timed
 targets. The signal and grouping use the combined manifest
 without reference to its former boundaries.
+
+## D184 · 25 files on 1.9.0
+
+[All 42 targets](STEAL_LATEST.md) matched 3,851 verdicts.
+On this manifest no peer stole a marked file in any block.
+Steal and fixed had nearly identical warm medians and the
+paired comparison favored fixed by 0.07%. Steal saved 7.89%
+against individual hybrid and 8.51% against static bytes but
+trailed live bytes by 1.56%. The different behavior from D183
+shows that the amount of ordinary work matters. The extra
+claim logic did not deliver a measurable advantage here.
