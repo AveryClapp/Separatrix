@@ -2255,6 +2255,18 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
                     out.getvalue(), (HERE / f"REGRET_{project.upper()}.md").read_text()
                 )
 
+    def test_pool_signal(self):
+        from .large.pool_signal import PANEL, inputs, placement, pool
+
+        profile, _, _ = inputs()
+        counts = {f: int(f in pool.PAIR) for f in PANEL[1]}
+        self.assertEqual(placement(profile, counts), pool.ROUTERS["pool"](profile))
+        self.assertEqual(
+            placement(profile, dict.fromkeys(counts, 1)), pool.placement(profile)
+        )
+        with self.assertRaises(ValueError):
+            placement(profile, {})
+
     def test_directory_restore(self):
         import os
         import py_compile
