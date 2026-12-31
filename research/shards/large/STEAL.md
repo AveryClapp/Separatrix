@@ -95,3 +95,24 @@ summed phase time increased by 0.74 s. This is the intended
 tradeoff when idle peers can help. Steal saved 11.06% against
 hybrid, but only 1.45% against static bytes and trailed immediate
 spread by 5.02%. It missed the full criterion.
+
+## D186 · combined workload frozen after D183
+
+Test the six D183 arms unchanged on a single larger workload
+combining the D179 manifest followed by D181's eight files.
+Keep the same thresholds with seed 10186. These files have
+already been studied separately. Combining them changes the
+balance of parallel setup against other work and may allow
+reuse between suites. This is a composition test on known
+files. No claim of a new repository holdout.
+
+Create fresh 1.8.0 serial and three byte-routed calibration jobs
+on the complete manifest in D181's source environment. Check
+all IDs and phases against the concatenated historical source
+references before using the combined profiles. Revalidate the
+combined 1.9.0 target serial reference against both prior
+ledgers in the D181 target environment. Abort on disagreement.
+Charge the fresh combined calibration to hybrid scratch. Keep
+all source and target jobs, including the clock checks on timed
+targets. The signal and grouping use the combined manifest
+without reference to its former boundaries.
