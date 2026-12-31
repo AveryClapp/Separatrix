@@ -1,10 +1,23 @@
-# D194 · vary width at the head of the peak queue
+# D194 · How many workers should share the largest file?
 
-D190 found all whole-file queues straggled on one pandas file.
-This is a targeted repair on a known problem. The three earlier
-static profiles show the largest file consumed nearly half
-the protocol time and had reasonably even two-way residues.
-Freeze before timing.
+[All 28 jobs](PEAK_WIDTH_POOLED.md) matched 34,671 verdicts.
+The model chose two workers on the 12,871-case datetime64 file.
+The median worker gap fell from 3.74 s with one copy to 134 ms.
+Adaptive saved 16.99% paired warm versus hybrid in five blocks
+and 14.46% versus whole in six. Calibration cut the hybrid margin
+to 3.86% from scratch. Three stripes did better, beating adaptive
+in six blocks with a 65 ms median gap. The model assigned a large
+penalty to the third copy. Observed median summed collection was
+actually 73 ms lower with three copies than with two. The high
+collection scenario deserves scrutiny. D190 and D194 hybrid
+medians differ by 1.42 s, so use within-block comparisons only.
+
+## Model and protocol
+
+In D190 the same pandas file finished last in every whole-file
+queue. In the three earlier profiles it consumed nearly half the
+protocol time. Odd and even test positions had similar total
+costs. We fixed the following protocol before timing.
 
 Keep D187 peak order. For each historical profile use actual
 protocol sums for the leader's index residues at widths 1, 2,
@@ -50,33 +63,18 @@ the chosen width and every worker's item list from the claim log.
 The unit test includes an alternating heavy and light profile
 that makes the two-way split much worse than an even division.
 
-## D195 · transfer after the D193 miss
+## Interrupted SciPy follow-up
 
-Freeze before inspecting D194 results. Run the same four arms
-and thresholds on the [D193 optimization suite](FRONTIER.md),
-seed 10195, using its prior profiles and target ledger unchanged.
-No tuning against the new files. This is a follow-up to an
-observed imbalance on a known target. The D193 holdout loss
-remains part of the record. Use the D193 target environment.
+D195 stopped before completing its seven blocks. There is no
+D195 result or archive. The commands below describe the original
+protocol for a fresh run. The D193 holdout result stands.
+
+The protocol was fixed before inspecting D194 results. It uses
+the same four policies and thresholds on the [D193 optimization
+suite](FRONTIER.md) with seed 10195. Use the D193 target
+environment, prior profiles and target ledger unchanged.
 
 ```sh
 build/family-1.17.0/bin/python -m research.shards.large.peak_width build/d195.json optimize
 python3 -m research.shards.large.peak_width_report optimize build/d195.json
 ```
-
-Omit the JSON path for archive replay. For D194 pass pooled as
-the first report argument if supplying a JSON path.
-
-## D194 result
-
-[All 28 jobs](PEAK_WIDTH_POOLED.md) matched 34,671 verdicts.
-The model chose two workers on the 12,871-case datetime64 file.
-The median worker gap fell from 3.74 s with one copy to 134 ms.
-Adaptive saved 16.99% paired warm versus hybrid in five blocks
-and 14.46% versus whole in six. Calibration cut the hybrid margin
-to 3.86% from scratch. Three stripes did better, beating adaptive
-in six blocks with a 65 ms median gap. The model assigned a large
-penalty to the third copy. Observed median summed collection was
-actually 73 ms lower with three copies than with two. The high
-collection scenario deserves scrutiny. D190 and D194 hybrid
-medians differ by 1.42 s, so use within-block comparisons only.

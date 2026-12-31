@@ -2491,6 +2491,16 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         with self.assertRaisesRegex(ValueError, "notification"):
             verify(data)
 
+    def test_peak_width_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.peak_width_report import HERE, archive, render
+
+        with redirect_stdout(io.StringIO()) as out:
+            render(archive("pooled"), "pooled")
+        self.assertEqual(out.getvalue(), (HERE / "PEAK_WIDTH_POOLED.md").read_text())
+
     def test_directory_restore(self):
         import os
         import py_compile

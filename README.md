@@ -26,7 +26,14 @@ wall time. It remains experimental.
 
 ## Experimental CI acceleration
 
-[Plan test shards and inspect five-project timings](research/shards/README.md)
+[Plan test shards](research/shards/README.md) ·
+[Compare scheduling results](research/shards/README.md#scheduling-results) ·
+[Inspect the pandas experiment](research/shards/large/PEAK_WIDTH.md)
+
+On 34,671 pandas tests, splitting one expensive file across three
+workers gave the fastest median completion time in the final study.
+The CLI still defaults to hybrid. The scheduling experiments used
+three local workers and checked every test verdict.
 
 [Read the paper](research/paper/study.pdf) · [Audit the evidence](research/paper/README.md) ·
 [Try the command cache](research/domains/README.md) · [Run the 1,000× challenge](research/speed/README.md)

@@ -20,6 +20,57 @@ tasks first accounting for setup, then places remaining suites intact.
 For research reproducibility the Python function `schedule` defaults to
 exact search. Pass `policy="hybrid"` for the CLI behavior.
 
+## Scheduling results
+
+**Keep hybrid as the default.** Giving idle workers the next file
+worked well when several files shared the load. On two suites, one
+expensive file kept the last worker busy after the others finished.
+
+The table compares the same experimental queue with individual-test
+hybrid. The queue ranks whole files using three earlier timing profiles
+and current file sizes. Each row uses seven shuffled comparisons on
+three local workers. Positive savings mean the queue finished sooner.
+Warm time includes reading the profile, planning, process startup and
+test execution. Scratch also charges for building the profile.
+
+| Workload | Tests | Warm savings | Scratch savings | Warm wins |
+|:--|--:|--:|--:|--:|
+| [scikit-learn combined](large/FRONTIER_UNION.md) | 4,069 | 10.41% | 2.82% | 7/7 |
+| [NetworkX](large/FRONTIER_GRAPH.md) | 2,244 | 30.17% | 9.35% | 7/7 |
+| [SciPy integration and interpolation](large/FRONTIER_NUMERICAL.md) | 1,531 | 11.54% | 2.59% | 7/7 |
+| [pandas pooled](large/FRONTIER_POOLED.md) | 34,671 | −5.08% | −1.03% | 0/7 |
+| [scikit-learn parallel setup](large/FRONTIER_FANOUT.md) | 218 | 12.41% | 3.80% | 7/7 |
+| [SciPy optimization holdout](large/FRONTIER_OPTIMIZE.md) | 1,301 | −22.27% | −3.31% | 1/7 |
+
+Savings are medians of paired percentages. The scikit-learn panels
+overlap. A simpler queue ordered by file size beat the experimental
+queue from scratch in every block across these six panels.
+
+### What changed when we split one file?
+
+The [pandas follow-up](large/PEAK_WIDTH.md) used a fresh set of
+blocks. One file contained 12,871 tests. The model chose two workers
+for that file and beat hybrid by 16.99% warm and 3.86% from scratch.
+A fixed three-way split beat the model in six of seven blocks.
+
+| Policy | Median warm time | Median gap between first and last worker |
+|:--|--:|--:|
+| Individual hybrid | 10.96 s | 794 ms |
+| Whole files by peak historical share | 10.14 s | 3,743 ms |
+| Adaptive split across two workers | 8.87 s | 134 ms |
+| Fixed split across three workers | **8.40 s** | **65 ms** |
+
+### How quickly did a failure reach the coordinator?
+
+In the [pandas Index regression](large/FRONTIER_INDEX.md), prioritizing
+fixtures associated with the changed dependency and ordering by file
+size delivered the first failed call in a median **745 ms**, compared
+with **1,499 ms** for hybrid. Each job continued through all 12,447
+verdicts, including 18 failed calls and two setup errors.
+
+[Study design and reproduction](large/FRONTIER.md) ·
+[Width selection and limitations](large/PEAK_WIDTH.md)
+
 ## Model and limits
 
 The objective is maximum predicted worker load. Lower bounds are the
@@ -881,3 +932,10 @@ SciPy optimization holdout. A single expensive file dominated
 both losses. For the pandas Index regression, fixture priority
 with live bytes reached the first failed call at 745 ms against
 1,499 ms for hybrid. Adding history did not improve that median.
+
+## D194 · split the largest pandas file
+
+[The final completed experiment](large/PEAK_WIDTH_POOLED.md)
+compares whole files and two split policies with hybrid. The
+[planned SciPy follow-up](large/PEAK_WIDTH.md#interrupted-scipy-follow-up)
+stopped before completion.
