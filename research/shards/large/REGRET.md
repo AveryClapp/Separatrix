@@ -86,3 +86,14 @@ versus merge repeat saved only 0.79% to receipt in four wins.
 The earlier 3.14% exploratory difference did not persist at that
 magnitude. All 35 targets reproduced the same failed calls and
 setup errors.
+
+## D175 · NetworkX
+
+[All 42 jobs](REGRET_GRAPH.md) agreed with 2,244 serial verdicts.
+Regret again selected 0.4 in every block. It trailed point by
+2.59% and merge by 2.56%. The repeat comparison of point against
+merge reversed the small earlier gain, with a 3.06% loss and
+three wins. Both comparisons include mixed signs across blocks.
+Elastic saved 33.96% against matched hybrid and 1.37% against
+matched single. Median collisions reached 108 with regret and
+one with merge.
