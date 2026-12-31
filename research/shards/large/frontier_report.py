@@ -3,6 +3,7 @@
 import gzip
 import json
 import sys
+from collections import Counter
 from fractions import Fraction
 from statistics import median
 
@@ -154,6 +155,27 @@ def render(data, project):
         )
         passed &= wins >= 4 and gain >= (0.05 if arm == "median" else 0.02)
     print(f"\nFrontier criterion {'met' if passed else 'missed'}.")
+
+    print("""
+## Exploratory controls and tail diagnosis
+
+Peak warm savings use paired blocks. The last file on the longest
+worker is an association. Its rank is one-based in dispatch order.
+Earlier files and startup costs may also explain the gap.""")
+    for arm in ("median", "live"):
+        wins, gain, lo, hi = compare(times[arm][0], times["peak"][0])
+        print(
+            f"\nPeak versus {arm} saved {gain:.2%} warm ({wins}/7), range {lo:.2%} to {hi:.2%}."
+        )
+    print("\n| Arm | Most frequent final file | Blocks | Rank |\n|:--|:--|--:|--:|")
+    for arm, q in queues.items():
+        ends = Counter()
+        for row in data["rows"]:
+            job = row[arm]["job"]
+            slow = max(range(3), key=lambda w, job=job: job["runs"][w]["process_ns"])
+            ends[ids[job["shards"][slow][-1]].split("::", 1)[0]] += 1
+        name, count = ends.most_common(1)[0]
+        print(f"| {arm} | `{name}` | {count} | {q.index(name) + 1} |")
 
 
 if __name__ == "__main__":

@@ -69,3 +69,18 @@ call against every control. Count setup errors separately, verify
 every event, include profile reads and retain full execution.
 This tests the marginal value of queue order with a known
 dependency change. It cannot measure discovery of unknown causes.
+
+## D187 · scikit-learn 1.8.0 to 1.9.0
+
+[All 28 jobs](FRONTIER_UNION.md) matched 4,069 verdicts.
+Frontier beat individual hybrid by a paired median 10.41% in
+seven wins. It trailed live bytes by 0.33% and lost every
+block to historical peak share. A diagnostic added after
+seeing D187 found that the longest worker finished on the
+small KD-tree file in all seven frontier jobs. Frontier moved
+that file from 30th to 22nd. Peak reduced the median worker
+gap from frontier's 766 ms to 23 ms. Its exploratory 14.13%
+against hybrid and 2.52% against live bytes each held in seven
+blocks. Peak still cost 40.58 s from scratch against 10.31 s
+for live bytes. The exploratory control and last-file checks
+are included for subsequent panels too.
