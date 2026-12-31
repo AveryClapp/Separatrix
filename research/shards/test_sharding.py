@@ -2194,6 +2194,20 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         with self.assertRaisesRegex(ValueError, "selection"):
             schedule(entries, prior, ["b", "b"], "point")
 
+    def test_timely_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.quorum_report import HERE, archive, render
+
+        for project in ("index",):
+            with self.subTest(project=project):
+                with redirect_stdout(io.StringIO()) as out:
+                    render(archive(project, "timely"), project, "timely")
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"TIMELY_{project.upper()}.md").read_text()
+                )
+
     def test_directory_restore(self):
         import os
         import py_compile

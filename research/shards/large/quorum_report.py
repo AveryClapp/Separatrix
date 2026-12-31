@@ -191,6 +191,22 @@ def render(result, project, study="quorum"):
                 )
         print(f"| {candidate} | {control} | " + " | ".join(cells) + " |")
     print(f"\n{study.title()} criterion {'met' if passed else 'missed'}.")
+    if timely:
+        print("""
+Exploratory comparisons after seeing Index results. Ranges give
+minimum and maximum paired savings.
+
+| Candidate | Control | Metric | Savings | Wins | Range |
+|:--|:--|:--|--:|--:|--:|""")
+        prefix = "live_" if index else "elastic_"
+        for a, b in [("point", "merge"), ("point", "quorum"), ("merge", "quorum")]:
+            for label, x, y in zip(
+                ("Target", "Pair", "Call"), times[prefix + a], times[prefix + b]
+            ):
+                wins, gain, low, high = live.compare(y, x)
+                print(
+                    f"| {a} | {b} | {label} | {gain:.2%} | {wins} | {low:.2%} to {high:.2%} |"
+                )
     process_table(rows, arms)
 
 

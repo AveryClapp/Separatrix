@@ -48,3 +48,44 @@ at least four wins and 2% paired target savings against quorum,
 merge and point, 5% against hybrid and 5% earlier failed call
 receipt against each on Index. Report negative results and
 collision counts. A link alone does not establish a cache hit.
+
+## Reproduction
+
+Use the [D168 environments and trust boundaries](QUORUM.md).
+The report checks the same offered set across all background
+arms and reconstructs attempted order, eligibility and collisions.
+The order represents the input to each batch. Actual link order
+within a batch can differ. First counts offers before deferral
+or, for quorum, the core offers. Full is serial with no budget.
+The matched hybrid includes deadline planning and uses the same
+background validation process.
+
+```sh
+mkdir build/timely || exit 1
+for spec in 'index d33-env' 'graph nx-3.5'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.transfer_cache "$1" "build/timely/$1.json" --timely || exit 1
+  python3 -m research.shards.large.quorum_report "$1" "build/timely/$1.json" --timely || exit 1
+done
+```
+
+Omit the JSON path for archived replay. The unit test compares
+both heap solutions to exhaustive search on seven-item schedules
+for every vector of two possible values.
+
+## D172 · pandas Index
+
+[Robust deadlines missed the criterion](TIMELY_INDEX.md).
+Fixture priority with robust deadlines saved 60.44% to receipt
+and 15.91% to completion against hybrid with the same deadlines.
+With fixture priority held fixed, robust receipt trailed point
+by 7.86% and merge by 4.47%. Robust had 80 median collisions
+versus 13 under point and one with merge. Its pessimistic
+capacity deferred modules that chronological restore usually
+published before an existing destination appeared.
+
+Exploratory comparisons added after inspecting this result
+show point saved 6.83% to receipt against quorum and 3.14%
+against merge. Median receipt with point was 415 ms. Both
+paired ranges cross zero. The smallest number of collisions
+did not coincide with the earliest median receipt.
