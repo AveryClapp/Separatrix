@@ -95,3 +95,12 @@ hybrid and lost 1.06% against matched single. Holding elastic
 fixed, quorum trailed half by 1.12% and saved just 0.72% over
 early. Of 182 median extras offered, 96 encountered existing
 destinations. The criterion missed.
+
+## D170 · SciPy
+
+[Quorum](QUORUM_NUMERICAL.md) saved 3.38% against early in five
+wins and 21.07% against matched hybrid in seven. Savings against
+half and all were 1.43% and 1.22%, below the required 2%. Single
+with quorum was 0.13% faster than elastic with quorum by the
+paired comparison. Restoring every extra linked fewer additional
+modules at the median than attempting the smaller quorum set.
