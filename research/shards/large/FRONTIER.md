@@ -139,3 +139,29 @@ the same arithmetic datetime64 file in every block. It was
 already first for both history queues. Moving it earlier cannot
 fix the remaining imbalance. This workload calls for splitting
 individual files.
+
+## D191 · scikit-learn fanout
+
+[All 28 jobs](FRONTIER_FANOUT.md) matched 218 verdicts. Frontier
+beat hybrid by 12.41% in seven wins. Its paired 0.28% against
+live bytes and loss of 0.61% against peak missed the criterion.
+Across D187–191, frontier won 28/35 warm blocks against hybrid.
+All seven losses occurred on the largest panel. Live bytes won
+all 35 scratch comparisons against frontier.
+
+## D192–193 reproduction
+
+Use the D161 target and the two D189 environments. The first
+command measures and audits Index. The next two generate a new
+calibration and measure the optimization holdout. The last
+command independently audits that holdout.
+
+```sh
+build/d33-env/bin/python -m research.shards.large.frontier_feedback build/d192.json
+build/family-1.16.0/bin/python -m research.shards.large.optimize build/d193-source.json
+build/family-1.17.0/bin/python -m research.shards.large.optimize build/d193.json build/d193-source.json
+python3 -m research.shards.large.frontier_report optimize build/d193.json
+```
+
+Run frontier_feedback with no arguments or frontier_report
+with only optimize to audit the included records.

@@ -28,7 +28,7 @@ def rank(files, matches):
     return sorted(files, key=lambda f: f not in matches)
 
 
-def trial(base, panel, ref, m, profiles, *, bytecode=None, notify=False):
+def trial(base, panel, ref, m, profiles, *, bytecode=None, notify=False, ranking=None):
     if m == "median":
         return series.inline_trial(base, profiles, ref, m, panel, feedback=True)
     root = Path(sysconfig.get_path("platlib")) / panel[0]
@@ -66,7 +66,12 @@ def trial(base, panel, ref, m, profiles, *, bytecode=None, notify=False):
             values[f] = [len(content)]
             if b"dateutil" in content or (pattern and pattern.search(content)):
                 matches.append(f)
-        return rank(stream.order(panel, values, "stream_bytes"), matches), False
+        ranked = (
+            stream.order(panel, values, "stream_bytes")
+            if ranking is None
+            else ranking(values)
+        )
+        return rank(ranked, matches), False
 
     t = stream.trial(
         base,

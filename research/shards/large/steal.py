@@ -120,15 +120,27 @@ def measure(base, project, source=None):
     return {**({"source": source} if source is not None else {}), **result}
 
 
-def experiment(dataset, base, seed, methods, calibrated, run_trial):
+def experiment(
+    dataset,
+    base,
+    seed,
+    methods,
+    calibrated,
+    run_trial,
+    *,
+    feedback=False,
+    extract=frame.rebuild,
+):
     panel, raw, ref, pins = dataset
     require(pins)
     start = clock()
-    oracle = execute(base, panel, reference=ref)
+    oracle = execute(
+        base, panel, reference=ref, feedback_start=start if feedback else None
+    )
     elapsed = clock() - start
     path = base / "profile.json"
     start = clock()
-    path.write_bytes(encode(frame.rebuild(raw)))
+    path.write_bytes(encode(extract(raw)))
     write = clock() - start
     rng = Random(seed)
     rows = []

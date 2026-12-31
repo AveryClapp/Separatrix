@@ -66,8 +66,17 @@ def clocks(item, arm):
     return abs(item["civil_ns"] - item["elapsed_ns"]) > 10**9
 
 
+def number(project):
+    return 193 if project == "optimize" else 187 + PANELS.index(project)
+
+
 def verify(data, project):
-    panel, raw, ref, pins = inputs(project)
+    if project == "optimize":
+        from .optimize import validate
+
+        panel, raw, ref, pins = validate(data["source"], data["target"])
+    else:
+        panel, raw, ref, pins = inputs(project)
     ids = ref["ids"]
     check(data["oracle"], len(ids))
     if (
@@ -84,7 +93,7 @@ def verify(data, project):
     hybrid = planner(profile, ids, "median")
     queues = schedules(panel, features, profile)
     warnings = []
-    for i, row in enumerate(blocks(rows, 10187 + PANELS.index(project), ARMS), 1):
+    for i, row in enumerate(blocks(rows, 10000 + number(project), ARMS), 1):
         for arm, item in row.items():
             if clocks(item, arm):
                 warnings.append((i, arm))
@@ -114,7 +123,7 @@ def verify(data, project):
 
 def render(data, project):
     queues, prior, fresh, ids, warnings = verify(data, project)
-    print(f"# D{187 + PANELS.index(project)} · {project} prefix shortfall")
+    print(f"# D{number(project)} · {project} prefix shortfall")
     print(
         f"\nAll 28 jobs matched {len(ids):,} verdicts across {len(queues['live'])} files with {len(fresh):,} new IDs. Prior calibration and writing cost {prior / 1e6:.2f} ms."
     )
@@ -156,13 +165,24 @@ def render(data, project):
         passed &= wins >= 4 and gain >= (0.05 if arm == "median" else 0.02)
     print(f"\nFrontier criterion {'met' if passed else 'missed'}.")
 
+    if project == "optimize":
+        passed = True
+        print("\nProspective peak comparisons use the same controls and thresholds.")
+        for arm in ("median", "live", "frontier"):
+            wins, gain, lo, hi = compare(times[arm][0], times["peak"][0])
+            sw, sg, *_ = compare(times[arm][1], times["peak"][1])
+            print(
+                f"\nPeak versus {arm} saved {gain:.2%} warm ({wins}/7), range {lo:.2%} to {hi:.2%}, and {sg:.2%} from scratch ({sw}/7)."
+            )
+            passed &= wins >= 4 and gain >= (0.05 if arm == "median" else 0.02)
+        print(f"\nPeak criterion {'met' if passed else 'missed'}.")
     print("""
 ## Exploratory controls and tail diagnosis
 
 Peak warm savings use paired blocks. The last file on the longest
 worker is an association. Its rank is one-based in dispatch order.
 Earlier files and startup costs may also explain the gap.""")
-    for arm in ("median", "live"):
+    for arm in () if project == "optimize" else ("median", "live"):
         wins, gain, lo, hi = compare(times[arm][0], times["peak"][0])
         print(
             f"\nPeak versus {arm} saved {gain:.2%} warm ({wins}/7), range {lo:.2%} to {hi:.2%}."

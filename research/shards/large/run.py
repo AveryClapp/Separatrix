@@ -581,6 +581,33 @@ GRAPH_PANEL = (
         for name in names.split()
     ],
 )
+OPTIMIZE_PANEL = (
+    "scipy",
+    [
+        f"optimize/tests/test_{name}.py"
+        for name in [
+            "bracket",
+            "chandrupatla",
+            "zeros",
+            "_root",
+            "minpack",
+            "_numdiff",
+            "lsq_linear",
+            "least_squares",
+            "nonlin",
+            "tnc",
+            "isotonic_regression",
+            "linear_assignment",
+            "slsqp",
+            "constraints",
+            "linesearch",
+            "nnls",
+            "hessian_update_strategy",
+            "_spectral",
+            "trustregion_exact",
+        ]
+    ],
+)
 NUMERICAL_PANEL = (
     "scipy",
     [
@@ -888,6 +915,7 @@ def execute(
         SCOUT_PANEL,
         FRESH_PANEL,
         NUMERICAL_PANEL,
+        OPTIMIZE_PANEL,
         WIDTH_PANEL,
         GRAPH_PANEL,
         MIXED_PANEL,
@@ -991,6 +1019,7 @@ def execute(
         SCOUT_PANEL,
         FRESH_PANEL,
         NUMERICAL_PANEL,
+        OPTIMIZE_PANEL,
         WIDTH_PANEL,
         GRAPH_PANEL,
         MIXED_PANEL,

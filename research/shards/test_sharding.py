@@ -2436,6 +2436,26 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
             with self.assertRaises(ValueError):
                 hedge(names, dict(v, a=invalid))
 
+    def test_frontier_archives(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.frontier_report import HERE, PANELS, archive, render, verify
+
+        for project in PANELS:
+            with self.subTest(project=project):
+                data = archive(project)
+                with redirect_stdout(io.StringIO()) as out:
+                    render(data, project)
+                self.assertEqual(
+                    out.getvalue(),
+                    (HERE / f"FRONTIER_{project.upper()}.md").read_text(),
+                )
+                if project == "fanout":
+                    data["rows"][0]["frontier"]["load_ns"] = 0
+                    with self.assertRaisesRegex(ValueError, "Profile read"):
+                        verify(data, project)
+
     def test_directory_restore(self):
         import os
         import py_compile
