@@ -55,3 +55,19 @@ for v in 1.9.0 1.8.0; do
   python3 -m research.shards.large.pool_queue_report "$v" "build/pool-$v.json" || exit 1
 done
 ```
+
+## D179 · target 1.9.0
+
+[All 56 jobs](POOL_QUEUE_1.9.0.md) matched 3,851 verdicts. The
+three-profile queue saved 11.36% over individual hybrid, 5.01%
+over the manual pair and 7.45% over static signal. Its 0.50%
+against ungrouped live placement and loss of 0.58% against one
+profile leave no clear advantage for multiple profiles or for
+grouping under live claims.
+
+Cold grouping saved 7.80% against static bytes in seven wins,
+meeting its criterion. Its median 8.29 s from scratch also beat
+the calibrated queue's 34.66 s. This combines a changed ranking,
+new claim mechanism and setup grouping. It does not isolate which
+change was responsible. The new-file panel includes ungrouped
+live bytes as an additional control.

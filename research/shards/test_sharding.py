@@ -2300,6 +2300,24 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         with self.assertRaisesRegex(ValueError, "bundle"):
             replay(ids, files, True, [2, 0], runs, bundle=2)
 
+    def test_pool_queue_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.pool_queue_report import HERE, archive, render, verify
+
+        for release in ("1.9.0",):
+            with self.subTest(release=release):
+                data = archive(release)
+                with redirect_stdout(io.StringIO()) as out:
+                    render(data, release)
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"POOL_QUEUE_{release}.md").read_text()
+                )
+                data["rows"][0]["queue"]["job"]["trace"][0] = 9
+                with self.assertRaisesRegex(ValueError, "file log"):
+                    verify(data, release)
+
     def test_directory_restore(self):
         import os
         import py_compile

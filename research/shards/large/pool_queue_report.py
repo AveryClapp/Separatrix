@@ -84,29 +84,7 @@ def verify(data, release):
     return profile, ref, prior, plans, counts
 
 
-def render(data, release):
-    profile, ref, prior, plans, counts = verify(data, release)
-    known = set(profile["ids"])
-    ids = ref["ids"]
-    fresh = {i for i, v in enumerate(ids) if v not in known}
-    marked = {i for i, v in enumerate(ids) if counts[v.split("::", 1)[0]]}
-    print(f"# D{179 + RELEASES.index(release)} · scikit-learn {release}")
-    print(
-        f"\nAll 56 jobs matched {len(ids):,} verdicts, {len(fresh)} IDs new. Calibration with extraction and writing took {prior[1] / 1e6:.2f} ms for one job and {prior[3] / 1e6:.2f} ms for three."
-    )
-    print(f"\nSignal files covering {len(marked):,} cases in manifest order.\n")
-    for f in PANEL[1]:
-        if counts[f]:
-            print(f"* {f} ({counts[f]} mentions)")
-    files, n = plans["queue"]
-    print(
-        "\nPositions differing from queue before live claims, including private files.\n"
-    )
-    for arm in LIVE[:-1]:
-        seq, k = plans[arm]
-        print(
-            f"* {arm} differs at {sum(x != y for x, y in zip(files, seq))} positions with {k} private files on worker zero versus {n}."
-        )
+def timing_table(data, arms, prior, marked, fresh):
     print("""
 Medians in ms. Prepare includes routing and signal extraction
 when applicable. Plan, phase and process sum all workers. Signal
@@ -116,7 +94,7 @@ minus shortest worker duration. Warm includes the read.
 | Arm | Read | Prepare | Plan | Phase | Signal | New | Process | Gap | Warm | Scratch |
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|""")
     times = {}
-    for arm in ARMS:
+    for arm in arms:
         samples = []
         for row in data["rows"]:
             item = row[arm]
@@ -140,7 +118,7 @@ minus shortest worker duration. Warm includes the read.
                     sum(durations),
                     max(durations) - min(durations),
                     wall,
-                    wall + prior[depth(arm)],
+                    wall + prior[arm],
                 ]
             )
         cols = list(zip(*samples))
@@ -157,6 +135,35 @@ Paired median savings and wins out of seven.
 
 | Candidate | Control | Warm | Warm range | Scratch |
 |:--|:--|--:|--:|--:|""")
+    return times
+
+
+def render(data, release):
+    profile, ref, prior, plans, counts = verify(data, release)
+    known = set(profile["ids"])
+    ids = ref["ids"]
+    fresh = {i for i, v in enumerate(ids) if v not in known}
+    marked = {i for i, v in enumerate(ids) if counts[v.split("::", 1)[0]]}
+    print(f"# D{179 + RELEASES.index(release)} · scikit-learn {release}")
+    print(
+        f"\nAll 56 jobs matched {len(ids):,} verdicts, {len(fresh)} IDs new. Calibration with extraction and writing took {prior[1] / 1e6:.2f} ms for one job and {prior[3] / 1e6:.2f} ms for three."
+    )
+    print(f"\nSignal files covering {len(marked):,} cases in manifest order.\n")
+    for f in PANEL[1]:
+        if counts[f]:
+            print(f"* {f} ({counts[f]} mentions)")
+    files, n = plans["queue"]
+    print(
+        "\nPositions differing from queue before live claims, including private files.\n"
+    )
+    for arm in LIVE[:-1]:
+        seq, k = plans[arm]
+        print(
+            f"* {arm} differs at {sum(x != y for x, y in zip(files, seq))} positions. Worker zero starts with {k} {'file' if k == 1 else 'files'} versus {n}."
+        )
+    times = timing_table(
+        data, ARMS, {arm: prior[depth(arm)] for arm in ARMS}, marked, fresh
+    )
     passed = True
     for candidate, control in [("queue", arm) for arm in ARMS[:-1]] + [
         ("cold", "bytes")
