@@ -2402,9 +2402,9 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         import io
         from contextlib import redirect_stdout
 
-        from .large.steal_report import HERE, archive, render, verify
+        from .large.steal_report import HERE, PANELS, archive, render, verify
 
-        for project in ("fanout", "latest", "prior"):
+        for project in PANELS:
             with self.subTest(project=project):
                 data = archive(project)
                 with redirect_stdout(io.StringIO()) as out:

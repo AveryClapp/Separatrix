@@ -133,6 +133,10 @@ worker process. Static arms lack file collection telemetry.
             f"| steal | {arm} | {gain:.2%} ({wins}) | {low:.2%} to {high:.2%} | {sg:.2%} ({sw}) |"
         )
         passed &= wins >= 4 and gain >= (0.05 if arm in ("median", "fixed") else 0.02)
+    wins, gain, low, high = compare(times["median"][0], times["live"][0])
+    print(
+        f"\nExploratory live bytes versus hybrid warm savings {gain:.2%}, range {low:.2%} to {high:.2%}, {wins}/7 wins."
+    )
     print(f"\nSteal criterion {'met' if passed else 'missed'}.")
 
 

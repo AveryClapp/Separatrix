@@ -146,3 +146,23 @@ build/sk-1.8.0/bin/python -m research.shards.large.steal calibrate build/d186-so
 build/sk-1.9.0/bin/python -m research.shards.large.steal union build/d186.json build/d186-source.json
 python3 -m research.shards.large.steal_report union build/d186.json
 ```
+
+## D186 result and decision
+
+[All 42 combined jobs](STEAL_UNION.md) agreed on 4,069 verdicts.
+Exactly two workers handled marked cases in every steal block.
+Steal saved 15.08% over fixed and 8.63% over hybrid but lost all
+seven comparisons against live bytes by a paired median 3.94%.
+It nearly tied spread. Calibration for hybrid cost 30.71 s on
+4,074 source cases. Its median scratch time was 42.55 s versus
+10.81 s for steal and 10.47 s for live bytes.
+
+The same rule distributed marked files across three workers on
+the eight-file panel, one on both 25-file panels, and two on the
+union. That adaptation protected against large losses from rigid
+grouping. It missed the full adoption criterion on every panel.
+An exploratory comparison added after D186 found live bytes beat
+hybrid in 26 of 28 paired blocks, with 12.43% median savings on
+the union. Keep ordinary live bytes as the cold baseline. Panels
+share files, so these are not independent project replications.
+No measured job exceeded the one-second clock discrepancy flag.

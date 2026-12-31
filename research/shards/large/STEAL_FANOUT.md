@@ -41,4 +41,6 @@ Paired median savings and wins out of seven.
 | steal | fixed | 39.60% (7) | 25.07% to 41.87% | 39.60% (7) |
 | steal | spread | -5.02% (1) | -25.71% to 6.04% | -5.02% (1) |
 
+Exploratory live bytes versus hybrid warm savings 9.92%, range -5.35% to 23.17%, 5/7 wins.
+
 Steal criterion missed.

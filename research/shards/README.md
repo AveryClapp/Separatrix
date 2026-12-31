@@ -862,3 +862,11 @@ all seven comparisons with a paired median saving of 15.31%.
 ungrouped live bytes both beat static bytes in six of seven
 blocks. Grouping lost the direct comparison by 1.82%. Retain
 all blocks despite a host clock discontinuity during the run.
+
+## D183–186 · let idle workers take setup-heavy files
+
+[Two-ended work stealing](large/STEAL.md) saved 39.60% against
+fixed grouping on eight files. The combined 33-file run preserved
+4,069 verdicts and saved 8.63% over individual hybrid. Ordinary
+live bytes beat stealing in all seven combined runs. Its paired
+median savings against hybrid were 12.43% without calibration.
