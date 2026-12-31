@@ -94,3 +94,12 @@ time fell from 4.65 s to 3.42 s. Live bytes reached a similar
 30 ms gap. Frontier gained only 0.02% against it and 0.62%
 against peak. Neither history policy repaid calibration in a
 single target job relative to live bytes.
+
+## D189 · SciPy 1.16.0 to 1.17.0
+
+[All 28 jobs](FRONTIER_NUMERICAL.md) matched 1,531 verdicts
+including 383 new IDs. Frontier beat hybrid by 11.54% and live
+bytes by 3.29% in seven wins each. Peak in turn beat frontier
+in every block, reducing the median process gap to 13 ms and
+saving 9.71% warm against live bytes. Charging the 8.98 s
+calibration still put peak behind live bytes by nearly 9 s.
