@@ -38,3 +38,20 @@ verification only. No designated failures. Require at least four
 wins and 5% paired median warm savings against hybrid and bytes,
 plus four wins and 2% against each other control. Separately
 test cold versus static bytes at four wins and 5% savings.
+
+## Reproduction
+
+Use the [D49](QUEUE_SKLEARN.md) and [D40](POOL.md) target
+environments with their corresponding archived histories.
+Keep installations immutable. Use fresh paths for measurement.
+Omit the last path from each reporting command to replay its
+archive. The offline audit reconstructs assignment and claim
+order using the recorded byte sizes and mention counts. Source
+code is needed to remeasure the signals.
+
+```sh
+for v in 1.9.0 1.8.0; do
+  "build/sk-$v/bin/python" -m research.shards.large.pool_queue "$v" "build/pool-$v.json" || exit 1
+  python3 -m research.shards.large.pool_queue_report "$v" "build/pool-$v.json" || exit 1
+done
+```
