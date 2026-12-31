@@ -598,6 +598,10 @@ NUMERICAL_PANEL = (
         "interpolate/tests/test_rgi.py",
     ],
 )
+WIDTH_PANEL = (
+    "scipy",
+    [f for f in NUMERICAL_PANEL[1] if f != "integrate/tests/test_tanhsinh.py"],
+)
 FRESH_PANEL = (
     "pandas",
     [
@@ -870,6 +874,7 @@ def execute(
         SCOUT_PANEL,
         FRESH_PANEL,
         NUMERICAL_PANEL,
+        WIDTH_PANEL,
         GRAPH_PANEL,
         MIXED_PANEL,
         *SKLEARN_PANELS,
@@ -972,6 +977,7 @@ def execute(
         SCOUT_PANEL,
         FRESH_PANEL,
         NUMERICAL_PANEL,
+        WIDTH_PANEL,
         GRAPH_PANEL,
         MIXED_PANEL,
         *SKLEARN_PANELS,
