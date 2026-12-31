@@ -85,3 +85,13 @@ had a destination when publication was attempted. Offering all
 extras produced a median 402 collisions and only 26 extra links.
 The sequence of validation relative to worker imports could be
 more important than extending the queue.
+
+## D169 · NetworkX
+
+[All 49 targets](QUORUM_GRAPH.md) agreed on 2,244 cases.
+Quorum removed a median 44 offers from half and changed every
+selection. Elastic with quorum saved 31.47% against matched
+hybrid and lost 1.06% against matched single. Holding elastic
+fixed, quorum trailed half by 1.12% and saved just 0.72% over
+early. Of 182 median extras offered, 96 encountered existing
+destinations. The criterion missed.
