@@ -817,3 +817,12 @@ hybrid, including 58.71% earlier first failure receipt on Index.
 Holding dispatch fixed, admission alone missed the adoption
 criterion on all four panels. Many extra modules arrived after
 workers had already created a destination.
+
+## D172–173 · decide when each import should arrive
+
+[Deadline scheduling](large/TIMELY.md) used identical cache
+candidates across background arms. Chronological merge reduced
+median publication collisions from 71 to one on Index and 101
+to two on NetworkX versus two-pass quorum. The pessimistic
+model lost to simpler scheduling on both panels. Point produced
+the earliest median coordinator receipt on Index at 415 ms.

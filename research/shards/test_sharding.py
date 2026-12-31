@@ -2200,7 +2200,7 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
 
         from .large.quorum_report import HERE, archive, render
 
-        for project in ("index",):
+        for project in ("index", "graph"):
             with self.subTest(project=project):
                 with redirect_stdout(io.StringIO()) as out:
                     render(archive(project, "timely"), project, "timely")

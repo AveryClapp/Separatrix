@@ -89,3 +89,16 @@ show point saved 6.83% to receipt against quorum and 3.14%
 against merge. Median receipt with point was 415 ms. Both
 paired ranges cross zero. The smallest number of collisions
 did not coincide with the earliest median receipt.
+
+## D173 · NetworkX
+
+[Across 42 targets](TIMELY_GRAPH.md), the robust arm saved
+30.39% against individual hybrid with matched restore. It lost
+to merge and point in every block, by paired medians of 6.13%
+and 5.64% respectively. Median collisions were 113, two and
+14. The exploratory point comparison saved 3.35% against
+quorum and 0.43% against merge. The latter comparison split
+four to three. Both workloads favor keeping chronological
+merge as a simple control. Neither supports adopting the
+pessimistic endpoint. Compare point and merge on fresh blocks
+before assigning the small difference to deadline scheduling.
