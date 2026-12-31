@@ -165,3 +165,15 @@ python3 -m research.shards.large.frontier_report optimize build/d193.json
 
 Run frontier_feedback with no arguments or frontier_report
 with only optimize to audit the included records.
+
+## D192 · pandas Index dependency regression
+
+[All 28 jobs](FRONTIER_INDEX.md) reproduced 18 failed calls
+and two setup errors among 12,447 verdicts. The coordinator
+received the first failed call at a median 748 ms for frontier
+and 1,499 ms for hybrid. Frontier saved 50.64% paired on that
+event and 17.99% on completion against hybrid. All three live
+queues put the same three fixture-related files first. Live
+bytes reached the event at 745 ms without calibration. The
+comparison supports fixture priority here and provides little
+evidence for adding history to it.

@@ -2475,6 +2475,22 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         with self.assertRaises(ValueError):
             bounds(source, "a")
 
+    def test_frontier_feedback(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.frontier_feedback import archive, render, verify
+        from .large.frontier_report import HERE
+
+        data = archive("index")
+        with redirect_stdout(io.StringIO()) as out:
+            render(data)
+        self.assertEqual(out.getvalue(), (HERE / "FRONTIER_INDEX.md").read_text())
+        runs = data["rows"][0]["frontier"]["job"]["runs"]
+        next(r for r in runs if r["notices"])["notices"].clear()
+        with self.assertRaisesRegex(ValueError, "notification"):
+            verify(data)
+
     def test_directory_restore(self):
         import os
         import py_compile
