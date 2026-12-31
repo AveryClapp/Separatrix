@@ -27,7 +27,7 @@ from .dependency_report import first
 from .forward_report import HERE, audit_job, check
 from .import_cost import fit
 from .learn_report import blocks
-from .transfer_cache import OLD, design
+from .transfer_cache import BACKGROUND_STUDIES, OLD, design
 
 
 def archive(project, cost=False, box=False, rates=False, intact=False):
@@ -164,7 +164,7 @@ def verify(
             rows[i]["entries"],
             row,
             rows[i]["observed"].get("order"),
-            capture=bool(instrument) and instrument not in ("quorum", "timely"),
+            capture=bool(instrument) and instrument not in BACKGROUND_STUDIES,
         )
         if instrument == "junit":
             junit_check.audit(row, data["target"]["outcomes"])
@@ -199,7 +199,7 @@ def verify(
             plans = {"live": live.dispatch(compact, "robust")}
             if intact:
                 plans["intact"] = live.dispatch(compact, "intact")
-            if instrument in ("elastic", "quorum", "timely"):
+            if instrument in ("elastic", "quorum", "timely", "regret"):
                 plans.update(
                     {m: live.dispatch(compact, m) for m in ("release", "elastic")}
                 )
@@ -251,7 +251,7 @@ def verify(
                 check_properties(ids, oracle["properties"], t)
             if feedback:
                 for shard, run in zip(t["shards"], t["runs"]):
-                    if instrument in ("quorum", "timely"):
+                    if instrument in BACKGROUND_STUDIES:
                         from .notice import audit
 
                         audit(run, t["wall_ns"])

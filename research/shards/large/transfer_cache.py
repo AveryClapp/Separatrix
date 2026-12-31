@@ -1,4 +1,4 @@
-"""D129–158. Pair each source scout with fresh released-wheel targets."""
+"""D129–177. Pair each source scout with fresh released-wheel targets."""
 
 import json
 import subprocess
@@ -33,6 +33,7 @@ ENVS = {
     "mixed": "series-2.3.2",
     "pooled": "series-2.3.2",
 }
+BACKGROUND_STUDIES = ("quorum", "timely", "regret")
 ARMS = ["median_full", "live_none", "live_full", "live_large", "live_shared"]
 
 
@@ -55,6 +56,16 @@ def design(
     if instrument:
         if cost or box or rates or intact or grouped or overlap:
             raise ValueError("Conflicting experiments")
+        if instrument == "regret":
+            number = 174 + ("index", "graph", "numerical", "mixed").index(project)
+            policy = "live" if project == "index" else "elastic"
+            arms = [
+                "median_regret",
+                *(policy + "_" + r for r in ("full", "point", "merge", "regret")),
+            ]
+            if project != "index":
+                arms.append("single_regret")
+            return number, 10000 + number, arms
         if instrument == "timely":
             number = 172 + ("index", "graph").index(project)
             policy = "live" if project == "index" else "elastic"
@@ -317,7 +328,7 @@ def measure(
                 folder,
                 "--source",
             ]
-            if overlap or instrument in ("quorum", "timely"):
+            if overlap or instrument in BACKGROUND_STUDIES:
                 cmd.append("--prefetch")
             if rates:
                 cmd.append("--exposure")
@@ -345,7 +356,7 @@ def measure(
                             rule,
                             prefix,
                             old_site,
-                            notify=feedback and instrument in ("quorum", "timely"),
+                            notify=feedback and instrument in BACKGROUND_STUDIES,
                         )
                         continue
                     start = clock()
@@ -355,7 +366,7 @@ def measure(
                         linked = import_cache.restore(
                             manifest,
                             "compact"
-                            if instrument and instrument not in ("quorum", "timely")
+                            if instrument and instrument not in BACKGROUND_STUDIES
                             else rule,
                             old_site,
                             folder / "cache",
@@ -375,7 +386,7 @@ def measure(
                         )
                         if instrument in ("capture", "junit")
                         else ("switch", prefix),
-                        notify=feedback and instrument in ("quorum", "timely"),
+                        notify=feedback and instrument in BACKGROUND_STUDIES,
                     )
                     row[arm] = {**run, "linked": linked, "restore_ns": restore}
             if instrument == "junit":
@@ -410,7 +421,9 @@ if __name__ == "__main__":
                 intact="--intact" in sys.argv,
                 grouped="--directory" in sys.argv,
                 overlap="--prefetch" in sys.argv,
-                instrument="timely"
+                instrument="regret"
+                if "--regret" in sys.argv
+                else "timely"
                 if "--timely" in sys.argv
                 else "quorum"
                 if "--quorum" in sys.argv

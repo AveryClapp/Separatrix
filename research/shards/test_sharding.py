@@ -2208,6 +2208,39 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
                     out.getvalue(), (HERE / f"TIMELY_{project.upper()}.md").read_text()
                 )
 
+    def test_fractional_regret(self):
+        from fractions import Fraction
+        from itertools import permutations
+
+        from .large.timely import RATES, choose, prefix
+
+        self.assertEqual(choose({"a": (1, 5)})[1], 0)
+        rng = Random(10174)
+        for _ in range(12):
+            jobs = {
+                i: (r, rng.randrange(1, 100))
+                for i, r in enumerate(sorted(rng.sample(range(1, 14), 6)))
+            }
+
+            def value(plan, rate, items=jobs):
+                return sum(
+                    items[k][1]
+                    for i, k in enumerate(plan, 1)
+                    if 10 * i <= rate * items[k][0]
+                )
+
+            bounds = {r: max(value(p, r) for p in permutations(jobs)) for r in RATES}
+            candidates = {
+                0: (list(jobs), len(jobs)),
+                **{r: prefix(jobs, r) for r in RATES},
+            }
+            scores = {
+                k: min(Fraction(value(plan, r), bounds[r]) for r in RATES)
+                for k, (plan, _) in candidates.items()
+            }
+            winner = max(scores, key=scores.get)
+            self.assertEqual(choose(jobs), (candidates[winner], winner, scores))
+
     def test_directory_restore(self):
         import os
         import py_compile
