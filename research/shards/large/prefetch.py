@@ -7,7 +7,7 @@ from pathlib import Path
 from time import perf_counter_ns as clock
 
 from . import bytecode_study as study
-from . import directory, import_cache
+from . import directory, import_cache, timely
 
 
 def order(entries, prefix, site):
@@ -21,10 +21,16 @@ def order(entries, prefix, site):
 
 
 TAILS = ("half", "quorum", "all")
-BACKGROUND = ("early", "lexical", *TAILS)
+BACKGROUND = ("early", "lexical", *TAILS, *timely.METHODS)
+
+
+def deadline_plan(entries, rule, prior):
+    return timely.schedule(entries, prior, select(entries, "quorum", prior), rule)
 
 
 def select(entries, rule, prior):
+    if rule in timely.METHODS:
+        return deadline_plan(entries, rule, prior)[0]
     selected = import_cache.choose(entries, "compact")
     if rule == "lexical":
         return selected
@@ -52,7 +58,10 @@ def trial(
     prior = (
         json.loads((folder / "order.json").read_bytes()) if rule != "lexical" else None
     )
-    selected = select(entries, rule, prior)
+    if rule in timely.METHODS:
+        selected, boundary = deadline_plan(entries, rule, prior)
+    else:
+        selected = select(entries, rule, prior)
     collisions = []
     old = import_cache.roots(old_site)
     new = import_cache.roots(Path(sysconfig.get_path("platlib")))
@@ -60,7 +69,9 @@ def trial(
     def fill():
         begin = clock()
         batches = [selected]
-        if rule in TAILS:
+        if rule in timely.METHODS:
+            batches = timely.batches(selected, boundary)
+        elif rule in TAILS:
             n = len(import_cache.choose(entries, "compact"))
             batches = [selected[:n], selected[n:]]
         linked = []

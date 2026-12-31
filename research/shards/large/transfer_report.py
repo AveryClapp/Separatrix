@@ -164,7 +164,7 @@ def verify(
             rows[i]["entries"],
             row,
             rows[i]["observed"].get("order"),
-            capture=bool(instrument) and instrument != "quorum",
+            capture=bool(instrument) and instrument not in ("quorum", "timely"),
         )
         if instrument == "junit":
             junit_check.audit(row, data["target"]["outcomes"])
@@ -199,7 +199,7 @@ def verify(
             plans = {"live": live.dispatch(compact, "robust")}
             if intact:
                 plans["intact"] = live.dispatch(compact, "intact")
-            if instrument in ("elastic", "quorum"):
+            if instrument in ("elastic", "quorum", "timely"):
                 plans.update(
                     {m: live.dispatch(compact, m) for m in ("release", "elastic")}
                 )
@@ -251,7 +251,7 @@ def verify(
                 check_properties(ids, oracle["properties"], t)
             if feedback:
                 for shard, run in zip(t["shards"], t["runs"]):
-                    if instrument == "quorum":
+                    if instrument in ("quorum", "timely"):
                         from .notice import audit
 
                         audit(run, t["wall_ns"])

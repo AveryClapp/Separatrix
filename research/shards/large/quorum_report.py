@@ -13,8 +13,8 @@ from .transfer_report import HERE, process_table, timing_table, verify
 PANELS = ("index", "graph", "numerical", "pooled")
 
 
-def archive(project):
-    with gzip.open(HERE / f"quorum_{project}.json.gz", "rt") as f:
+def archive(project, study="quorum"):
+    with gzip.open(HERE / f"{study}_{project}.json.gz", "rt") as f:
         return json.load(f)
 
 
@@ -105,9 +105,51 @@ preserved 18 failed calls and two setup errors.
         print("| " + arm + " | " + " | ".join(f"{n / 1e6:.3f}" for n in values) + " |")
 
 
-def render(result, project):
-    number, _, arms = design(project, False, instrument="quorum")
-    data = verify(result, project, instrument="quorum")
+def deadlines(rows, arms):
+    print("""
+Background medians in ms and files. First counts modules in the
+first pass, including any later invalidated. Busy counts existing
+destinations at link time. Busy MiB counts their logical volumes.
+All background arms offer exactly the quorum set.
+
+| Arm | Launch | Duration | First | Busy | Busy MiB |
+|:--|--:|--:|--:|--:|--:|""")
+    for arm in arms:
+        rule = arm.split("_")[1]
+        if rule == "full":
+            continue
+        samples = []
+        for row in rows:
+            entries = row["entries"]
+            prior = row["observed"]["order"]
+            t = row["targets"][arm]
+            chosen = prefetch.select(entries, "quorum", prior)
+            if rule == "quorum":
+                n = len(import_cache.choose(entries, "compact"))
+            else:
+                order, n = prefetch.deadline_plan(entries, rule, prior)
+                if sorted(order) != sorted(chosen):
+                    raise ValueError("Deadline selection drift")
+            busy = t["collisions"]
+            samples.append(
+                [
+                    t["launch_ns"] / 1e6,
+                    t["background_ns"] / 1e6,
+                    n,
+                    len(busy),
+                    sum(entries[f][0] for f in busy) / 2**20,
+                ]
+            )
+        launch, duration, n, count, size = map(median, zip(*samples))
+        print(f"| {arm} | {launch:.2f} | {duration:.2f} | {n} | {count} | {size:.2f} |")
+
+
+def render(result, project, study="quorum"):
+    if study not in ("quorum", "timely"):
+        raise ValueError("Unknown study")
+    timely = study == "timely"
+    number, _, arms = design(project, False, instrument=study)
+    data = verify(result, project, instrument=study)
     rows = result["rows"]
     times = timing_table(
         result,
@@ -115,10 +157,13 @@ def render(result, project):
         project,
         number,
         arms,
-        "background admission",
+        "import deadlines" if timely else "background admission",
         "Full restores serially. Other arms charge launch and residual time in Restore.",
     )
-    admission(rows, arms)
+    if timely:
+        deadlines(rows, arms)
+    else:
+        admission(rows, arms)
     index = project == "index"
     if index:
         feedback(
@@ -127,7 +172,7 @@ def render(result, project):
     print("\nPaired median savings and wins out of seven.\n")
     print("| Candidate | Control | Target | Pair |" + (" Call |" if index else ""))
     print("|:--|:--|--:|--:|" + ("--:|" if index else ""))
-    candidate = "live_quorum" if index else "elastic_quorum"
+    candidate = ("live_" if index else "elastic_") + ("robust" if timely else "quorum")
     passed = True
     for control in arms:
         if control == candidate:
@@ -145,15 +190,20 @@ def render(result, project):
                     0.05 if i == 2 or control.startswith("median") else 0.02
                 )
         print(f"| {candidate} | {control} | " + " | ".join(cells) + " |")
-    print(f"\nQuorum criterion {'met' if passed else 'missed'}.")
+    print(f"\n{study.title()} criterion {'met' if passed else 'missed'}.")
     process_table(rows, arms)
 
 
 if __name__ == "__main__":
-    panel = sys.argv[1]
+    args = sys.argv[1:]
+    study = "timely" if args[-1] == "--timely" else "quorum"
+    if study == "timely":
+        args.pop()
+    panel = args[0]
     render(
-        archive(panel)
-        if len(sys.argv) == 2
-        else json.loads(Path(sys.argv[2]).read_bytes()),
+        archive(panel, study)
+        if len(args) == 1
+        else json.loads(Path(args[1]).read_bytes()),
         panel,
+        study,
     )

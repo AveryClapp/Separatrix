@@ -55,6 +55,20 @@ def design(
     if instrument:
         if cost or box or rates or intact or grouped or overlap:
             raise ValueError("Conflicting experiments")
+        if instrument == "timely":
+            number = 172 + ("index", "graph").index(project)
+            policy = "live" if project == "index" else "elastic"
+            return (
+                number,
+                10000 + number,
+                [
+                    "median_robust",
+                    *(
+                        policy + "_" + r
+                        for r in ("full", "quorum", "merge", "point", "robust")
+                    ),
+                ],
+            )
         if instrument == "quorum":
             number = 168 + ("index", "graph", "numerical", "pooled").index(project)
             policy = "live" if project == "index" else "elastic"
@@ -303,7 +317,7 @@ def measure(
                 folder,
                 "--source",
             ]
-            if overlap or instrument == "quorum":
+            if overlap or instrument in ("quorum", "timely"):
                 cmd.append("--prefetch")
             if rates:
                 cmd.append("--exposure")
@@ -331,7 +345,7 @@ def measure(
                             rule,
                             prefix,
                             old_site,
-                            notify=feedback and instrument == "quorum",
+                            notify=feedback and instrument in ("quorum", "timely"),
                         )
                         continue
                     start = clock()
@@ -341,7 +355,7 @@ def measure(
                         linked = import_cache.restore(
                             manifest,
                             "compact"
-                            if instrument and instrument != "quorum"
+                            if instrument and instrument not in ("quorum", "timely")
                             else rule,
                             old_site,
                             folder / "cache",
@@ -361,7 +375,7 @@ def measure(
                         )
                         if instrument in ("capture", "junit")
                         else ("switch", prefix),
-                        notify=feedback and instrument == "quorum",
+                        notify=feedback and instrument in ("quorum", "timely"),
                     )
                     row[arm] = {**run, "linked": linked, "restore_ns": restore}
             if instrument == "junit":
@@ -396,7 +410,9 @@ if __name__ == "__main__":
                 intact="--intact" in sys.argv,
                 grouped="--directory" in sys.argv,
                 overlap="--prefetch" in sys.argv,
-                instrument="quorum"
+                instrument="timely"
+                if "--timely" in sys.argv
+                else "quorum"
                 if "--quorum" in sys.argv
                 else "elastic"
                 if "--elastic" in sys.argv
