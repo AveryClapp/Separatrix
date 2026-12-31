@@ -2351,6 +2351,20 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         with self.assertRaisesRegex(ValueError, "Signal drift"):
             verify(data)
 
+    def test_cold_queue_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.cold_queue import HERE, archive, render, verify
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as out:
+            render(data)
+        self.assertEqual(out.getvalue(), (HERE / "COLD_QUEUE_RESULTS.md").read_text())
+        data["rows"][0]["live"]["load_ns"] = 1
+        with self.assertRaisesRegex(ValueError, "Unexpected read"):
+            verify(data)
+
     def test_directory_restore(self):
         import os
         import py_compile

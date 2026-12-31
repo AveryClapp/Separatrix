@@ -855,3 +855,10 @@ paired comparisons, saving 7.80% and 17.07%.
 grouping lost to hybrid by 34.14%. Three files concentrated 4.55 s
 of phase work on one worker. Ungrouped live bytes beat hybrid in
 all seven comparisons with a paired median saving of 15.31%.
+
+## D182 · separate grouping from live claims
+
+[On the original 25 files](large/COLD_QUEUE.md) grouped and
+ungrouped live bytes both beat static bytes in six of seven
+blocks. Grouping lost the direct comparison by 1.82%. Retain
+all blocks despite a host clock discontinuity during the run.
