@@ -95,3 +95,21 @@ always chose two and fixed setup would have done the same.
 The median excess of the longest worker increased to 97 ms
 while summed collection fell to 4,626 ms. The new runs preserved
 every verdict. The older Unicode discrepancies remain unresolved.
+
+## D164–165 · NetworkX and SciPy
+
+[NetworkX](ELASTIC_GRAPH.md) saved 29.31% and
+[SciPy](ELASTIC_NUMERICAL.md) saved 14.45% against hybrid.
+Every live method left the leader intact in all fourteen blocks.
+Here their placement rules coincide. Timing still varies with
+planning, runtime and claims. For example, SciPy release beat
+single by 3.62% despite identical initial placement. This limits
+what we can infer from small differences on seven repetitions.
+
+Across all four panels the fixed setup replay agreed with the
+minimax choice on 28 of 28 scouts. Elastic beat hybrid in all
+28 comparisons, but single also won all 28. No panel met the
+full adoption criterion. Retain single as the live control.
+The promising observation is the option of using two workers
+on one expensive file. Establishing the value of uncertainty
+requires workloads where the scenario set changes decisions.

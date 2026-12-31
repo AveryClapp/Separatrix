@@ -2095,9 +2095,9 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         import io
         from contextlib import redirect_stdout
 
-        from .large.elastic_report import HERE, archive, render
+        from .large.elastic_report import HERE, PANELS, archive, render
 
-        for project in ("pooled", "mixed"):
+        for project in PANELS:
             with self.subTest(project=project):
                 with redirect_stdout(io.StringIO()) as out:
                     render(archive(project), project)

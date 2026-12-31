@@ -790,3 +790,12 @@ call 39.07–48.31% sooner with fixture priority than individual
 hybrid on three pandas panels. Both arms delivered live notices.
 Completion improved 9.12–14.42% with every verdict preserved.
 All three panels exercise the same dateutil transition.
+
+## D162–165 · choose how many workers share the largest file
+
+[Variable-width dispatch](large/ELASTIC.md) beat individual hybrid
+in 28 of 28 cross-release blocks, with paired median target savings
+of 14.45–29.31%. Two workers on the leader beat three on both
+pandas panels at the median. NetworkX and SciPy never split.
+Fixed setup reproduced every width decision. No panel cleared
+both stronger live controls by the required margin.
