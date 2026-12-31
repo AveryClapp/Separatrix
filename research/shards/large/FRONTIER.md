@@ -128,3 +128,14 @@ warm savings of 5% versus hybrid and 2% versus both live bytes
 and frontier. Report scratch regardless. A new suite within a
 known repository tests transfer beyond the files motivating the
 hypothesis.
+
+## D190 · pooled pandas 2.3.2 to 2.3.3
+
+[All 28 jobs](FRONTIER_POOLED.md) matched 34,671 verdicts.
+Frontier lost all seven blocks against hybrid by a paired median
+5.08%. Summed process time fell by 6.37 s but the worker gap
+grew from 191 ms to 4.09 s. Every whole-file arm finished on
+the same arithmetic datetime64 file in every block. It was
+already first for both history queues. Moving it earlier cannot
+fix the remaining imbalance. This workload calls for splitting
+individual files.
