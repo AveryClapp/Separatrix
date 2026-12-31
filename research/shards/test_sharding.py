@@ -2318,6 +2318,24 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
                 with self.assertRaisesRegex(ValueError, "file log"):
                     verify(data, release)
 
+    def test_fanout_signal(self):
+        from .large.fanout import hits, order, PANEL
+
+        self.assertEqual(
+            hits(
+                b"f(n_jobs=1); g(n_jobs=-1); h(n_jobs=2); a(n_jobs=n); b(n_jobs=True)"
+            ),
+            1,
+        )
+        self.assertEqual(hits(b"# n_jobs=2"), 0)
+        features = {f: [i + 1] for i, f in enumerate(PANEL[1])}
+        counts = dict.fromkeys(features, 0)
+        counts[PANEL[1][0]] = 1
+        counts[PANEL[1][1]] = 2
+        files, k = order(features, counts)
+        self.assertEqual((files[:k], k), (PANEL[1][:2], 2))
+        self.assertEqual(files[k:], PANEL[1][2:][::-1])
+
     def test_directory_restore(self):
         import os
         import py_compile

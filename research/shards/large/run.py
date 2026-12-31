@@ -799,7 +799,20 @@ SHOCK_PANEL = (
     ],
 )
 POOL_PANEL = ("sklearn", SHOCK_PANEL[1] + SKLEARN_PANEL[1])
-SKLEARN_PANELS = (SKLEARN_PANEL, SHOCK_PANEL, POOL_PANEL)
+FANOUT_PANEL = (
+    "sklearn",
+    [
+        "neighbors/tests/test_kd_tree.py",
+        "manifold/tests/test_mds.py",
+        "cluster/tests/test_mean_shift.py",
+        "covariance/tests/test_graphical_lasso.py",
+        "neighbors/tests/test_ball_tree.py",
+        "cluster/tests/test_affinity_propagation.py",
+        "cluster/tests/test_dbscan.py",
+        "covariance/tests/test_covariance.py",
+    ],
+)
+SKLEARN_PANELS = (SKLEARN_PANEL, SHOCK_PANEL, POOL_PANEL, FANOUT_PANEL)
 ROOT = Path(__file__).resolve().parents[3]
 
 
