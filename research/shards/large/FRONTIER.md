@@ -38,3 +38,34 @@ jobs and profile extraction and writing to scratch for every
 history arm. Live bytes pays no calibration. Exclude serial
 validation references. Flag civil versus elapsed differences
 over one second without dropping runs.
+
+## Reproduction
+
+Use the original pinned [compound](STEAL.md), [transfer](LEARN.md)
+and [fanout](FANOUT.md) environments. Each process rebuilds its
+history from the archived calibration. Choose unused output paths.
+
+```sh
+for spec in 'union sk-1.9.0' 'graph nx-3.5' 'numerical family-1.17.0' 'pooled series-2.3.3' 'fanout sk-1.9.0'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.frontier "$1" "build/frontier-$1.json" || exit 1
+  python3 -m research.shards.large.frontier_report "$1" "build/frontier-$1.json" || exit 1
+done
+```
+
+Omit the JSON path to audit an included archive. Offline replay
+uses exact fractions and recomputes full prefix sums independently
+of the scheduler's running deficits and common denominator.
+
+## D192 · failure transfer
+
+Repeat on the D161 pandas Index dependency regression with seed
+10192 and coordinator notification for every arm. Apply the
+same dateutil fixture and within-file priority as D161 to all
+three live queues after ranking, leaving hybrid unchanged. Use
+the same warm completion criteria and additionally require four
+wins and 5% paired median savings in time to first received failed
+call against every control. Count setup errors separately, verify
+every event, include profile reads and retain full execution.
+This tests the marginal value of queue order with a known
+dependency change. It cannot measure discovery of unknown causes.

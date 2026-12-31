@@ -109,7 +109,19 @@ def trial(base, panel, ref, arm, profile):
 
 
 def measure(base, project, source=None):
-    panel, raw, ref, pins = inputs(project, source)
+    result = experiment(
+        inputs(project, source),
+        base,
+        10183 + PANELS.index(project),
+        ARMS,
+        {"median"},
+        trial,
+    )
+    return {**({"source": source} if source is not None else {}), **result}
+
+
+def experiment(dataset, base, seed, methods, calibrated, run_trial):
+    panel, raw, ref, pins = dataset
     require(pins)
     start = clock()
     oracle = execute(base, panel, reference=ref)
@@ -118,10 +130,10 @@ def measure(base, project, source=None):
     start = clock()
     path.write_bytes(encode(frame.rebuild(raw)))
     write = clock() - start
-    rng = Random(10183 + PANELS.index(project))
+    rng = Random(seed)
     rows = []
     for i in range(7):
-        arms = ARMS.copy()
+        arms = methods.copy()
         rng.shuffle(arms)
         row = {}
         for arm in arms:
@@ -130,10 +142,10 @@ def measure(base, project, source=None):
             start = clock()
             profile = None
             load = 0
-            if arm == "median":
+            if arm in calibrated:
                 profile = json.loads(path.read_bytes())
                 load = clock() - start
-            job = trial(base, panel, ref, arm, profile)
+            job = run_trial(base, panel, ref, arm, profile)
             row[arm] = {
                 "job": job,
                 "load_ns": load,
@@ -142,7 +154,6 @@ def measure(base, project, source=None):
             }
         rows.append(row)
     return {
-        **({"source": source} if source is not None else {}),
         "packages": pins,
         "oracle": oracle,
         "oracle_ns": elapsed,

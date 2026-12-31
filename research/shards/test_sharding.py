@@ -2419,6 +2419,23 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
                 with self.assertRaisesRegex(ValueError, "file log"):
                     verify(data, project)
 
+    def test_frontier(self):
+        from itertools import product
+
+        from .large.frontier import hedge
+
+        names = ["a", "b", "c"]
+        # The compromise wins despite never leading either scenario.
+        v = {"a": [9, 1], "b": [1, 9], "c": [6, 6]}
+        self.assertEqual(hedge(names, v), ["c", "a", "b"])
+        for x, y in product((1, 3, 10**30), repeat=2):
+            scaled = {f: [a * x, b * y] for f, (a, b) in reversed(list(v.items()))}
+            self.assertEqual(hedge(names, scaled), ["c", "a", "b"])
+        self.assertEqual(hedge(names, {"a": [2], "b": [5], "c": [3]}), ["b", "c", "a"])
+        for invalid in ([], [0, 1], [True, 1], [1, 2, 3]):
+            with self.assertRaises(ValueError):
+                hedge(names, dict(v, a=invalid))
+
     def test_directory_restore(self):
         import os
         import py_compile
