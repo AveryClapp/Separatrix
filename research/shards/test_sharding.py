@@ -2456,6 +2456,25 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
                     with self.assertRaisesRegex(ValueError, "Profile read"):
                         verify(data, project)
 
+    def test_peak_width(self):
+        from fractions import Fraction
+
+        from .large.peak_width import bounds
+
+        ids = [f"a::case{i}" for i in range(6)] + ["b::x", "c::x", "d::x"]
+        # One profile concentrates a large share on even indices.
+        flat = [1000] * 6 + [500] * 3
+        skew = [1900, 100] * 3 + [500] * 3
+        source = {"ids": ids, "samples": [{"us": v} for v in (flat, flat, skew)]}
+        risk = bounds(source, "a")
+        self.assertEqual(risk[1], Fraction(3 * 6300, 7950))
+        self.assertEqual(risk[2], Fraction(3 * 6000, 7950))
+        self.assertEqual(risk[3], Fraction(18000, 12000))
+        self.assertEqual(min(risk, key=risk.get), 3)
+        source["samples"].pop()
+        with self.assertRaises(ValueError):
+            bounds(source, "a")
+
     def test_directory_restore(self):
         import os
         import py_compile

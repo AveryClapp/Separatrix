@@ -53,10 +53,10 @@ def schedules(panel, features, profile):
     return queues
 
 
-def clocks(item, arm):
+def clocks(item, *, calibrated):
     job = item["job"]
     load = item["load_ns"]
-    if type(load) is not int or load < 0 or bool(load) != (arm in CALIBRATED):
+    if type(load) is not int or load < 0 or bool(load) != calibrated:
         raise ValueError("Profile read drift")
     if (
         any(type(item[k]) is not int for k in ("civil_ns", "elapsed_ns"))
@@ -95,7 +95,7 @@ def verify(data, project):
     warnings = []
     for i, row in enumerate(blocks(rows, 10000 + number(project), ARMS), 1):
         for arm, item in row.items():
-            if clocks(item, arm):
+            if clocks(item, calibrated=arm in CALIBRATED):
                 warnings.append((i, arm))
             job = item["job"]
             if arm == "median":

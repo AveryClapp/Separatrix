@@ -32,3 +32,20 @@ warm savings against hybrid and whole, plus four wins and
 2% against three. Keep the same exact ledgers and calibration
 charges. Count planning, collection, phase and process times,
 scratch, worker gap and all clock warnings. Report all misses.
+
+## Reproduction
+
+Use the [D190 environment and history](FRONTIER.md). Run with
+a fresh output path. Omit the JSON argument on the second line
+for offline replay of the included archive.
+
+```sh
+build/series-2.3.3/bin/python -m research.shards.large.peak_width build/d194.json
+python3 -m research.shards.large.peak_width_report build/d194.json
+```
+
+The online plan uses exact fractions and evaluates each source
+profile separately. The audit reconstructs peak dispatch order,
+the chosen width and every worker's item list from the claim log.
+The unit test includes an alternating heavy and light profile
+that makes the two-way split much worse than an even division.

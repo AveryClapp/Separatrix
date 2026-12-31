@@ -77,7 +77,7 @@ def verify(data):
     warnings = []
     for i, row in enumerate(blocks(data["rows"], 10192, ARMS), 1):
         for arm, item in row.items():
-            if clocks(item, arm):
+            if clocks(item, calibrated=arm in CALIBRATED):
                 warnings.append((i, arm))
             job = item["job"]
             if arm == "median":
