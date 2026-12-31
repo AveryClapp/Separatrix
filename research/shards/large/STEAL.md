@@ -127,3 +127,22 @@ against individual hybrid and 8.51% against static bytes but
 trailed live bytes by 1.56%. The different behavior from D183
 shows that the amount of ordinary work matters. The extra
 claim logic did not deliver a measurable advantage here.
+
+## D185 · 25 files on 1.8.0
+
+[All 42 runs](STEAL_PRIOR.md) matched 3,863 verdicts. Again one
+worker executed every marked file. Steal saved 19.94% against
+hybrid and 7.49% against spread. It trailed live bytes by 2.07%
+and fixed by 0.44%. These results do not justify replacing live
+bytes on this workload. The marked prefix can still be too large
+for one worker on a different mix of files, as in D183.
+
+## D186 reproduction
+
+Use fresh output paths with the two D181 environments.
+
+```sh
+build/sk-1.8.0/bin/python -m research.shards.large.steal calibrate build/d186-source.json
+build/sk-1.9.0/bin/python -m research.shards.large.steal union build/d186.json build/d186-source.json
+python3 -m research.shards.large.steal_report union build/d186.json
+```

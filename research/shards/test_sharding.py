@@ -2404,7 +2404,7 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
 
         from .large.steal_report import HERE, archive, render, verify
 
-        for project in ("fanout", "latest"):
+        for project in ("fanout", "latest", "prior"):
             with self.subTest(project=project):
                 data = archive(project)
                 with redirect_stdout(io.StringIO()) as out:
