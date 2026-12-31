@@ -46,3 +46,37 @@ def run(session, order, data):
             batch = plan[j]
             run_batch(batch)
     return True
+
+
+class TailClaims:
+    """Replay only unseen owner bytes while holding the same lock as claim()."""
+
+    def __init__(self, count, tail):
+        if type(tail) is not int or not 0 <= tail <= count:
+            raise ValueError("Invalid tail")
+        self.count = count
+        self.tail = tail
+        self.seen = 0
+        self.right = 0
+
+    def claim(self, log, worker):
+        import fcntl
+
+        fcntl.flock(log, fcntl.LOCK_EX)
+        try:
+            log.seek(self.seen)
+            updates = log.read()
+            self.seen += len(updates)
+            self.right = min(self.tail, self.right + updates.count(0))
+            if self.seen >= self.count:
+                return self.count
+            index = (
+                self.count - 1 - self.right
+                if worker == 0 and self.right < self.tail
+                else self.seen - self.right
+            )
+            if log.write(bytes([worker])) != 1:
+                raise OSError("Incomplete claim")
+            return index
+        finally:
+            fcntl.flock(log, fcntl.LOCK_UN)

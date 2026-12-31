@@ -2365,6 +2365,39 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         with self.assertRaisesRegex(ValueError, "Unexpected read"):
             verify(data)
 
+    def test_tail_claims(self):
+        from tempfile import TemporaryFile
+
+        from .large.queue_runner import TailClaims
+        from .large.stream import replay
+
+        names = list("abcdefg")
+        ids = [f + "::test" for f in names]
+        with TemporaryFile("a+b", buffering=0) as log:
+            for tail in range(5):
+                for trace in product(range(3), repeat=4):
+                    log.truncate(0)
+                    cursors = [TailClaims(4, tail) for _ in range(3)]
+                    claims = [[], [], []]
+                    for w in trace:
+                        claims[w].append(cursors[w].claim(log, w))
+                    self.assertEqual(cursors[0].claim(log, 0), 4)
+                    runs = [
+                        {
+                            "plan_ns": 1,
+                            "process_ns": 15,
+                            "claims": c,
+                            "collect_ns": [1] * (1 + len(c)),
+                        }
+                        for c in claims
+                    ]
+                    self.assertEqual(
+                        replay(ids, names, False, trace, runs, tail=tail),
+                        [[w] + [3 + i for i in c] for w, c in enumerate(claims)],
+                    )
+        with self.assertRaises(ValueError):
+            TailClaims(2, 3)
+
     def test_directory_restore(self):
         import os
         import py_compile

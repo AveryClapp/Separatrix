@@ -6,7 +6,7 @@ from time import perf_counter_ns as clock
 import pytest
 
 from .plugin import data, path
-from .queue_runner import claim
+from .queue_runner import TailClaims, claim
 
 order = json.loads(path.read_text())
 data["stream"] = True
@@ -123,12 +123,18 @@ def pytest_runtestloop(session):
                 if i != worker and scout.split(n, probe):
                     run_file(i)
 
-    with open(order["stream"], "ab", buffering=0) as log:
+    tail = order.get("tail")
+    cursor = TailClaims(len(files) - first, tail) if tail is not None else None
+    with open(order["stream"], "a+b" if cursor else "ab", buffering=0) as log:
         while True:
             if probe and "counts" not in data:
                 help_peers(False)
             start = clock()
-            index = claim(log, worker, len(files) - first)
+            index = (
+                cursor.claim(log, worker)
+                if cursor
+                else claim(log, worker, len(files) - first)
+            )
             data["plan_ns"] += clock() - start
             if index >= len(files) - first:
                 if probe and "counts" not in data:

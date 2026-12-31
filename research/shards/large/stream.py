@@ -1,6 +1,7 @@
 """Claim uncollected files only after completing earlier work."""
 
 import sysconfig
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
 from pathlib import Path
@@ -75,6 +76,7 @@ def replay(
     probe=None,
     reserved=None,
     bundle=None,
+    tail=None,
 ):
     groups = positions(ids)
     if reserved is not None and (rule or probe):
@@ -107,9 +109,26 @@ def replay(
         or any(type(w) is not int or w not in range(3) for w in trace)
     ):
         raise ValueError("Invalid file log")
+    if tail is not None and (
+        type(tail) is not int
+        or not 0 <= tail <= len(trace)
+        or shared is not False
+        or rule
+        or probe
+        or bundle
+        or priority
+        or reserved
+    ):
+        raise ValueError("Invalid tail plan")
+    left = deque(range(len(trace)))
+    boundary = len(trace) - (tail or 0)
+    assignments = [[], [], []]
+    for owner in trace:
+        index = left.pop() if owner == 0 and left[-1] >= boundary else left.popleft()
+        assignments[owner].append(index)
     shards = []
     for w, run in enumerate(runs):
-        claims = [i for i, owner in enumerate(trace) if owner == w]
+        claims = assignments[w]
         claimed = [files[offset + i] for i in claims]
         if probe:
             owned, replicas = scout.ownership(files, groups, probe, run, w, claimed)
@@ -192,6 +211,7 @@ def trial(
     protocol=False,
     dispatch=None,
     bundle_dispatch=None,
+    steal_dispatch=None,
     filter_cache=False,
     bytecode=None,
     stable_examples=False,
@@ -205,8 +225,26 @@ def trial(
         else features((root / f).read_bytes())
         for f in panel[1]
     }
-    bundle = None
-    if bundle_dispatch is not None:
+    bundle = tail = None
+    if steal_dispatch is not None:
+        if (
+            dispatch
+            or bundle_dispatch
+            or method != "stream_bytes"
+            or prior
+            or priority
+            or reserved
+        ):
+            raise ValueError("Incompatible tail")
+        files, tail = steal_dispatch(values)
+        if (
+            sorted(files) != sorted(panel[1])
+            or type(tail) is not int
+            or not 0 <= tail <= len(files) - 3
+        ):
+            raise ValueError("Invalid tail plan")
+        shared = False
+    elif bundle_dispatch is not None:
         if dispatch or method != "stream_bytes" or prior or priority or reserved:
             raise ValueError("Incompatible file bundle")
         files, bundle = bundle_dispatch(values)
@@ -266,6 +304,7 @@ def trial(
                 "width": layout(shared)[0],
                 "file_priority": priority,
                 "bundle": bundle,
+                "tail": tail,
                 "private_first": w == early,
                 "pilot": rule,
                 "scout": probe,
@@ -288,6 +327,7 @@ def trial(
         probe=probe,
         reserved=reserved,
         bundle=bundle,
+        tail=tail,
     )
     return {
         "features": values,

@@ -1,0 +1,116 @@
+"""D183–185. Preserve setup affinity until another worker needs the file."""
+
+import json
+import sys
+import sysconfig
+from pathlib import Path
+from random import Random
+from tempfile import TemporaryDirectory
+from time import perf_counter_ns as clock
+from time import time_ns
+
+from . import fanout, frame, pool_queue, series, stream
+from .learn import encode
+from .run import ROOT, execute
+from .transfer_cache import require
+
+PANELS = ("fanout", "latest", "prior")
+ARMS = ["median", "bytes", "live", "fixed", "steal", "spread"]
+
+
+def inputs(project):
+    if project == "fanout":
+        data = fanout.archive()
+        fanout.verify(data)
+        target = data["target"]
+        ref = {k: target[k] for k in ("ids", "outcomes")}
+        return fanout.PANEL, data["source"], ref, target["packages"]
+    release = pool_queue.RELEASES[PANELS.index(project) - 1]
+    raw, _, ref, pins = pool_queue.inputs(release)
+    return pool_queue.PANEL, raw, ref, pins
+
+
+def order(panel, features, counts, arm):
+    names = panel[1]
+    if (
+        arm not in ("fixed", "steal", "spread")
+        or set(counts) != set(names)
+        or any(type(x) is not int or x < 0 for x in counts.values())
+    ):
+        raise ValueError("Invalid setup group")
+    ranked = stream.order(panel, features, "stream_bytes")
+    marked = [f for f in names if counts[f]]
+    plain = [f for f in ranked if not counts[f]]
+    if not marked or len(plain) < 2:
+        return ranked, 1 if arm == "fixed" else 0
+    if arm == "steal":
+        return [marked[0], *plain, *reversed(marked[1:])], len(marked) - 1
+    return marked + plain, len(marked) if arm == "fixed" else 0
+
+
+def trial(base, panel, ref, arm, profile):
+    if arm in ("median", "bytes"):
+        return series.trial(base, profile, ref, arm, panel)
+    if arm == "live":
+        return stream.trial(base, ref, "stream_bytes", panel)
+    counts = {}
+
+    def dispatch(features):
+        root = Path(sysconfig.get_path("platlib")) / panel[0]
+        counts.update({f: (root / f).read_bytes().count(b"n_jobs") for f in panel[1]})
+        return order(panel, features, counts, arm)
+
+    kwargs = {"bundle_dispatch" if arm == "fixed" else "steal_dispatch": dispatch}
+    job = stream.trial(base, ref, "stream_bytes", panel, **kwargs)
+    job["counts"] = counts
+    return job
+
+
+def measure(base, project):
+    panel, raw, ref, pins = inputs(project)
+    require(pins)
+    start = clock()
+    oracle = execute(base, panel, reference=ref)
+    elapsed = clock() - start
+    path = base / "profile.json"
+    start = clock()
+    path.write_bytes(encode(frame.rebuild(raw)))
+    write = clock() - start
+    rng = Random(10183 + PANELS.index(project))
+    rows = []
+    for i in range(7):
+        arms = ARMS.copy()
+        rng.shuffle(arms)
+        row = {}
+        for arm in arms:
+            print(i, arm, flush=True)
+            civil = time_ns()
+            start = clock()
+            profile = None
+            load = 0
+            if arm == "median":
+                profile = json.loads(path.read_bytes())
+                load = clock() - start
+            job = trial(base, panel, ref, arm, profile)
+            row[arm] = {
+                "job": job,
+                "load_ns": load,
+                "elapsed_ns": clock() - start,
+                "civil_ns": time_ns() - civil,
+            }
+        rows.append(row)
+    return {
+        "packages": pins,
+        "oracle": oracle,
+        "oracle_ns": elapsed,
+        "write_ns": write,
+        "rows": rows,
+    }
+
+
+if __name__ == "__main__":
+    with (
+        TemporaryDirectory(dir=ROOT / "build") as tmp,
+        Path(sys.argv[2]).open("xb") as f,
+    ):
+        f.write(encode(measure(Path(tmp), sys.argv[1])))
