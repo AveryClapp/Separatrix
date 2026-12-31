@@ -2267,6 +2267,21 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         with self.assertRaises(ValueError):
             placement(profile, {})
 
+    def test_pool_signal_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.pool_signal import HERE, archive, render, verify
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as out:
+            render(data)
+        self.assertEqual(out.getvalue(), (HERE / "POOL_SIGNAL_RESULTS.md").read_text())
+        counts = data["rows"][-1]["signal"]["job"]["counts"]
+        counts[next(iter(counts))] += 1
+        with self.assertRaisesRegex(ValueError, "Route drift"):
+            verify(data)
+
     def test_directory_restore(self):
         import os
         import py_compile

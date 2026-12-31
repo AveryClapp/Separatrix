@@ -834,3 +834,9 @@ rate on all 28 scouts. It missed adoption on all four panels.
 With identical cache scheduling, live placement saved 14.81–33.96%
 against individual hybrid. The 51,911-case pandas panel saved
 22.56% over hybrid and only 0.83% over single.
+
+## D178 · shared setup on scikit-learn
+
+[Grouping files mentioning n_jobs](large/POOL_SIGNAL.md) beat
+individual hybrid by 6.56% on 3,851 cases, winning seven of seven.
+The existing manual pair was faster. Byte routing won from scratch.
