@@ -2398,6 +2398,27 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         with self.assertRaises(ValueError):
             TailClaims(2, 3)
 
+    def test_steal_archive(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.steal_report import HERE, archive, render, verify
+
+        for project in ("fanout",):
+            with self.subTest(project=project):
+                data = archive(project)
+                with redirect_stdout(io.StringIO()) as out:
+                    render(data, project)
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"STEAL_{project.upper()}.md").read_text()
+                )
+                job = data["rows"][0]["steal"]
+                job["civil_ns"] = job["elapsed_ns"] + 10**9 + 1
+                self.assertIn((1, "steal"), verify(data, project)[-1])
+                job["job"]["trace"][0] = 3
+                with self.assertRaisesRegex(ValueError, "file log"):
+                    verify(data, project)
+
     def test_directory_restore(self):
         import os
         import py_compile

@@ -51,3 +51,47 @@ Require four wins and 5% paired median warm savings against
 hybrid and fixed grouping, four wins and 2% against each other
 control. Report scratch and active workers touching marked files.
 Retain all misses. These panels were selected from past results.
+
+## Implementation and reproduction
+
+A worker appends one owner byte to the claim log under a file
+lock. Each cursor reads only newly appended owners. After i
+claims with z from worker zero and an initial marked tail of
+size k, exactly min(z, k) claims came from the right. All others
+came from the left. Every worker therefore reconstructs both
+ends without a shared mutable counter. With three workers the
+total owner bytes read are at most three times the number of
+claims. Replay uses an independent double-ended queue and
+compares the ordered indices with each worker's own ledger.
+A unit test checks all 81 owner sequences for four claims at
+each of five tail sizes.
+
+Use the [D181](FANOUT.md) and [D179–180](POOL_QUEUE.md)
+environments and previously checked histories. Warm includes
+profile read when required, worker launch, planning, phase
+execution, claim reconciliation and verdict checks. Scratch
+also includes hybrid calibration and writing. Serial reference
+runs are outside both. Elapsed and civil clocks additionally
+bracket the whole trial for discontinuity detection.
+
+```sh
+for spec in 'fanout 1.9.0' 'latest 1.9.0' 'prior 1.8.0'; do
+  set -- $spec
+  "build/sk-$2/bin/python" -m research.shards.large.steal "$1" "build/steal-$1.json" || exit 1
+  python3 -m research.shards.large.steal_report "$1" "build/steal-$1.json" || exit 1
+done
+```
+
+Omit the JSON path to replay the included archives. Remeasuring
+the setup signals requires the original wheel installations.
+
+## D183 · eight-file stress case
+
+[All 42 runs](STEAL_FANOUT.md) matched 218 verdicts. The fixed
+group ran all marked cases on one worker. Steal used all three
+in every block, saving 39.60% against fixed grouping in seven
+wins. The median longest worker fell from 6.39 s to 3.95 s while
+summed phase time increased by 0.74 s. This is the intended
+tradeoff when idle peers can help. Steal saved 11.06% against
+hybrid, but only 1.45% against static bytes and trailed immediate
+spread by 5.02%. It missed the full criterion.
