@@ -1,0 +1,40 @@
+# D179–180 · combine setup locality and live claims
+
+D178's four-file signal group saved 6.56% over individual hybrid
+but trailed the manual pair. The fastest uncalibrated method
+had a 4.84 s median spread between worker processes. Preserve
+the group while letting workers take remaining files on demand.
+
+## Fixed design
+
+Use the same 25 scikit-learn files and three workers on 1.8.0
+to 1.9.0 first, then 1.7.2 to 1.8.0. These are fresh runs on
+known workloads. Reuse the verified D49 and D40 source profiles
+respectively. Recheck target serial IDs and phases, including
+skips and expected failures. Keep global and per-ID seeds,
+worker isolation and complete execution. Stop on disagreement.
+
+Rank each file by its maximum share of total cost across three
+historical profiles, with protocol time plus 50 µs per case.
+The share over a common convex mixture lies between the extreme
+observations because its weights are proportional to scenario
+totals. This bound concerns the model only. For grouped queues
+worker zero starts with every file containing n_jobs, in manifest
+order. If no file matches or fewer than two would remain, use
+ordinary ranking. Give workers one and two the next two highest
+ranked files. All three claim remaining files after their private
+work. No worker splits a file.
+
+Shuffle seven blocks per panel with seeds 10179 and 10180.
+Compare median hybrid, static bytes, manual pair, static signal,
+ungrouped live, grouped live with largest bytes first (cold),
+grouped live with the first profile (one), and grouped live with
+all three profiles (queue). Use identical extraction for live
+arms including the ungrouped control. Charge signal discovery,
+profile serialization and reads, planning, collection and all
+process costs. Calibration is charged only to scratch and uses
+the required number of historical jobs. Serial oracles are for
+verification only. No designated failures. Require at least four
+wins and 5% paired median warm savings against hybrid and bytes,
+plus four wins and 2% against each other control. Separately
+test cold versus static bytes at four wins and 5% savings.
