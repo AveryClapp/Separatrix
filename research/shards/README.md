@@ -840,3 +840,11 @@ against individual hybrid. The 51,911-case pandas panel saved
 [Grouping files mentioning n_jobs](large/POOL_SIGNAL.md) beat
 individual hybrid by 6.56% on 3,851 cases, winning seven of seven.
 The existing manual pair was faster. Byte routing won from scratch.
+
+## D179–180 · live claims with shared setup
+
+[Two scikit-learn release transfers](large/POOL_QUEUE.md)
+preserved all 112 target jobs. The three-profile queue saved
+11.36% and 18.85% against hybrid but missed stronger controls.
+Zero-profile grouping beat static byte routing in 14 of 14
+paired comparisons, saving 7.80% and 17.07%.

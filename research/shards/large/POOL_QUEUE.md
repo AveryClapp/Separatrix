@@ -71,3 +71,17 @@ the calibrated queue's 34.66 s. This combines a changed ranking,
 new claim mechanism and setup grouping. It does not isolate which
 change was responsible. The new-file panel includes ungrouped
 live bytes as an additional control.
+
+## D180 · target 1.8.0
+
+[All 56 jobs](POOL_QUEUE_1.8.0.md) matched 3,863 verdicts.
+Queue saved 18.85% over hybrid but only 1.00% over the manual
+pair. It lost to cold by 3.82% and one by 0.77%. The one and
+three-profile rankings agreed exactly on this release. Different
+claim timing can still change work distribution. The queue
+criterion missed on both releases.
+
+Cold saved 17.07% against static bytes, with all seven paired
+savings positive again. The cold criterion held across both
+releases. This finding applies to repeated runs of the same
+25-file manifest, including 710 IDs new to the 1.8.0 run.

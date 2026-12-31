@@ -2304,9 +2304,9 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         import io
         from contextlib import redirect_stdout
 
-        from .large.pool_queue_report import HERE, archive, render, verify
+        from .large.pool_queue_report import HERE, RELEASES, archive, render, verify
 
-        for release in ("1.9.0",):
+        for release in RELEASES:
             with self.subTest(release=release):
                 data = archive(release)
                 with redirect_stdout(io.StringIO()) as out:
@@ -2319,7 +2319,7 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
                     verify(data, release)
 
     def test_fanout_signal(self):
-        from .large.fanout import hits, order, PANEL
+        from .large.fanout import PANEL, hits, order
 
         self.assertEqual(
             hits(
