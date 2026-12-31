@@ -193,6 +193,21 @@ def render(result, project, study="quorum"):
         deadlines(rows, arms)
         if study == "regret":
             models(rows)
+            if project != "index":
+                for method in ("single", "elastic"):
+                    copies = []
+                    for row in rows:
+                        t = row["targets"][method + "_regret"]["job"]
+                        copies.append(
+                            1
+                            + sum(len(r["collect_ns"]) for r in t["runs"])
+                            - len(t["features"])
+                        )
+                    print(
+                        f"\n{method.title()} leader widths in block order "
+                        + ", ".join(map(str, copies))
+                        + "."
+                    )
     else:
         admission(rows, arms)
     index = project == "index"

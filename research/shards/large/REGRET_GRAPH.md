@@ -46,6 +46,10 @@ compare the full attempted order and batch boundary to point.
 | 6 | 0.4 | 91.33% | 0.99% | 0.99% | yes |
 | 7 | 0.4 | 91.36% | 0.99% | 0.99% | yes |
 
+Single leader widths in block order 1, 1, 1, 1, 1, 1, 1.
+
+Elastic leader widths in block order 1, 1, 1, 1, 1, 1, 1.
+
 Paired median savings and wins out of seven.
 
 | Candidate | Control | Target | Pair |

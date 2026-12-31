@@ -97,3 +97,13 @@ three wins. Both comparisons include mixed signs across blocks.
 Elastic saved 33.96% against matched hybrid and 1.37% against
 matched single. Median collisions reached 108 with regret and
 one with merge.
+
+## D176 · SciPy
+
+[All 42 targets](REGRET_NUMERICAL.md) agreed with the serial
+ledger. Elastic with regret saved 14.81% against hybrid and
+lost to point in all seven comparisons. Regret again selected
+the slowest scenario throughout. Its 67 median collisions
+exceeded merge's three. Both single and elastic left all files
+intact, yet elastic trailed single by 6.51% with matched regret.
+Wall variation can be substantial even for equivalent placements.
