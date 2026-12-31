@@ -107,3 +107,21 @@ the slowest scenario throughout. Its 67 median collisions
 exceeded merge's three. Both single and elastic left all files
 intact, yet elastic trailed single by 6.51% with matched regret.
 Wall variation can be substantial even for equivalent placements.
+
+## D177 · mixed pandas
+
+[All 42 jobs](REGRET_MIXED.md) matched 51,911 target verdicts.
+Elastic used width two every time. Single chose three six times
+and one once. Elastic with regret saved 22.56% against matched
+hybrid and 0.83% against matched single. Holding elastic fixed,
+regret saved 0.37% against merge and trailed point by 1.43%.
+Point's paired comparison against merge was negative despite a
+smaller unpaired median. The predeclared paired comparison stands.
+
+All 28 scouts across the four panels selected 0.4. Normalizing
+the objective by achievable value did not correct the pessimistic
+assumption. The nearly collision-free chronological schedules
+suggest the assumed deadline grid gives too much influence to
+unrealistic slowdowns. Retain merge as the simple control. The
+wins over hybrid under identical background policies do not
+establish a benefit from regret.

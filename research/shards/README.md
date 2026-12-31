@@ -826,3 +826,11 @@ median publication collisions from 71 to one on Index and 101
 to two on NetworkX versus two-pass quorum. The pessimistic
 model lost to simpler scheduling on both panels. Point produced
 the earliest median coordinator receipt on Index at 415 ms.
+
+## D174–177 · minimize worst relative loss under uncertain deadlines
+
+[Regret scheduling](large/REGRET.md) chose the slowest assumed
+rate on all 28 scouts. It missed adoption on all four panels.
+With identical cache scheduling, live placement saved 14.81–33.96%
+against individual hybrid. The 51,911-case pandas panel saved
+22.56% over hybrid and only 0.83% over single.
