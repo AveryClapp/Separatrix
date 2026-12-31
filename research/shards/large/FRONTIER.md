@@ -84,3 +84,13 @@ against hybrid and 2.52% against live bytes each held in seven
 blocks. Peak still cost 40.58 s from scratch against 10.31 s
 for live bytes. The exploratory control and last-file checks
 are included for subsequent panels too.
+
+## D188 · NetworkX 3.4.2 to 3.5
+
+[All 28 jobs](FRONTIER_GRAPH.md) matched 2,244 verdicts across
+65 files. Frontier beat hybrid by 30.17% in seven wins. The
+median process gap fell from 614 ms to 32 ms and summed phase
+time fell from 4.65 s to 3.42 s. Live bytes reached a similar
+30 ms gap. Frontier gained only 0.02% against it and 0.62%
+against peak. Neither history policy repaid calibration in a
+single target job relative to live bytes.
