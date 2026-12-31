@@ -2241,6 +2241,20 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
             winner = max(scores, key=scores.get)
             self.assertEqual(choose(jobs), (candidates[winner], winner, scores))
 
+    def test_regret_reports(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.quorum_report import HERE, archive, render
+
+        for project in ("index",):
+            with self.subTest(project=project):
+                with redirect_stdout(io.StringIO()) as out:
+                    render(archive(project, "regret"), project, "regret")
+                self.assertEqual(
+                    out.getvalue(), (HERE / f"REGRET_{project.upper()}.md").read_text()
+                )
+
     def test_directory_restore(self):
         import os
         import py_compile

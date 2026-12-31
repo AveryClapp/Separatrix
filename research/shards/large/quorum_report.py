@@ -7,7 +7,8 @@ from pathlib import Path
 from statistics import median
 
 from . import import_cache, live, prefetch
-from .transfer_cache import design
+from .timely import choose
+from .transfer_cache import BACKGROUND_STUDIES, design
 from .transfer_report import HERE, process_table, timing_table, verify
 
 PANELS = ("index", "graph", "numerical", "pooled")
@@ -144,10 +145,38 @@ All background arms offer exactly the quorum set.
         print(f"| {arm} | {launch:.2f} | {duration:.2f} | {n} | {count} | {size:.2f} |")
 
 
+def models(rows):
+    print("""
+Worst modeled fraction of optimal on-time value. Winner shows
+the rate used to generate the selected order or merge. Changes
+compare the full attempted order and batch boundary to point.
+
+| Block | Winner | Selected | Point | Merge | Changed |
+|--:|:--|--:|--:|--:|:--|""")
+    for i, row in enumerate(rows, 1):
+        entries = row["entries"]
+        prior = row["observed"]["order"]
+        selected = set(prefetch.select(entries, "quorum", prior))
+        jobs = {
+            name: (
+                rank,
+                entries[name][0] * max(1, import_cache.POPCOUNT[entries[name][2]]),
+            )
+            for rank, name in enumerate(prior, 1)
+            if name in selected
+        }
+        plan, best, scores = choose(jobs)
+        changed = plan != prefetch.deadline_plan(entries, "point", prior)
+        label = str(best / 10) if best else "merge"
+        print(
+            f"| {i} | {label} | {float(scores[best]):.2%} | {float(scores[6]):.2%} | {float(scores[0]):.2%} | {'yes' if changed else 'no'} |"
+        )
+
+
 def render(result, project, study="quorum"):
-    if study not in ("quorum", "timely"):
+    if study not in BACKGROUND_STUDIES:
         raise ValueError("Unknown study")
-    timely = study == "timely"
+    timely = study != "quorum"
     number, _, arms = design(project, False, instrument=study)
     data = verify(result, project, instrument=study)
     rows = result["rows"]
@@ -162,6 +191,8 @@ def render(result, project, study="quorum"):
     )
     if timely:
         deadlines(rows, arms)
+        if study == "regret":
+            models(rows)
     else:
         admission(rows, arms)
     index = project == "index"
@@ -172,7 +203,9 @@ def render(result, project, study="quorum"):
     print("\nPaired median savings and wins out of seven.\n")
     print("| Candidate | Control | Target | Pair |" + (" Call |" if index else ""))
     print("|:--|:--|--:|--:|" + ("--:|" if index else ""))
-    candidate = ("live_" if index else "elastic_") + ("robust" if timely else "quorum")
+    candidate = ("live_" if index else "elastic_") + (
+        "robust" if study == "timely" else study
+    )
     passed = True
     for control in arms:
         if control == candidate:
@@ -184,7 +217,7 @@ def render(result, project, study="quorum"):
             if (
                 i != 1
                 and control.split("_")[1] != "full"
-                and control != "single_quorum"
+                and not control.startswith("single_")
             ):
                 passed &= wins >= 4 and gain >= (
                     0.05 if i == 2 or control.startswith("median") else 0.02
@@ -192,14 +225,22 @@ def render(result, project, study="quorum"):
         print(f"| {candidate} | {control} | " + " | ".join(cells) + " |")
     print(f"\n{study.title()} criterion {'met' if passed else 'missed'}.")
     if timely:
+        if study == "regret":
+            print(
+                "\nPoint versus merge repeat. Ranges give minimum and maximum paired savings."
+            )
+        else:
+            print(
+                "\nExploratory comparisons after seeing Index results. Ranges give\nminimum and maximum paired savings."
+            )
         print("""
-Exploratory comparisons after seeing Index results. Ranges give
-minimum and maximum paired savings.
-
 | Candidate | Control | Metric | Savings | Wins | Range |
 |:--|:--|:--|--:|--:|--:|""")
         prefix = "live_" if index else "elastic_"
-        for a, b in [("point", "merge"), ("point", "quorum"), ("merge", "quorum")]:
+        comparisons = [("point", "merge")]
+        if study == "timely":
+            comparisons.extend([("point", "quorum"), ("merge", "quorum")])
+        for a, b in comparisons:
             for label, x, y in zip(
                 ("Target", "Pair", "Call"), times[prefix + a], times[prefix + b]
             ):
@@ -212,9 +253,7 @@ minimum and maximum paired savings.
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    study = "timely" if args[-1] == "--timely" else "quorum"
-    if study == "timely":
-        args.pop()
+    study = args.pop()[2:] if args[-1].startswith("--") else "quorum"
     panel = args[0]
     render(
         archive(panel, study)

@@ -41,3 +41,48 @@ On Index require four wins and 5% earlier coordinator receipt of
 a failed call against each. Report the point versus merge repeat
 and retain all misses. Charge all candidate planning before
 launch. Report modeled choices and empirical costs separately.
+
+## Reproduction
+
+Use the [D172 timing and trust boundaries](TIMELY.md) and
+[D129 immutable environments](TRANSFER_CACHE.md). Build a new
+empty cache for each scout. Each target starts from a separate
+empty directory and only reuses verified files from that block.
+All background arms offer the same quorum set. The full serial
+arm provides the independent eligibility check. The hybrid's
+three historical runs are charged in scratch, and every arm
+includes launch, planning, execution, verification and any
+remaining restore work in target wall. These are local costs.
+No network or provider queue time is modeled.
+
+```sh
+mkdir build/regret || exit 1
+for spec in 'index d33-env' 'graph nx-3.5' 'numerical family-1.17.0' 'mixed series-2.3.3'; do
+  set -- $spec
+  "build/$2/bin/python" -m research.shards.large.transfer_cache "$1" "build/regret/$1.json" --regret || exit 1
+  python3 -m research.shards.large.quorum_report "$1" "build/regret/$1.json" --regret || exit 1
+done
+```
+
+Omit the JSON path for offline replay. The fractional regret
+unit test checks per-rate optimal values against every permutation
+on twelve small inputs with nonconsecutive source ranks. The
+archived report reconstructs every schedule and retains the
+modeled ratios alongside actual publication collisions.
+
+## D174 · Index regression
+
+[In every block](REGRET_INDEX.md) relative regret picked 0.4,
+reproducing D172's pessimistic order. Its worst modeled fraction
+was at least 91.79%, versus about 1.38% for merge. Yet it had
+76 median collisions against one for merge and lost all seven
+receipt comparisons to both merge and point. The surrogate
+strongly favored the wrong policy here. Its low-speed scenario
+assumes workers outrun a chronological stream almost immediately.
+
+With matched regret scheduling, fixture priority saved 60.54%
+to receipt and 15.87% to completion against hybrid. The point
+versus merge repeat saved only 0.79% to receipt in four wins.
+The earlier 3.14% exploratory difference did not persist at that
+magnitude. All 35 targets reproduced the same failed calls and
+setup errors.
