@@ -103,3 +103,28 @@ bytes by 3.29% in seven wins each. Peak in turn beat frontier
 in every block, reducing the median process gap to 13 ms and
 saving 9.71% warm against live bytes. Charging the 8.98 s
 calibration still put peak behind live bytes by nearly 9 s.
+
+## D193 · new SciPy optimization holdout
+
+Freeze after D187–189 and before running these files. Use the
+D189 environments on a disjoint scipy.optimize suite. Under
+optimize/tests use test_NAME.py in the following order.
+
+```
+bracket chandrupatla zeros _root minpack _numdiff lsq_linear
+least_squares nonlin tnc isotonic_regression linear_assignment
+slsqp constraints linesearch nnls hessian_update_strategy
+_spectral trustregion_exact
+```
+
+No prior measurements on this suite in this study. Use all
+19 files for fresh source calibration with three static byte
+jobs on 1.16.0 and a new serial target ledger on 1.17.0.
+Check every run against the corresponding serial reference.
+Abort on drift and document any exclusions. Keep D187 controls
+and frontier thresholds unchanged. Seed 10193. This time also
+test peak prospectively. Require four wins and paired median
+warm savings of 5% versus hybrid and 2% versus both live bytes
+and frontier. Report scratch regardless. A new suite within a
+known repository tests transfer beyond the files motivating the
+hypothesis.
