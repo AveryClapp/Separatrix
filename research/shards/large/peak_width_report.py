@@ -1,4 +1,4 @@
-"""Replay D194 width choices, traces and all worker ledgers."""
+"""Replay D194–195 width choices, traces and all worker ledgers."""
 
 import gzip
 import json
@@ -8,21 +8,21 @@ from statistics import median
 from . import frame, stream
 from .forward_report import HERE, audit_job, check
 from .frame_report import planner
-from .frontier import inputs, order
+from .frontier import order
 from .frontier_report import clocks
 from .learn_report import blocks
 from .live import compare
-from .peak_width import ARMS, bounds, dispatch
+from .peak_width import ARMS, PANELS, bounds, dataset, dispatch
 from .pool_queue_report import timing_table
 
 
-def archive():
-    with gzip.open(HERE / "peak_width.json.gz", "rt") as f:
+def archive(project):
+    with gzip.open(HERE / f"peak_width_{project}.json.gz", "rt") as f:
         return json.load(f)
 
 
-def verify(data):
-    panel, raw, ref, pins = inputs("pooled")
+def verify(data, project):
+    panel, raw, ref, pins = dataset(project)
     ids = ref["ids"]
     check(data["oracle"], len(ids))
     if (
@@ -44,7 +44,7 @@ def verify(data):
         if dispatch(panel, profile, arm) != (ranked, width):
             raise ValueError("Width drift")
     warnings = []
-    for i, row in enumerate(blocks(rows, 10194, ARMS), 1):
+    for i, row in enumerate(blocks(rows, 10194 + PANELS.index(project), ARMS), 1):
         for arm, item in row.items():
             if clocks(item, calibrated=True):
                 warnings.append((i, arm))
@@ -68,11 +68,11 @@ def verify(data):
     return scores, prior, fresh, marked, ids, warnings, ranked[0]
 
 
-def render(data):
-    scores, prior, fresh, marked, ids, warnings, leader = verify(data)
-    print("# D194 · uncertainty-aware width on pooled pandas")
+def render(data, project):
+    scores, prior, fresh, marked, ids, warnings, leader = verify(data, project)
+    print(f"# D{194 + PANELS.index(project)} · uncertainty-aware width on {project}")
     print(
-        f"\nAll 28 jobs matched {len(ids):,} verdicts including {len(fresh):,} new IDs. Calibration and writing cost {prior / 1e6:.2f} ms."
+        f"\nAll 28 jobs matched {len(ids):,} verdicts including {len(fresh):,} new {'ID' if len(fresh) == 1 else 'IDs'}. Calibration and writing cost {prior / 1e6:.2f} ms."
     )
     print(
         f"\nClock differences over one second retained in all comparisons — {warnings or 'none'}."
@@ -108,8 +108,9 @@ def render(data):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 1:
-        render(archive())
+    name = sys.argv[1] if len(sys.argv) > 1 else "pooled"
+    if len(sys.argv) <= 2:
+        render(archive(name), name)
     else:
-        with open(sys.argv[1], "rb") as f:
-            render(json.load(f))
+        with open(sys.argv[2], "rb") as f:
+            render(json.load(f), name)

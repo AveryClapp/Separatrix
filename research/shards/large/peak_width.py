@@ -1,4 +1,4 @@
-"""D194. Use all prior timing vectors when deciding how many workers share a file."""
+"""D194–195. Use all prior timing vectors when deciding how many workers share a file."""
 
 import sys
 from fractions import Fraction
@@ -13,6 +13,21 @@ from .route import positions
 from .run import ROOT
 
 ARMS = ["median", "whole", "three", "adaptive"]
+
+
+PANELS = ("pooled", "optimize")
+
+
+def dataset(project):
+    if project == "pooled":
+        return inputs(project)
+    if project == "optimize":
+        from .frontier_report import archive
+        from .optimize import validate
+
+        data = archive(project)
+        return validate(data["source"], data["target"])
+    raise ValueError("Unknown width panel")
 
 
 def bounds(profile, leader):
@@ -61,6 +76,7 @@ def trial(base, panel, ref, arm, profile):
 
 
 if __name__ == "__main__":
+    project = sys.argv[2] if len(sys.argv) > 2 else "pooled"
     with (
         TemporaryDirectory(dir=ROOT / "build") as tmp,
         Path(sys.argv[1]).open("xb") as f,
@@ -68,7 +84,12 @@ if __name__ == "__main__":
         f.write(
             encode(
                 steal.experiment(
-                    inputs("pooled"), Path(tmp), 10194, ARMS, set(ARMS), trial
+                    dataset(project),
+                    Path(tmp),
+                    10194 + PANELS.index(project),
+                    ARMS,
+                    set(ARMS),
+                    trial,
                 )
             )
         )

@@ -66,3 +66,17 @@ python3 -m research.shards.large.peak_width_report optimize build/d195.json
 
 Omit the JSON path for archive replay. For D194 pass pooled as
 the first report argument if supplying a JSON path.
+
+## D194 result
+
+[All 28 jobs](PEAK_WIDTH_POOLED.md) matched 34,671 verdicts.
+The model chose two workers on the 12,871-case datetime64 file.
+The median worker gap fell from 3.74 s with one copy to 134 ms.
+Adaptive saved 16.99% paired warm versus hybrid in five blocks
+and 14.46% versus whole in six. Calibration cut the hybrid margin
+to 3.86% from scratch. Three stripes did better, beating adaptive
+in six blocks with a 65 ms median gap. The model assigned a large
+penalty to the third copy. Observed median summed collection was
+actually 73 ms lower with three copies than with two. The high
+collection scenario deserves scrutiny. D190 and D194 hybrid
+medians differ by 1.42 s, so use within-block comparisons only.
