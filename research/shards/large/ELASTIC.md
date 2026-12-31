@@ -84,3 +84,14 @@ per case, keeping the new width options. It also chose two in
 every block. The observed gains provide no evidence for the
 extra setup scenarios on this panel. Include this offline
 diagnostic on all remaining panels.
+
+## D163 · mixed pandas
+
+[All seven blocks](ELASTIC_MIXED.md) favored elastic over all
+three controls. The paired median savings were 22.73% versus
+hybrid, 1.33% versus single and 1.96% versus release. Both live
+comparisons missed 2%. Despite the larger suite, elastic again
+always chose two and fixed setup would have done the same.
+The median excess of the longest worker increased to 97 ms
+while summed collection fell to 4,626 ms. The new runs preserved
+every verdict. The older Unicode discrepancies remain unresolved.
