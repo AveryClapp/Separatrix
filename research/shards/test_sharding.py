@@ -2165,6 +2165,35 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
                     out.getvalue(), (HERE / f"QUORUM_{project.upper()}.md").read_text()
                 )
 
+    def test_timely_optimum(self):
+        from itertools import combinations
+
+        from .large.timely import batches, schedule
+
+        prior = list("abcdefg")
+        for weights in product((1, 3), repeat=7):
+            entries = {f: [v, 0, 1] for f, v in zip(prior, weights)}
+            for mode, rate in (("robust", 2), ("point", 3)):
+                plan, n = schedule(entries, prior, prior, mode)
+                self.assertEqual(sorted(plan), prior)
+                allowed = [i * rate // 5 for i in range(1, 8)]
+
+                def feasible(indices, limits=allowed):
+                    return all(j <= limits[i] for j, i in enumerate(indices, 1))
+
+                self.assertTrue(feasible([prior.index(f) for f in plan[:n]]))
+                best = max(
+                    sum(weights[i] for i in ids)
+                    for k in range(8)
+                    for ids in combinations(range(7), k)
+                    if feasible(ids)
+                )
+                self.assertEqual(sum(entries[f][0] for f in plan[:n]), best)
+        self.assertEqual([len(x) for x in batches(list(range(40)), 19)], [16, 3, 16, 5])
+        self.assertEqual(schedule(entries, prior, ["g", "c"], "merge"), (["c", "g"], 2))
+        with self.assertRaisesRegex(ValueError, "selection"):
+            schedule(entries, prior, ["b", "b"], "point")
+
     def test_directory_restore(self):
         import os
         import py_compile
