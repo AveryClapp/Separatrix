@@ -808,3 +808,12 @@ disagreement fell from six of seven scouts to zero. Elastic
 saved 12.49% against hybrid. [Fresh measurements](large/WIDTH_TRIAL.md)
 put the largest file below one third of modeled work in every
 block. No evidence here supports adding setup scenarios.
+
+## D168–171 · restore shared imports during startup
+
+[Quorum admission](large/QUORUM.md) preserved every verdict on
+189 targets. Live dispatch saved 15.12–31.47% against matched
+hybrid, including 58.71% earlier first failure receipt on Index.
+Holding dispatch fixed, admission alone missed the adoption
+criterion on all four panels. Many extra modules arrived after
+workers had already created a destination.

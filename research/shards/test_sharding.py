@@ -2155,9 +2155,9 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         import io
         from contextlib import redirect_stdout
 
-        from .large.quorum_report import HERE, archive, render
+        from .large.quorum_report import HERE, PANELS, archive, render
 
-        for project in ("index", "graph", "numerical"):
+        for project in PANELS:
             with self.subTest(project=project):
                 with redirect_stdout(io.StringIO()) as out:
                     render(archive(project), project)

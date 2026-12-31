@@ -104,3 +104,13 @@ half and all were 1.43% and 1.22%, below the required 2%. Single
 with quorum was 0.13% faster than elastic with quorum by the
 paired comparison. Restoring every extra linked fewer additional
 modules at the median than attempting the smaller quorum set.
+
+## D171 · pooled pandas
+
+[All 49 targets](QUORUM_POOLED.md) matched 34,671 verdicts.
+Elastic with quorum saved 19.22% against hybrid and 1.11% against
+single. Extending the queue saved 0.60% against early, but trailed
+half by 0.26% and all by 0.14%. No panel met the full criterion.
+The larger gains against matched hybrid arise with different
+test placement under the same admission rule. They cannot be
+attributed to the extra file selection.
