@@ -33,3 +33,36 @@ costs. Require five width changes against fixed and at least
 four wins with 2% paired median savings against both live controls
 and 5% against hybrid. Report all misses. This is a selected
 stress case on previously observed releases.
+
+## Result
+
+[The fresh trial](WIDTH_TRIAL.md) missed its criterion. Fixed
+and elastic differed on six projected scouts but on zero fresh
+ones. The same file led throughout. Its median modeled share
+fell from 34.36% to 32.71%, below the one-third threshold at
+which any extra collection worsens the fixed model's average
+bound. The original scouts used a different cache protocol and
+a larger collection. This comparison cannot identify why the
+share shifted.
+
+Elastic saved 12.49% against individual hybrid. It saved 4.24%
+against fixed despite identical width and order. That comparison
+cannot demonstrate a benefit from different decisions. Fresh
+source measurements matter when a split is near its threshold.
+The target runner checks all IDs and phases against the projected
+reference before returning timings. As in D165, it retains only
+timings for successful comparisons. No failures were expected.
+
+## Reproduction
+
+Use the D165 environments. The first command regenerates the
+screen from the archived trials. Supply a new directory to
+measure both releases. The last command also works without a
+path to audit the archived D167 result.
+
+```sh
+python3 -m research.shards.large.width_sensitivity
+build/family-1.16.0/bin/python -m research.shards.large.width_trial build/d167 source
+build/family-1.17.0/bin/python -m research.shards.large.width_trial build/d167 target
+python3 -m research.shards.large.width_report build/d167
+```

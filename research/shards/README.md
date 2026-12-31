@@ -799,3 +799,12 @@ of 14.45–29.31%. Two workers on the leader beat three on both
 pandas panels at the median. NetworkX and SciPy never split.
 Fixed setup reproduced every width decision. No panel cleared
 both stronger live controls by the required margin.
+
+## D166–167 · test a predicted change in stripe width
+
+[One of 302 subsets](large/WIDTH_SENSITIVITY.md) qualified for
+a fresh trial. In the selected SciPy suite the expected width
+disagreement fell from six of seven scouts to zero. Elastic
+saved 12.49% against hybrid. [Fresh measurements](large/WIDTH_TRIAL.md)
+put the largest file below one third of modeled work in every
+block. No evidence here supports adding setup scenarios.

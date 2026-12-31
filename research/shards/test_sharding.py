@@ -2120,6 +2120,20 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
         with self.assertRaises(ValueError):
             list(screen([]))
 
+    def test_width_trial(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.width_report import HERE, archive, render, verify
+
+        data = archive()
+        with redirect_stdout(io.StringIO()) as out:
+            render(data)
+        self.assertEqual(out.getvalue(), (HERE / "WIDTH_TRIAL.md").read_text())
+        data["target"]["rows"][0]["fixed"]["load_ns"] = 0
+        with self.assertRaisesRegex(ValueError, "Missing profile read"):
+            verify(data)
+
     def test_directory_restore(self):
         import os
         import py_compile
