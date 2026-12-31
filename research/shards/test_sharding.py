@@ -2105,6 +2105,21 @@ s.send(json.dumps(['case','call',time.perf_counter_ns()]).encode())
                     out.getvalue(), (HERE / f"ELASTIC_{project.upper()}.md").read_text()
                 )
 
+    def test_width_sensitivity(self):
+        import io
+        from contextlib import redirect_stdout
+
+        from .large.elastic_report import HERE
+        from .large.width_sensitivity import render, screen
+
+        with redirect_stdout(io.StringIO()) as out:
+            render()
+        self.assertEqual(
+            out.getvalue(), (HERE / "WIDTH_SENSITIVITY_RESULTS.md").read_text()
+        )
+        with self.assertRaises(ValueError):
+            list(screen([]))
+
     def test_directory_restore(self):
         import os
         import py_compile

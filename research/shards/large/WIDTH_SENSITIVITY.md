@@ -18,3 +18,18 @@ and the subsets overlap. A nomination requires new source and
 target measurements with a separate reference before comparing
 wall times. Never omit a test from a requested CI run on the
 basis of this diagnostic.
+
+## D167 · new timing on the selected SciPy subset
+
+[One subset qualified](WIDTH_SENSITIVITY_RESULTS.md). Run the
+remaining eleven files as a separate benchmark on 1.16.0 and
+1.17.0. Use ordinary installed bytecode, three workers, a new
+serial reference per release checked against the corresponding
+D165 subset, three new byte-routed calibration jobs and seven
+new recorded scouts. Cross median hybrid, single, fixed setup
+with variable width, and elastic. Shuffle within blocks with
+seed 10167. Include profile reads, writes, planning and process
+costs. Require five width changes against fixed and at least
+four wins with 2% paired median savings against both live controls
+and 5% against hybrid. Report all misses. This is a selected
+stress case on previously observed releases.
